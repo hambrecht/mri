@@ -339,10 +339,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#how-do-i-analyse-line-transects" id="toc-how-do-i-analyse-line-transects" class="nav-link active" data-scroll-target="#how-do-i-analyse-line-transects">How do I analyse line transects?</a></li>
-  <li><a href="#how-do-i-analyse-strip-counts" id="toc-how-do-i-analyse-strip-counts" class="nav-link" data-scroll-target="#how-do-i-analyse-strip-counts">How do I analyse strip counts?</a></li>
   <li><a href="#where-do-i-get-canopy-and-habitat-data" id="toc-where-do-i-get-canopy-and-habitat-data" class="nav-link" data-scroll-target="#where-do-i-get-canopy-and-habitat-data">Where do I get canopy and habitat data?</a></li>
   <li><a href="#can-i-compare-with-earlier-helicopter-surveys" id="toc-can-i-compare-with-earlier-helicopter-surveys" class="nav-link" data-scroll-target="#can-i-compare-with-earlier-helicopter-surveys">Can I compare with earlier helicopter surveys?</a></li>
   <li><a href="#which-tools-can-i-use" id="toc-which-tools-can-i-use" class="nav-link" data-scroll-target="#which-tools-can-i-use">Which tools can I use?</a></li>
+  <li><a href="#special-case-strip-counts-from-a-quadcopter" id="toc-special-case-strip-counts-from-a-quadcopter" class="nav-link" data-scroll-target="#special-case-strip-counts-from-a-quadcopter">Special case: strip counts from a quadcopter</a></li>
   <li><a href="#what-is-not-known" id="toc-what-is-not-known" class="nav-link" data-scroll-target="#what-is-not-known">What is not known</a></li>
   <li><a href="#evidence" id="toc-evidence" class="nav-link" data-scroll-target="#evidence">Evidence</a></li>
   </ul>
@@ -371,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="in-short">
-<p><strong>In short:</strong> analyse drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The <a href="../workflow/index.html">R workflow</a> shows every step with example data.</p>
+<p><strong>In short:</strong> analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The <a href="../workflow/index.html">R workflow</a> shows every step with example data.</p>
 </div>
 <section id="how-do-i-analyse-line-transects" class="level2">
 <h2 class="anchored" data-anchor-id="how-do-i-analyse-line-transects">How do I analyse line transects?</h2>
@@ -386,14 +386,6 @@ ul.task-list li input[type="checkbox"] {
 <li><span class="action">Pool species in one detection function</span>, with species as a covariate. With only five detections, bison and wolf could not have been estimated alone. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Check that you have enough detections</span> before fitting a detection function: at least 60–80 in total. <span class="ev ev-lit">Literature</span></li>
 <li><span class="action">Report the CV and confidence interval with every estimate.</span></li>
-</ul>
-</section>
-<section id="how-do-i-analyse-strip-counts" class="level2">
-<h2 class="anchored" data-anchor-id="how-do-i-analyse-strip-counts">How do I analyse strip counts?</h2>
-<p>If every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. <span class="ev ev-sim">Simulation</span></p>
-<ul>
-<li>This only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.</li>
-<li>Animals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.</li>
 </ul>
 </section>
 <section id="where-do-i-get-canopy-and-habitat-data" class="level2">
@@ -433,7 +425,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="can-i-compare-with-earlier-helicopter-surveys" class="level2">
 <h2 class="anchored" data-anchor-id="can-i-compare-with-earlier-helicopter-surveys">Can I compare with earlier helicopter surveys?</h2>
-<p>A drone survey is a different method, with different observers, detection functions and coverage. Don’t read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.</p>
+<p>A fixed-wing drone survey is a different method, with different observers, detection functions and coverage. Don’t read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.</p>
 </section>
 <section id="which-tools-can-i-use" class="level2">
 <h2 class="anchored" data-anchor-id="which-tools-can-i-use">Which tools can I use?</h2>
@@ -442,12 +434,20 @@ ul.task-list li input[type="checkbox"] {
 <li>It uses the R packages <code>Distance</code>, <code>dsm</code>, <code>dssd</code> and <code>dsims</code> from <a href="https://distancesampling.org">distancesampling.org</a>.</li>
 </ul>
 </section>
+<section id="special-case-strip-counts-from-a-quadcopter" class="level2">
+<h2 class="anchored" data-anchor-id="special-case-strip-counts-from-a-quadcopter">Special case: strip counts from a quadcopter</h2>
+<p>A quadcopter with a downward camera gives strip counts. If every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. <span class="ev ev-sim">Simulation</span></p>
+<ul>
+<li>This only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.</li>
+<li>Animals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.</li>
+</ul>
+</section>
 <section id="what-is-not-known" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-not-known">What is not known</h2>
 <ul>
 <li><strong>Continuity with helicopter surveys.</strong> No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made.</li>
 <li><strong>Animals on the line.</strong> Distance sampling assumes every animal directly under the aircraft is detected. This has not been tested under canopy.</li>
-<li><strong>Strip counts in forest.</strong> Tested only in simulation, with every animal in the strip assumed seen.</li>
+<li><strong>Quadcopter strip counts in forest.</strong> Tested only in simulation, with every animal in the strip assumed seen.</li>
 </ul>
 </section>
 <section id="evidence" class="level2">

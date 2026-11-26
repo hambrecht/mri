@@ -345,6 +345,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#what-should-i-record" id="toc-what-should-i-record" class="nav-link" data-scroll-target="#what-should-i-record">What should I record?</a></li>
   <li><a href="#does-the-drone-disturb-animals" id="toc-does-the-drone-disturb-animals" class="nav-link" data-scroll-target="#does-the-drone-disturb-animals">Does the drone disturb animals?</a></li>
   <li><a href="#is-it-safer-than-a-helicopter-survey" id="toc-is-it-safer-than-a-helicopter-survey" class="nav-link" data-scroll-target="#is-it-safer-than-a-helicopter-survey">Is it safer than a helicopter survey?</a></li>
+  <li><a href="#special-case-quadcopters" id="toc-special-case-quadcopters" class="nav-link" data-scroll-target="#special-case-quadcopters">Special case: quadcopters</a></li>
   <li><a href="#what-is-not-known" id="toc-what-is-not-known" class="nav-link" data-scroll-target="#what-is-not-known">What is not known</a></li>
   <li><a href="#evidence" id="toc-evidence" class="nav-link" data-scroll-target="#evidence">Evidence</a></li>
   </ul>
@@ -373,14 +374,14 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="in-short">
-<p><strong>In short:</strong> most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.</p>
+<p><strong>In short:</strong> this page is about fixed-wing drones flying line transects; quadcopters are covered at the end. Most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.</p>
 </div>
 <p>This page covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys (<a href="https://open.alberta.ca/publications/aerial-ungulate-surveys-using-distance-sampling-techniques-protocol-manual">Government of Alberta 2016</a>), so you can compare the two.</p>
 <section id="when-should-i-fly" class="level2">
 <h2 class="anchored" data-anchor-id="when-should-i-fly">When should I fly?</h2>
 <ul>
 <li><span class="action">Survey in winter on snow, as for helicopter surveys.</span> Snow and cold give the best contrast for both thermal and colour cameras, and moose are surveyed after the hunting season and before spring dispersal (December–February in Alberta). <span class="ev ev-practice">Practice</span></li>
-<li><span class="action">Plan around cold, dry weather.</span> Thermal surveys by drone have been flown at roughly −30 to +10 °C, typically from November to March or April while the ground is frozen. Moisture, freezing fog and wing icing ground small fixed-wing drones; overcast skies can help thermal contrast. <span class="ev ev-practice">Practice</span></li>
+<li><span class="action">Plan around cold, dry weather.</span> Thermal surveys by fixed-wing drone have been flown at roughly −30 to +10 °C, typically from November to March or April while the ground is frozen. Moisture, freezing fog and wing icing ground small fixed-wing drones; overcast skies can help thermal contrast. <span class="ev ev-practice">Practice</span></li>
 <li><span class="action">Build weather days into the schedule.</span> A fixed-wing drone can be grounded by conditions a helicopter would fly in. <span class="ev ev-practice">Practice</span></li>
 </ul>
 <!-- GAP: time-of-day and temperature window for best thermal contrast of moose (literature) -->
@@ -396,7 +397,7 @@ ul.task-list li input[type="checkbox"] {
 <thead>
 <tr class="header">
 <th>Helicopter survey (AEP 2016)</th>
-<th>Drone survey</th>
+<th>Fixed-wing drone survey</th>
 </tr>
 </thead>
 <tbody>
@@ -425,13 +426,9 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="what-certificates-and-approvals-do-i-need" class="level2">
 <h2 class="anchored" data-anchor-id="what-certificates-and-approvals-do-i-need">What certificates and approvals do I need?</h2>
-<p>Line transects over a WMU are flown beyond visual line of sight (BVLOS). In Canada, lower-risk BVLOS flights fall under <strong>Level 1 Complex operations</strong> (<a href="https://tc.canada.ca/en/aviation/drone-safety/learn-rules-you-fly-your-drone/drone-operation-categories-pilot-certificates/level-1-complex-operations">Transport Canada</a>):</p>
+<p>Fixed-wing line transects over a WMU are flown beyond visual line of sight (BVLOS). Since 4 November 2025, lower-risk BVLOS flights no longer need a Special Flight Operations Certificate (SFOC). They fall under <strong>Level 1 Complex operations</strong>:</p>
 <table class="caption-top table">
-<caption>Level 1 Complex operations, as published by Transport Canada (page checked November 2026). Rules change; check the current version before planning.</caption>
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
+<caption>Level 1 Complex operations. Sources: Transport Canada, <a href="https://tc.canada.ca/en/aviation/drone-safety/learn-rules-you-fly-your-drone/drone-operation-categories-pilot-certificates/level-1-complex-operations">Level 1 Complex operations</a> and <a href="https://tc.canada.ca/en/aviation/drone-safety/2025-summary-changes-canada-drone-regulations">2025 summary of changes to Canada’s drone regulations</a>; <a href="https://lois-laws.justice.gc.ca/eng/regulations/SOR-96-433/">Canadian Aviation Regulations, Part IX</a>, as amended by <a href="https://gazette.gc.ca/rp-pr/p2/2025/2025-03-26/html/sor-dors70-eng.html">SOR/2025-70</a>. Checked November 2026; rules change, so check the current version before planning.</caption>
 <thead>
 <tr class="header">
 <th></th>
@@ -448,31 +445,30 @@ ul.task-list li input[type="checkbox"] {
 <td>Unpopulated areas, more than 1 km from populated areas (more than 5 people per km²). Small drones with a pre-validated declaration may also fly over sparsely populated areas (5–25 people per km²)</td>
 </tr>
 <tr class="odd">
-<td>Pilot</td>
-<td>At least 18 years old; Advanced operations exam, at least 20 hours of ground school, Level 1 Complex exam and flight review; certificate fee $125</td>
+<td>Drone</td>
+<td>Small, or medium (over 25 kg up to 150 kg); registered, with a declaration that it meets the safety standards for the planned operation</td>
 </tr>
 <tr class="even">
-<td>Operator</td>
-<td>Flies under an RPAS Operator Certificate (RPOC)</td>
+<td>Pilot</td>
+<td>At least 18 years old; Advanced operations exam, at least 20 hours of ground school, Level 1 Complex exam and flight review</td>
 </tr>
 <tr class="odd">
-<td>Drone</td>
-<td>Registered, with a declaration that it meets the safety standards for the planned operation</td>
+<td>Operator</td>
+<td>Flies under an RPAS Operator Certificate (RPOC), with policies and procedures that match the size and complexity of the operation</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><span class="action">Check the survey area against these limits early.</span> Look for listed aerodromes, controlled airspace and settlements within or near the unit. Flights outside these conditions need separate approval from Transport Canada.</li>
+<li><span class="action">Check the survey area against these limits early.</span> Look for listed aerodromes, controlled airspace and settlements within or near the unit. Flights outside these conditions, higher than 400 ft or with drones over 150 kg, still need an SFOC or other approval from Transport Canada.</li>
 <li><span class="action">Hire an operator who already holds the certificates.</span> Ground school, exams and a flight review take time to complete.</li>
 <li>The 120 m survey height used in the research is within the 400 ft limit. <span class="ev ev-sim">Simulation</span></li>
-<li>Fly within visual line of sight where the design allows it, for example quadcopter blocks of about 2 × 2 km. <span class="ev ev-sim">Simulation</span></li>
 </ul>
 </section>
 <section id="how-do-i-fly-each-line" class="level2">
 <h2 class="anchored" data-anchor-id="how-do-i-fly-each-line">How do I fly each line?</h2>
 <ul>
 <li><span class="action">Fly the planned lines at a constant height and speed.</span> The research assumed 120 m above ground; the RMNP survey flew at about 65 km/h. <span class="ev ev-field">Field</span></li>
-<li><span class="action">Circle each detection to count and classify, then backtrack.</span> In RMNP the aircraft left the line to circle each group until all animals were counted and identified, then returned to the line <em>before</em> the point where it left. This is the drone version of the helicopter rule “return to the line before the detection point to avoid gaps”. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Circle each detection to count and classify, then backtrack.</span> In RMNP the aircraft left the line to circle each group until all animals were counted and identified, then returned to the line <em>before</em> the point where it left. This is the fixed-wing drone version of the helicopter rule “return to the line before the detection point to avoid gaps”. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Treat animals seen while circling or off the line as off-effort.</span> Record them, but keep them out of the distance sampling analysis, as in the helicopter protocol. <span class="ev ev-practice">Practice</span></li>
 <li><span class="action">Define a group before the survey.</span> RMNP counted animals of the same species more than 50 m from another group as a separate group. <span class="ev ev-field">Field</span></li>
 </ul>
@@ -529,12 +525,19 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="does-the-drone-disturb-animals" class="level2">
 <h2 class="anchored" data-anchor-id="does-the-drone-disturb-animals">Does the drone disturb animals?</h2>
-<p>Moose, elk and deer showed very little to no reaction to the drone, including while it circled. <span class="ev ev-practice">Practice</span></p>
+<p>Moose, elk and deer showed very little to no reaction to the fixed-wing drone, including while it circled. <span class="ev ev-practice">Practice</span></p>
 <!-- GAP (optional): published studies on ungulate response to fixed-wing / multirotor drones at survey heights -->
 </section>
 <section id="is-it-safer-than-a-helicopter-survey" class="level2">
 <h2 class="anchored" data-anchor-id="is-it-safer-than-a-helicopter-survey">Is it safer than a helicopter survey?</h2>
 <p>Drone surveys remove the survey crew from low-level flight, historically the leading cause of work-related deaths among wildlife biologists. Ground crews still face winter field conditions at launch sites and on frozen lakes. <span class="ev ev-lit">Literature</span></p>
+</section>
+<section id="special-case-quadcopters" class="level2">
+<h2 class="anchored" data-anchor-id="special-case-quadcopters">Special case: quadcopters</h2>
+<ul>
+<li><span class="action">Fly blocks within visual line of sight.</span> A block of about 2 × 2 km is about one day’s flying and can be flown within sight of the pilot, so the BVLOS requirements above do not apply. <span class="ev ev-sim">Simulation</span></li>
+<li><span class="action">Fly downward-camera strips at a constant height, with 0–10% overlap.</span> Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See <a href="../guide/effort.html#special-case-quadcopters">How much flying</a>. <span class="ev ev-sim">Simulation</span></li>
+</ul>
 </section>
 <section id="what-is-not-known" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-not-known">What is not known</h2>
@@ -548,6 +551,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><a href="../rmnp.html">RMNP field survey</a></li>
 <li><a href="../sim_multiplatform.html">Multi-platform simulations</a></li>
+<li><a href="../sim_quadcopter.html">Quadcopter simulations</a></li>
 </ul>
 
 

@@ -16,7 +16,7 @@ title: "How do I turn video into counts?"
 
 ## Can AI find and count the animals?
 
-A study of thermal drone video from Manitoba compared two detectors. Both were trained on some survey days and tested on days they had not seen, which is how they would be used in practice. [Field]{.ev .ev-field}
+A study of thermal video from fixed-wing drone surveys in Manitoba compared two detectors. Both were trained on some survey days and tested on days they had not seen, which is how they would be used in practice. [Field]{.ev .ev-field}
 
 | | Best model (transformer, LT-DETR) | Common model (YOLOv11) |
 |---|---|---|

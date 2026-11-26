@@ -40,7 +40,7 @@ These are the main open questions. Where possible, the guide says how to reduce 
 | How well does AI work on continuous survey video? | Determines review time and cost | Tested only on clips framed by the pilot ([Footage](footage.qmd)) |
 | How many hours of review does each flight hour need? | Staffing and cost | Not measured |
 | Which temperatures, times of day and snow conditions give the best thermal contrast? | Flight windows and planning | Operator experience only ([Flying](flying.qmd)) |
-| How well do strip counts work in forest? | Downward-camera counts assume every animal in the strip is seen | Tested in simulation, with perfect detection assumed |
+| How well do quadcopter strip counts work in forest? | Downward-camera counts assume every animal in the strip is seen | Tested in simulation, with perfect detection assumed |
 | What are current costs? | Budgeting and method choice | 2024 figures only |
 
 ## Where do these results apply?

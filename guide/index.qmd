@@ -3,7 +3,15 @@ title: "Drones for moose surveys: at a glance"
 subtitle: "Best practice guide"
 ---
 
-This guide is for wildlife managers who plan or commission aerial surveys of moose and other ungulates. It explains what drones can and cannot do for population surveys, and how to use them so the results can be trusted. It is based on simulation studies of Alberta Wildlife Management Units (WMUs), a full-scale drone survey of Riding Mountain National Park in Manitoba, and a study of automated detection in thermal video.
+This guide is for wildlife managers who plan or commission aerial surveys of moose and other ungulates. It explains what drones can and cannot do for population surveys, and how to use them so the results can be trusted. It is based on simulation studies of Alberta Wildlife Management Units (WMUs), a full-scale fixed-wing drone survey of Riding Mountain National Park in Manitoba, and a study of automated detection in thermal video.
+
+::: {.callout-note}
+## Fixed-wing drones first
+In this guide, a **drone** is any uncrewed aircraft. Two types are discussed:
+
+- **Fixed-wing drones** fly like a small aeroplane, stay in the air for hours and can survey a whole WMU along line transects. Most of this guide is about them.
+- **Quadcopters** (multirotor drones) hover, fly for about half an hour per battery and survey small areas. They are a special case, covered in a separate section at the end of each chapter where they differ.
+:::
 
 The guide follows the decisions you make when planning a survey:
 
@@ -64,12 +72,12 @@ Each recommendation carries a label showing where the evidence comes from:
 ## What drones can do
 
 - **Give unbiased population estimates.** In simulations of five Alberta WMUs, every drone design estimated moose density without bias, at full density and down to a quarter of it. [Simulation]{.ev .ev-sim}
-- **Match helicopter precision for the same transect distance**, if the drone carries a thermal camera on a gimbal that an operator sweeps from side to side. [Simulation]{.ev .ev-sim}
+- **Match helicopter precision for the same transect distance**, if a fixed-wing drone carries a thermal camera on a gimbal that an operator sweeps from side to side. [Simulation]{.ev .ev-sim}
 - **Survey large areas.** A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,490 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. [Field]{.ev .ev-field}
 - **Measure how detection changes with canopy**, so the estimate accounts for animals missed under trees. [Field]{.ev .ev-field}
 - **Keep a permanent record.** Continuous thermal and colour video can be re-checked, audited and re-analysed later. [Field]{.ev .ev-field}
 - **Take crews out of low-level flight**, the main safety risk of helicopter surveys. [Literature]{.ev .ev-lit}
-- **Survey with little or no disturbance.** Moose, elk and deer showed very little to no reaction to the drone. [Practice]{.ev .ev-practice}
+- **Survey with little or no disturbance.** Moose, elk and deer showed very little to no reaction to the fixed-wing drone. [Practice]{.ev .ev-practice}
 
 ## What drones cannot do (yet)
 
@@ -84,19 +92,24 @@ Each recommendation carries a label showing where the evidence comes from:
 ```{mermaid}
 flowchart TD
   A[How large is the survey area?] -->|"WMU scale<br/>(hundreds to thousands of km²)"| B[Fixed-wing drone<br/>with gimbal thermal + colour camera]
-  A -->|"Small<br/>(up to about 100 km²)"| C{Density above about<br/>0.3 animals per km²?}
   B --> B1[Line transects, zigzag or parallel lines<br/>Distance sampling with canopy covariate]
-  C -->|Yes| D[Quadcopter, downward thermal camera<br/>Strips with 0–10% overlap<br/>At least 16 of 25 blocks]
-  C -->|No| E[Quadcopter census of the whole area,<br/>or a fixed-wing drone]
+  A -.->|"Special case: small area<br/>(up to about 100 km²)"| C[Quadcopter with<br/>downward thermal camera]
+  C -.-> C1[Strip transects in blocks, 0–10% overlap<br/>Below about 0.3 animals per km²:<br/>survey the whole area]
+  style B fill:#e3efe6,stroke:#00452c,stroke-width:2px
+  style B1 fill:#e3efe6,stroke:#00452c
 ```
 
+The fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopters suit small areas only; see the quadcopter sections in [Platform and camera](platform.qmd#special-case-quadcopters-for-small-areas) and [How much flying](effort.qmd#special-case-quadcopters).
+
 ## Ten things to do
+
+For a fixed-wing drone survey:
 
 1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways searched about 190 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Platform and camera](platform.qmd)
 2. [Plan for the number of detections, not the area covered.]{.action} Aim for at least 60–80 detections per species and 150–200 for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit} → [How much flying](effort.qmd)
 3. [Use zigzag or continuous parallel lines for fixed-wing drones.]{.action} A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
 4. [Sampling blocks are fine, if they are placed at random.]{.action} Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
-5. [Don't pay for overlap.]{.action} With a downward camera, 65% overlap needed almost three times the flying of 0% overlap for the same precision. Use 0–10%. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
+5. [Space lines more than twice the truncation distance apart.]{.action} Then no animal is recorded from two lines. In RMNP, detections were used to 262 m from the line and lines were 600 m apart. [Field]{.ev .ev-field} → [How much flying](effort.qmd)
 6. [Record video continuously, and circle each detection, then backtrack.]{.action} Circling allows a full count and classification; returning to the line before the detection point avoids gaps. [Field]{.ev .ev-field} → [Flying the survey](flying.qmd)
 7. [Record where each animal is, not only where the aircraft is.]{.action} Perpendicular distances are the basis of the estimate. [Field]{.ev .ev-field} → [Flying the survey](flying.qmd)
 8. [Describe canopy at each detection from mapped data.]{.action} Lidar gave the best model and a national satellite canopy map was nearly as good; canopy judged from the video did worse. [Field]{.ev .ev-field} → [Canopy and detection](canopy.qmd)

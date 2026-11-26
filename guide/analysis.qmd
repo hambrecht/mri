@@ -3,7 +3,7 @@ title: "How do I get a population estimate?"
 ---
 
 ::: {.in-short}
-**In short:** analyse drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The [R workflow](../workflow/index.qmd) shows every step with example data.
+**In short:** analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The [R workflow](../workflow/index.qmd) shows every step with example data.
 :::
 
 ## How do I analyse line transects?
@@ -18,13 +18,6 @@ title: "How do I get a population estimate?"
 - [Check that you have enough detections]{.action} before fitting a detection function: at least 60–80 in total. [Literature]{.ev .ev-lit}
 - [Report the CV and confidence interval with every estimate.]{.action}
 
-## How do I analyse strip counts?
-
-If every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. [Simulation]{.ev .ev-sim}
-
-- This only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.
-- Animals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.
-
 ## Where do I get canopy and habitat data?
 
 | Covariate | Source | Note |
@@ -37,18 +30,25 @@ If every animal in the strip is assumed detected, density is simply the number c
 
 ## Can I compare with earlier helicopter surveys?
 
-A drone survey is a different method, with different observers, detection functions and coverage. Don't read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.
+A fixed-wing drone survey is a different method, with different observers, detection functions and coverage. Don't read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.
 
 ## Which tools can I use?
 
 - The [R workflow](../workflow/index.qmd) covers formatting survey data, covariates, the detection function, the density surface model, abundance, and survey simulation.
 - It uses the R packages `Distance`, `dsm`, `dssd` and `dsims` from [distancesampling.org](https://distancesampling.org).
 
+## Special case: strip counts from a quadcopter
+
+A quadcopter with a downward camera gives strip counts. If every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. [Simulation]{.ev .ev-sim}
+
+- This only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.
+- Animals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.
+
 ## What is not known
 
 - **Continuity with helicopter surveys.** No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made.
 - **Animals on the line.** Distance sampling assumes every animal directly under the aircraft is detected. This has not been tested under canopy.
-- **Strip counts in forest.** Tested only in simulation, with every animal in the strip assumed seen.
+- **Quadcopter strip counts in forest.** Tested only in simulation, with every animal in the strip assumed seen.
 
 ## Evidence
 

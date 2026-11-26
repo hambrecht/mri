@@ -29,8 +29,14 @@ Detection function
 Distance sampling
 : Survey methods that estimate density from counts plus the distances of detected animals from the line, correcting for animals missed farther away.
 
+Drone
+: Any uncrewed aircraft, flown remotely by a pilot (in regulations: remotely piloted aircraft system, RPAS). This guide covers fixed-wing drones and, as a special case, quadcopters.
+
 Effective strip width (half-width)
 : The width on each side of the line that would contain the same number of detections if every animal inside it were seen and none outside. A measure of how much ground the camera effectively searches.
+
+Fixed-wing drone
+: A drone with wings, flying like a small aeroplane. It stays in the air for hours and can survey a whole WMU along line transects. The main platform in this guide.
 
 Gimbal camera
 : A stabilised camera mount that an operator can turn and tilt, here used to sweep from side to side across the flight line.
@@ -45,7 +51,7 @@ MCDS
 : Multiple-covariate distance sampling: a detection function that includes covariates such as species or canopy.
 
 Nadir camera
-: A camera pointing straight down.
+: A camera pointing straight down; on quadcopters in this guide.
 
 NTEMS
 : National Terrestrial Ecosystem Monitoring System: Canada-wide satellite-based maps of forest structure, including canopy cover, at 30 m resolution.
@@ -55,6 +61,9 @@ Perception bias
 
 Precision
 : How close repeated estimates are to each other. Measured by the CV.
+
+Quadcopter
+: A drone with four rotors (a multirotor) that can hover. Flights last about half an hour per battery, so it suits small areas only. A special case in this guide.
 
 Strip transect
 : A survey along lines where every animal inside a fixed strip is assumed to be counted.
