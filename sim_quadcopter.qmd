@@ -4,58 +4,88 @@ title: "When Is a Quadcopter the Right Tool for Wildlife Surveys?"
 
 **Authors**: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse, Philip DeWitt, Jason Airst
 
-**Keywords**: Distance sampling, thermal, UAV, UAS, density, population estimate, detection function, survey design
+**Status**: manuscript in revision, *Journal for Nature Conservation*. Results may change before publication.
 
 ---
 
-## Overview
+## In brief
 
-Quadcopters — compact, off-the-shelf multirotor drones — have become widely used for wildlife monitoring. They are inexpensive, easy to deploy in rugged terrain, and capable of carrying thermal cameras that detect animals day or night. But for all their appeal, a critical question has remained unanswered: *at what animal density do they actually produce reliable population estimates, and which flight design gets you there most efficiently?*
+Simulated quadcopter surveys of a 10 × 10 km area showed that strip transects with a downward thermal camera give unbiased density estimates at any overlap. Overlap does not improve precision, because overlapping strips record the same animals; it only adds flying. Precision depends on the number of sample blocks surveyed. At moose densities, a quadcopter needs at least 16 of 25 blocks, or a full census.
 
-This study addresses that gap through a systematic simulation study, evaluating five quadcopter survey designs across ten wildlife density levels in a controlled 10 × 10 km landscape. The goal is to give wildlife managers practical, evidence-based guidelines for deciding when — and how — to use a quadcopter for population surveys.
+## Why this study
 
-## Study Design
+Quadcopters are affordable, easy to launch and widely used for wildlife work. A battery lasts about half an hour, and most flights must stay within visual line of sight. The study asked at which densities, with which flight design and how many blocks quadcopter surveys give reliable estimates.
 
-We built an artificial density surface model representing a 10 × 10 km study area with realistic spatial heterogeneity — clustered hotspots and low-use zones — similar to how large mammals actually distribute themselves across a landscape. We simulated wildlife populations ranging from 50 to 900 individuals per 1,000 km², covering the density ranges typical of deer, moose, elephants, and large carnivores.
+## How it was done
 
-The area was divided into 2 × 2 km sample blocks, representing one day of surveying under extended line-of-sight conditions. We tested configurations of 4, 9, 16, and 25 blocks and compared five flight designs:
+- **Area and animals:** a 10 × 10 km area with uneven animal distribution (clusters and low-use areas), at 10 densities from 50 to 900 animals per 1,000 km² (0.05–0.9 per km²).
+- **Blocks:** the area was divided into 25 blocks of 2 × 2 km, each about one day of flying with extended visual line of sight. Surveys used 4, 9, 16 or 25 randomly placed blocks.
+- **Camera:** 640 × 512 thermal camera at 120 m above ground. Pointing straight down, it covers 34.7 m on each side (about 11 cm per pixel; a moose covers more than 20 pixels).
+- **Designs:** strip transects with 65%, 10% or 0% side overlap, or lines 200 m apart; and a gimbal camera sweeping to 290 m each side, analysed as line transects.
+- **Replicates:** each of 120 scenarios was simulated 999 times. The target was a CV of 0.15 or less with bias within 10%.
 
-| Design | Description |
-|--------|-------------|
-| 65% overlap | Standard orthomosaic mapping overlap |
-| 10% overlap | Minimum supported by flight-planning software |
-| 0% overlap | Non-overlapping strip transects |
-| 200 m spacing | Fixed wide spacing, manually planned |
-| Gimbal (line transect) | Camera pans left-right; half-normal detection function, 155 m half-width |
+![Footprint of a downward-pointing thermal camera at 120 m above ground. From the manuscript in revision.](figures/quad_fig1.png){fig-alt="Diagram of nadir camera geometry showing the strip width on the ground."}
 
-Each of the 200 unique simulation scenarios was replicated 999 times. Performance was evaluated using bias, coefficient of variation (CV ≤ 0.15 as the precision threshold), and root mean square deviation (RMSE).
+## Results
 
-## Key Findings
+### All downward-camera designs were unbiased
 
-**The 65% overlap design is the most precise — but comes at a steep cost.** This design reliably met the CV threshold across all densities and block configurations, but required roughly eleven times more survey effort than the gimbal design. It also introduced a real risk of double-counting animals that moved between passes, a problem that must be carefully managed in the field.
+Estimates were right on average for every overlap level and for 200 m spacing (−5% to +2%).
 
-**The 10% and 0% overlap designs hit a sweet spot for moderate-density populations.** Above 400 individuals per 1,000 km², these designs achieved acceptable precision when 9–16 sample blocks were surveyed, with substantially less effort than the 65% design. They are the recommended choice for species in that density range.
+![Estimated / true density: median and 2.5–97.5% range of single surveys, by design, number of blocks and density. From the manuscript in revision.](figures/quad_fig4.png){fig-alt="Grid of panels showing relative density estimates centred on 1 for nadir designs, with ranges narrowing as blocks increase."}
 
-**The 200 m spacing design underperforms across the board.** It consistently overestimated population size, failed to meet the precision threshold at any density, and produced insufficient detections at low densities. It is not recommended for population estimation.
+### Overlap adds flying, not precision
 
-**The gimbal line-transect design requires high effort to work.** Despite being the most effort-efficient per km flown, the gimbal design needed all 25 sample blocks to meet the CV threshold, and only did so at the highest tested density. For quadcopters operating within their typical 2 × 2 km range, the strip transect designs are more practical.
+Overlapping strips count the same animals again. All overlap levels therefore have the same precision for a given number of blocks; only the flying differs.
 
-**Survey effort and precision are tightly linked.** Designs requiring 300–500 km of on-transect effort produced reliable estimates above ~800 individuals per 1,000 km²; efforts above 800 km extended reliability down to ~500 individuals per 1,000 km². At low densities, high overlap may be necessary — but introduces double-counting risks that require careful image review.
+| Design | Transect length per block | Relative effort |
+|---|---|---|
+| 65% overlap | 160 km | 2.9× |
+| 10% overlap | 62 km | 1.1× |
+| 0% overlap | 56 km | 1× |
+| 200 m spacing | 20 km | 0.36× |
+| Gimbal | 6 km | 0.11× |
 
-## Practical Recommendations
+![Total transect length by design and number of blocks. From the manuscript in revision.](figures/quad_fig3.png){fig-alt="Bar chart of total transect length; 65% overlap requires far more than the other designs."}
 
-**For densities above 400 individuals per 1,000 km²:** Use 0% or 10% overlap strip transects with 9–16 sample blocks. This balances accuracy and effort without the double-counting risks of high overlap.
+### The number of blocks sets the precision
 
-**For densities below 400 individuals per 1,000 km²:** Use 65% overlap with a census approach and carefully review images to remove double-counted individuals. Alternatively, reconsider whether a quadcopter is the right platform — low-density, large-area surveys may be better served by a fixed-wing drone.
+| Animals per 1,000 km² | 0% overlap | 10% overlap | 65% overlap | 200 m spacing | Gimbal |
+|---|---|---|---|---|---|
+| 50–200 | 25 blocks (1,400 km) | 25 blocks (1,550 km) | 25 blocks (4,000 km) | not met | not met |
+| 300–700 | 16 blocks (896 km) | 16 blocks (992 km) | 16 blocks (2,560 km) | not met | not met |
+| 800 | 16 blocks (896 km) | 16 blocks (992 km) | 16 blocks (2,560 km) | 25 blocks (500 km) | not met |
+| 900 | 9 blocks (504 km) | 9 blocks (558 km) | 9 blocks (1,440 km) | 25 blocks (500 km) | not met |
 
-**For areas larger than 10 × 10 km:** Fixed-wing drones combined with line-transect distance sampling are a more efficient and rigorous option. Quadcopters are well-matched to small, accessible study areas where rugged terrain precludes fixed-wing operations.
+: Smallest number of 2 × 2 km blocks meeting CV ≤ 0.15 and bias within 10%, with total transect length. Four blocks never met the target.
 
-**Avoid the 200 m spacing design** for population estimation — its systematic overestimation makes it unsuitable regardless of effort.
+![Lowest density at which each design and number of blocks met the target, against total transect length. From the manuscript in revision.](figures/quad_fig6.png){fig-alt="Plot of lowest density meeting the precision target against transect length; 0% and 10% overlap meet it at lower density with more blocks, gimbal never meets it."}
 
-## Why This Matters
+### The gimbal needed the least flying but saw too few animals
 
-As drone technology becomes more accessible, the temptation to use a quadcopter for everything grows. This study provides a clear-eyed assessment of where quadcopters genuinely excel (moderate-to-high density, small study areas, rugged terrain) and where their limitations become a liability (large areas, low-density species, extensive coverage requirements). By matching the tool to the task, wildlife managers can get rigorous, cost-effective population estimates — and avoid the pitfall of precise-sounding numbers that are quietly biased.
+The gimbal design detected the most animals per kilometre, but in a 100 km² area it detected too few in total to fit a reliable detection function. It never met the target (best CV 0.157 at 900 animals per 1,000 km²). Line transects with a gimbal are likely to pay off over larger areas, for example with fixed-wing drones (see [Multi-platform simulations](sim_multiplatform.qmd)).
 
----
+### A rule of thumb you can use
 
-*Hambrecht, L., Coops, N. C., Stenhouse, G., DeWitt, P., & Airst, J. When is a quadcopter the right tool for wildlife surveys? Assessing quadcopter applications to monitor populations. Manuscript in preparation.*
+The CV of a strip count is about √((1 − f) / n), where n is the number of animals detected and f the share of the area covered. With small coverage, about **45 detections** give a CV of 0.15. Expected detections are density × area covered × detection probability.
+
+![Empirical CV for 0% overlap with the 0.15 target and the rule-of-thumb approximation. From the manuscript in revision.](figures/quad_fig5.png){fig-alt="CV against density for different numbers of blocks; the rule-of-thumb lines follow the simulated CV closely."}
+
+At low density with few blocks, many surveys detected nothing at all; with 4 blocks at 50 per 1,000 km², 45% of surveys had no detections.
+
+## What this means for managers
+
+- Use a quadcopter for small areas (up to about 100 km²) and moderate to high densities.
+- Fly strips with 0–10% overlap. Use about 10% to guard against gaps from wind drift or positioning error.
+- Plan the number of blocks from the density: for moose in Alberta (0.085–0.44 per km²), at least 16 of 25 blocks, or a full census.
+- Use the rule of thumb to check whether your survey can deliver enough detections.
+
+## Limits
+
+- Every animal inside the strip was assumed to be detected (open habitat, good thermal contrast). Under canopy, a strip count is too low in proportion to the animals missed.
+- Animal movement between passes can lead to double counting in overlapping strips.
+- Results apply to the simulated area, animal distribution and detection assumptions, and need field validation.
+
+## Citation
+
+Hambrecht, L., Coops, N. C., Stenhouse, G., DeWitt, P., & Airst, J. When is a quadcopter the right tool for wildlife surveys? Manuscript in revision, *Journal for Nature Conservation*.

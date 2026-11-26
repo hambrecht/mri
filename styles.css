@@ -1,8 +1,133 @@
-/* Member photos on the home page: half size, round */
-.member-photo {
-  width: 50%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 50%;
+/* Evidence labels in the best practice guide */
+.ev {
+  display: inline-block;
+  font-size: 0.75em;
+  font-weight: 600;
+  padding: 0.05em 0.5em;
+  border-radius: 0.6em;
+  margin-left: 0.3em;
+  vertical-align: 0.1em;
+  white-space: nowrap;
 }
+.ev-field { background: #d9f0e3; color: #0b5d36; }
+.ev-sim { background: #dde8f7; color: #1f4e8c; }
+.ev-practice { background: #f7ead6; color: #7a4b00; }
+.ev-lit { background: #ece3f5; color: #5a2d82; }
+
+/* Action items */
+.action { font-weight: 600; }
+
+/* Readable text column: about 70 characters per line */
+main.content p,
+main.content li,
+main.content dd,
+.callout-body-container p {
+  max-width: 70ch;
+}
+
+/* Figures: centred, same frame and caption style everywhere */
+main.content figure img,
+main.content .quarto-figure img {
+  display: block;
+  margin: 0 auto;
+  border: 1px solid #e3e6e1;
+  border-radius: 6px;
+}
+main.content figcaption,
+main.content .figure-caption {
+  font-size: 0.875em;
+  color: #5c635e;
+  max-width: 70ch;
+  margin: 0.5em auto 0;
+  text-align: center;
+}
+
+/* Hero image on the home page: no frame, full content width */
+.hero p { max-width: none; }
+.hero img,
+.hero figure img {
+  border: none !important;
+  border-radius: 0 !important;
+  width: 100%;
+}
+.hero-tagline {
+  font-size: 1.25em;
+  font-weight: 500;
+  color: #00452c;
+  margin: 0.5em 0 1em;
+}
+.btn-start {
+  display: inline-block;
+  background: #00452c;
+  color: #fff !important;
+  padding: 0.5em 1.2em;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-start:hover { background: #1d6b48; }
+
+/* Navigation cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+.nav-card {
+  position: relative;
+  border: 1px solid #e3e6e1;
+  border-top: 4px solid #00452c;
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.nav-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 69, 44, 0.15);
+  transform: translateY(-2px);
+}
+.nav-card p { margin: 0; max-width: none; }
+.nav-card p:first-child { font-weight: 600; margin-bottom: 0.3rem; }
+.nav-card p + p { font-size: 0.9em; color: #5c635e; }
+.nav-card a { text-decoration: none; color: #00452c; }
+/* whole card is clickable */
+.nav-card a::after { content: ""; position: absolute; inset: 0; }
+.nav-card .card-num {
+  color: #727a35;
+  font-weight: 700;
+  margin-right: 0.35em;
+}
+
+/* Partner logos */
+.logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem;
+  margin: 1rem 0;
+}
+.logo-strip p { display: flex; flex-wrap: wrap; align-items: center; gap: 3rem; max-width: none; }
+.logo-strip img { height: 48px; width: auto; border: none !important; }
+.footer-logos img { height: 30px; width: auto; margin: 0 0.6rem; vertical-align: middle; }
+
+/* "In short" summary at the top of each guide chapter */
+.in-short {
+  background: #f1f5ef;
+  border-left: 4px solid #00452c;
+  border-radius: 4px;
+  padding: 0.8rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+}
+.in-short p { margin: 0; }
+
+/* Citation block */
+.cite-box {
+  background: #f6f7f4;
+  border: 1px solid #e3e6e1;
+  border-radius: 6px;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.95em;
+}
+.cite-box p { margin: 0; }
+

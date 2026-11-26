@@ -699,11 +699,203 @@
     "href": "dl.html",
     "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
     "section": "",
-    "text": "Authors: Hiroto Goto, Nicholas C. Coops, Gordon Stenhouse, Kwang Moo Yi, Leonard Hambrecht, Kirsten Solmundson\nKeywords: Alces alces, Odocoileus spp., object detection, deep learning, thermal imagery, UAV, wildlife monitoring",
+    "text": "Authors: Hiroto Goto, Nicholas C. Coops, Gordon Stenhouse, Kwang Moo Yi, Leonard Hambrecht, Kirsten Solmundson\nPublished: Ecological Informatics 99, 104068 (2026). doi.org/10.1016/j.ecoinf.2026.104068\nKeywords: Alces alces, Odocoileus spp., object detection, deep learning, thermal imagery, UAV, wildlife monitoring",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Deep Learning"
+      "Deep learning"
+    ]
+  },
+  {
+    "objectID": "dl.html#overview",
+    "href": "dl.html#overview",
+    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
+    "section": "Overview",
+    "text": "Overview\nUnmanned aerial vehicles (UAVs) equipped with thermal infrared sensors are increasingly applied to wildlife surveys. Thermal sensors detect radiated heat rather than reflected light, enabling imaging under low light conditions and improving the detectability of animals partially obscured by vegetation. For surveys of large mammals over remote landscapes, UAVs also reduce risk to personnel, limit disturbance to wildlife, and allow more flexible flight operations than crewed aircraft.\nThe main bottleneck is the volume of imagery produced. Manual review of survey footage is time consuming, labour intensive, and susceptible to observer error, which limits the scale at which UAV surveys can be deployed operationally.\nDeep learning provides a means of automating this review. Most applications in wildlife monitoring to date have used convolutional neural networks (CNNs), predominantly the YOLO family of detectors, and have focused on visible light imagery. Two developments have changed what is now feasible. Transformer architectures interpret an entire image simultaneously rather than aggregating local features, which may be advantageous where targets lack fine detail. Separately, vision foundation models pretrained on very large image collections can be adapted to specialised tasks with comparatively modest quantities of labelled data, reducing the need to train detectors from scratch.\nThis study provides the first assessment of automated moose detection in thermal UAV imagery, and the first attempt to distinguish moose from deer, two species that are difficult to separate in low resolution thermal signatures. A conventional CNN detector was compared against a transformer detector incorporating a pretrained foundation model, under an evaluation protocol designed to reflect operational deployment.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Deep learning"
+    ]
+  },
+  {
+    "objectID": "dl.html#study-area-and-data-collection",
+    "href": "dl.html#study-area-and-data-collection",
+    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
+    "section": "Study Area and Data Collection",
+    "text": "Study Area and Data Collection\nFootage was acquired in southern Manitoba, Canada, during February and March 2024, as part of the provincial Chronic Wasting Disease monitoring program. The study area lies within the Prairie Ecozone and is dominated by agricultural land. Surveys were flown under predominantly snow covered conditions, with daily mean temperatures ranging from -18.3 to 1.2 °C.\n\n\n\nStudy area in southern Manitoba, Canada.\n\n\nA fixed wing UAV was flown along pre-programmed transects at 120 m altitude. Upon detection of a thermal hotspot, the pilot transitioned to manual loitering and adjusted camera angle and zoom to obtain oblique views of the target. Thermal and visible imagery were recorded simultaneously, allowing species identity to be confirmed by wildlife specialists from the visible footage.\n\n\n\nFixed wing UAV platform used for data collection.\n\n\nSix survey dates yielded 4,787 images containing 9,243 annotated animals, comprising 2,377 moose and 6,866 deer. Because camera zoom and viewing geometry varied continuously during acquisition, apparent animal size ranged from a few pixels to large close range signatures, producing substantial scale variation within the dataset.\n\n\n\nCorresponding visible and thermal imagery of a moose beneath tree canopy.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Deep learning"
+    ]
+  },
+  {
+    "objectID": "dl.html#methods",
+    "href": "dl.html#methods",
+    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
+    "section": "Methods",
+    "text": "Methods\n\n\n\nOverview of the processing and evaluation workflow.\n\n\nTwo detector families were evaluated. YOLOv11 represents the current generation of the CNN detectors most widely applied in wildlife monitoring. LT-DETR is a transformer detector built on DINOv3, a vision foundation model pretrained on 1.7 billion images of natural scenes.\nModel performance was assessed using a cross survey evaluation protocol. Rather than partitioning images at random, the data were divided by survey date, such that models were trained on a subset of survey dates and evaluated on dates not seen during training. This approach reflects operational conditions, in which a model trained on existing footage is applied to new surveys. Random partitioning of frames drawn from the same flights produces optimistic performance estimates, because test images closely resemble those used for training. The figure below shows example images from each of the 5 folds used in this study.\n\n\n\nSample images for each survey fold. Moose (top) and deer (bottom) individuals are depicted. For Fold 5, both species were found coexisting in the same environment.\n\n\nThree further questions were examined: whether detection accuracy varies with the apparent size of the animal in the image; whether foundation model pretraining confers benefit despite the substantial difference between natural scene imagery and thermal aerial imagery; and whether increasing model size improves performance on a dataset of this scale.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Deep learning"
+    ]
+  },
+  {
+    "objectID": "dl.html#results",
+    "href": "dl.html#results",
+    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
+    "section": "Results",
+    "text": "Results\n\n\n\nDetection performance of both models for moose, deer, and the mean across classes.\n\n\n\n\n\nExample detections. Orange boxes indicate moose and green boxes indicate deer.\n\n\n\n\n\nDetection accuracy by apparent object size, following COCO size categories.\n\n\n\n\n\nPredicted counts against observed counts for each survey fold. The dotted line indicates perfect agreement.\n\n\n\n\n\nDetection accuracy under three pretraining configurations: no pretraining (A), pretrained backbone only (B), and fully pretrained model (C).\n\n\n\n\n\nDetection accuracy across four YOLOv11 model sizes.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Deep learning"
+    ]
+  },
+  {
+    "objectID": "dl.html#key-findings",
+    "href": "dl.html#key-findings",
+    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
+    "section": "Key Findings",
+    "text": "Key Findings\nThe transformer detector outperformed the CNN detector across all evaluated metrics. LT-DETR achieved approximately 29% higher precision and 17% higher recall than YOLOv11, with comparable margins on other measures. In operational terms, approximately three quarters of the detections produced by LT-DETR corresponded to real animals, compared with slightly over half for YOLOv11. This advantage is consistent with the characteristics of the imagery: at 120 m altitude, thermal signatures provide limited shape and texture information, conditions under which global contextual reasoning offers an advantage over the local feature extraction on which CNN detectors rely.\nPretraining conferred substantial benefit despite the difference between source and target domains. A model trained from random initialisation achieved considerably lower accuracy than the equivalent model initialised from pretrained weights, even though pretraining was performed on natural scene imagery rather than thermal aerial imagery. Pretraining also accelerated convergence, reducing training time substantially. This benefit was realised only when both the feature extraction backbone and the detection head were pretrained; pretraining the backbone alone produced no reliable improvement.\nModel performance did not scale with model size. Accuracy improved from the small to the large YOLOv11 variant, then declined for the extra large variant, which performed comparably to the smallest model tested. Larger models require correspondingly larger training datasets to realise their additional capacity, and appear to overfit when applied to specialised datasets of limited size. Performance rankings reported on generic benchmark datasets therefore do not necessarily transfer to applications of this kind.\nDetection performance differed markedly between species. Recall was approximately 70% for moose and 54% for deer. Deer are smaller, frequently occur in groups with overlapping thermal signatures, and were commonly confused with background objects producing similar signatures, including logs, rocks, and fence structures. Moose are larger and typically solitary, and were more often misclassified as deer than missed entirely. Apparent size affected the two species in opposite directions: moose detection improved as animals occupied more of the frame, whereas deer detection declined, most likely because large deer approach the apparent size of moose and are consequently confused with them. Both models undercounted deer substantially, even when all detections were considered regardless of correctness, indicating that population estimates derived from uncorrected model output would be biased, and biased differently between species. Accuracy also varied considerably between survey dates, reflecting differences in canopy cover, background clutter, and imaging conditions.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Deep learning"
+    ]
+  },
+  {
+    "objectID": "dl.html#recommendations",
+    "href": "dl.html#recommendations",
+    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
+    "section": "Recommendations",
+    "text": "Recommendations\n\nAutomated detection should be deployed as an aid to human review rather than as a replacement for it. At current accuracy, these models are suited to screening footage, generating candidate detections, and reducing the volume of imagery requiring manual inspection. They are not sufficiently accurate to produce population estimates independently, and species level determinations in particular require human confirmation where counts inform harvest regulation, disease surveillance, or herd demographic assessment.\nImperfect detection must be quantified and accounted for. Missed animals are not unique to automated methods, as human observers are also subject to imperfect detection. In either case, detection probability should be estimated and incorporated into the detection function before counts are used to derive population estimates.\nModel selection should be validated on the target dataset. Transformer architectures with foundation model pretraining outperformed the CNN detectors that currently predominate in wildlife monitoring, and pretrained initialisation should be considered standard practice. However, model size should be evaluated empirically rather than selected on the basis of published benchmark performance, as intermediate sized models may outperform larger ones on datasets of limited scale.\nEvaluation should be conducted across independent surveys. Partitioning frames at random from the same flights yields performance estimates that substantially exceed those achieved when models are applied to new survey conditions.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Deep learning"
+    ]
+  },
+  {
+    "objectID": "dl.html#looking-ahead",
+    "href": "dl.html#looking-ahead",
+    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
+    "section": "Looking Ahead",
+    "text": "Looking Ahead\nThe principal constraint on further improvement is the quantity and diversity of training data. The present dataset contained only 14 individual moose, and expanding coverage across additional individuals, seasons, and landscapes represents the most substantial opportunity for improvement.\nTwo further considerations bear on operational deployment. Footage analysed here was collected following pilot detection and manual framing of targets, and frames containing severely degraded or indistinguishable animals were excluded during quality control. Reported accuracy therefore reflects performance on human selected clips rather than continuous survey footage, and evaluation on complete unfiltered flights is required before these methods can directly support population monitoring. In addition, the models operate on individual still frames. Linking detections across consecutive video frames would enable individual animals to be tracked rather than simply detected, which is necessary to convert frame level detections into the abundance estimates required for management.\nThe dataset and trained models from this study are publicly available.\n\nGoto, H., Coops, N. C., Stenhouse, G., Yi, K. M., Hambrecht, L., & Solmundson, K. (2026). Automated detection of moose and deer in thermal imagery using unmanned aerial vehicles and deep learning. Ecological Informatics, 99, 104068. https://doi.org/10.1016/j.ecoinf.2026.104068\nDataset: https://doi.org/10.5281/zenodo.20018687",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Deep learning"
+    ]
+  },
+  {
+    "objectID": "rmnp.html",
+    "href": "rmnp.html",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "",
+    "text": "Authors: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse\nStatus: manuscript in preparation. Numbers on this page come from the current analysis code and may change before publication.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
+    ]
+  },
+  {
+    "objectID": "rmnp.html#in-brief",
+    "href": "rmnp.html#in-brief",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "In brief",
+    "text": "In brief\nA fixed-wing drone with a gimbal-mounted thermal and colour camera surveyed all of Riding Mountain National Park, Manitoba (2,969 km²), in February 2025. Distance sampling produced population estimates for moose, elk, deer, bison and wolves from one survey. The drone’s effective search strip was about 188 m on each side, close to what the simulations assumed. Detection fell with canopy density. Lidar gave the best model, closely followed by a national satellite canopy product; canopy estimated from the video did worse.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
+    ]
+  },
+  {
+    "objectID": "rmnp.html#the-survey",
+    "href": "rmnp.html#the-survey",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "The survey",
+    "text": "The survey\n\nAircraft and camera: Superwake SW-117 fixed-wing drone (up to 6 h endurance, 65 km/h) with a NextVision NightHawk2-UZ gimbal combining thermal and colour zoom cameras. A dedicated camera operator steered the camera.\nDesign: north–south line transects 600 m apart (1.6 km in some areas), 3,490 km in total.\nProcedure: thermal and colour video recorded continuously. At each detection the aircraft circled the group to count and identify all animals, then backtracked to rejoin the line without a gap.\nPositions: each animal’s location was calculated by projecting the camera’s direction and angle onto a terrain model. Its perpendicular distance to the line followed from that location.\n\n\n\n\nRiding Mountain National Park, Manitoba.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
+    ]
+  },
+  {
+    "objectID": "rmnp.html#detections",
+    "href": "rmnp.html#detections",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "Detections",
+    "text": "Detections\nAfter removing detections without coordinates, off the transect, after dusk or unidentified, 357 detections of 5 species remained. Detections beyond 261 m (the farthest 5%) were left out of the analysis.\n\nDetections before truncation.\n\n\nSpecies\nDetections (groups)\nAnimals\n\n\n\n\nMoose\n169\n272\n\n\nDeer\n116\n187\n\n\nElk\n44\n121\n\n\nBison\n5\n40\n\n\nWolf\n5\n17",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
+    ]
+  },
+  {
+    "objectID": "rmnp.html#detection-and-canopy",
+    "href": "rmnp.html#detection-and-canopy",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "Detection and canopy",
+    "text": "Detection and canopy\nAll species were analysed together in one detection function, with species and canopy as covariates. Three canopy sources were compared:\n\nairborne lidar (10 m resolution);\nNTEMS, a national satellite-based forest structure product (30 m);\ncanopy cover judged by observers from the colour video.\n\nThe best model used species and lidar canopy density (the share of lidar returns above the mean canopy height). A model with the satellite canopy product fit almost as well (ΔAIC 1.1), as did a model with species alone (ΔAIC 1.6). Models with visual canopy estimates fit worse (ΔAIC 3.5). Detection fell with canopy density, but the size of the effect is uncertain.\n\nEffective strip: about 188 m on each side, averaged over all detections (the simulations assumed 187 m for a gimbal camera).\nAverage detection probability within 261 m: 0.69.\nBody size mattered: moose and elk were detected far more reliably than deer.\n\n\n\n\nChance of detection with distance from the flight line, in open, median and dense canopy (10th, 50th and 90th percentile of canopy density at detections).\n\n\n\nAverage detection probability within 261 m of the line, by canopy density at the animal.\n\n\nSpecies\nOpen canopy (12%)\nMedian (23%)\nDense canopy (40%)\n\n\n\n\nMoose\n0.86\n0.82\n0.73\n\n\nElk\n0.87\n0.83\n0.75\n\n\nDeer\n0.63\n0.56\n0.45\n\n\n\nVisual canopy estimates from the video differed between observers by about 5 percentage points. They are also available only where animals were seen, so they cannot be used to map density. Lidar covers the whole area.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
+    ]
+  },
+  {
+    "objectID": "rmnp.html#population-estimates",
+    "href": "rmnp.html#population-estimates",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "Population estimates",
+    "text": "Population estimates\nDensity surface models related counts along transect segments of about 520 m to habitat. Elevation was the strongest predictor for all three main species, followed by a lidar canopy metric. Including canopy and habitat lowered the uncertainty compared with a simple spatial model (moose CV 0.11 → 0.10; elk 0.24 → 0.19; deer 0.14 → 0.12).\n\nBison and wolf estimates are based on five detections each and are indicative only. Pooling species in the detection function made it possible to estimate them at all.\n\n\nSpecies\nEstimate\n95% confidence interval\nCV\n\n\n\n\nMoose\n417\n343–507\n0.10\n\n\nDeer\n553\n437–700\n0.12\n\n\nElk\n192\n132–278\n0.19\n\n\nBison\n61\n20–184\n0.61\n\n\nWolf\n39\n13–113\n0.59",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
+    ]
+  },
+  {
+    "objectID": "rmnp.html#what-this-means-for-managers",
+    "href": "rmnp.html#what-this-means-for-managers",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "What this means for managers",
+    "text": "What this means for managers\n\nA fixed-wing drone with a gimbal camera can survey a large, forested area and estimate several ungulate species at once.\nThe effective strip measured in the field supports the gimbal camera assumption in the simulations.\nInclude canopy in the detection function. Use lidar where it exists; the national satellite product is a reasonable substitute.\nContinuous video gives a permanent record that can be checked later.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
+    ]
+  },
+  {
+    "objectID": "rmnp.html#limits",
+    "href": "rmnp.html#limits",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "Limits",
+    "text": "Limits\n\nFew detections were under canopy denser than 40%. It is therefore unknown at what canopy density animals are completely hidden (availability bias).\nThe analysis assumes every animal directly under the aircraft was detected.\nOne survey, one aircraft and camera system, one winter, in aspen parkland and boreal forest.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
+    ]
+  },
+  {
+    "objectID": "rmnp.html#reproduce-the-analysis",
+    "href": "rmnp.html#reproduce-the-analysis",
+    "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
+    "section": "Reproduce the analysis",
+    "text": "Reproduce the analysis\nThe R workflow walks through the analysis steps with example data from this survey.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "RMNP field survey"
     ]
   },
   {
@@ -711,47 +903,47 @@
     "href": "sim_multiplatform.html",
     "title": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
     "section": "",
-    "text": "Authors: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse\nKeywords: Alces alces, density estimation, detection function, distance sampling, survey design, thermal, UAV, UAS",
+    "text": "Authors: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse\nPublished: Ecology and Evolution 16, e74734 (2026), open access. doi.org/10.1002/ece3.74734",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Multi-platform Simulations"
+      "Multi-platform simulations"
     ]
   },
   {
-    "objectID": "sim_multiplatform.html#overview",
-    "href": "sim_multiplatform.html#overview",
+    "objectID": "sim_multiplatform.html#in-brief",
+    "href": "sim_multiplatform.html#in-brief",
     "title": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
-    "section": "Overview",
-    "text": "Overview\nAccurate moose population estimates are essential for wildlife management across Canada’s vast boreal landscapes, but conventional helicopter surveys come with significant costs: high expense, safety risks to observers, and increasing CO₂ emissions. Drone technology offers a compelling alternative — but how well does it actually perform?\nThis study uses a simulation-based framework to rigorously compare fixed-wing drones, quadcopters, and conventional helicopters for estimating moose (Alces alces) populations using line-transect distance sampling. Rather than running costly field trials across multiple designs, we simulated thousands of surveys using real moose population data from five Wildlife Management Units (WMUs) in Alberta, Canada — ranging from 2,132 to 12,034 km² — and tested how different platforms, camera configurations, and transect designs affect accuracy and efficiency.",
+    "section": "In brief",
+    "text": "In brief\nSimulated surveys of five Alberta Wildlife Management Units (WMUs) compared helicopters, fixed-wing drones and quadcopters flying the same distance on transect. All designs gave unbiased moose estimates. Precision was set by the camera: a fixed-wing drone with a gimbal camera matched the helicopter while covering less than half the area, while narrower camera set-ups were 60–90% less precise.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Multi-platform Simulations"
+      "Multi-platform simulations"
     ]
   },
   {
-    "objectID": "sim_multiplatform.html#study-area",
-    "href": "sim_multiplatform.html#study-area",
+    "objectID": "sim_multiplatform.html#why-this-study",
+    "href": "sim_multiplatform.html#why-this-study",
     "title": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
-    "section": "Study Area",
-    "text": "Study Area\nThe five WMUs are located north of Edmonton in Alberta’s boreal mixedwood forest. Moose densities varied from 0.085 to 0.442 moose/km², representing the low-density conditions typical of many large mammal surveys. These existing Government of Alberta helicopter survey data provided a realistic baseline for calibrating and comparing the simulations.",
+    "section": "Why this study",
+    "text": "Why this study\nHelicopter surveys are expensive and put crews at risk in low-level flight. Drones could replace them, but field trials of many designs across several WMUs are not feasible. This study simulated thousands of surveys on realistic moose populations to compare platforms, camera set-ups and transect layouts before going to the field.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Multi-platform Simulations"
+      "Multi-platform simulations"
     ]
   },
   {
-    "objectID": "sim_multiplatform.html#what-we-tested",
-    "href": "sim_multiplatform.html#what-we-tested",
+    "objectID": "sim_multiplatform.html#how-it-was-done",
+    "href": "sim_multiplatform.html#how-it-was-done",
     "title": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
-    "section": "What We Tested",
-    "text": "What We Tested\nWe compared three aerial platforms across multiple survey designs:\n\nHelicopter (baseline): segmented grid design with experienced human observers\nFixed-wing drone: systematic and zigzag transect designs\nQuadcopter: systematic subplot design with two camera options — nadir (straight down) and gimbal (angled sweep)\n\nCamera configuration was a key variable. We modeled three detection functions:\n\nNadir (straight-down camera): narrow 40 m strip half-width, uniform detection assumed\nTwo-camera / Gimbal: wider effective detection area, half-normal detection function — comparable to how biologists visually scan from a helicopter\n\nSimulations varied moose density at 100%, 75%, 50%, and 25% of observed levels to test performance under increasingly challenging low-density conditions.",
+    "section": "How it was done",
+    "text": "How it was done\n\nStudy areas: five WMUs in Alberta’s boreal mixedwood (501, 503, 512, 517, 528), 2,132–12,034 km², with moose densities of 0.085–0.44 per km².\nPopulations: density surface models fitted to Government of Alberta helicopter survey data, used to generate moose populations. Each design was simulated 999 times, at the observed density and at 75%, 50% and 25% of it.\nEqual effort: all designs flew about the same distance on transect, so differences come from the design and camera.\n\n\nSimulated designs. Drones were assumed to fly at 120 m above ground.\n\n\n\n\n\n\n\nPlatform\nDesign\nCamera and detection\n\n\n\n\nHelicopter\nAlberta 10 km segment grid\nHuman observers, half-normal detection, searched to 600 m\n\n\nFixed-wing drone\nSystematic parallel lines, zigzag, or the helicopter grid, in 6 h flight blocks (about 15 × 15 km)\nTwo fixed cameras (to 76 m each side) or gimbal (to 290 m)\n\n\nQuadcopter\nSystematic lines in about 4 × 4 km blocks, one battery each\nNadir camera (35 m strip each side) or gimbal\n\n\n\n\n\n\nDetection functions used in the simulations. From Hambrecht et al. (2026), CC BY.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Multi-platform Simulations"
+      "Multi-platform simulations"
     ]
   },
   {
@@ -759,110 +951,362 @@
     "href": "sim_multiplatform.html#results",
     "title": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
     "section": "Results",
-    "text": "Results\n\n\n\nFigure 5. Mean estimated density for each simulation by WMU.\n\n\n\n\n\nFigure 6. Summary statistics of the estimated density for each simulation, averaged across all WMUs. The summary statistics include the relative mean density (A), bias (B), relative RMSE (C), proportion of times the 95% confidence interval contained the true density (D), mean standard error (E), coefficient of variation (F), mean encounter rate (G), and mean standard error of the encounter rate (H).\n\n\n\n\n\nFigure 7. Comparison of mean estimated density across different survey designs with varying input density levels (1x, 0.75x, 0.5x, 0.25x). The input densities are indicated by the dashed lines.",
+    "text": "Results\n\nAll designs were unbiased\nAt every density, all designs estimated moose density without meaningful bias. The 95% confidence intervals contained the true density in 96–99% of surveys. The two-camera set-up was slightly high on average (+3%).\n\n\n\nMean relative density estimate (estimated / true density) for each design and WMU. Error bars show the average 95% confidence limits of single surveys. From Hambrecht et al. (2026), CC BY.\n\n\n\n\nThe camera set the precision\n\nAverages across WMUs at the observed density.\n\n\n\n\n\n\n\n\nCamera set-up\nEffective strip half-width\nCoverage of the WMU\nCV\n\n\n\n\nHelicopter observers\n176 m\n88%\n0.077\n\n\nGimbal (fixed-wing or quadcopter)\n187 m\n37–47%\n0.071–0.083\n\n\nTwo fixed cameras\n73 m\n10–12%\n0.125–0.128\n\n\nNadir camera (quadcopter)\n35 m\n5%\n0.149\n\n\n\nWith the same distance flown, the gimbal camera detected as many moose as helicopter observers, because its effective strip was as wide. Coverage did not determine precision; the number of detections did. To match gimbal precision, narrow camera set-ups would need roughly 2.5–3.5 times as much flying.\n\n\n\nCoverage of the WMU by each design. From Hambrecht et al. (2026), CC BY.\n\n\n\n\n\nSummary statistics averaged across WMUs: relative density (A), bias (B), relative RMSE (C), confidence interval coverage (D), standard error (E), CV (F), encounter rate (G) and its standard error (H). From Hambrecht et al. (2026), CC BY.\n\n\n\n\nTime on transect\n\n\n\nDesign\nShare of flight distance on transect\n\n\n\n\nFixed-wing zigzag\n95.0%\n\n\nFixed-wing systematic\n91.3%\n\n\nHelicopter segment grid\n80.5%\n\n\nQuadcopter blocks\n78.3% (10.8% returning to the launch site)\n\n\n\nA whole WMU needed 61–346 quadcopter blocks. Driving between launch sites, not flying, becomes the limit for quadcopters at this scale.\n\n\nSample blocks worked as well as the full grid\nConcentrating drone effort in sample blocks gave estimates as accurate and precise as spreading the same effort over the whole helicopter grid. The helicopter’s real advantage is even spatial coverage, not precision.\n\n\nLow densities\nAt 25% of the observed density, all designs stayed unbiased, but precision dropped. In WMU 517 the CV roughly doubled, from 0.10–0.11 to 0.20–0.22, with only about 45 detections per survey.\n\n\n\nRelative density estimates at 1×, 0.75×, 0.5× and 0.25× the observed density in WMUs 503 and 517. From Hambrecht et al. (2026), CC BY.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Multi-platform Simulations"
+      "Multi-platform simulations"
     ]
   },
   {
-    "objectID": "sim_multiplatform.html#key-findings",
-    "href": "sim_multiplatform.html#key-findings",
+    "objectID": "sim_multiplatform.html#what-this-means-for-managers",
+    "href": "sim_multiplatform.html#what-this-means-for-managers",
     "title": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
-    "section": "Key Findings",
-    "text": "Key Findings\nHelicopters remain robust but tend to underestimate. The conventional segmented grid design achieved the highest survey coverage and performed well at low densities, but it systematically underestimated moose density — likely due to observer fatigue and imperfect detection near the transect line.\nFixed-wing drones are the most accurate alternative. Across all five WMUs and all density scenarios, fixed-wing drones using systematic or zigzag transects produced the most accurate density estimates. Even at low moose densities, the fixed-wing platform tracked the true density closely. The zigzag design was particularly efficient, spending up to 96.6% of flight time on-transect — compared to 80.5% for the helicopter.\nQuadcopters with nadir cameras significantly overestimate density. Because the nadir configuration assumes perfect, uniform detection within a narrow 40 m strip, it severely overestimates moose numbers. With an average survey coverage of less than 10% of the study area, the quadcopter nadir design is poorly suited for low-density, large-area surveys.\nQuadcopters improve substantially with a gimbal camera. When equipped with a gimbal that mimics the wider scanning angle of a helicopter observer, quadcopter estimates become much more comparable to fixed-wing results. However, coverage limitations persist — quadcopters simply cannot cover the same ground per unit time as a fixed-wing drone.\nEfficiency matters. The zigzag fixed-wing design achieved the highest on-transect proportion (96.6%), minimizing time and fuel spent repositioning between transect lines. The helicopter design, despite its high coverage, spent nearly 20% of flight time off-transect transitioning between segments.",
+    "section": "What this means for managers",
+    "text": "What this means for managers\n\nA fixed-wing drone with a gimbal camera can replace a helicopter survey without losing precision, for the same transect distance.\nChoose the camera first: a wide effective strip gives more detections per kilometre.\nUse zigzag or continuous parallel lines to keep the aircraft on transect.\nSample blocks are a valid way to concentrate effort.\nAt low density, plan for more effort or repeated surveys.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Multi-platform Simulations"
+      "Multi-platform simulations"
     ]
   },
   {
-    "objectID": "sim_multiplatform.html#recommendations",
-    "href": "sim_multiplatform.html#recommendations",
+    "objectID": "sim_multiplatform.html#limits",
+    "href": "sim_multiplatform.html#limits",
     "title": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
-    "section": "Recommendations",
-    "text": "Recommendations\n\nUse fixed-wing drones as the primary alternative to helicopters for large-area, low-density moose surveys. They deliver accurate estimates with comparable efficiency.\nAvoid nadir-only quadcopter configurations for population estimation — the narrow detection strip leads to severe overestimation.\nEquip quadcopters with a gimbal or dual-camera setup if they must be used, substantially improving accuracy while acknowledging remaining coverage constraints.\nApply zigzag transect designs for fixed-wing platforms to maximize on-transect efficiency.",
+    "section": "Limits",
+    "text": "Limits\n\nThe drone detection function was based on a fixed-wing thermal survey of deer, because no moose data were available at the time. The later RMNP field survey measured an effective strip of about 188 m for a gimbal camera, close to the 187 m assumed.\nCanopy, snow, temperature and animal movement were not simulated.\nPractical limits such as permits, take-off and landing sites, and weather are not part of the simulation.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Multi-platform Simulations"
+      "Multi-platform simulations"
     ]
   },
   {
-    "objectID": "sim_multiplatform.html#looking-ahead",
-    "href": "sim_multiplatform.html#looking-ahead",
+    "objectID": "sim_multiplatform.html#citation",
+    "href": "sim_multiplatform.html#citation",
     "title": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
-    "section": "Looking Ahead",
-    "text": "Looking Ahead\nThese simulation results provide strong evidence that drone-based surveys can match or exceed helicopter performance under the right conditions. However, real-world factors — canopy cover, snow conditions, temperature, and regulatory airspace restrictions — will influence operational outcomes. This work sets the stage for field validation and practical deployment guidelines for drone-based moose monitoring across Canada’s boreal forest.\n\nHambrecht, L., Coops, N. C., & Stenhouse, G. Optimizing wildlife survey design: Simulating drone and helicopter surveys for moose detection and population estimation. Manuscript in preparation.",
+    "section": "Citation",
+    "text": "Citation\nHambrecht, L., Coops, N. C., & Stenhouse, G. (2026). Optimizing wildlife survey design: Simulating drone and helicopter surveys for moose detection and population estimation. Ecology and Evolution, 16, e74734. https://doi.org/10.1002/ece3.74734",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Multi-platform Simulations"
+      "Multi-platform simulations"
     ]
   },
   {
-    "objectID": "guide.html",
-    "href": "guide.html",
-    "title": "Best Practice Guide",
+    "objectID": "guide/glossary.html",
+    "href": "guide/glossary.html",
+    "title": "Glossary",
     "section": "",
-    "text": "This guide distills our simulation and deep learning research into practical recommendations for planning drone-based moose surveys. Each recommendation links to the full study behind it.",
+    "text": "Availability bias\n\nAnimals that cannot be seen at all, for example because they are completely hidden under dense canopy. Not corrected by the detection function.\n\nBVLOS / EVLOS / VLOS\n\nFlying beyond visual line of sight / with extended visual line of sight (using visual observers) / within the pilot’s visual line of sight. Long transects need BVLOS approval.\n\nBias\n\nThe difference between the average of many survey estimates and the true value. An unbiased method is right on average, even if a single survey is off.\n\nCensus\n\nSearching the whole area, rather than a sample of it.\n\nCoefficient of variation (CV)\n\nStandard error divided by the estimate: a measure of precision. A CV of 0.15 means the standard error is 15% of the estimate; roughly, the 95% confidence interval spans ±30%. Lower is better.\n\nCoverage\n\nThe share of the survey area inside the searched strips.\n\nDensity surface model (DSM)\n\nA model that relates the number of animals detected along each piece of transect to habitat and location. It produces a density map and an abundance estimate.\n\nDetection function\n\nA curve describing how the chance of detecting an animal falls with distance from the line. It can include covariates such as species or canopy.\n\nDistance sampling\n\nSurvey methods that estimate density from counts plus the distances of detected animals from the line, correcting for animals missed farther away.\n\nEffective strip width (half-width)\n\nThe width on each side of the line that would contain the same number of detections if every animal inside it were seen and none outside. A measure of how much ground the camera effectively searches.\n\nGimbal camera\n\nA stabilised camera mount that an operator can turn and tilt, here used to sweep from side to side across the flight line.\n\nLidar (airborne laser scanning)\n\nLaser measurements from aircraft that describe the height and density of vegetation and the shape of the ground.\n\nLine transect\n\nA survey along lines where the distance to each detected animal is measured and detection is allowed to fall with distance.\n\nMCDS\n\nMultiple-covariate distance sampling: a detection function that includes covariates such as species or canopy.\n\nNadir camera\n\nA camera pointing straight down.\n\nNTEMS\n\nNational Terrestrial Ecosystem Monitoring System: Canada-wide satellite-based maps of forest structure, including canopy cover, at 30 m resolution.\n\nPerception bias\n\nAnimals that could have been seen but were missed, for example because they are partly hidden or far from the line. Corrected by the detection function.\n\nPrecision\n\nHow close repeated estimates are to each other. Measured by the CV.\n\nStrip transect\n\nA survey along lines where every animal inside a fixed strip is assumed to be counted.\n\nTruncation distance\n\nThe distance beyond which detections are left out of the analysis, usually the farthest 5%.\n\nZigzag design\n\nTransect lines that zigzag across the survey area, so the aircraft doesn’t have to fly off-transect between lines.\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Glossary"
+    ]
+  },
+  {
+    "objectID": "guide/analysis.html",
+    "href": "guide/analysis.html",
+    "title": "How do I get a population estimate?",
+    "section": "",
+    "text": "In short: analyse drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The R workflow shows every step with example data.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/analysis.html#how-do-i-analyse-line-transects",
+    "href": "guide/analysis.html#how-do-i-analyse-line-transects",
+    "title": "How do I get a population estimate?",
+    "section": "How do I analyse line transects?",
+    "text": "How do I analyse line transects?\n\nClean the detections. Match each detection to the transect flown that day, and calculate its perpendicular distance from the line. Remove off-effort detections. Field\nTruncate the far detections. Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 261 m. Field\nFit a detection function (multiple-covariate distance sampling) with species and lidar canopy as covariates, and compare candidate models by AIC. Field\nEstimate density and abundance, either for the whole area (design-based) or with a density surface model (step 5).\nOptional: map density with a density surface model (DSM). This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map and can reduce uncertainty. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.24 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 4–10%. Field\n\n\nPool species in one detection function, with species as a covariate. With only five detections, bison and wolf could not have been estimated alone. Field\nCheck that you have enough detections before fitting a detection function: at least 60–80 in total. Literature\nReport the CV and confidence interval with every estimate.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/analysis.html#how-do-i-analyse-strip-counts",
+    "href": "guide/analysis.html#how-do-i-analyse-strip-counts",
+    "title": "How do I get a population estimate?",
+    "section": "How do I analyse strip counts?",
+    "text": "How do I analyse strip counts?\nIf every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. Simulation\n\nThis only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.\nAnimals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/analysis.html#where-do-i-get-canopy-and-habitat-data",
+    "href": "guide/analysis.html#where-do-i-get-canopy-and-habitat-data",
+    "title": "How do I get a population estimate?",
+    "section": "Where do I get canopy and habitat data?",
+    "text": "Where do I get canopy and habitat data?\n\n\n\n\n\n\n\n\nCovariate\nSource\nNote\n\n\n\n\nCanopy cover and height\nAirborne lidar\nBest predictor of detection in RMNP\n\n\nCanopy cover\nNTEMS (national satellite-based forest structure, 30 m)\nCovers all of Canada; nearly as good as lidar in RMNP\n\n\nElevation\nLidar ground model or national elevation data\nStrongest habitat predictor of density in RMNP",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/analysis.html#can-i-compare-with-earlier-helicopter-surveys",
+    "href": "guide/analysis.html#can-i-compare-with-earlier-helicopter-surveys",
+    "title": "How do I get a population estimate?",
+    "section": "Can I compare with earlier helicopter surveys?",
+    "text": "Can I compare with earlier helicopter surveys?\nA drone survey is a different method, with different observers, detection functions and coverage. Don’t read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/analysis.html#which-tools-can-i-use",
+    "href": "guide/analysis.html#which-tools-can-i-use",
+    "title": "How do I get a population estimate?",
+    "section": "Which tools can I use?",
+    "text": "Which tools can I use?\n\nThe R workflow covers formatting survey data, covariates, the detection function, the density surface model, abundance, and survey simulation.\nIt uses the R packages Distance, dsm, dssd and dsims from distancesampling.org.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/analysis.html#what-is-not-known",
+    "href": "guide/analysis.html#what-is-not-known",
+    "title": "How do I get a population estimate?",
+    "section": "What is not known",
+    "text": "What is not known\n\nContinuity with helicopter surveys. No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made.\nAnimals on the line. Distance sampling assumes every animal directly under the aircraft is detected. This has not been tested under canopy.\nStrip counts in forest. Tested only in simulation, with every animal in the strip assumed seen.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/analysis.html#evidence",
+    "href": "guide/analysis.html#evidence",
+    "title": "How do I get a population estimate?",
+    "section": "Evidence",
+    "text": "Evidence\n\nRMNP field survey\nMulti-platform simulations\nQuadcopter simulations",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/canopy.html",
+    "href": "guide/canopy.html",
+    "title": "How does forest canopy affect detection?",
+    "section": "",
+    "text": "In short: trees hide animals. The camera misses more animals the denser the canopy and the farther they are from the line. Measure canopy at every detection, preferably with lidar, and include it in the analysis.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Canopy and detection"
+    ]
+  },
+  {
+    "objectID": "guide/canopy.html#how-much-does-canopy-reduce-detection",
+    "href": "guide/canopy.html#how-much-does-canopy-reduce-detection",
+    "title": "How does forest canopy affect detection?",
+    "section": "How much does canopy reduce detection?",
+    "text": "How much does canopy reduce detection?\nIn Riding Mountain National Park, the chance of detecting an animal fell with distance from the line and with canopy density at the animal’s location. Field\n\n\n\nChance of detection by distance from the flight line, in open, median and dense canopy, for moose, elk and deer. Canopy density is the share of lidar returns above the mean canopy height, at the 10th, 50th and 90th percentile of detections.\n\n\n\nAverage chance of detecting a group within 261 m of the line. From the RMNP field survey.\n\n\nSpecies\nOpen canopy (10th percentile)\nDense canopy (90th percentile)\n\n\n\n\nMoose\n0.86\n0.73\n\n\nElk\n0.87\n0.75\n\n\nDeer\n0.63\n0.45\n\n\n\n\nBigger animals are easier to detect. Moose and elk were detected far more reliably than deer.\nCanopy changes the effective strip. For moose, the effective strip shrank from about 224 m to 192 m on each side between open and dense canopy.\nThe effect is moderate and uncertain. A model with canopy fit only slightly better than one with species alone. Still, an analysis without canopy gives a moose in dense forest the same chance of detection as one in the open. Where forest cover varies more than in RMNP, the estimate and the density map can be biased.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Canopy and detection"
+    ]
+  },
+  {
+    "objectID": "guide/canopy.html#what-to-do",
+    "href": "guide/canopy.html#what-to-do",
+    "title": "How does forest canopy affect detection?",
+    "section": "What to do",
+    "text": "What to do\n\nMeasure canopy at every detection. Canopy is needed in the detection function. Field\nUse airborne lidar where available; otherwise the national satellite product. Lidar canopy gave the best detection model. The satellite-based NTEMS canopy product, available across Canada, was nearly as good. Field\nDon’t rely on canopy judged from the video. It fit worse, differed by about 5 percentage points between observers, and exists only where animals were seen, so it cannot be used for maps. Field\nPrefer fine-resolution canopy data. The lidar metrics were used at 10 m resolution, the satellite product at 30 m. Field\nFit one detection function for all species, with species and canopy as covariates. This makes the most of the data and allowed even species with five detections to be estimated. Field",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Canopy and detection"
+    ]
+  },
+  {
+    "objectID": "guide/canopy.html#what-is-not-known",
+    "href": "guide/canopy.html#what-is-not-known",
+    "title": "How does forest canopy affect detection?",
+    "section": "What is not known",
+    "text": "What is not known\n\nAnimals that can’t be seen at all. Only about 10% of detections were under canopy denser than 40%. It is therefore unknown at what canopy density animals become completely hidden. The canopy covariate corrects for animals that are harder to see, not for those that cannot be seen. Field\nAnimals on the line. The analysis assumes every animal directly under the aircraft is detected. This has not been tested under canopy. Field\n\nHow to reduce these unknowns:\n\nSurvey when animals are more likely to be in the open. \nUse GPS-collared animals to measure the share that are missed.\nUse two cameras (forward and backward looking) as independent observers.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Canopy and detection"
+    ]
+  },
+  {
+    "objectID": "guide/canopy.html#evidence",
+    "href": "guide/canopy.html#evidence",
+    "title": "How does forest canopy affect detection?",
+    "section": "Evidence",
+    "text": "Evidence\n\nRMNP field survey",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Canopy and detection"
+    ]
+  },
+  {
+    "objectID": "guide/effort.html",
+    "href": "guide/effort.html",
+    "title": "How much do I need to fly?",
+    "section": "",
+    "text": "In short: precision depends on how many animals (or groups) you detect. Work out the detections you need, then the transect length that will deliver them at your expected density.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "How much flying"
+    ]
+  },
+  {
+    "objectID": "guide/effort.html#how-many-detections-do-i-need",
+    "href": "guide/effort.html#how-many-detections-do-i-need",
+    "title": "How much do I need to fly?",
+    "section": "How many detections do I need?",
+    "text": "How many detections do I need?\nThe precision of a survey estimate depends mostly on the number of detections. As a rough guide: Simulation Literature\n\nStrip counts with a downward camera (every animal in the strip assumed seen): about 45 detections give a CV of about 0.15.\nLine transects (gimbal camera, detection falls with distance): at least 60–80 detections are needed to fit a detection function at all, and 150–200 for a CV of about 0.15.\n\nThese are minimums. If animals are very clumped, the counts vary more from line to line and you need more.\nFor moose, a “detection” is a group. In the RMNP winter survey a moose group held 1.6 animals on average. Field",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "How much flying"
+    ]
+  },
+  {
+    "objectID": "guide/effort.html#how-many-kilometres-of-transect",
+    "href": "guide/effort.html#how-many-kilometres-of-transect",
+    "title": "How much do I need to fly?",
+    "section": "How many kilometres of transect?",
+    "text": "How many kilometres of transect?\nExpected detections = density × transect length × width of the effective strip (both sides) ÷ group size.\nThe table turns this around. It shows the kilometres of transect needed at typical Alberta moose densities (the five WMUs in the simulations ranged from 0.085 to 0.44 moose per km²). It assumes 1.6 moose per group and the effective strips measured or assumed in this project.\n\nTransect length needed for a given number of moose groups. Gimbal: 190 m effective strip each side (RMNP); two cameras: 73 m; downward camera: 35 m (Multi-platform simulations). Rounded to 50 km.\n\n\n\n\n\n\n\n\n\nMoose per km²\nGimbal camera: 60 groups\nGimbal camera: 150 groups\nTwo fixed cameras: 150 groups\nDownward camera: 45 groups\n\n\n\n\n0.1\n2,550 km\n6,300 km\n16,450 km\n10,300 km\n\n\n0.2\n1,250 km\n3,150 km\n8,200 km\n5,150 km\n\n\n0.3\n850 km\n2,100 km\n5,500 km\n3,450 km\n\n\n0.4\n650 km\n1,600 km\n4,100 km\n2,550 km\n\n\n\nAt 65 km/h, 3,150 km of transect is about 48 hours on transect for a fixed-wing drone, before circling detections, transit and weather days. Field\nUse the table as a first check, not a design. Dense canopy narrows the effective strip, so plan for more flying in heavily forested units (see Canopy and detection).",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "How much flying"
+    ]
+  },
+  {
+    "objectID": "guide/effort.html#how-should-i-lay-out-the-lines",
+    "href": "guide/effort.html#how-should-i-lay-out-the-lines",
+    "title": "How much do I need to fly?",
+    "section": "How should I lay out the lines?",
+    "text": "How should I lay out the lines?\n\nFixed-wing drones\n\nUse a zigzag or continuous parallel lines. A zigzag kept 95% of the flight on transect, parallel lines 91%, and a segmented helicopter-style grid 80%. Less time turning and repositioning means more survey per flight. Simulation\nSpace lines so that strips don’t overlap. Lines should be more than twice the truncation distance apart, so the same animal is not recorded from two lines. In RMNP, detections were used to 262 m from the line and lines were 600 m apart. Field\nConcentrating effort in sample blocks is fine. Surveying a set of randomly placed blocks gave estimates as accurate and precise as spreading the same effort over the whole unit. Place blocks at random, or on a grid with a random start, never where animals are expected. Simulation\n\n\n\nQuadcopters\nIn a 10 × 10 km area divided into 2 × 2 km blocks (one block is about one day’s flying within visual line of sight), downward-camera strip transects met a CV of 0.15 with less than 10% bias when: Simulation\n\nFrom Quadcopter simulations. Four blocks never met the target.\n\n\nAnimals per km²\nBlocks needed (0% overlap)\nTransect length\n\n\n\n\n0.9\n9 of 25\nabout 500 km\n\n\n0.3–0.8\n16 of 25\nabout 900 km\n\n\nbelow 0.3\nall 25 (a full census)\nabout 1,400 km\n\n\n\n\nFly strips with 0–10% overlap. Overlap doesn’t add information, because the same animals are counted again. 65% overlap needed 2.9 times the flying of 0% overlap for the same precision. A small overlap (about 10%) guards against gaps from wind drift or positioning error. Simulation\nWider line spacing saves flying but costs precision. Lines 200 m apart were unbiased but met the target only at the highest densities with all 25 blocks. Simulation\nFor moose, at Alberta densities (0.085–0.44 per km²), a quadcopter survey of a 100 km² area needs at least 16 of 25 blocks, or a full census.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "How much flying"
+    ]
+  },
+  {
+    "objectID": "guide/effort.html#what-if-animals-are-scarce",
+    "href": "guide/effort.html#what-if-animals-are-scarce",
+    "title": "How much do I need to fly?",
+    "section": "What if animals are scarce?",
+    "text": "What if animals are scarce?\nAt a quarter of the observed densities, estimates stayed unbiased, but precision fell (CV of about 0.20 in the least dense WMU). With few blocks at low density, many surveys detect nothing at all. Single surveys can be far off even when the method is unbiased on average. Simulation\nFor low-density populations, increase effort, combine repeat surveys, or consider a different method.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "How much flying"
+    ]
+  },
+  {
+    "objectID": "guide/effort.html#what-is-not-known",
+    "href": "guide/effort.html#what-is-not-known",
+    "title": "How much do I need to fly?",
+    "section": "What is not known",
+    "text": "What is not known\n\nEffort in denser forest. The transect lengths assume the effective strip measured in Riding Mountain National Park. In denser forest the strip is narrower and more flying is needed. How much more is being studied (see From Manitoba to Alberta).\nStrip counts under canopy. The quadcopter block numbers assume every animal in the strip is seen. Under canopy, more blocks may be needed.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "How much flying"
+    ]
+  },
+  {
+    "objectID": "guide/effort.html#evidence",
+    "href": "guide/effort.html#evidence",
+    "title": "How much do I need to fly?",
+    "section": "Evidence",
+    "text": "Evidence\n\nMulti-platform simulations\nQuadcopter simulations\nRMNP field survey",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "How much flying"
+    ]
+  },
+  {
+    "objectID": "guide/index.html",
+    "href": "guide/index.html",
+    "title": "Drones for moose surveys: at a glance",
+    "section": "",
+    "text": "This guide is for wildlife managers who plan or commission aerial surveys of moose and other ungulates. It explains what drones can and cannot do for population surveys, and how to use them so the results can be trusted. It is based on simulation studies of Alberta Wildlife Management Units (WMUs), a full-scale drone survey of Riding Mountain National Park in Manitoba, and a study of automated detection in thermal video.\nThe guide follows the decisions you make when planning a survey:\nEach recommendation carries a label showing where the evidence comes from:",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
     ]
   },
   {
-    "objectID": "guide.html#choose-your-platform",
-    "href": "guide.html#choose-your-platform",
-    "title": "Best Practice Guide",
-    "section": "1. Choose Your Platform",
-    "text": "1. Choose Your Platform\n\n\n\nScenario\nRecommended Platform & Design\nEvidence\n\n\n\n\nLarge area (&gt; 10 × 10 km), any density\nFixed-wing drone with a zigzag transect design and line-transect distance sampling\nMulti-platform Simulations\n\n\nSmall, accessible, or rugged area (≤ 10 × 10 km), density &gt; 400 individuals/1,000 km²\nQuadcopter with 0–10% overlap strip transects, 9–16 sample blocks\nQuadcopter Simulations\n\n\nSmall, accessible, or rugged area, density &lt; 400 individuals/1,000 km²\nQuadcopter with 65% overlap census, carefully reviewed to remove double-counted individuals — or reconsider a fixed-wing platform\nQuadcopter Simulations\n\n\n\nHelicopters remain a robust baseline with the best coverage, but they are expensive, carry observer safety risk, and tend to underestimate density. Fixed-wing drones were the most accurate alternative across all tested densities. (Multi-platform Simulations)",
+    "objectID": "guide/index.html#what-drones-can-do",
+    "href": "guide/index.html#what-drones-can-do",
+    "title": "Drones for moose surveys: at a glance",
+    "section": "What drones can do",
+    "text": "What drones can do\n\nGive unbiased population estimates. In simulations of five Alberta WMUs, every drone design estimated moose density without bias, at full density and down to a quarter of it. Simulation\nMatch helicopter precision for the same transect distance, if the drone carries a thermal camera on a gimbal that an operator sweeps from side to side. Simulation\nSurvey large areas. A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,490 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. Field\nMeasure how detection changes with canopy, so the estimate accounts for animals missed under trees. Field\nKeep a permanent record. Continuous thermal and colour video can be re-checked, audited and re-analysed later. Field\nTake crews out of low-level flight, the main safety risk of helicopter surveys. Literature\nSurvey with little or no disturbance. Moose, elk and deer showed very little to no reaction to the drone. Practice",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
     ]
   },
   {
-    "objectID": "guide.html#design-your-survey",
-    "href": "guide.html#design-your-survey",
-    "title": "Best Practice Guide",
-    "section": "2. Design Your Survey",
-    "text": "2. Design Your Survey\n\nUse zigzag transects for fixed-wing drones. They achieved up to 96.6% of flight time on-transect, compared to 80.5% for the helicopter’s segmented grid design. (Multi-platform Simulations)\nAvoid the 200 m fixed-spacing quadcopter design. It consistently overestimated population size and failed to meet the precision threshold at any density tested. (Quadcopter Simulations)\nMatch sample block count to required precision. Quadcopter surveys needed 9–16 sample blocks at moderate-to-high densities, and all 25 blocks for the gimbal line-transect design to meet the CV ≤ 0.15 precision threshold. (Quadcopter Simulations)",
+    "objectID": "guide/index.html#what-drones-cannot-do-yet",
+    "href": "guide/index.html#what-drones-cannot-do-yet",
+    "title": "Drones for moose surveys: at a glance",
+    "section": "What drones cannot do (yet)",
+    "text": "What drones cannot do (yet)\n\nSee animals that are completely hidden. Detection falls as canopy gets denser, and it is not known how many animals are missed altogether under dense cover. Field\nReliably tell sex and age in winter. This was not tested in this project.\nCount without a person checking. Automated detection finds about two thirds of animals and confuses moose with deer; it is a screening tool, not a counter. Field\nCover a WMU efficiently with a quadcopter. Quadcopters with a downward camera search a narrow strip, and a WMU would need hundreds of launches. Simulation\nContinue a helicopter time series automatically. A drone survey is a different method. Its estimates are not directly comparable to earlier helicopter estimates without a planned overlap.",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
     ]
   },
   {
-    "objectID": "guide.html#configure-cameras-sensors",
-    "href": "guide.html#configure-cameras-sensors",
-    "title": "Best Practice Guide",
-    "section": "3. Configure Cameras & Sensors",
-    "text": "3. Configure Cameras & Sensors\n\nAvoid nadir-only camera configurations. A straight-down camera assumes uniform detection within a narrow strip and significantly overestimates density. (Multi-platform Simulations)\nEquip quadcopters with a gimbal or dual-camera setup when a wider, angled field of view is needed — this brings quadcopter estimates much closer to fixed-wing accuracy. (Multi-platform Simulations)\nUse thermal infrared sensors for nighttime or low-visibility surveys. Thermal imagery mitigates visual occlusion and enables detection outside daylight hours. (Deep Learning)",
+    "objectID": "guide/index.html#which-platform",
+    "href": "guide/index.html#which-platform",
+    "title": "Drones for moose surveys: at a glance",
+    "section": "Which platform?",
+    "text": "Which platform?\n\n\n\n\n\n\nflowchart TD\n  A[How large is the survey area?] --&gt;|\"WMU scale&lt;br/&gt;(hundreds to thousands of km²)\"| B[Fixed-wing drone&lt;br/&gt;with gimbal thermal + colour camera]\n  A --&gt;|\"Small&lt;br/&gt;(up to about 100 km²)\"| C{Density above about&lt;br/&gt;0.3 animals per km²?}\n  B --&gt; B1[Line transects, zigzag or parallel lines&lt;br/&gt;Distance sampling with canopy covariate]\n  C --&gt;|Yes| D[Quadcopter, downward thermal camera&lt;br/&gt;Strips with 0–10% overlap&lt;br/&gt;At least 16 of 25 blocks]\n  C --&gt;|No| E[Quadcopter census of the whole area,&lt;br/&gt;or a fixed-wing drone]",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
     ]
   },
   {
-    "objectID": "guide.html#process-review-imagery",
-    "href": "guide.html#process-review-imagery",
-    "title": "Best Practice Guide",
-    "section": "4. Process & Review Imagery",
-    "text": "4. Process & Review Imagery\nManual review of drone imagery is time-consuming, inefficient, and error-prone at scale. A multi-stage deep learning framework — first identifying candidate hotspots, then confirming species — automates detection and classification of moose and other terrestrial mammals from thermal footage, making large imagery volumes practical to review. (Deep Learning)",
+    "objectID": "guide/index.html#ten-things-to-do",
+    "href": "guide/index.html#ten-things-to-do",
+    "title": "Drones for moose surveys: at a glance",
+    "section": "Ten things to do",
+    "text": "Ten things to do\n\nChoose the camera before the aircraft. The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways searched about 190 m to each side, a downward camera 35 m. Simulation Field → Platform and camera\nPlan for the number of detections, not the area covered. Aim for at least 60–80 detections per species and 150–200 for a CV of about 0.15. Simulation Literature → How much flying\nUse zigzag or continuous parallel lines for fixed-wing drones. A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. Simulation → How much flying\nSampling blocks are fine, if they are placed at random. Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. Simulation → How much flying\nDon’t pay for overlap. With a downward camera, 65% overlap needed almost three times the flying of 0% overlap for the same precision. Use 0–10%. Simulation → How much flying\nRecord video continuously, and circle each detection, then backtrack. Circling allows a full count and classification; returning to the line before the detection point avoids gaps. Field → Flying the survey\nRecord where each animal is, not only where the aircraft is. Perpendicular distances are the basis of the estimate. Field → Flying the survey\nDescribe canopy at each detection from mapped data. Lidar gave the best model and a national satellite canopy map was nearly as good; canopy judged from the video did worse. Field → Canopy and detection\nHave a person confirm every detection. Use automated detection to screen footage, not to count. Field → Reviewing footage and AI\nFit a detection function with species and canopy as covariates. One model for all species lets rare species be estimated too. Field → Analysis",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
     ]
   },
   {
-    "objectID": "guide.html#further-reading",
-    "href": "guide.html#further-reading",
-    "title": "Best Practice Guide",
-    "section": "Further Reading",
-    "text": "Further Reading\n\nMulti-platform Simulations — full comparison of helicopter, fixed-wing, and quadcopter surveys\nQuadcopter Simulations — density thresholds and flight design trade-offs for quadcopters\nDeep Learning — automated detection pipeline for thermal drone imagery",
+    "objectID": "guide/index.html#about-this-guide",
+    "href": "guide/index.html#about-this-guide",
+    "title": "Drones for moose surveys: at a glance",
+    "section": "About this guide",
+    "text": "About this guide\nThis guide was developed in Theme 4 of the Moose Research Initiative, a collaboration of the University of British Columbia, fRI Research and the Government of Alberta, funded by the Forest Resource Improvement Association of Alberta. The studies behind it are summarised under Supporting research, and the analysis can be reproduced with the R workflow.\nAuthors: Leonard Hambrecht, Nicholas C. Coops, Gord Stenhouse, Hiroto Goto\nLast updated: 26 November 2026. The guide will be revised as new results become available.\n\nHow to cite this guide\n\nHambrecht, L., Coops, N. C., Stenhouse, G., & Goto, H. (2026). Drones for moose and ungulate surveys: a best practice guide. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. https://hambrecht.github.io/mri/guide/",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
@@ -873,7 +1317,7 @@
     "href": "index.html",
     "title": "Moose Research Initiative - Theme 4",
     "section": "",
-    "text": "This site is a best practice guide for using drones in wildlife surveys, developed as part of the Moose Research Initiative, Theme 4. It turns our simulation and deep learning research into practical recommendations for choosing a survey platform, designing a flight plan, configuring cameras, and processing imagery.\nStart here → Best Practice Guide\nTheme 4 focuses on examining how historical and current forest management practices, along with conservation efforts aimed at species such as woodland caribou, impact moose populations and their habitat in Alberta. It assesses the feasibility and potential of unmanned aerial systems (drones) for wildlife surveys compared with current survey methods, across four objectives:\nThe supporting research behind these recommendations — simulation studies and a deep learning detection pipeline — is available for anyone who wants the full methodology and results.",
+    "text": "Drones for moose and ungulate surveys: what they can do, and how to use them.\nThis site is a best practice guide for using drones in moose and other ungulate surveys, developed as part of the Moose Research Initiative, Theme 4. It turns simulation studies, a full-scale drone survey and research on automated detection into practical advice: what drones can and cannot do, which platform and camera to use, how much to fly, and how to turn footage into a population estimate.\nStart the guide →\nTheme 4 focuses on examining how historical and current forest management practices, along with conservation efforts aimed at species such as woodland caribou, impact moose populations and their habitat in Alberta. It assesses the feasibility and potential of unmanned aerial systems (drones) for wildlife surveys compared with current survey methods, across four objectives:\nThe supporting research behind these recommendations (two simulation studies, a fixed-wing drone survey of Riding Mountain National Park, and a deep learning detection study) is summarised for anyone who wants the methods and full results.",
     "crumbs": [
       "IRSS",
       "Home"
@@ -884,7 +1328,7 @@
     "href": "index.html#members",
     "title": "Moose Research Initiative - Theme 4",
     "section": "Members",
-    "text": "Members\n\n\n\n\n\n\n\nName\nPhoto\n\n\n\n\nNicholas C. Coops\n\n\n\nGord Stenhouse\n\n\n\nLeonard Hambrecht\n\n\n\nHiroto Goto",
+    "text": "Members\n\nNicholas C. Coops: Theme 4 lead; Canada Research Chair in Remote Sensing, Faculty of Forestry, University of British Columbia\nGord Stenhouse: Theme 4 co-lead and coordinator with Government of Alberta staff and survey operators; fRI Research\nLeonard Hambrecht: Postdoctoral researcher, Faculty of Forestry, University of British Columbia\nHiroto Goto: MSc student, Faculty of Forestry, University of British Columbia",
     "crumbs": [
       "IRSS",
       "Home"
@@ -906,57 +1350,399 @@
     "href": "index.html#acknowledgements",
     "title": "Moose Research Initiative - Theme 4",
     "section": "Acknowledgements",
-    "text": "Acknowledgements\nThis work was carried out at the Integrated Remote Sensing Studio (IRSS), University of British Columbia, as part of the Moose Research Initiative with fRI Research and the Government of Alberta. It was funded by the Forest Resource Improvement Association of Alberta (grant FRI-24-08). We thank Kanwar Johal of Superwake, whose team flew the 2025 Riding Mountain National Park survey, for facilitating access to the data and for generous support throughout, including many calls to answer our questions about the survey.\nThe R workflow builds directly on the case studies and package articles published by the team behind distancesampling.org at the Centre for Research into Ecological and Environmental Modelling (CREEM), University of St Andrews. We thank Laura Marshall for discussing the code contributions to dsims and dssd. We also thank Stephen Buckland, who with co-authors quite literally wrote the book on distance sampling (Buckland et al. 2001, Introduction to Distance Sampling, Oxford University Press).",
+    "text": "Acknowledgements\nThis work was carried out at the Integrated Remote Sensing Studio (IRSS), University of British Columbia, as part of the Moose Research Initiative with fRI Research and the Government of Alberta. It was funded by the Forest Resource Improvement Association of Alberta (grant FRI-24-08). We thank Kanwar Johal of Superwake, whose team flew the 2025 Riding Mountain National Park survey, for facilitating access to the data and for generous support throughout, including many calls to answer our questions about the survey.\nThe R workflow builds directly on the case studies and package articles published by the team behind distancesampling.org at the Centre for Research into Ecological and Environmental Modelling (CREEM), University of St Andrews. We thank Laura Marshall for discussing the code contributions to dsims and dssd. We also thank Stephen Buckland, who with co-authors quite literally wrote the book on distance sampling (Buckland et al. 2015, Distance Sampling: Methods and Applications, Springer).",
     "crumbs": [
       "IRSS",
       "Home"
     ]
   },
   {
-    "objectID": "index.html#website",
-    "href": "index.html#website",
+    "objectID": "index.html#partners",
+    "href": "index.html#partners",
     "title": "Moose Research Initiative - Theme 4",
-    "section": "Website",
-    "text": "Website\nIRSS fRI Research",
+    "section": "Partners",
+    "text": "Partners",
     "crumbs": [
       "IRSS",
       "Home"
+    ]
+  },
+  {
+    "objectID": "guide/platform.html",
+    "href": "guide/platform.html",
+    "title": "Which drone and camera should I use?",
+    "section": "",
+    "text": "In short: the camera matters more than the aircraft. A camera that sweeps a wide strip collects more detections per kilometre flown, and the number of detections sets the precision. For WMU-scale surveys, use a fixed-wing drone with a gimbal-mounted thermal and colour camera.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Platform and camera"
+    ]
+  },
+  {
+    "objectID": "guide/platform.html#what-sets-the-precision",
+    "href": "guide/platform.html#what-sets-the-precision",
+    "title": "Which drone and camera should I use?",
+    "section": "What sets the precision?",
+    "text": "What sets the precision?\nSimulated surveys of five Alberta WMUs gave every platform the same transect distance. All designs were unbiased. They differed in how wide a strip their camera searched, and therefore in how many moose they detected. Simulation\n\nResults from Multi-platform simulations. The effective strip is the width that would hold the same number of animals if detection were perfect within it and zero beyond. A lower CV means a more precise estimate.\n\n\nPlatform and camera\nStrip searched on each side\nShare of WMU covered\nPrecision (CV)\n\n\n\n\nHelicopter, human observers\nabout 176 m effective (600 m searched)\n88%\n0.08\n\n\nFixed-wing drone, gimbal camera\nabout 187 m effective (290 m searched)\nabout 40%\n0.07–0.08\n\n\nFixed-wing drone, two fixed cameras\nabout 73 m effective (76 m searched)\n11%\n0.13\n\n\nQuadcopter, downward (nadir) camera\n35 m\n5%\n0.15\n\n\n\nThe gimbal drone matched the helicopter’s precision while covering less than half the area. Covering the whole area is not what matters; detecting enough animals is.\nThe field survey in Riding Mountain National Park confirmed this for a real gimbal camera. Averaged over all species, the effective strip was about 188 m to each side, almost exactly the 187 m assumed in the simulations. Field (RMNP field survey)",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Platform and camera"
+    ]
+  },
+  {
+    "objectID": "guide/platform.html#which-set-up-for-which-survey",
+    "href": "guide/platform.html#which-set-up-for-which-survey",
+    "title": "Which drone and camera should I use?",
+    "section": "Which set-up for which survey?",
+    "text": "Which set-up for which survey?\n\nWMU-scale surveys: fixed-wing drone with gimbal camera\n\nUse a long-endurance fixed-wing drone with a stabilised gimbal carrying both a thermal and a colour (RGB) zoom camera. The RMNP survey used a Superwake SW-117 (up to 6 h endurance, 65 km/h cruising speed) with a NextVision NightHawk2-UZ sensor. Field\nHave a dedicated camera operator who sweeps the camera from side to side across the flight line, much like a helicopter observer scans. Field\nPlan for take-off and landing sites. Small fixed-wing drones need a strip of open ground; frozen lakes, fields and roads have been used. Wing icing and loss of the video link in rugged terrain can stop flights. Practice\nUse an operator certified for flying beyond visual line of sight (BVLOS). Long transects cannot be flown within sight of the pilot. See Flying the survey for the Transport Canada requirements.\n\n\n\nTwo fixed cameras instead of a gimbal\nTwo cameras angled to each side widen the strip compared with one downward camera, but not as much as a gimbal. Estimates were unbiased in simulation but about 60% less precise, and slightly high on average (+3%). Reaching gimbal precision would take roughly 2.5–3.5 times as much flying. Simulation\n\n\nSmall areas: quadcopter with a downward camera\nQuadcopters are cheap and easy to launch almost anywhere, but a downward thermal camera at 120 m covers only about 70 m of ground across the line, and a battery lasts about half an hour. Simulation\n\nUse quadcopters for areas up to about 100 km², where animals are at moderate to high density. See How much flying for how many blocks you need.\nDon’t use quadcopters for a whole WMU. In the simulations a quadcopter WMU survey needed 61–346 separate blocks, and driving between launch sites becomes the main limit. Simulation\nA gimbal on a quadcopter widens the strip, but in a small area the number of detections was still too low to fit a reliable detection function. Simulation\n\n\n\nWhere the helicopter still fits\nHelicopters spread effort most evenly over a WMU and gave the most even spatial coverage. Their advantage is coverage, not precision. They remain the option where drone flights are not possible or not approved. Simulation",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Platform and camera"
+    ]
+  },
+  {
+    "objectID": "guide/platform.html#which-camera-and-flight-settings",
+    "href": "guide/platform.html#which-camera-and-flight-settings",
+    "title": "Which drone and camera should I use?",
+    "section": "Which camera and flight settings?",
+    "text": "Which camera and flight settings?\n\n\n\n\n\n\n\n\nSetting\nValue used in the research\nWhy\n\n\n\n\nFlight height\n120 m above ground\nUsual upper limit for drone operations in Canada; gives a wide footprint\n\n\nThermal sensor\n640 × 512 pixels\nA moose covers more than 20 pixels at 120 m with a downward camera (about 11 cm per pixel)\n\n\nCamera type (fixed-wing)\nGimbal with thermal + colour zoom\nThermal finds the animal; colour zoom confirms species and counts group members\n\n\nRecording\nContinuous thermal and colour video\nPermanent record for review and audit\n\n\n\nSimulation Field",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Platform and camera"
+    ]
+  },
+  {
+    "objectID": "guide/platform.html#what-is-not-known",
+    "href": "guide/platform.html#what-is-not-known",
+    "title": "Which drone and camera should I use?",
+    "section": "What is not known",
+    "text": "What is not known\n\nOther aircraft and cameras. The field results come from one fixed-wing drone and one gimbal camera system. Other systems may search a wider or narrower strip.\nSensor resolution for oblique views. The thermal resolution and lens needed to detect moose when the camera looks to the side have not been tested.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Platform and camera"
+    ]
+  },
+  {
+    "objectID": "guide/platform.html#evidence",
+    "href": "guide/platform.html#evidence",
+    "title": "Which drone and camera should I use?",
+    "section": "Evidence",
+    "text": "Evidence\n\nMulti-platform simulations: helicopter, fixed-wing and quadcopter designs in five Alberta WMUs.\nQuadcopter simulations: quadcopter designs in a 100 km² area.\nRMNP field survey: fixed-wing gimbal survey of a 2,969 km² national park.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Platform and camera"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html",
+    "href": "guide/flying.html",
+    "title": "How do I fly the survey?",
+    "section": "",
+    "text": "In short: most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.\nThis page covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys (Government of Alberta 2016), so you can compare the two.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#when-should-i-fly",
+    "href": "guide/flying.html#when-should-i-fly",
+    "title": "How do I fly the survey?",
+    "section": "When should I fly?",
+    "text": "When should I fly?\n\nSurvey in winter on snow, as for helicopter surveys. Snow and cold give the best contrast for both thermal and colour cameras, and moose are surveyed after the hunting season and before spring dispersal (December–February in Alberta). Practice\nPlan around cold, dry weather. Thermal surveys by drone have been flown at roughly −30 to +10 °C, typically from November to March or April while the ground is frozen. Moisture, freezing fog and wing icing ground small fixed-wing drones; overcast skies can help thermal contrast. Practice\nBuild weather days into the schedule. A fixed-wing drone can be grounded by conditions a helicopter would fly in. Practice",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#who-is-in-the-crew",
+    "href": "guide/flying.html#who-is-in-the-crew",
+    "title": "How do I fly the survey?",
+    "section": "Who is in the crew?",
+    "text": "Who is in the crew?\n\nRoles in a helicopter and a fixed-wing drone survey.\n\n\n\n\n\n\nHelicopter survey (AEP 2016)\nDrone survey\n\n\n\n\nPilot\nDrone pilot with the certificate and approvals the operation requires\n\n\nNavigator and front observer\nCamera operator: sweeps the gimbal camera, zooms in to confirm species and count\n\n\nRear observers\nNot needed in the air; footage reviewers on the ground afterwards\n\n\nData recorder\nFlight and camera logs, recorded automatically; a person to check them daily\n\n\n\n\nMake the camera operator a trained wildlife observer, or pair them with one. Species identification and group counts are made by this person in real time, and checked later on video. Field\nObserver fatigue still applies to camera operators and reviewers. Plan breaks as you would for helicopter observers. Practice",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#what-certificates-and-approvals-do-i-need",
+    "href": "guide/flying.html#what-certificates-and-approvals-do-i-need",
+    "title": "How do I fly the survey?",
+    "section": "What certificates and approvals do I need?",
+    "text": "What certificates and approvals do I need?\nLine transects over a WMU are flown beyond visual line of sight (BVLOS). In Canada, lower-risk BVLOS flights fall under Level 1 Complex operations (Transport Canada):\n\nLevel 1 Complex operations, as published by Transport Canada (page checked November 2026). Rules change; check the current version before planning.\n\n\n\n\n\n\n\nRequirement\n\n\n\n\nWhere\nUncontrolled airspace, at or below 400 ft (122 m) above ground, more than 9.3 km from the centre of listed aerodromes\n\n\nOver whom\nUnpopulated areas, more than 1 km from populated areas (more than 5 people per km²). Small drones with a pre-validated declaration may also fly over sparsely populated areas (5–25 people per km²)\n\n\nPilot\nAt least 18 years old; Advanced operations exam, at least 20 hours of ground school, Level 1 Complex exam and flight review; certificate fee $125\n\n\nOperator\nFlies under an RPAS Operator Certificate (RPOC)\n\n\nDrone\nRegistered, with a declaration that it meets the safety standards for the planned operation\n\n\n\n\nCheck the survey area against these limits early. Look for listed aerodromes, controlled airspace and settlements within or near the unit. Flights outside these conditions need separate approval from Transport Canada.\nHire an operator who already holds the certificates. Ground school, exams and a flight review take time to complete.\nThe 120 m survey height used in the research is within the 400 ft limit. Simulation\nFly within visual line of sight where the design allows it, for example quadcopter blocks of about 2 × 2 km. Simulation",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#how-do-i-fly-each-line",
+    "href": "guide/flying.html#how-do-i-fly-each-line",
+    "title": "How do I fly the survey?",
+    "section": "How do I fly each line?",
+    "text": "How do I fly each line?\n\nFly the planned lines at a constant height and speed. The research assumed 120 m above ground; the RMNP survey flew at about 65 km/h. Field\nCircle each detection to count and classify, then backtrack. In RMNP the aircraft left the line to circle each group until all animals were counted and identified, then returned to the line before the point where it left. This is the drone version of the helicopter rule “return to the line before the detection point to avoid gaps”. Field\nTreat animals seen while circling or off the line as off-effort. Record them, but keep them out of the distance sampling analysis, as in the helicopter protocol. Practice\nDefine a group before the survey. RMNP counted animals of the same species more than 50 m from another group as a separate group. Field",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#what-should-i-record",
+    "href": "guide/flying.html#what-should-i-record",
+    "title": "How do I fly the survey?",
+    "section": "What should I record?",
+    "text": "What should I record?\n\n\n\n\n\n\n\n\nRecord\nHow\nWhy\n\n\n\n\nThermal and colour video, continuously\nCamera system, whole flight\nPermanent, reviewable record of every detection and of the search effort\n\n\nFlight track\nAircraft GPS log\nDefines the transect actually flown\n\n\nCamera direction and angle\nGimbal log\nLocates the animal\n\n\nAnimal position\nCamera line of sight projected onto a terrain model\nGives the perpendicular distance to the line\n\n\nTime, species, group size\nCamera operator, then reviewer\nNeeded for the estimate\n\n\n\nField\n\nRecord the animal’s position, not just the aircraft’s. The perpendicular distance from the line to the animal is the basis of distance sampling. Errors in these distances bias the estimate. Field\nNote detections after dusk or that can’t be identified. They were removed in RMNP before analysis. Keep the reason with the record. Field\nStore the flight date with each detection, so each detection can be matched to the transect flown that day. Field",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#does-the-drone-disturb-animals",
+    "href": "guide/flying.html#does-the-drone-disturb-animals",
+    "title": "How do I fly the survey?",
+    "section": "Does the drone disturb animals?",
+    "text": "Does the drone disturb animals?\nMoose, elk and deer showed very little to no reaction to the drone, including while it circled. Practice",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#is-it-safer-than-a-helicopter-survey",
+    "href": "guide/flying.html#is-it-safer-than-a-helicopter-survey",
+    "title": "How do I fly the survey?",
+    "section": "Is it safer than a helicopter survey?",
+    "text": "Is it safer than a helicopter survey?\nDrone surveys remove the survey crew from low-level flight, historically the leading cause of work-related deaths among wildlife biologists. Ground crews still face winter field conditions at launch sites and on frozen lakes. Literature",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#what-is-not-known",
+    "href": "guide/flying.html#what-is-not-known",
+    "title": "How do I fly the survey?",
+    "section": "What is not known",
+    "text": "What is not known\n\nBest flight windows. Which temperatures, times of day and snow conditions give the best thermal contrast is known from operator experience only.\nHerd composition. Whether sex, age, antlers or tick hair loss can be classified from drone video in winter has not been tested.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/flying.html#evidence",
+    "href": "guide/flying.html#evidence",
+    "title": "How do I fly the survey?",
+    "section": "Evidence",
+    "text": "Evidence\n\nRMNP field survey\nMulti-platform simulations",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Flying the survey"
+    ]
+  },
+  {
+    "objectID": "guide/footage.html",
+    "href": "guide/footage.html",
+    "title": "How do I turn video into counts?",
+    "section": "",
+    "text": "In short: a drone survey produces hours of video. Every detection should be confirmed by a person. Automated detection can help find animals in the footage, but it is not accurate enough to count them on its own.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Reviewing footage and AI"
+    ]
+  },
+  {
+    "objectID": "guide/footage.html#how-should-the-footage-be-reviewed",
+    "href": "guide/footage.html#how-should-the-footage-be-reviewed",
+    "title": "How do I turn video into counts?",
+    "section": "How should the footage be reviewed?",
+    "text": "How should the footage be reviewed?\n\nHave a trained reviewer confirm species and group size for every detection, using the colour video where the thermal image is unclear. In RMNP, a few detections could not be identified and were left out of the analysis. Field\nCheck the automatically recorded positions. Remove or correct detections without coordinates, off the transect, or after dusk, and record why. Field\nKeep the original footage. It allows audits, second opinions and new analyses as methods improve. Field",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Reviewing footage and AI"
+    ]
+  },
+  {
+    "objectID": "guide/footage.html#can-ai-find-and-count-the-animals",
+    "href": "guide/footage.html#can-ai-find-and-count-the-animals",
+    "title": "How do I turn video into counts?",
+    "section": "Can AI find and count the animals?",
+    "text": "Can AI find and count the animals?\nA study of thermal drone video from Manitoba compared two detectors. Both were trained on some survey days and tested on days they had not seen, which is how they would be used in practice. Field\n\nFrom Deep learning.\n\n\n\nBest model (transformer, LT-DETR)\nCommon model (YOLOv11)\n\n\n\n\nDetections that were real animals (precision)\n75%\n58%\n\n\nAnimals found (recall)\n62%\n53%\n\n\nMoose found\nabout 70%\n\n\n\nDeer found\nabout 54%\n\n\n\n\n\nMoose were more often labelled as deer than missed. Deer were missed in groups and confused with logs, rocks and fences.\nBoth models undercounted deer. A count from AI alone would be biased, and biased differently for each species.\nAccuracy varied between survey days with canopy, background and light.\nThe footage had already been framed by the pilot on each animal. Performance on continuous, unedited survey video has not been tested.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Reviewing footage and AI"
+    ]
+  },
+  {
+    "objectID": "guide/footage.html#what-to-do",
+    "href": "guide/footage.html#what-to-do",
+    "title": "How do I turn video into counts?",
+    "section": "What to do",
+    "text": "What to do\n\nUse AI to screen footage, not to count. Let it flag candidate animals; a person confirms each one. Field\nTest any model on your own footage, from survey days it was not trained on. Results from one area or season do not transfer automatically. Field\nDon’t pick the biggest model. Mid-sized models did better than the largest one on a dataset of this size. Field\nAccount for animals the process misses. Missed detections, by people or AI, need to be estimated (for example in the detection function) before counts become population estimates. Field\n\nThe dataset and trained models are public: doi.org/10.5281/zenodo.20018687.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Reviewing footage and AI"
+    ]
+  },
+  {
+    "objectID": "guide/footage.html#what-is-not-known",
+    "href": "guide/footage.html#what-is-not-known",
+    "title": "How do I turn video into counts?",
+    "section": "What is not known",
+    "text": "What is not known\n\nAI on continuous video. The detectors were tested on clips framed by the pilot on each animal, not on full survey video.\nReview time. The hours of review needed per flight hour have not been measured.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Reviewing footage and AI"
+    ]
+  },
+  {
+    "objectID": "guide/footage.html#evidence",
+    "href": "guide/footage.html#evidence",
+    "title": "How do I turn video into counts?",
+    "section": "Evidence",
+    "text": "Evidence\n\nDeep learning\nRMNP field survey",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Reviewing footage and AI"
+    ]
+  },
+  {
+    "objectID": "guide/limits.html",
+    "href": "guide/limits.html",
+    "title": "What does it cost, and what is still unknown?",
+    "section": "",
+    "text": "In short: drone survey costs are still uncertain, so compare quotes on transect length and expected detections, not on area. Several questions remain open; they are listed below with what is known so far.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Costs and limits"
+    ]
+  },
+  {
+    "objectID": "guide/limits.html#what-does-a-survey-cost",
+    "href": "guide/limits.html#what-does-a-survey-cost",
+    "title": "What does it cost, and what is still unknown?",
+    "section": "What does a survey cost?",
+    "text": "What does a survey cost?\n\n\n\n\n\n\nWarningDraft: figures under review\n\n\n\nThese figures are from 2024 and are likely not representative of current costs. They are shown for orientation only.\n\n\nIndicative costs per 1,000 km² surveyed, from a 2024 Manitoba review of aerial survey methods: Practice\n\nSource: Manitoba Wildlife Branch (2024), Big Game Aerial Survey Methods: Frequently Asked Questions. Actual cost depends on the shape of the survey area.\n\n\n\n\n\n\n\nMethod\nApproximate cost per 1,000 km²\nCrew\n\n\n\n\nHelicopter survey (traditional)\nabout $26,000, plus wages of 5–7 staff\nContracted pilot and 3 agency staff on board\n\n\nCrewed fixed-wing plane with infrared camera\nabout $15,500, plus wages of 2 staff\nContracted pilot and biologist/operator; 1–2 agency staff on the ground\n\n\nInfrared drone (solar-powered fixed-wing)\nabout $30,000, plus wages of 2 staff\nAt least 2 contracted staff to operate and observe\n\n\n\nDrone costs depend strongly on transect length, distance to launch sites and weather days. Compare quotes for the same transect length and detections, not the same area. A drone survey that covers 40% of a WMU can match the precision of a helicopter that covers 88% (see Platform and camera).",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Costs and limits"
+    ]
+  },
+  {
+    "objectID": "guide/limits.html#what-is-still-unknown",
+    "href": "guide/limits.html#what-is-still-unknown",
+    "title": "What does it cost, and what is still unknown?",
+    "section": "What is still unknown?",
+    "text": "What is still unknown?\nThese are the main open questions. Where possible, the guide says how to reduce the risk they pose.\n\n\n\nQuestion\nWhy it matters\nWhat we know\n\n\n\n\nHow many animals are completely hidden under dense canopy?\nHidden animals are not corrected for, so estimates in dense forest may be too low\nFew detections above 40% canopy density; availability not measured (Canopy)\n\n\nIs every animal directly under the aircraft detected?\nDistance sampling assumes so\nNot tested under canopy\n\n\nCan sex, age, antlers or tick hair loss be classified from drone video in winter?\nHerd composition and health are standard survey outputs\nNot tested in this project \n\n\nHow do drone estimates relate to earlier helicopter estimates?\nTrend monitoring needs continuity\nNo side-by-side comparison yet (Analysis)\n\n\nHow well does AI work on continuous survey video?\nDetermines review time and cost\nTested only on clips framed by the pilot (Footage)\n\n\nHow many hours of review does each flight hour need?\nStaffing and cost\nNot measured\n\n\nWhich temperatures, times of day and snow conditions give the best thermal contrast?\nFlight windows and planning\nOperator experience only (Flying)\n\n\nHow well do strip counts work in forest?\nDownward-camera counts assume every animal in the strip is seen\nTested in simulation, with perfect detection assumed\n\n\nWhat are current costs?\nBudgeting and method choice\n2024 figures only",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Costs and limits"
+    ]
+  },
+  {
+    "objectID": "guide/limits.html#where-do-these-results-apply",
+    "href": "guide/limits.html#where-do-these-results-apply",
+    "title": "What does it cost, and what is still unknown?",
+    "section": "Where do these results apply?",
+    "text": "Where do these results apply?\n\nThe simulation results use moose densities and survey units from Alberta’s boreal mixedwood, and a drone detection function derived before field data were available. The field survey (RMNP, Manitoba) later gave a very similar effective strip width.\nThe field results come from one winter survey with one aircraft and camera system, in a mix of aspen parkland and boreal forest.\nRecommendations will be updated as new results become available.",
+    "crumbs": [
+      "IRSS",
+      "Best Practice Guide",
+      "Costs and limits"
     ]
   },
   {
     "objectID": "sim.html",
     "href": "sim.html",
-    "title": "Simulations",
+    "title": "Supporting research",
     "section": "",
-    "text": "Two complementary simulation studies compare aerial platforms and survey designs for moose population monitoring in Alberta’s boreal forest.",
+    "text": "The best practice guide draws on four completed studies and one in progress. Each page below summarises one study in plain language, with its methods, results and limits.",
     "crumbs": [
       "IRSS",
-      "Supporting Research",
-      "Simulations Overview"
+      "Supporting Research"
     ]
   },
   {
-    "objectID": "sim.html#optimizing-wildlife-survey-design-simulating-drone-and-helicopter-surveys-for-moose",
-    "href": "sim.html#optimizing-wildlife-survey-design-simulating-drone-and-helicopter-surveys-for-moose",
-    "title": "Simulations",
-    "section": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose",
-    "text": "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose\nFixed-wing drones, quadcopters, and conventional helicopters are compared across five Wildlife Management Units using line-transect distance sampling, testing how platform, camera configuration, and transect design affect accuracy and efficiency.\nAuthors: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse",
+    "objectID": "sim.html#simulating-drone-and-helicopter-surveys-for-moose",
+    "href": "sim.html#simulating-drone-and-helicopter-surveys-for-moose",
+    "title": "Supporting research",
+    "section": "Simulating drone and helicopter surveys for moose",
+    "text": "Simulating drone and helicopter surveys for moose\nHelicopters, fixed-wing drones and quadcopters compared in simulated surveys of five Alberta Wildlife Management Units. All designs were unbiased; the camera set the precision.\nEcology and Evolution (2026). Hambrecht, Coops, Stenhouse.",
     "crumbs": [
       "IRSS",
-      "Supporting Research",
-      "Simulations Overview"
+      "Supporting Research"
     ]
   },
   {
-    "objectID": "sim.html#when-is-a-quadcopter-the-right-tool-for-wildlife-surveys",
-    "href": "sim.html#when-is-a-quadcopter-the-right-tool-for-wildlife-surveys",
-    "title": "Simulations",
-    "section": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
-    "text": "When Is a Quadcopter the Right Tool for Wildlife Surveys?\nA systematic evaluation of five quadcopter survey designs across ten wildlife density levels, identifying the density thresholds and flight designs needed for reliable population estimates.\nAuthors: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse, Philip DeWitt, Jason Airst",
+    "objectID": "sim.html#when-is-a-quadcopter-the-right-tool",
+    "href": "sim.html#when-is-a-quadcopter-the-right-tool",
+    "title": "Supporting research",
+    "section": "When is a quadcopter the right tool?",
+    "text": "When is a quadcopter the right tool?\nQuadcopter flight designs and numbers of sample blocks compared across ten animal densities in a 100 km² area. Overlap adds flying, not precision.\nManuscript in revision. Hambrecht, Coops, Stenhouse, DeWitt, Airst.",
     "crumbs": [
       "IRSS",
-      "Supporting Research",
-      "Simulations Overview"
+      "Supporting Research"
+    ]
+  },
+  {
+    "objectID": "sim.html#fixed-wing-drone-survey-of-riding-mountain-national-park",
+    "href": "sim.html#fixed-wing-drone-survey-of-riding-mountain-national-park",
+    "title": "Supporting research",
+    "section": "Fixed-wing drone survey of Riding Mountain National Park",
+    "text": "Fixed-wing drone survey of Riding Mountain National Park\nA full-scale thermal drone survey of a 2,969 km² park. Detection of moose, elk and deer measured against lidar, satellite and visual canopy data.\nManuscript in preparation. Hambrecht, Coops, Stenhouse.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research"
+    ]
+  },
+  {
+    "objectID": "sim.html#from-manitoba-to-alberta",
+    "href": "sim.html#from-manitoba-to-alberta",
+    "title": "Supporting research",
+    "section": "From Manitoba to Alberta",
+    "text": "From Manitoba to Alberta\nWhat the drone detection measured in Riding Mountain would mean for a survey of a real Alberta Wildlife Management Unit, compared with the helicopter. Work in progress.\nAnalysis under way. Hambrecht, Coops, Stenhouse.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research"
+    ]
+  },
+  {
+    "objectID": "sim.html#automated-detection-in-thermal-drone-video",
+    "href": "sim.html#automated-detection-in-thermal-drone-video",
+    "title": "Supporting research",
+    "section": "Automated detection in thermal drone video",
+    "text": "Automated detection in thermal drone video\nTwo deep learning detectors tested on thermal footage of moose and deer from new survey days. A screening aid, not yet a counter.\nEcological Informatics (2026). Goto, Coops, Stenhouse, Yi, Hambrecht, Solmundson.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research"
     ]
   },
   {
@@ -964,71 +1750,155 @@
     "href": "sim_quadcopter.html",
     "title": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
     "section": "",
-    "text": "Authors: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse, Philip DeWitt, Jason Airst\nKeywords: Distance sampling, thermal, UAV, UAS, density, population estimate, detection function, survey design",
+    "text": "Authors: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse, Philip DeWitt, Jason Airst\nStatus: manuscript in revision, Journal for Nature Conservation. Results may change before publication.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Quadcopter Simulations"
+      "Quadcopter simulations"
     ]
   },
   {
-    "objectID": "sim_quadcopter.html#overview",
-    "href": "sim_quadcopter.html#overview",
+    "objectID": "sim_quadcopter.html#in-brief",
+    "href": "sim_quadcopter.html#in-brief",
     "title": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
-    "section": "Overview",
-    "text": "Overview\nQuadcopters — compact, off-the-shelf multirotor drones — have become widely used for wildlife monitoring. They are inexpensive, easy to deploy in rugged terrain, and capable of carrying thermal cameras that detect animals day or night. But for all their appeal, a critical question has remained unanswered: at what animal density do they actually produce reliable population estimates, and which flight design gets you there most efficiently?\nThis study addresses that gap through a systematic simulation study, evaluating five quadcopter survey designs across ten wildlife density levels in a controlled 10 × 10 km landscape. The goal is to give wildlife managers practical, evidence-based guidelines for deciding when — and how — to use a quadcopter for population surveys.",
+    "section": "In brief",
+    "text": "In brief\nSimulated quadcopter surveys of a 10 × 10 km area showed that strip transects with a downward thermal camera give unbiased density estimates at any overlap. Overlap does not improve precision, because overlapping strips record the same animals; it only adds flying. Precision depends on the number of sample blocks surveyed. At moose densities, a quadcopter needs at least 16 of 25 blocks, or a full census.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Quadcopter Simulations"
+      "Quadcopter simulations"
     ]
   },
   {
-    "objectID": "sim_quadcopter.html#study-design",
-    "href": "sim_quadcopter.html#study-design",
+    "objectID": "sim_quadcopter.html#why-this-study",
+    "href": "sim_quadcopter.html#why-this-study",
     "title": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
-    "section": "Study Design",
-    "text": "Study Design\nWe built an artificial density surface model representing a 10 × 10 km study area with realistic spatial heterogeneity — clustered hotspots and low-use zones — similar to how large mammals actually distribute themselves across a landscape. We simulated wildlife populations ranging from 50 to 900 individuals per 1,000 km², covering the density ranges typical of deer, moose, elephants, and large carnivores.\nThe area was divided into 2 × 2 km sample blocks, representing one day of surveying under extended line-of-sight conditions. We tested configurations of 4, 9, 16, and 25 blocks and compared five flight designs:\n\n\n\n\n\n\n\nDesign\nDescription\n\n\n\n\n65% overlap\nStandard orthomosaic mapping overlap\n\n\n10% overlap\nMinimum supported by flight-planning software\n\n\n0% overlap\nNon-overlapping strip transects\n\n\n200 m spacing\nFixed wide spacing, manually planned\n\n\nGimbal (line transect)\nCamera pans left-right; half-normal detection function, 155 m half-width\n\n\n\nEach of the 200 unique simulation scenarios was replicated 999 times. Performance was evaluated using bias, coefficient of variation (CV ≤ 0.15 as the precision threshold), and root mean square deviation (RMSE).",
+    "section": "Why this study",
+    "text": "Why this study\nQuadcopters are affordable, easy to launch and widely used for wildlife work. A battery lasts about half an hour, and most flights must stay within visual line of sight. The study asked at which densities, with which flight design and how many blocks quadcopter surveys give reliable estimates.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Quadcopter Simulations"
+      "Quadcopter simulations"
     ]
   },
   {
-    "objectID": "sim_quadcopter.html#key-findings",
-    "href": "sim_quadcopter.html#key-findings",
+    "objectID": "sim_quadcopter.html#how-it-was-done",
+    "href": "sim_quadcopter.html#how-it-was-done",
     "title": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
-    "section": "Key Findings",
-    "text": "Key Findings\nThe 65% overlap design is the most precise — but comes at a steep cost. This design reliably met the CV threshold across all densities and block configurations, but required roughly eleven times more survey effort than the gimbal design. It also introduced a real risk of double-counting animals that moved between passes, a problem that must be carefully managed in the field.\nThe 10% and 0% overlap designs hit a sweet spot for moderate-density populations. Above 400 individuals per 1,000 km², these designs achieved acceptable precision when 9–16 sample blocks were surveyed, with substantially less effort than the 65% design. They are the recommended choice for species in that density range.\nThe 200 m spacing design underperforms across the board. It consistently overestimated population size, failed to meet the precision threshold at any density, and produced insufficient detections at low densities. It is not recommended for population estimation.\nThe gimbal line-transect design requires high effort to work. Despite being the most effort-efficient per km flown, the gimbal design needed all 25 sample blocks to meet the CV threshold, and only did so at the highest tested density. For quadcopters operating within their typical 2 × 2 km range, the strip transect designs are more practical.\nSurvey effort and precision are tightly linked. Designs requiring 300–500 km of on-transect effort produced reliable estimates above ~800 individuals per 1,000 km²; efforts above 800 km extended reliability down to ~500 individuals per 1,000 km². At low densities, high overlap may be necessary — but introduces double-counting risks that require careful image review.",
+    "section": "How it was done",
+    "text": "How it was done\n\nArea and animals: a 10 × 10 km area with uneven animal distribution (clusters and low-use areas), at 10 densities from 50 to 900 animals per 1,000 km² (0.05–0.9 per km²).\nBlocks: the area was divided into 25 blocks of 2 × 2 km, each about one day of flying with extended visual line of sight. Surveys used 4, 9, 16 or 25 randomly placed blocks.\nCamera: 640 × 512 thermal camera at 120 m above ground. Pointing straight down, it covers 34.7 m on each side (about 11 cm per pixel; a moose covers more than 20 pixels).\nDesigns: strip transects with 65%, 10% or 0% side overlap, or lines 200 m apart; and a gimbal camera sweeping to 290 m each side, analysed as line transects.\nReplicates: each of 120 scenarios was simulated 999 times. The target was a CV of 0.15 or less with bias within 10%.\n\n\n\n\nFootprint of a downward-pointing thermal camera at 120 m above ground. From the manuscript in revision.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Quadcopter Simulations"
+      "Quadcopter simulations"
     ]
   },
   {
-    "objectID": "sim_quadcopter.html#practical-recommendations",
-    "href": "sim_quadcopter.html#practical-recommendations",
+    "objectID": "sim_quadcopter.html#results",
+    "href": "sim_quadcopter.html#results",
     "title": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
-    "section": "Practical Recommendations",
-    "text": "Practical Recommendations\nFor densities above 400 individuals per 1,000 km²: Use 0% or 10% overlap strip transects with 9–16 sample blocks. This balances accuracy and effort without the double-counting risks of high overlap.\nFor densities below 400 individuals per 1,000 km²: Use 65% overlap with a census approach and carefully review images to remove double-counted individuals. Alternatively, reconsider whether a quadcopter is the right platform — low-density, large-area surveys may be better served by a fixed-wing drone.\nFor areas larger than 10 × 10 km: Fixed-wing drones combined with line-transect distance sampling are a more efficient and rigorous option. Quadcopters are well-matched to small, accessible study areas where rugged terrain precludes fixed-wing operations.\nAvoid the 200 m spacing design for population estimation — its systematic overestimation makes it unsuitable regardless of effort.",
+    "section": "Results",
+    "text": "Results\n\nAll downward-camera designs were unbiased\nEstimates were right on average for every overlap level and for 200 m spacing (−5% to +2%).\n\n\n\nEstimated / true density: median and 2.5–97.5% range of single surveys, by design, number of blocks and density. From the manuscript in revision.\n\n\n\n\nOverlap adds flying, not precision\nOverlapping strips count the same animals again. All overlap levels therefore have the same precision for a given number of blocks; only the flying differs.\n\n\n\nDesign\nTransect length per block\nRelative effort\n\n\n\n\n65% overlap\n160 km\n2.9×\n\n\n10% overlap\n62 km\n1.1×\n\n\n0% overlap\n56 km\n1×\n\n\n200 m spacing\n20 km\n0.36×\n\n\nGimbal\n6 km\n0.11×\n\n\n\n\n\n\nTotal transect length by design and number of blocks. From the manuscript in revision.\n\n\n\n\nThe number of blocks sets the precision\n\nSmallest number of 2 × 2 km blocks meeting CV ≤ 0.15 and bias within 10%, with total transect length. Four blocks never met the target.\n\n\n\n\n\n\n\n\n\n\nAnimals per 1,000 km²\n0% overlap\n10% overlap\n65% overlap\n200 m spacing\nGimbal\n\n\n\n\n50–200\n25 blocks (1,400 km)\n25 blocks (1,550 km)\n25 blocks (4,000 km)\nnot met\nnot met\n\n\n300–700\n16 blocks (896 km)\n16 blocks (992 km)\n16 blocks (2,560 km)\nnot met\nnot met\n\n\n800\n16 blocks (896 km)\n16 blocks (992 km)\n16 blocks (2,560 km)\n25 blocks (500 km)\nnot met\n\n\n900\n9 blocks (504 km)\n9 blocks (558 km)\n9 blocks (1,440 km)\n25 blocks (500 km)\nnot met\n\n\n\n\n\n\nLowest density at which each design and number of blocks met the target, against total transect length. From the manuscript in revision.\n\n\n\n\nThe gimbal needed the least flying but saw too few animals\nThe gimbal design detected the most animals per kilometre, but in a 100 km² area it detected too few in total to fit a reliable detection function. It never met the target (best CV 0.157 at 900 animals per 1,000 km²). Line transects with a gimbal are likely to pay off over larger areas, for example with fixed-wing drones (see Multi-platform simulations).\n\n\nA rule of thumb you can use\nThe CV of a strip count is about √((1 − f) / n), where n is the number of animals detected and f the share of the area covered. With small coverage, about 45 detections give a CV of 0.15. Expected detections are density × area covered × detection probability.\n\n\n\nEmpirical CV for 0% overlap with the 0.15 target and the rule-of-thumb approximation. From the manuscript in revision.\n\n\nAt low density with few blocks, many surveys detected nothing at all; with 4 blocks at 50 per 1,000 km², 45% of surveys had no detections.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Quadcopter Simulations"
+      "Quadcopter simulations"
     ]
   },
   {
-    "objectID": "sim_quadcopter.html#why-this-matters",
-    "href": "sim_quadcopter.html#why-this-matters",
+    "objectID": "sim_quadcopter.html#what-this-means-for-managers",
+    "href": "sim_quadcopter.html#what-this-means-for-managers",
     "title": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
-    "section": "Why This Matters",
-    "text": "Why This Matters\nAs drone technology becomes more accessible, the temptation to use a quadcopter for everything grows. This study provides a clear-eyed assessment of where quadcopters genuinely excel (moderate-to-high density, small study areas, rugged terrain) and where their limitations become a liability (large areas, low-density species, extensive coverage requirements). By matching the tool to the task, wildlife managers can get rigorous, cost-effective population estimates — and avoid the pitfall of precise-sounding numbers that are quietly biased.\n\nHambrecht, L., Coops, N. C., Stenhouse, G., DeWitt, P., & Airst, J. When is a quadcopter the right tool for wildlife surveys? Assessing quadcopter applications to monitor populations. Manuscript in preparation.",
+    "section": "What this means for managers",
+    "text": "What this means for managers\n\nUse a quadcopter for small areas (up to about 100 km²) and moderate to high densities.\nFly strips with 0–10% overlap. Use about 10% to guard against gaps from wind drift or positioning error.\nPlan the number of blocks from the density: for moose in Alberta (0.085–0.44 per km²), at least 16 of 25 blocks, or a full census.\nUse the rule of thumb to check whether your survey can deliver enough detections.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
-      "Quadcopter Simulations"
+      "Quadcopter simulations"
+    ]
+  },
+  {
+    "objectID": "sim_quadcopter.html#limits",
+    "href": "sim_quadcopter.html#limits",
+    "title": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
+    "section": "Limits",
+    "text": "Limits\n\nEvery animal inside the strip was assumed to be detected (open habitat, good thermal contrast). Under canopy, a strip count is too low in proportion to the animals missed.\nAnimal movement between passes can lead to double counting in overlapping strips.\nResults apply to the simulated area, animal distribution and detection assumptions, and need field validation.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Quadcopter simulations"
+    ]
+  },
+  {
+    "objectID": "sim_quadcopter.html#citation",
+    "href": "sim_quadcopter.html#citation",
+    "title": "When Is a Quadcopter the Right Tool for Wildlife Surveys?",
+    "section": "Citation",
+    "text": "Citation\nHambrecht, L., Coops, N. C., Stenhouse, G., DeWitt, P., & Airst, J. When is a quadcopter the right tool for wildlife surveys? Manuscript in revision, Journal for Nature Conservation.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Quadcopter simulations"
+    ]
+  },
+  {
+    "objectID": "alberta.html",
+    "href": "alberta.html",
+    "title": "From Manitoba to Alberta: what would a drone survey deliver?",
+    "section": "",
+    "text": "NoteComing soon\n\n\n\nThis study is under way. Results will be shared here once they have been reviewed with the Government of Alberta.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Alberta (in progress)"
+    ]
+  },
+  {
+    "objectID": "alberta.html#why-this-study",
+    "href": "alberta.html#why-this-study",
+    "title": "From Manitoba to Alberta: what would a drone survey deliver?",
+    "section": "Why this study",
+    "text": "Why this study\nDrone detection has been measured in one place: the Riding Mountain National Park survey in Manitoba. That survey showed how the chance of detecting a moose falls with distance from the line and with canopy density.\nAlberta’s moose live in a range of forests, many of them different from Riding Mountain. A manager in Alberta wants to know:\n\nWould a drone give an estimate as good as the current helicopter survey, on the transects that are flown today?\nIf not, how much more flying would it take to reach the same precision?\nWhere does the Manitoba evidence apply, and where is it stretched beyond what was measured?",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Alberta (in progress)"
+    ]
+  },
+  {
+    "objectID": "alberta.html#how-it-is-done",
+    "href": "alberta.html#how-it-is-done",
+    "title": "From Manitoba to Alberta: what would a drone survey deliver?",
+    "section": "How it is done",
+    "text": "How it is done\nThe study replays real Alberta surveys with a drone in place of the helicopter.\n\nReal surveys as the starting point. Past aerial ungulate surveys of an Alberta Wildlife Management Unit, flown by helicopter over several years, give the moose distribution and the transects actually flown.\nA simulated moose population. A density surface model fitted to each survey places moose across the unit where the survey found them.\nCanopy everywhere. Public airborne lidar describes the forest canopy at every location in the unit.\nTwo virtual aircraft. The helicopter sees moose as it did in the real surveys. The drone sees moose as measured in Riding Mountain, adjusted for the canopy at each moose’s location.\nMany repeats. Each survey is simulated hundreds of times, so the results show not just one outcome but how much estimates vary.\nExtra flying. The drone is also given more transect than the helicopter flew, to find the length at which it matches the helicopter.\n\nThe method builds on the multi-platform simulations, using measured drone detection instead of assumptions. The code follows the same steps as the R workflow.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Alberta (in progress)"
+    ]
+  },
+  {
+    "objectID": "alberta.html#what-to-expect",
+    "href": "alberta.html#what-to-expect",
+    "title": "From Manitoba to Alberta: what would a drone survey deliver?",
+    "section": "What to expect",
+    "text": "What to expect\nThe study will answer three practical questions for Alberta:\n\nAccuracy. Whether a drone survey gives unbiased estimates on real Alberta transect layouts.\nPrecision and effort. How the drone’s precision compares with the helicopter’s on the same transects, and how many extra kilometres, if any, close the gap.\nCanopy limits. How much of an Alberta unit has canopy outside the range measured in Riding Mountain, where more field data would firm up the drone detection model.\n\nThe answers will feed into How much flying and Canopy and detection in the guide.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Alberta (in progress)"
+    ]
+  },
+  {
+    "objectID": "alberta.html#until-then",
+    "href": "alberta.html#until-then",
+    "title": "From Manitoba to Alberta: what would a drone survey deliver?",
+    "section": "Until then",
+    "text": "Until then\nThe guide’s transect lengths are based on conditions in Riding Mountain National Park. Where forest is denser, a drone’s effective strip is narrower, so plan conservatively in heavily forested units. See Canopy and detection.\n\nSurvey data provided by the Government of Alberta. Lidar: Natural Resources Canada, CanElevation series.",
+    "crumbs": [
+      "IRSS",
+      "Supporting Research",
+      "Alberta (in progress)"
     ]
   },
   {
@@ -1058,7 +1928,7 @@
     "href": "workflow/index.html#the-workflow",
     "title": "R workflow: density surface models for aerial ungulate surveys",
     "section": "The workflow",
-    "text": "The workflow\n\n\n\n\n\nflowchart LR\n  A[\"Formatting survey data&lt;br/&gt;survey_data.rds\"] --&gt; B[\"Covariates and prediction grid&lt;br/&gt;model_data.rds\"]\n  B --&gt; C[\"Detection function&lt;br/&gt;detection_function.rds\"]\n  C --&gt; D[\"Density surface model&lt;br/&gt;dsm_models.rds\"]\n  B --&gt; D\n  D --&gt; E[\"Abundance and uncertainty&lt;br/&gt;moose_density.rds\"]\n  D --&gt; F[\"From DSM to simulation&lt;br/&gt;simulation_setup.rds\"]\n  C --&gt; F\n  F --&gt; G[\"Survey designs with subplots&lt;br/&gt;simulation_designs.rds\"]\n  G --&gt; H[\"Spatially varying detectability\"]\n  G --&gt; I[\"Multi-species survey\"]\n\n\n\n\n\n\n\n\n\nArticle\nWhat it does\nMain packages\n\n\n\n\nFormatting aerial survey data\nReads sightings and flight lines, computes perpendicular distances, chooses the truncation distance, cuts transects into segments and builds the detection, segment and observation tables\nsf\n\n\nAdding covariates and building a prediction grid\nExtracts lidar canopy cover and height at sightings, over segment strips and over a 500 m prediction grid\nterra, exactextractr\n\n\nEstimating the detection function\nFits half-normal and hazard-rate detection functions with species and canopy covariates, compares them by AIC and selects one\nDistance\n\n\nFitting a density surface model\nFits habitat and spatial DSMs per species, checks them and assesses extrapolation\ndsm, dsmextra\n\n\nEstimating abundance and its uncertainty\nPredicts density, estimates variance, maps uncertainty and tabulates abundance for all species\ndsm\n\n\nFrom density surface model to simulation\nConverts the DSMs, group sizes and detection function for moose, deer and elk into the region, density, population and detectability objects of dsims\ndsims\n\n\nSurvey designs with subplots\nSets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, and simulates all four designs\ndsims, dssd\n\n\nSimulating spatially varying detectability\nMakes moose detectability depend on the canopy cover at each animal, and tests whether the analysis needs the canopy covariate\ndsims (fork)\n\n\nSimulating a multi-species survey\nSimulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species\ndsims (fork), Distance\n\n\n\nThe first five articles are the core analysis. The last four use its results to test survey designs by simulation and can be skipped if you only need estimates from your own survey.\nEach article ends by saving its results to workflow/outputs/, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.\nAll the code of the five core articles is also available as a single script, rmnp_workflow.R. It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script. The simulation articles are kept separate, because they are only needed when planning a new survey.",
+    "text": "The workflow\n\n\n\n\n\n\nflowchart LR\n  A[\"Formatting survey data&lt;br/&gt;survey_data.rds\"] --&gt; B[\"Covariates and prediction grid&lt;br/&gt;model_data.rds\"]\n  B --&gt; C[\"Detection function&lt;br/&gt;detection_function.rds\"]\n  C --&gt; D[\"Density surface model&lt;br/&gt;dsm_models.rds\"]\n  B --&gt; D\n  D --&gt; E[\"Abundance and uncertainty&lt;br/&gt;moose_density.rds\"]\n  D --&gt; F[\"From DSM to simulation&lt;br/&gt;simulation_setup.rds\"]\n  C --&gt; F\n  F --&gt; G[\"Survey designs with subplots&lt;br/&gt;simulation_designs.rds\"]\n  G --&gt; H[\"Spatially varying detectability\"]\n  G --&gt; I[\"Multi-species survey\"]\n\n\n\n\n\n\n\n\n\nArticle\nWhat it does\nMain packages\n\n\n\n\nFormatting aerial survey data\nReads sightings and flight lines, computes perpendicular distances, chooses the truncation distance, cuts transects into segments and builds the detection, segment and observation tables\nsf\n\n\nAdding covariates and building a prediction grid\nExtracts lidar canopy cover and height at sightings, over segment strips and over a 500 m prediction grid\nterra, exactextractr\n\n\nEstimating the detection function\nFits half-normal and hazard-rate detection functions with species and canopy covariates, compares them by AIC and selects one\nDistance\n\n\nFitting a density surface model\nFits habitat and spatial DSMs per species, checks them and assesses extrapolation\ndsm, dsmextra\n\n\nEstimating abundance and its uncertainty\nPredicts density, estimates variance, maps uncertainty and tabulates abundance for all species\ndsm\n\n\nFrom density surface model to simulation\nConverts the DSMs, group sizes and detection function for moose, deer and elk into the region, density, population and detectability objects of dsims\ndsims\n\n\nSurvey designs with subplots\nSets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, and simulates all four designs\ndsims, dssd\n\n\nSimulating spatially varying detectability\nMakes moose detectability depend on the canopy cover at each animal, and tests whether the analysis needs the canopy covariate\ndsims (fork)\n\n\nSimulating a multi-species survey\nSimulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species\ndsims (fork), Distance\n\n\n\nThe first five articles are the core analysis. The last four use its results to test survey designs by simulation and can be skipped if you only need estimates from your own survey.\nEach article ends by saving its results to workflow/outputs/, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.\nAll the code of the five core articles is also available as a single script, rmnp_workflow.R. It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script. The simulation articles are kept separate, because they are only needed when planning a new survey.",
     "crumbs": [
       "IRSS",
       "R Workflow"
@@ -1080,7 +1950,7 @@
     "href": "workflow/index.html#packages",
     "title": "R workflow: density surface models for aerial ungulate surveys",
     "section": "Packages",
-    "text": "Packages\nMost packages come from CRAN:\ninstall.packages(c(\"Distance\", \"mgcv\", \"tweedie\", \"sf\", \"terra\", \"exactextractr\",\n                   \"dplyr\", \"units\", \"ggplot2\", \"here\", \"remotes\"))\nFour packages are installed from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the DistanceDevelopment repositories rather than the CRAN releases. The CRAN releases of dsims and dssd date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.\n\n\n\nPackage\nFork\nChanges from the development version\nNeeded for\n\n\n\n\ndsm\nhambrecht/dsm\nSpeed improvements to dsm_var_gam() and to summary() of variance objects. Results are identical to the original.\nDensity surface model, Abundance (optional)\n\n\ndsmextra\nhambrecht/dsmextra\nRemoves the dependency on the retired rgdal package and a deprecated dplyr function. dsmextra is not on CRAN; these changes are also merged into the original repository.\nDensity surface model (required)\n\n\ndssd\nhambrecht/dssd\nParallel run.coverage(), and much faster transect generation and coverage grids. Results are identical to the original.\nSurvey design and simulation (optional, speed only)\n\n\ndsims\nhambrecht/dsims\nNew: detectability that varies with a raster covariate at each animal’s location (cov.surface in make.detectability()). Also faster parallel simulations.\nSimulation with spatially varying detectability (required)\n\n\n\nInstall them in this order, so that dsims finds the forked dssd:\nremotes::install_github(c(\"hambrecht/dsm\", \"hambrecht/dsmextra\",\n                          \"hambrecht/dssd\", \"hambrecht/dsims\"))\nAlternatively, the exact package versions used to build these articles are recorded with renv in the website repository. After cloning it, renv::restore() from the repository root installs all of them, including the forks.",
+    "text": "Packages\nMost packages come from CRAN:\ninstall.packages(c(\"Distance\", \"mgcv\", \"tweedie\", \"sf\", \"terra\", \"exactextractr\",\n                   \"dplyr\", \"units\", \"ggplot2\", \"here\", \"remotes\"))\nFour packages are installed from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the DistanceDevelopment repositories rather than the CRAN releases. The CRAN releases of dsims and dssd date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.\n\n\n\nPackage\nFork\nChanges from the development version\nNeeded for\n\n\n\n\ndsm\nhambrecht/dsm\nSpeed improvements to dsm_var_gam() and to summary() of variance objects. Results are identical to the original.\nDensity surface model, Abundance (optional)\n\n\ndsmextra\nhambrecht/dsmextra\nRemoves the dependency on the retired rgdal package and a deprecated dplyr function. dsmextra is not on CRAN; these changes are also merged into the original repository.\nDensity surface model (required)\n\n\ndssd\nhambrecht/dssd\nParallel run.coverage(), and much faster transect generation and coverage grids. Results are identical to the original.\nSurvey design and simulation (optional, speed only)\n\n\ndsims\nhambrecht/dsims\nNew: detectability that varies with a raster covariate at each animal’s location (cov.surface in make.detectability()). Also faster parallel simulations. These changes are submitted to the original repository as pull requests #100 and #101 (under review).\nSimulation with spatially varying detectability (required)\n\n\n\nInstall them in this order, so that dsims finds the forked dssd:\nremotes::install_github(c(\"hambrecht/dsm\", \"hambrecht/dsmextra\",\n                          \"hambrecht/dssd\", \"hambrecht/dsims\"))\nAlternatively, the exact package versions used to build these articles are recorded with renv in the website repository. After cloning it, renv::restore() from the repository root installs all of them, including the forks.",
     "crumbs": [
       "IRSS",
       "R Workflow"
@@ -1607,114 +2477,6 @@
       "R Workflow",
       "Survey simulation",
       "Spatially varying detectability"
-    ]
-  },
-  {
-    "objectID": "dl.html#overview",
-    "href": "dl.html#overview",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "Overview",
-    "text": "Overview\nUnmanned aerial vehicles (UAVs) equipped with thermal infrared sensors are increasingly applied to wildlife surveys. Thermal sensors detect radiated heat rather than reflected light, enabling imaging under low light conditions and improving the detectability of animals partially obscured by vegetation. For surveys of large mammals over remote landscapes, UAVs also reduce risk to personnel, limit disturbance to wildlife, and allow more flexible flight operations than crewed aircraft.\nThe main bottleneck is the volume of imagery produced. Manual review of survey footage is time consuming, labour intensive, and susceptible to observer error, which limits the scale at which UAV surveys can be deployed operationally.\nDeep learning provides a means of automating this review. Most applications in wildlife monitoring to date have used convolutional neural networks (CNNs), predominantly the YOLO family of detectors, and have focused on visible light imagery. Two developments have changed what is now feasible. Transformer architectures interpret an entire image simultaneously rather than aggregating local features, which may be advantageous where targets lack fine detail. Separately, vision foundation models pretrained on very large image collections can be adapted to specialised tasks with comparatively modest quantities of labelled data, reducing the need to train detectors from scratch.\nThis study provides the first assessment of automated moose detection in thermal UAV imagery, and the first attempt to distinguish moose from deer, two species that are difficult to separate in low resolution thermal signatures. A conventional CNN detector was compared against a transformer detector incorporating a pretrained foundation model, under an evaluation protocol designed to reflect operational deployment.",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
-    ]
-  },
-  {
-    "objectID": "dl.html#study-area",
-    "href": "dl.html#study-area",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "Study Area",
-    "text": "Study Area\nFootage was collected in southern Manitoba, Canada, during February and March 2024, as part of the province’s Chronic Wasting Disease monitoring program. The landscape is predominantly agricultural, and surveys were flown under snow-covered conditions with daily mean temperatures from −18 °C to +1 °C.\nA fixed-wing drone was flown along pre-programmed lines at 120 m altitude. When the pilot spotted a heat signature, they switched to manual control and used the camera’s zoom and angle to get a closer look. The drone recorded thermal and visible-light video simultaneously, so species identity could be confirmed from the colour footage.\nFrom six survey dates we assembled 4,787 images containing 9,243 labelled animals — 2,377 moose and 6,866 deer. Because the camera zoomed in and out constantly, animals appear at wildly different sizes, from a few pixels to a large close-up. This makes the dataset realistic, and hard.\n\n\n\n\n\n\nVisible light (RGB) image of a conifer forest\n\n\n\n\n\n\n\nThermal image showing two animals\n\n\n\n\n\n\n\nIR image zoomed in on the thermal signatures",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
-    ]
-  },
-  {
-    "objectID": "dl.html#what-we-tested",
-    "href": "dl.html#what-we-tested",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "What We Tested",
-    "text": "What We Tested\nTwo detector families. YOLOv11, the current version of the CNN detector most widely used in wildlife work, and LT-DETR, a transformer detector built on DINOv3 — a foundation model pretrained on 1.7 billion images.\nA realistic test. Rather than shuffling all images randomly into training and testing piles, we split the data by survey date. The model was trained on some survey days and tested on completely different days it had never seen. This mimics what actually happens in practice: you train on last year’s footage and deploy on this year’s. Random splits make models look better than they are, because the test images are near-duplicates of the training images.\nThree follow-up questions. Does the size of the animal in the image matter? Does foundation-model pretraining actually help on thermal imagery, which looks nothing like the photographs these models were pretrained on? And does choosing a bigger model give better results?",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
-    ]
-  },
-  {
-    "objectID": "dl.html#results",
-    "href": "dl.html#results",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "Results",
-    "text": "Results\n\n\n\nDetection performance of both models for moose, deer, and the mean across classes.\n\n\n\n\n\nExample detections. Orange boxes indicate moose and green boxes indicate deer.\n\n\n\n\n\nDetection accuracy by apparent object size, following COCO size categories.\n\n\n\n\n\nPredicted counts against observed counts for each survey fold. The dotted line indicates perfect agreement.\n\n\n\n\n\nDetection accuracy under three pretraining configurations: no pretraining (A), pretrained backbone only (B), and fully pretrained model (C).\n\n\n\n\n\nDetection accuracy across four YOLOv11 model sizes.",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
-    ]
-  },
-  {
-    "objectID": "dl.html#key-findings",
-    "href": "dl.html#key-findings",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "Key Findings",
-    "text": "Key Findings\nThe transformer detector outperformed the CNN detector across all evaluated metrics. LT-DETR achieved approximately 29% higher precision and 17% higher recall than YOLOv11, with comparable margins on other measures. In operational terms, approximately three quarters of the detections produced by LT-DETR corresponded to real animals, compared with slightly over half for YOLOv11. This advantage is consistent with the characteristics of the imagery: at 120 m altitude, thermal signatures provide limited shape and texture information, conditions under which global contextual reasoning offers an advantage over the local feature extraction on which CNN detectors rely.\nPretraining conferred substantial benefit despite the difference between source and target domains. A model trained from random initialisation achieved considerably lower accuracy than the equivalent model initialised from pretrained weights, even though pretraining was performed on natural scene imagery rather than thermal aerial imagery. Pretraining also accelerated convergence, reducing training time substantially. This benefit was realised only when both the feature extraction backbone and the detection head were pretrained; pretraining the backbone alone produced no reliable improvement.\nModel performance did not scale with model size. Accuracy improved from the small to the large YOLOv11 variant, then declined for the extra large variant, which performed comparably to the smallest model tested. Larger models require correspondingly larger training datasets to realise their additional capacity, and appear to overfit when applied to specialised datasets of limited size. Performance rankings reported on generic benchmark datasets therefore do not necessarily transfer to applications of this kind.\nDetection performance differed markedly between species. Recall was approximately 70% for moose and 54% for deer. Deer are smaller, frequently occur in groups with overlapping thermal signatures, and were commonly confused with background objects producing similar signatures, including logs, rocks, and fence structures. Moose are larger and typically solitary, and were more often misclassified as deer than missed entirely. Apparent size affected the two species in opposite directions: moose detection improved as animals occupied more of the frame, whereas deer detection declined, most likely because large deer approach the apparent size of moose and are consequently confused with them. Both models undercounted deer substantially, even when all detections were considered regardless of correctness, indicating that population estimates derived from uncorrected model output would be biased, and biased differently between species. Accuracy also varied considerably between survey dates, reflecting differences in canopy cover, background clutter, and imaging conditions.",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
-    ]
-  },
-  {
-    "objectID": "dl.html#recommendations",
-    "href": "dl.html#recommendations",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "Recommendations",
-    "text": "Recommendations\n\nAutomated detection should be deployed as an aid to human review rather than as a replacement for it. At current accuracy, these models are suited to screening footage, generating candidate detections, and reducing the volume of imagery requiring manual inspection. They are not sufficiently accurate to produce population estimates independently, and species level determinations in particular require human confirmation where counts inform harvest regulation, disease surveillance, or herd demographic assessment.\nImperfect detection must be quantified and accounted for. Missed animals are not unique to automated methods, as human observers are also subject to imperfect detection. In either case, detection probability should be estimated and incorporated into the detection function before counts are used to derive population estimates.\nModel selection should be validated on the target dataset. Transformer architectures with foundation model pretraining outperformed the CNN detectors that currently predominate in wildlife monitoring, and pretrained initialisation should be considered standard practice. However, model size should be evaluated empirically rather than selected on the basis of published benchmark performance, as intermediate sized models may outperform larger ones on datasets of limited scale.\nEvaluation should be conducted across independent surveys. Partitioning frames at random from the same flights yields performance estimates that substantially exceed those achieved when models are applied to new survey conditions.",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
-    ]
-  },
-  {
-    "objectID": "dl.html#looking-ahead",
-    "href": "dl.html#looking-ahead",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "Looking Ahead",
-    "text": "Looking Ahead\nThe principal constraint on further improvement is the quantity and diversity of training data. The present dataset contained only 14 individual moose, and expanding coverage across additional individuals, seasons, and landscapes represents the most substantial opportunity for improvement.\nTwo further considerations bear on operational deployment. Footage analysed here was collected following pilot detection and manual framing of targets, and frames containing severely degraded or indistinguishable animals were excluded during quality control. Reported accuracy therefore reflects performance on human selected clips rather than continuous survey footage, and evaluation on complete unfiltered flights is required before these methods can directly support population monitoring. In addition, the models operate on individual still frames. Linking detections across consecutive video frames would enable individual animals to be tracked rather than simply detected, which is necessary to convert frame level detections into the abundance estimates required for management.\nThe dataset and trained models from this study are publicly available.\n\nGoto, H., Coops, N. C., Stenhouse, G., Yi, K. M., Hambrecht, L., & Solmundson, K. Automated detection of moose and deer in thermal imagery using unmanned aerial vehicles and deep learning. Ecological Informatics. Dataset: 10.5281/zenodo.20018687",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
-    ]
-  },
-  {
-    "objectID": "dl.html#study-area-and-data-collection",
-    "href": "dl.html#study-area-and-data-collection",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "Study Area and Data Collection",
-    "text": "Study Area and Data Collection\nFootage was acquired in southern Manitoba, Canada, during February and March 2024, as part of the provincial Chronic Wasting Disease monitoring program. The study area lies within the Prairie Ecozone and is dominated by agricultural land. Surveys were flown under predominantly snow covered conditions, with daily mean temperatures ranging from -18.3 to 1.2 °C.\n\n\n\nStudy area in southern Manitoba, Canada.\n\n\nA fixed wing UAV was flown along pre-programmed transects at 120 m altitude. Upon detection of a thermal hotspot, the pilot transitioned to manual loitering and adjusted camera angle and zoom to obtain oblique views of the target. Thermal and visible imagery were recorded simultaneously, allowing species identity to be confirmed by wildlife specialists from the visible footage.\n\n\n\nFixed wing UAV platform used for data collection.\n\n\nSix survey dates yielded 4,787 images containing 9,243 annotated animals, comprising 2,377 moose and 6,866 deer. Because camera zoom and viewing geometry varied continuously during acquisition, apparent animal size ranged from a few pixels to large close range signatures, producing substantial scale variation within the dataset.\n\n\n\nCorresponding visible and thermal imagery of a moose beneath tree canopy.",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
-    ]
-  },
-  {
-    "objectID": "dl.html#methods",
-    "href": "dl.html#methods",
-    "title": "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning",
-    "section": "Methods",
-    "text": "Methods\n\n\n\nOverview of the processing and evaluation workflow.\n\n\nTwo detector families were evaluated. YOLOv11 represents the current generation of the CNN detectors most widely applied in wildlife monitoring. LT-DETR is a transformer detector built on DINOv3, a vision foundation model pretrained on 1.7 billion images of natural scenes.\nModel performance was assessed using a cross survey evaluation protocol. Rather than partitioning images at random, the data were divided by survey date, such that models were trained on a subset of survey dates and evaluated on dates not seen during training. This approach reflects operational conditions, in which a model trained on existing footage is applied to new surveys. Random partitioning of frames drawn from the same flights produces optimistic performance estimates, because test images closely resemble those used for training. The figure below shows example images from each of the 5 folds used in this study.\n\n\n\nSample images for each survey fold. Moose (top) and deer (bottom) individuals are depicted. For Fold 5, both species were found coexisting in the same environment.\n\n\nThree further questions were examined: whether detection accuracy varies with the apparent size of the animal in the image; whether foundation model pretraining confers benefit despite the substantial difference between natural scene imagery and thermal aerial imagery; and whether increasing model size improves performance on a dataset of this scale.",
-    "crumbs": [
-      "IRSS",
-      "Supporting Research",
-      "Deep Learning"
     ]
   }
 ]

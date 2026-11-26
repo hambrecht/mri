@@ -1,0 +1,50 @@
+---
+title: "From Manitoba to Alberta: what would a drone survey deliver?"
+subtitle: "Work in progress"
+---
+
+::: {.callout-note}
+## Coming soon
+This study is under way. Results will be shared here once they have been reviewed with the Government of Alberta.
+:::
+
+## Why this study
+
+Drone detection has been measured in one place: the [Riding Mountain National Park survey](rmnp.qmd) in Manitoba. That survey showed how the chance of detecting a moose falls with distance from the line and with canopy density.
+
+Alberta's moose live in a range of forests, many of them different from Riding Mountain. A manager in Alberta wants to know:
+
+- **Would a drone give an estimate as good as the current helicopter survey,** on the transects that are flown today?
+- **If not, how much more flying would it take** to reach the same precision?
+- **Where does the Manitoba evidence apply,** and where is it stretched beyond what was measured?
+
+## How it is done
+
+The study replays real Alberta surveys with a drone in place of the helicopter.
+
+1. **Real surveys as the starting point.** Past aerial ungulate surveys of an Alberta Wildlife Management Unit, flown by helicopter over several years, give the moose distribution and the transects actually flown.
+2. **A simulated moose population.** A density surface model fitted to each survey places moose across the unit where the survey found them.
+3. **Canopy everywhere.** Public airborne lidar describes the forest canopy at every location in the unit.
+4. **Two virtual aircraft.** The helicopter sees moose as it did in the real surveys. The drone sees moose as measured in Riding Mountain, adjusted for the canopy at each moose's location.
+5. **Many repeats.** Each survey is simulated hundreds of times, so the results show not just one outcome but how much estimates vary.
+6. **Extra flying.** The drone is also given more transect than the helicopter flew, to find the length at which it matches the helicopter.
+
+The method builds on the [multi-platform simulations](sim_multiplatform.qmd), using measured drone detection instead of assumptions. The code follows the same steps as the [R workflow](workflow/index.qmd).
+
+## What to expect
+
+The study will answer three practical questions for Alberta:
+
+- **Accuracy.** Whether a drone survey gives unbiased estimates on real Alberta transect layouts.
+- **Precision and effort.** How the drone's precision compares with the helicopter's on the same transects, and how many extra kilometres, if any, close the gap.
+- **Canopy limits.** How much of an Alberta unit has canopy outside the range measured in Riding Mountain, where more field data would firm up the drone detection model.
+
+The answers will feed into [How much flying](guide/effort.qmd) and [Canopy and detection](guide/canopy.qmd) in the guide.
+
+## Until then
+
+The guide's transect lengths are based on conditions in Riding Mountain National Park. Where forest is denser, a drone's effective strip is narrower, so plan conservatively in heavily forested units. See [Canopy and detection](guide/canopy.qmd).
+
+---
+
+*Survey data provided by the Government of Alberta. Lidar: Natural Resources Canada, CanElevation series.*

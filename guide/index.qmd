@@ -1,0 +1,118 @@
+---
+title: "Drones for moose surveys: at a glance"
+subtitle: "Best practice guide"
+---
+
+This guide is for wildlife managers who plan or commission aerial surveys of moose and other ungulates. It explains what drones can and cannot do for population surveys, and how to use them so the results can be trusted. It is based on simulation studies of Alberta Wildlife Management Units (WMUs), a full-scale drone survey of Riding Mountain National Park in Manitoba, and a study of automated detection in thermal video.
+
+The guide follows the decisions you make when planning a survey:
+
+::: {.card-grid}
+::: {.nav-card}
+[[1]{.card-num}Platform and camera](platform.qmd)
+
+Which drone and camera should I use?
+:::
+::: {.nav-card}
+[[2]{.card-num}How much flying](effort.qmd)
+
+How much do I need to fly for the precision I need?
+:::
+::: {.nav-card}
+[[3]{.card-num}Flying the survey](flying.qmd)
+
+How do I fly the survey?
+:::
+::: {.nav-card}
+[[4]{.card-num}Canopy and detection](canopy.qmd)
+
+How does forest canopy affect detection?
+:::
+::: {.nav-card}
+[[5]{.card-num}Reviewing footage and AI](footage.qmd)
+
+How do I turn video into counts?
+:::
+::: {.nav-card}
+[[6]{.card-num}Analysis](analysis.qmd)
+
+How do I get a population estimate?
+:::
+::: {.nav-card}
+[[7]{.card-num}Costs and limits](limits.qmd)
+
+What does it cost, and what is still unknown?
+:::
+::: {.nav-card}
+[[8]{.card-num}Glossary](glossary.qmd)
+
+Terms used in this guide.
+:::
+:::
+
+Each recommendation carries a label showing where the evidence comes from:
+
+| Label | Meaning |
+|---|---|
+| [Field]{.ev .ev-field} | Measured in a real drone survey |
+| [Simulation]{.ev .ev-sim} | Shown in computer simulations of surveys; not yet confirmed in the field |
+| [Practice]{.ev .ev-practice} | Experience of survey operators and agencies |
+| [Literature]{.ev .ev-lit} | Published studies outside this project |
+
+![Same flying effort, different camera footprints. All designs gave unbiased estimates; precision was set by how wide a strip the camera could search.](../figures/guide_infographic.png){fig-alt="Infographic comparing a helicopter, a fixed-wing drone with gimbal camera, a fixed-wing drone with two fixed cameras and a quadcopter with a downward camera. All four give unbiased density estimates; the helicopter and gimbal drone have a CV of 0.08, two cameras 0.13 and the quadcopter 0.15."}
+
+## What drones can do
+
+- **Give unbiased population estimates.** In simulations of five Alberta WMUs, every drone design estimated moose density without bias, at full density and down to a quarter of it. [Simulation]{.ev .ev-sim}
+- **Match helicopter precision for the same transect distance**, if the drone carries a thermal camera on a gimbal that an operator sweeps from side to side. [Simulation]{.ev .ev-sim}
+- **Survey large areas.** A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,490 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. [Field]{.ev .ev-field}
+- **Measure how detection changes with canopy**, so the estimate accounts for animals missed under trees. [Field]{.ev .ev-field}
+- **Keep a permanent record.** Continuous thermal and colour video can be re-checked, audited and re-analysed later. [Field]{.ev .ev-field}
+- **Take crews out of low-level flight**, the main safety risk of helicopter surveys. [Literature]{.ev .ev-lit}
+- **Survey with little or no disturbance.** Moose, elk and deer showed very little to no reaction to the drone. [Practice]{.ev .ev-practice}
+
+## What drones cannot do (yet)
+
+- **See animals that are completely hidden.** Detection falls as canopy gets denser, and it is not known how many animals are missed altogether under dense cover. [Field]{.ev .ev-field}
+- **Reliably tell sex and age in winter.** This was not tested in this project.<!-- GAP: literature on sex/age/antler classification from drone thermal/RGB -->
+- **Count without a person checking.** Automated detection finds about two thirds of animals and confuses moose with deer; it is a screening tool, not a counter. [Field]{.ev .ev-field}
+- **Cover a WMU efficiently with a quadcopter.** Quadcopters with a downward camera search a narrow strip, and a WMU would need hundreds of launches. [Simulation]{.ev .ev-sim}
+- **Continue a helicopter time series automatically.** A drone survey is a different method. Its estimates are not directly comparable to earlier helicopter estimates without a planned overlap.
+
+## Which platform?
+
+```{mermaid}
+flowchart TD
+  A[How large is the survey area?] -->|"WMU scale<br/>(hundreds to thousands of km²)"| B[Fixed-wing drone<br/>with gimbal thermal + colour camera]
+  A -->|"Small<br/>(up to about 100 km²)"| C{Density above about<br/>0.3 animals per km²?}
+  B --> B1[Line transects, zigzag or parallel lines<br/>Distance sampling with canopy covariate]
+  C -->|Yes| D[Quadcopter, downward thermal camera<br/>Strips with 0–10% overlap<br/>At least 16 of 25 blocks]
+  C -->|No| E[Quadcopter census of the whole area,<br/>or a fixed-wing drone]
+```
+
+## Ten things to do
+
+1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways searched about 190 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Platform and camera](platform.qmd)
+2. [Plan for the number of detections, not the area covered.]{.action} Aim for at least 60–80 detections per species and 150–200 for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit} → [How much flying](effort.qmd)
+3. [Use zigzag or continuous parallel lines for fixed-wing drones.]{.action} A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
+4. [Sampling blocks are fine, if they are placed at random.]{.action} Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
+5. [Don't pay for overlap.]{.action} With a downward camera, 65% overlap needed almost three times the flying of 0% overlap for the same precision. Use 0–10%. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
+6. [Record video continuously, and circle each detection, then backtrack.]{.action} Circling allows a full count and classification; returning to the line before the detection point avoids gaps. [Field]{.ev .ev-field} → [Flying the survey](flying.qmd)
+7. [Record where each animal is, not only where the aircraft is.]{.action} Perpendicular distances are the basis of the estimate. [Field]{.ev .ev-field} → [Flying the survey](flying.qmd)
+8. [Describe canopy at each detection from mapped data.]{.action} Lidar gave the best model and a national satellite canopy map was nearly as good; canopy judged from the video did worse. [Field]{.ev .ev-field} → [Canopy and detection](canopy.qmd)
+9. [Have a person confirm every detection.]{.action} Use automated detection to screen footage, not to count. [Field]{.ev .ev-field} → [Reviewing footage and AI](footage.qmd)
+10. [Fit a detection function with species and canopy as covariates.]{.action} One model for all species lets rare species be estimated too. [Field]{.ev .ev-field} → [Analysis](analysis.qmd)
+
+## About this guide
+
+This guide was developed in Theme 4 of the [Moose Research Initiative](https://friresearch.ca/project/moose-research-initiative), a collaboration of the University of British Columbia, fRI Research and the Government of Alberta, funded by the Forest Resource Improvement Association of Alberta. The studies behind it are summarised under [Supporting research](../sim.qmd), and the analysis can be reproduced with the [R workflow](../workflow/index.qmd).
+
+**Authors:** Leonard Hambrecht, Nicholas C. Coops, Gord Stenhouse, Hiroto Goto
+
+**Last updated:** 26 November 2026. The guide will be revised as new results become available.
+
+### How to cite this guide
+
+::: {.cite-box}
+Hambrecht, L., Coops, N. C., Stenhouse, G., & Goto, H. (2026). *Drones for moose and ungulate surveys: a best practice guide*. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. <https://hambrecht.github.io/mri/guide/>
+:::

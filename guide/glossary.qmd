@@ -1,0 +1,66 @@
+---
+title: "Glossary"
+---
+
+Availability bias
+: Animals that cannot be seen at all, for example because they are completely hidden under dense canopy. Not corrected by the detection function.
+
+BVLOS / EVLOS / VLOS
+: Flying beyond visual line of sight / with extended visual line of sight (using visual observers) / within the pilot's visual line of sight. Long transects need BVLOS approval.
+
+Bias
+: The difference between the average of many survey estimates and the true value. An unbiased method is right on average, even if a single survey is off.
+
+Census
+: Searching the whole area, rather than a sample of it.
+
+Coefficient of variation (CV)
+: Standard error divided by the estimate: a measure of precision. A CV of 0.15 means the standard error is 15% of the estimate; roughly, the 95% confidence interval spans ±30%. Lower is better.
+
+Coverage
+: The share of the survey area inside the searched strips.
+
+Density surface model (DSM)
+: A model that relates the number of animals detected along each piece of transect to habitat and location. It produces a density map and an abundance estimate.
+
+Detection function
+: A curve describing how the chance of detecting an animal falls with distance from the line. It can include covariates such as species or canopy.
+
+Distance sampling
+: Survey methods that estimate density from counts plus the distances of detected animals from the line, correcting for animals missed farther away.
+
+Effective strip width (half-width)
+: The width on each side of the line that would contain the same number of detections if every animal inside it were seen and none outside. A measure of how much ground the camera effectively searches.
+
+Gimbal camera
+: A stabilised camera mount that an operator can turn and tilt, here used to sweep from side to side across the flight line.
+
+Lidar (airborne laser scanning)
+: Laser measurements from aircraft that describe the height and density of vegetation and the shape of the ground.
+
+Line transect
+: A survey along lines where the distance to each detected animal is measured and detection is allowed to fall with distance.
+
+MCDS
+: Multiple-covariate distance sampling: a detection function that includes covariates such as species or canopy.
+
+Nadir camera
+: A camera pointing straight down.
+
+NTEMS
+: National Terrestrial Ecosystem Monitoring System: Canada-wide satellite-based maps of forest structure, including canopy cover, at 30 m resolution.
+
+Perception bias
+: Animals that could have been seen but were missed, for example because they are partly hidden or far from the line. Corrected by the detection function.
+
+Precision
+: How close repeated estimates are to each other. Measured by the CV.
+
+Strip transect
+: A survey along lines where every animal inside a fixed strip is assumed to be counted.
+
+Truncation distance
+: The distance beyond which detections are left out of the analysis, usually the farthest 5%.
+
+Zigzag design
+: Transect lines that zigzag across the survey area, so the aircraft doesn't have to fly off-transect between lines.

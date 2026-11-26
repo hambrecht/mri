@@ -1,0 +1,93 @@
+---
+title: "How do I fly the survey?"
+---
+
+::: {.in-short}
+**In short:** most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.
+:::
+
+This page covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys ([Government of Alberta 2016](https://open.alberta.ca/publications/aerial-ungulate-surveys-using-distance-sampling-techniques-protocol-manual)), so you can compare the two.
+
+## When should I fly?
+
+- [Survey in winter on snow, as for helicopter surveys.]{.action} Snow and cold give the best contrast for both thermal and colour cameras, and moose are surveyed after the hunting season and before spring dispersal (December–February in Alberta). [Practice]{.ev .ev-practice}
+- [Plan around cold, dry weather.]{.action} Thermal surveys by drone have been flown at roughly −30 to +10 °C, typically from November to March or April while the ground is frozen. Moisture, freezing fog and wing icing ground small fixed-wing drones; overcast skies can help thermal contrast. [Practice]{.ev .ev-practice}
+- [Build weather days into the schedule.]{.action} A fixed-wing drone can be grounded by conditions a helicopter would fly in. [Practice]{.ev .ev-practice}
+
+<!-- GAP: time-of-day and temperature window for best thermal contrast of moose (literature) -->
+
+## Who is in the crew?
+
+| Helicopter survey (AEP 2016) | Drone survey |
+|---|---|
+| Pilot | Drone pilot with the certificate and approvals the operation requires |
+| Navigator and front observer | Camera operator: sweeps the gimbal camera, zooms in to confirm species and count |
+| Rear observers | Not needed in the air; footage reviewers on the ground afterwards |
+| Data recorder | Flight and camera logs, recorded automatically; a person to check them daily |
+
+: Roles in a helicopter and a fixed-wing drone survey.
+
+- [Make the camera operator a trained wildlife observer]{.action}, or pair them with one. Species identification and group counts are made by this person in real time, and checked later on video. [Field]{.ev .ev-field}
+- Observer fatigue still applies to camera operators and reviewers. Plan breaks as you would for helicopter observers. [Practice]{.ev .ev-practice}
+
+## What certificates and approvals do I need?
+
+Line transects over a WMU are flown beyond visual line of sight (BVLOS). In Canada, lower-risk BVLOS flights fall under **Level 1 Complex operations** ([Transport Canada](https://tc.canada.ca/en/aviation/drone-safety/learn-rules-you-fly-your-drone/drone-operation-categories-pilot-certificates/level-1-complex-operations)):
+
+| | Requirement |
+|---|---|
+| Where | Uncontrolled airspace, at or below 400 ft (122 m) above ground, more than 9.3 km from the centre of listed aerodromes |
+| Over whom | Unpopulated areas, more than 1 km from populated areas (more than 5 people per km²). Small drones with a pre-validated declaration may also fly over sparsely populated areas (5–25 people per km²) |
+| Pilot | At least 18 years old; Advanced operations exam, at least 20 hours of ground school, Level 1 Complex exam and flight review; certificate fee \$125 |
+| Operator | Flies under an RPAS Operator Certificate (RPOC) |
+| Drone | Registered, with a declaration that it meets the safety standards for the planned operation |
+
+: Level 1 Complex operations, as published by Transport Canada (page checked November 2026). Rules change; check the current version before planning.
+
+- [Check the survey area against these limits early.]{.action} Look for listed aerodromes, controlled airspace and settlements within or near the unit. Flights outside these conditions need separate approval from Transport Canada.
+- [Hire an operator who already holds the certificates.]{.action} Ground school, exams and a flight review take time to complete.
+- The 120 m survey height used in the research is within the 400 ft limit. [Simulation]{.ev .ev-sim}
+- Fly within visual line of sight where the design allows it, for example quadcopter blocks of about 2 × 2 km. [Simulation]{.ev .ev-sim}
+
+## How do I fly each line?
+
+- [Fly the planned lines at a constant height and speed.]{.action} The research assumed 120 m above ground; the RMNP survey flew at about 65 km/h. [Field]{.ev .ev-field}
+- [Circle each detection to count and classify, then backtrack.]{.action} In RMNP the aircraft left the line to circle each group until all animals were counted and identified, then returned to the line *before* the point where it left. This is the drone version of the helicopter rule "return to the line before the detection point to avoid gaps". [Field]{.ev .ev-field}
+- [Treat animals seen while circling or off the line as off-effort.]{.action} Record them, but keep them out of the distance sampling analysis, as in the helicopter protocol. [Practice]{.ev .ev-practice}
+- [Define a group before the survey.]{.action} RMNP counted animals of the same species more than 50 m from another group as a separate group. [Field]{.ev .ev-field}
+
+## What should I record?
+
+| Record | How | Why |
+|---|---|---|
+| Thermal and colour video, continuously | Camera system, whole flight | Permanent, reviewable record of every detection and of the search effort |
+| Flight track | Aircraft GPS log | Defines the transect actually flown |
+| Camera direction and angle | Gimbal log | Locates the animal |
+| Animal position | Camera line of sight projected onto a terrain model | Gives the perpendicular distance to the line |
+| Time, species, group size | Camera operator, then reviewer | Needed for the estimate |
+
+[Field]{.ev .ev-field}
+
+- [Record the animal's position, not just the aircraft's.]{.action} The perpendicular distance from the line to the animal is the basis of distance sampling. Errors in these distances bias the estimate. [Field]{.ev .ev-field}
+- [Note detections after dusk or that can't be identified.]{.action} They were removed in RMNP before analysis. Keep the reason with the record. [Field]{.ev .ev-field}
+- [Store the flight date with each detection]{.action}, so each detection can be matched to the transect flown that day. [Field]{.ev .ev-field}
+
+## Does the drone disturb animals?
+
+Moose, elk and deer showed very little to no reaction to the drone, including while it circled. [Practice]{.ev .ev-practice}
+
+<!-- GAP (optional): published studies on ungulate response to fixed-wing / multirotor drones at survey heights -->
+
+## Is it safer than a helicopter survey?
+
+Drone surveys remove the survey crew from low-level flight, historically the leading cause of work-related deaths among wildlife biologists. Ground crews still face winter field conditions at launch sites and on frozen lakes. [Literature]{.ev .ev-lit}
+
+## What is not known
+
+- **Best flight windows.** Which temperatures, times of day and snow conditions give the best thermal contrast is known from operator experience only.
+- **Herd composition.** Whether sex, age, antlers or tick hair loss can be classified from drone video in winter has not been tested.
+
+## Evidence
+
+- [RMNP field survey](../rmnp.qmd)
+- [Multi-platform simulations](../sim_multiplatform.qmd)

@@ -4,10 +4,20 @@ project:
   pre-render: workflow/R/make_script.R
   render:
     - index.qmd
-    - guide.qmd
+    - guide/index.qmd
+    - guide/platform.qmd
+    - guide/effort.qmd
+    - guide/flying.qmd
+    - guide/canopy.qmd
+    - guide/footage.qmd
+    - guide/analysis.qmd
+    - guide/limits.qmd
+    - guide/glossary.qmd
     - sim.qmd
     - sim_multiplatform.qmd
     - sim_quadcopter.qmd
+    - rmnp.qmd
+    - alberta.qmd
     - dl.qmd
     - workflow/index.qmd
     - workflow/data-formatting.qmd
@@ -52,17 +62,37 @@ website:
     contents:
       - text: "Home"
         href: index.qmd
-      - text: "Best Practice Guide"
-        href: guide.qmd
-      - section: "Supporting Research"
+      - section: "Best Practice Guide"
+        href: guide/index.qmd
         contents:
-          - text: "Simulations Overview"
-            href: sim.qmd
-          - text: "Multi-platform Simulations"
+          - text: "Platform and camera"
+            href: guide/platform.qmd
+          - text: "How much flying"
+            href: guide/effort.qmd
+          - text: "Flying the survey"
+            href: guide/flying.qmd
+          - text: "Canopy and detection"
+            href: guide/canopy.qmd
+          - text: "Reviewing footage and AI"
+            href: guide/footage.qmd
+          - text: "Analysis"
+            href: guide/analysis.qmd
+          - text: "Costs and limits"
+            href: guide/limits.qmd
+          - text: "Glossary"
+            href: guide/glossary.qmd
+      - section: "Supporting Research"
+        href: sim.qmd
+        contents:
+          - text: "Multi-platform simulations"
             href: sim_multiplatform.qmd
-          - text: "Quadcopter Simulations"
+          - text: "Quadcopter simulations"
             href: sim_quadcopter.qmd
-          - text: "Deep Learning"
+          - text: "RMNP field survey"
+            href: rmnp.qmd
+          - text: "Alberta (in progress)"
+            href: alberta.qmd
+          - text: "Deep learning"
             href: dl.qmd
       - section: "R Workflow"
         href: workflow/index.qmd
@@ -90,6 +120,8 @@ website:
 
   page-footer:
     left: "Moose Research Initiative — Theme 4"
+    center: |
+      [[![The University of British Columbia](/figures/logos/ubc.svg)](https://www.ubc.ca/){target="_blank"} [![fRI Research](/figures/logos/fri.svg)](https://friresearch.ca/){target="_blank"}]{.footer-logos}
     right:
       - icon: github
         href: "https://github.com/hambrecht/mri"
@@ -99,7 +131,9 @@ execute:
 
 format:
   html:
-    theme: default
+    theme: [default, theme.scss]
+    css: styles.css
+    lightbox: auto
     toc: true
     toc-location: right
     number-sections: false

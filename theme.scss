@@ -1,0 +1,14 @@
+/*-- scss:defaults --*/
+// Palette taken from the fRI Research logo
+$primary: #00452c;
+$secondary: #727a35;
+$link-color: #1d6b48;
+$line-height-base: 1.6;
+$navbar-bg: #ffffff;
+$footer-bg: #f6f7f4;
+
+/*-- scss:rules --*/
+// Thin green rule under the navbar
+#quarto-header .navbar {
+  border-bottom: 3px solid $primary;
+}

@@ -1,0 +1,57 @@
+---
+title: "How do I get a population estimate?"
+---
+
+::: {.in-short}
+**In short:** analyse drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The [R workflow](../workflow/index.qmd) shows every step with example data.
+:::
+
+## How do I analyse line transects?
+
+1. **Clean the detections.** Match each detection to the transect flown that day, and calculate its perpendicular distance from the line. Remove off-effort detections. [Field]{.ev .ev-field}
+2. **Truncate the far detections.** Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 261 m. [Field]{.ev .ev-field}
+3. **Fit a detection function** (multiple-covariate distance sampling) with species and lidar canopy as covariates, and compare candidate models by AIC. [Field]{.ev .ev-field}
+4. **Estimate density and abundance**, either for the whole area (design-based) or with a density surface model (step 5).
+5. **Optional: map density with a density surface model (DSM).** This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map and can reduce uncertainty. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.24 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 4–10%. [Field]{.ev .ev-field}
+
+- [Pool species in one detection function]{.action}, with species as a covariate. With only five detections, bison and wolf could not have been estimated alone. [Field]{.ev .ev-field}
+- [Check that you have enough detections]{.action} before fitting a detection function: at least 60–80 in total. [Literature]{.ev .ev-lit}
+- [Report the CV and confidence interval with every estimate.]{.action}
+
+## How do I analyse strip counts?
+
+If every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. [Simulation]{.ev .ev-sim}
+
+- This only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.
+- Animals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.
+
+## Where do I get canopy and habitat data?
+
+| Covariate | Source | Note |
+|---|---|---|
+| Canopy cover and height | Airborne lidar | Best predictor of detection in RMNP |
+| Canopy cover | NTEMS (national satellite-based forest structure, 30 m) | Covers all of Canada; nearly as good as lidar in RMNP |
+| Elevation | Lidar ground model or national elevation data | Strongest habitat predictor of density in RMNP |
+
+<!-- GAP: Alberta-specific sources (GoA lidar program / open data portal) with links -->
+
+## Can I compare with earlier helicopter surveys?
+
+A drone survey is a different method, with different observers, detection functions and coverage. Don't read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.
+
+## Which tools can I use?
+
+- The [R workflow](../workflow/index.qmd) covers formatting survey data, covariates, the detection function, the density surface model, abundance, and survey simulation.
+- It uses the R packages `Distance`, `dsm`, `dssd` and `dsims` from [distancesampling.org](https://distancesampling.org).
+
+## What is not known
+
+- **Continuity with helicopter surveys.** No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made.
+- **Animals on the line.** Distance sampling assumes every animal directly under the aircraft is detected. This has not been tested under canopy.
+- **Strip counts in forest.** Tested only in simulation, with every animal in the strip assumed seen.
+
+## Evidence
+
+- [RMNP field survey](../rmnp.qmd)
+- [Multi-platform simulations](../sim_multiplatform.qmd)
+- [Quadcopter simulations](../sim_quadcopter.qmd)

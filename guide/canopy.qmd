@@ -1,0 +1,54 @@
+---
+title: "How does forest canopy affect detection?"
+---
+
+::: {.in-short}
+**In short:** trees hide animals. The camera misses more animals the denser the canopy and the farther they are from the line. Measure canopy at every detection, preferably with lidar, and include it in the analysis.
+:::
+
+## How much does canopy reduce detection?
+
+In Riding Mountain National Park, the chance of detecting an animal fell with distance from the line and with canopy density at the animal's location. [Field]{.ev .ev-field}
+
+![Chance of detection by distance from the flight line, in open, median and dense canopy, for moose, elk and deer. Canopy density is the share of lidar returns above the mean canopy height, at the 10th, 50th and 90th percentile of detections.](../figures/rmnp_detection_canopy.png){fig-alt="Three panels for moose, elk and deer. Detection probability starts at 1 on the flight line and declines with distance. Curves for dense canopy drop fastest. Deer curves drop much faster than moose and elk."}
+
+| Species | Open canopy (10th percentile) | Dense canopy (90th percentile) |
+|---|---|---|
+| Moose | 0.86 | 0.73 |
+| Elk | 0.87 | 0.75 |
+| Deer | 0.63 | 0.45 |
+
+: Average chance of detecting a group within 261 m of the line. From the [RMNP field survey](../rmnp.qmd).
+
+- **Bigger animals are easier to detect.** Moose and elk were detected far more reliably than deer.
+- **Canopy changes the effective strip.** For moose, the effective strip shrank from about 224 m to 192 m on each side between open and dense canopy.
+- **The effect is moderate and uncertain.** A model with canopy fit only slightly better than one with species alone. Still, an analysis without canopy gives a moose in dense forest the same chance of detection as one in the open. Where forest cover varies more than in RMNP, the estimate and the density map can be biased.
+
+::: {.content-visible when-profile="internal"}
+{{< include ../_internal/alberta_canopy.qmd >}}
+:::
+
+## What to do
+
+- [Measure canopy at every detection.]{.action} Canopy is needed in the detection function. [Field]{.ev .ev-field}
+- [Use airborne lidar where available; otherwise the national satellite product.]{.action} Lidar canopy gave the best detection model. The satellite-based NTEMS canopy product, available across Canada, was nearly as good. [Field]{.ev .ev-field}
+- [Don't rely on canopy judged from the video.]{.action} It fit worse, differed by about 5 percentage points between observers, and exists only where animals were seen, so it cannot be used for maps. [Field]{.ev .ev-field}
+- [Prefer fine-resolution canopy data.]{.action} The lidar metrics were used at 10 m resolution, the satellite product at 30 m. [Field]{.ev .ev-field}
+- [Fit one detection function for all species, with species and canopy as covariates.]{.action} This makes the most of the data and allowed even species with five detections to be estimated. [Field]{.ev .ev-field}
+
+<!-- GAP: availability of airborne lidar in Alberta (GoA provincial lidar, CanElevation coverage) and where to get it -->
+
+## What is not known
+
+- **Animals that can't be seen at all.** Only about 10% of detections were under canopy denser than 40%. It is therefore unknown at what canopy density animals become completely hidden. The canopy covariate corrects for animals that are harder to see, not for those that cannot be seen. [Field]{.ev .ev-field}
+- **Animals on the line.** The analysis assumes every animal directly under the aircraft is detected. This has not been tested under canopy. [Field]{.ev .ev-field}
+
+How to reduce these unknowns:
+
+- Survey when animals are more likely to be in the open. <!-- GAP: winter habitat use / time of day when moose are most exposed (literature) -->
+- Use GPS-collared animals to measure the share that are missed.
+- Use two cameras (forward and backward looking) as independent observers.
+
+## Evidence
+
+- [RMNP field survey](../rmnp.qmd)

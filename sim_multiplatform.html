@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,14 +40,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="./sim.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6eba37edd638181bfbc71158b3bbdcd4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-60c59ba357a81873304e6f380eb01ce7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -77,21 +81,21 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Moose Research Initiative — Theme 4</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -120,15 +124,16 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sim.html">Supporting Research</a></li><li class="breadcrumb-item"><a href="./sim_multiplatform.html">Multi-platform Simulations</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sim.html">Supporting Research</a></li><li class="breadcrumb-item"><a href="./sim_multiplatform.html">Multi-platform simulations</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -139,7 +144,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
@@ -153,43 +158,102 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Home</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Best Practice Guide</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Supporting Research</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <a href="./guide/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Best Practice Guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Best Practice Guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sim.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Simulations Overview</span></a>
+  <a href="./guide/platform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Platform and camera</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/effort.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How much flying</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/flying.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flying the survey</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/canopy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Canopy and detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/footage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reviewing footage and AI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/limits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Costs and limits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./sim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Supporting Research</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Supporting Research">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./sim_multiplatform.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Multi-platform Simulations</span></a>
+ <span class="menu-text">Multi-platform simulations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./sim_quadcopter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quadcopter Simulations</span></a>
+ <span class="menu-text">Quadcopter simulations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rmnp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RMNP field survey</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./alberta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Alberta (in progress)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./dl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Deep Learning</span></a>
+ <span class="menu-text">Deep learning</span></a>
   </div>
 </li>
       </ul>
@@ -197,12 +261,12 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./workflow/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">R Workflow</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-3-label">R Workflow</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: R Workflow">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./workflow/data-formatting.html" class="sidebar-item-text sidebar-link">
@@ -235,13 +299,10 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Survey simulation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Survey simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./workflow/simulation-density.html" class="sidebar-item-text sidebar-link">
@@ -276,24 +337,31 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#study-area" id="toc-study-area" class="nav-link" data-scroll-target="#study-area">Study Area</a></li>
-  <li><a href="#what-we-tested" id="toc-what-we-tested" class="nav-link" data-scroll-target="#what-we-tested">What We Tested</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a></li>
-  <li><a href="#recommendations" id="toc-recommendations" class="nav-link" data-scroll-target="#recommendations">Recommendations</a></li>
-  <li><a href="#looking-ahead" id="toc-looking-ahead" class="nav-link" data-scroll-target="#looking-ahead">Looking Ahead</a></li>
+  <li><a href="#in-brief" id="toc-in-brief" class="nav-link active" data-scroll-target="#in-brief">In brief</a></li>
+  <li><a href="#why-this-study" id="toc-why-this-study" class="nav-link" data-scroll-target="#why-this-study">Why this study</a></li>
+  <li><a href="#how-it-was-done" id="toc-how-it-was-done" class="nav-link" data-scroll-target="#how-it-was-done">How it was done</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#all-designs-were-unbiased" id="toc-all-designs-were-unbiased" class="nav-link" data-scroll-target="#all-designs-were-unbiased">All designs were unbiased</a></li>
+  <li><a href="#the-camera-set-the-precision" id="toc-the-camera-set-the-precision" class="nav-link" data-scroll-target="#the-camera-set-the-precision">The camera set the precision</a></li>
+  <li><a href="#time-on-transect" id="toc-time-on-transect" class="nav-link" data-scroll-target="#time-on-transect">Time on transect</a></li>
+  <li><a href="#sample-blocks-worked-as-well-as-the-full-grid" id="toc-sample-blocks-worked-as-well-as-the-full-grid" class="nav-link" data-scroll-target="#sample-blocks-worked-as-well-as-the-full-grid">Sample blocks worked as well as the full grid</a></li>
+  <li><a href="#low-densities" id="toc-low-densities" class="nav-link" data-scroll-target="#low-densities">Low densities</a></li>
+  </ul></li>
+  <li><a href="#what-this-means-for-managers" id="toc-what-this-means-for-managers" class="nav-link" data-scroll-target="#what-this-means-for-managers">What this means for managers</a></li>
+  <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">Limits</a></li>
+  <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation">Citation</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sim.html">Supporting Research</a></li><li class="breadcrumb-item"><a href="./sim_multiplatform.html">Multi-platform Simulations</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sim.html">Supporting Research</a></li><li class="breadcrumb-item"><a href="./sim_multiplatform.html">Multi-platform simulations</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose</h1>
 </div>
@@ -313,75 +381,199 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><strong>Authors</strong>: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse</p>
-<p><strong>Keywords</strong>: <em>Alces alces</em>, density estimation, detection function, distance sampling, survey design, thermal, UAV, UAS</p>
+<p><strong>Published</strong>: <em>Ecology and Evolution</em> 16, e74734 (2026), open access. <a href="https://doi.org/10.1002/ece3.74734">doi.org/10.1002/ece3.74734</a></p>
 <hr>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Accurate moose population estimates are essential for wildlife management across Canada’s vast boreal landscapes, but conventional helicopter surveys come with significant costs: high expense, safety risks to observers, and increasing CO₂ emissions. Drone technology offers a compelling alternative — but how well does it actually perform?</p>
-<p>This study uses a simulation-based framework to rigorously compare fixed-wing drones, quadcopters, and conventional helicopters for estimating moose (<em>Alces alces</em>) populations using line-transect distance sampling. Rather than running costly field trials across multiple designs, we simulated thousands of surveys using real moose population data from five Wildlife Management Units (WMUs) in Alberta, Canada — ranging from 2,132 to 12,034 km² — and tested how different platforms, camera configurations, and transect designs affect accuracy and efficiency.</p>
+<section id="in-brief" class="level2">
+<h2 class="anchored" data-anchor-id="in-brief">In brief</h2>
+<p>Simulated surveys of five Alberta Wildlife Management Units (WMUs) compared helicopters, fixed-wing drones and quadcopters flying the same distance on transect. All designs gave unbiased moose estimates. Precision was set by the camera: a fixed-wing drone with a gimbal camera matched the helicopter while covering less than half the area, while narrower camera set-ups were 60–90% less precise.</p>
 </section>
-<section id="study-area" class="level2">
-<h2 class="anchored" data-anchor-id="study-area">Study Area</h2>
-<p>The five WMUs are located north of Edmonton in Alberta’s boreal mixedwood forest. Moose densities varied from 0.085 to 0.442 moose/km², representing the low-density conditions typical of many large mammal surveys. These existing Government of Alberta helicopter survey data provided a realistic baseline for calibrating and comparing the simulations.</p>
+<section id="why-this-study" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-study">Why this study</h2>
+<p>Helicopter surveys are expensive and put crews at risk in low-level flight. Drones could replace them, but field trials of many designs across several WMUs are not feasible. This study simulated thousands of surveys on realistic moose populations to compare platforms, camera set-ups and transect layouts before going to the field.</p>
 </section>
-<section id="what-we-tested" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-tested">What We Tested</h2>
-<p>We compared three aerial platforms across multiple survey designs:</p>
+<section id="how-it-was-done" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-was-done">How it was done</h2>
 <ul>
-<li><strong>Helicopter</strong> (baseline): segmented grid design with experienced human observers</li>
-<li><strong>Fixed-wing drone</strong>: systematic and zigzag transect designs</li>
-<li><strong>Quadcopter</strong>: systematic subplot design with two camera options — nadir (straight down) and gimbal (angled sweep)</li>
+<li><strong>Study areas:</strong> five WMUs in Alberta’s boreal mixedwood (501, 503, 512, 517, 528), 2,132–12,034 km², with moose densities of 0.085–0.44 per km².</li>
+<li><strong>Populations:</strong> density surface models fitted to Government of Alberta helicopter survey data, used to generate moose populations. Each design was simulated 999 times, at the observed density and at 75%, 50% and 25% of it.</li>
+<li><strong>Equal effort:</strong> all designs flew about the same distance on transect, so differences come from the design and camera.</li>
 </ul>
-<p>Camera configuration was a key variable. We modeled three detection functions:</p>
-<ul>
-<li><strong>Nadir</strong> (straight-down camera): narrow 40 m strip half-width, uniform detection assumed</li>
-<li><strong>Two-camera / Gimbal</strong>: wider effective detection area, half-normal detection function — comparable to how biologists visually scan from a helicopter</li>
-</ul>
-<p>Simulations varied moose density at 100%, 75%, 50%, and 25% of observed levels to test performance under increasingly challenging low-density conditions.</p>
+<table class="caption-top table">
+<caption>Simulated designs. Drones were assumed to fly at 120 m above ground.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Platform</th>
+<th>Design</th>
+<th>Camera and detection</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Helicopter</td>
+<td>Alberta 10 km segment grid</td>
+<td>Human observers, half-normal detection, searched to 600 m</td>
+</tr>
+<tr class="even">
+<td>Fixed-wing drone</td>
+<td>Systematic parallel lines, zigzag, or the helicopter grid, in 6 h flight blocks (about 15 × 15 km)</td>
+<td>Two fixed cameras (to 76 m each side) or gimbal (to 290 m)</td>
+</tr>
+<tr class="odd">
+<td>Quadcopter</td>
+<td>Systematic lines in about 4 × 4 km blocks, one battery each</td>
+<td>Nadir camera (35 m strip each side) or gimbal</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/mp_fig2_detection.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Detection functions used in the simulations. From Hambrecht et al.&nbsp;(2026), CC BY."><img src="figures/mp_fig2_detection.png" class="img-fluid figure-img" alt="Detection probability against distance from the line for the helicopter, two-camera, gimbal and nadir set-ups."></a></p>
+<figcaption>Detection functions used in the simulations. From Hambrecht et al.&nbsp;(2026), CC BY.</figcaption>
+</figure>
+</div>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="all-designs-were-unbiased" class="level3">
+<h3 class="anchored" data-anchor-id="all-designs-were-unbiased">All designs were unbiased</h3>
+<p>At every density, all designs estimated moose density without meaningful bias. The 95% confidence intervals contained the true density in 96–99% of surveys. The two-camera set-up was slightly high on average (+3%).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/Fig 5.jpg" class="img-fluid figure-img"></p>
-<figcaption>Figure 5. Mean estimated density for each simulation by WMU.</figcaption>
+<p><a href="figures/mp_fig4_relative_density.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Mean relative density estimate (estimated / true density) for each design and WMU. Error bars show the average 95% confidence limits of single surveys. From Hambrecht et al.&nbsp;(2026), CC BY."><img src="figures/mp_fig4_relative_density.png" class="img-fluid figure-img" alt="Relative density estimates for eight designs in five WMUs. All points lie near 1. Error bars are widest for the two-camera and quadcopter nadir designs."></a></p>
+<figcaption>Mean relative density estimate (estimated / true density) for each design and WMU. Error bars show the average 95% confidence limits of single surveys. From Hambrecht et al.&nbsp;(2026), CC BY.</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-camera-set-the-precision" class="level3">
+<h3 class="anchored" data-anchor-id="the-camera-set-the-precision">The camera set the precision</h3>
+<table class="caption-top table">
+<caption>Averages across WMUs at the observed density.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Camera set-up</th>
+<th>Effective strip half-width</th>
+<th>Coverage of the WMU</th>
+<th>CV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Helicopter observers</td>
+<td>176 m</td>
+<td>88%</td>
+<td>0.077</td>
+</tr>
+<tr class="even">
+<td>Gimbal (fixed-wing or quadcopter)</td>
+<td>187 m</td>
+<td>37–47%</td>
+<td>0.071–0.083</td>
+</tr>
+<tr class="odd">
+<td>Two fixed cameras</td>
+<td>73 m</td>
+<td>10–12%</td>
+<td>0.125–0.128</td>
+</tr>
+<tr class="even">
+<td>Nadir camera (quadcopter)</td>
+<td>35 m</td>
+<td>5%</td>
+<td>0.149</td>
+</tr>
+</tbody>
+</table>
+<p>With the same distance flown, the gimbal camera detected as many moose as helicopter observers, because its effective strip was as wide. Coverage did not determine precision; the number of detections did. To match gimbal precision, narrow camera set-ups would need roughly 2.5–3.5 times as much flying.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/mp_fig3_coverage.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Coverage of the WMU by each design. From Hambrecht et al.&nbsp;(2026), CC BY."><img src="figures/mp_fig3_coverage.png" class="img-fluid figure-img" alt="Box plots of coverage. Helicopter about 0.88, gimbal designs about 0.4, two-camera about 0.11, nadir about 0.05."></a></p>
+<figcaption>Coverage of the WMU by each design. From Hambrecht et al.&nbsp;(2026), CC BY.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/Fig 6.jpg" class="img-fluid figure-img"></p>
-<figcaption>Figure 6. Summary statistics of the estimated density for each simulation, averaged across all WMUs. The summary statistics include the relative mean density (A), bias (B), relative RMSE (C), proportion of times the 95% confidence interval contained the true density (D), mean standard error (E), coefficient of variation (F), mean encounter rate (G), and mean standard error of the encounter rate (H).</figcaption>
+<p><a href="figures/mp_fig5_summary.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Summary statistics averaged across WMUs: relative density (A), bias (B), relative RMSE (C), confidence interval coverage (D), standard error (E), CV (F), encounter rate (G) and its standard error (H). From Hambrecht et al.&nbsp;(2026), CC BY."><img src="figures/mp_fig5_summary.png" class="img-fluid figure-img" alt="Eight panels of summary statistics for each design."></a></p>
+<figcaption>Summary statistics averaged across WMUs: relative density (A), bias (B), relative RMSE (C), confidence interval coverage (D), standard error (E), CV (F), encounter rate (G) and its standard error (H). From Hambrecht et al.&nbsp;(2026), CC BY.</figcaption>
 </figure>
 </div>
+</section>
+<section id="time-on-transect" class="level3">
+<h3 class="anchored" data-anchor-id="time-on-transect">Time on transect</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Design</th>
+<th>Share of flight distance on transect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fixed-wing zigzag</td>
+<td>95.0%</td>
+</tr>
+<tr class="even">
+<td>Fixed-wing systematic</td>
+<td>91.3%</td>
+</tr>
+<tr class="odd">
+<td>Helicopter segment grid</td>
+<td>80.5%</td>
+</tr>
+<tr class="even">
+<td>Quadcopter blocks</td>
+<td>78.3% (10.8% returning to the launch site)</td>
+</tr>
+</tbody>
+</table>
+<p>A whole WMU needed 61–346 quadcopter blocks. Driving between launch sites, not flying, becomes the limit for quadcopters at this scale.</p>
+</section>
+<section id="sample-blocks-worked-as-well-as-the-full-grid" class="level3">
+<h3 class="anchored" data-anchor-id="sample-blocks-worked-as-well-as-the-full-grid">Sample blocks worked as well as the full grid</h3>
+<p>Concentrating drone effort in sample blocks gave estimates as accurate and precise as spreading the same effort over the whole helicopter grid. The helicopter’s real advantage is even spatial coverage, not precision.</p>
+</section>
+<section id="low-densities" class="level3">
+<h3 class="anchored" data-anchor-id="low-densities">Low densities</h3>
+<p>At 25% of the observed density, all designs stayed unbiased, but precision dropped. In WMU 517 the CV roughly doubled, from 0.10–0.11 to 0.20–0.22, with only about 45 detections per survey.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/Fig 7.jpg" class="img-fluid figure-img"></p>
-<figcaption>Figure 7. Comparison of mean estimated density across different survey designs with varying input density levels (1x, 0.75x, 0.5x, 0.25x). The input densities are indicated by the dashed lines.</figcaption>
+<p><a href="figures/mp_fig6_low_density.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Relative density estimates at 1×, 0.75×, 0.5× and 0.25× the observed density in WMUs 503 and 517. From Hambrecht et al.&nbsp;(2026), CC BY."><img src="figures/mp_fig6_low_density.png" class="img-fluid figure-img" alt="Relative density estimates for fixed-wing gimbal, quadcopter gimbal and helicopter at four density levels. All are near 1; error bars widen at lower density."></a></p>
+<figcaption>Relative density estimates at 1×, 0.75×, 0.5× and 0.25× the observed density in WMUs 503 and 517. From Hambrecht et al.&nbsp;(2026), CC BY.</figcaption>
 </figure>
 </div>
 </section>
-<section id="key-findings" class="level2">
-<h2 class="anchored" data-anchor-id="key-findings">Key Findings</h2>
-<p><strong>Helicopters remain robust but tend to underestimate.</strong> The conventional segmented grid design achieved the highest survey coverage and performed well at low densities, but it systematically underestimated moose density — likely due to observer fatigue and imperfect detection near the transect line.</p>
-<p><strong>Fixed-wing drones are the most accurate alternative.</strong> Across all five WMUs and all density scenarios, fixed-wing drones using systematic or zigzag transects produced the most accurate density estimates. Even at low moose densities, the fixed-wing platform tracked the true density closely. The zigzag design was particularly efficient, spending up to 96.6% of flight time on-transect — compared to 80.5% for the helicopter.</p>
-<p><strong>Quadcopters with nadir cameras significantly overestimate density.</strong> Because the nadir configuration assumes perfect, uniform detection within a narrow 40 m strip, it severely overestimates moose numbers. With an average survey coverage of less than 10% of the study area, the quadcopter nadir design is poorly suited for low-density, large-area surveys.</p>
-<p><strong>Quadcopters improve substantially with a gimbal camera.</strong> When equipped with a gimbal that mimics the wider scanning angle of a helicopter observer, quadcopter estimates become much more comparable to fixed-wing results. However, coverage limitations persist — quadcopters simply cannot cover the same ground per unit time as a fixed-wing drone.</p>
-<p><strong>Efficiency matters.</strong> The zigzag fixed-wing design achieved the highest on-transect proportion (96.6%), minimizing time and fuel spent repositioning between transect lines. The helicopter design, despite its high coverage, spent nearly 20% of flight time off-transect transitioning between segments.</p>
 </section>
-<section id="recommendations" class="level2">
-<h2 class="anchored" data-anchor-id="recommendations">Recommendations</h2>
-<ol type="1">
-<li><strong>Use fixed-wing drones</strong> as the primary alternative to helicopters for large-area, low-density moose surveys. They deliver accurate estimates with comparable efficiency.</li>
-<li><strong>Avoid nadir-only quadcopter configurations</strong> for population estimation — the narrow detection strip leads to severe overestimation.</li>
-<li><strong>Equip quadcopters with a gimbal or dual-camera setup</strong> if they must be used, substantially improving accuracy while acknowledging remaining coverage constraints.</li>
-<li><strong>Apply zigzag transect designs</strong> for fixed-wing platforms to maximize on-transect efficiency.</li>
-</ol>
+<section id="what-this-means-for-managers" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-means-for-managers">What this means for managers</h2>
+<ul>
+<li>A fixed-wing drone with a gimbal camera can replace a helicopter survey without losing precision, for the same transect distance.</li>
+<li>Choose the camera first: a wide effective strip gives more detections per kilometre.</li>
+<li>Use zigzag or continuous parallel lines to keep the aircraft on transect.</li>
+<li>Sample blocks are a valid way to concentrate effort.</li>
+<li>At low density, plan for more effort or repeated surveys.</li>
+</ul>
 </section>
-<section id="looking-ahead" class="level2">
-<h2 class="anchored" data-anchor-id="looking-ahead">Looking Ahead</h2>
-<p>These simulation results provide strong evidence that drone-based surveys can match or exceed helicopter performance under the right conditions. However, real-world factors — canopy cover, snow conditions, temperature, and regulatory airspace restrictions — will influence operational outcomes. This work sets the stage for field validation and practical deployment guidelines for drone-based moose monitoring across Canada’s boreal forest.</p>
-<hr>
-<p><em>Hambrecht, L., Coops, N. C., &amp; Stenhouse, G. Optimizing wildlife survey design: Simulating drone and helicopter surveys for moose detection and population estimation. Manuscript in preparation.</em></p>
+<section id="limits" class="level2">
+<h2 class="anchored" data-anchor-id="limits">Limits</h2>
+<ul>
+<li>The drone detection function was based on a fixed-wing thermal survey of deer, because no moose data were available at the time. The later <a href="./rmnp.html">RMNP field survey</a> measured an effective strip of about 188 m for a gimbal camera, close to the 187 m assumed.</li>
+<li>Canopy, snow, temperature and animal movement were not simulated.</li>
+<li>Practical limits such as permits, take-off and landing sites, and weather are not part of the simulation.</li>
+</ul>
+</section>
+<section id="citation" class="level2">
+<h2 class="anchored" data-anchor-id="citation">Citation</h2>
+<p>Hambrecht, L., Coops, N. C., &amp; Stenhouse, G. (2026). Optimizing wildlife survey design: Simulating drone and helicopter surveys for moose detection and population estimation. <em>Ecology and Evolution</em>, 16, e74734. <a href="https://doi.org/10.1002/ece3.74734">https://doi.org/10.1002/ece3.74734</a></p>
 
 
 </section>
@@ -461,11 +653,30 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/hambrecht\.github\.io\/mri\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -479,8 +690,70 @@ ul.task-list li input[type="checkbox"] {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -494,6 +767,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -656,44 +930,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -792,15 +1076,18 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./sim.html" class="pagination-link" aria-label="Simulations Overview">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Simulations Overview</span>
+      <a href="./sim.html" class="pagination-link" aria-label="Supporting Research">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Supporting Research</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./sim_quadcopter.html" class="pagination-link" aria-label="Quadcopter Simulations">
-        <span class="nav-page-text">Quadcopter Simulations</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./sim_quadcopter.html" class="pagination-link" aria-label="Quadcopter simulations">
+        <span class="nav-page-text">Quadcopter simulations</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -811,8 +1098,8 @@ ul.task-list li input[type="checkbox"] {
 <p>Moose Research Initiative — Theme 4</p>
 </div>   
     <div class="nav-footer-center">
-      &nbsp;
-    </div>
+<p><span class="footer-logos"><a href="https://www.ubc.ca/" target="_blank"><img src="./figures/logos/ubc.svg" class="img-fluid" alt="The University of British Columbia"></a> <a href="https://friresearch.ca/" target="_blank"><img src="./figures/logos/fri.svg" class="img-fluid" alt="fRI Research"></a></span></p>
+</div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">
@@ -825,6 +1112,38 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

@@ -4,66 +4,94 @@ title: "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surve
 
 **Authors**: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse
 
-**Keywords**: *Alces alces*, density estimation, detection function, distance sampling, survey design, thermal, UAV, UAS
+**Published**: *Ecology and Evolution* 16, e74734 (2026), open access. [doi.org/10.1002/ece3.74734](https://doi.org/10.1002/ece3.74734)
 
 ---
 
-## Overview
+## In brief
 
-Accurate moose population estimates are essential for wildlife management across Canada's vast boreal landscapes, but conventional helicopter surveys come with significant costs: high expense, safety risks to observers, and increasing CO₂ emissions. Drone technology offers a compelling alternative — but how well does it actually perform?
+Simulated surveys of five Alberta Wildlife Management Units (WMUs) compared helicopters, fixed-wing drones and quadcopters flying the same distance on transect. All designs gave unbiased moose estimates. Precision was set by the camera: a fixed-wing drone with a gimbal camera matched the helicopter while covering less than half the area, while narrower camera set-ups were 60–90% less precise.
 
-This study uses a simulation-based framework to rigorously compare fixed-wing drones, quadcopters, and conventional helicopters for estimating moose (*Alces alces*) populations using line-transect distance sampling. Rather than running costly field trials across multiple designs, we simulated thousands of surveys using real moose population data from five Wildlife Management Units (WMUs) in Alberta, Canada — ranging from 2,132 to 12,034 km² — and tested how different platforms, camera configurations, and transect designs affect accuracy and efficiency.
+## Why this study
 
-## Study Area
+Helicopter surveys are expensive and put crews at risk in low-level flight. Drones could replace them, but field trials of many designs across several WMUs are not feasible. This study simulated thousands of surveys on realistic moose populations to compare platforms, camera set-ups and transect layouts before going to the field.
 
-The five WMUs are located north of Edmonton in Alberta's boreal mixedwood forest. Moose densities varied from 0.085 to 0.442 moose/km², representing the low-density conditions typical of many large mammal surveys. These existing Government of Alberta helicopter survey data provided a realistic baseline for calibrating and comparing the simulations.
+## How it was done
 
-## What We Tested
+- **Study areas:** five WMUs in Alberta's boreal mixedwood (501, 503, 512, 517, 528), 2,132–12,034 km², with moose densities of 0.085–0.44 per km².
+- **Populations:** density surface models fitted to Government of Alberta helicopter survey data, used to generate moose populations. Each design was simulated 999 times, at the observed density and at 75%, 50% and 25% of it.
+- **Equal effort:** all designs flew about the same distance on transect, so differences come from the design and camera.
 
-We compared three aerial platforms across multiple survey designs:
+| Platform | Design | Camera and detection |
+|---|---|---|
+| Helicopter | Alberta 10 km segment grid | Human observers, half-normal detection, searched to 600 m |
+| Fixed-wing drone | Systematic parallel lines, zigzag, or the helicopter grid, in 6 h flight blocks (about 15 × 15 km) | Two fixed cameras (to 76 m each side) or gimbal (to 290 m) |
+| Quadcopter | Systematic lines in about 4 × 4 km blocks, one battery each | Nadir camera (35 m strip each side) or gimbal |
 
-- **Helicopter** (baseline): segmented grid design with experienced human observers
-- **Fixed-wing drone**: systematic and zigzag transect designs
-- **Quadcopter**: systematic subplot design with two camera options — nadir (straight down) and gimbal (angled sweep)
+: Simulated designs. Drones were assumed to fly at 120 m above ground.
 
-Camera configuration was a key variable. We modeled three detection functions:
-
-- **Nadir** (straight-down camera): narrow 40 m strip half-width, uniform detection assumed
-- **Two-camera / Gimbal**: wider effective detection area, half-normal detection function — comparable to how biologists visually scan from a helicopter
-
-Simulations varied moose density at 100%, 75%, 50%, and 25% of observed levels to test performance under increasingly challenging low-density conditions.
+![Detection functions used in the simulations. From Hambrecht et al. (2026), CC BY.](figures/mp_fig2_detection.png){fig-alt="Detection probability against distance from the line for the helicopter, two-camera, gimbal and nadir set-ups."}
 
 ## Results
 
-![Figure 5. Mean estimated density for each simulation by WMU.](figures/Fig%205.jpg)
+### All designs were unbiased
 
-![Figure 6. Summary statistics of the estimated density for each simulation, averaged across all WMUs. The summary statistics include the relative mean density (A), bias (B), relative RMSE (C), proportion of times the 95% confidence interval contained the true density (D), mean standard error (E), coefficient of variation (F), mean encounter rate (G), and mean standard error of the encounter rate (H).](figures/Fig%206.jpg)
+At every density, all designs estimated moose density without meaningful bias. The 95% confidence intervals contained the true density in 96–99% of surveys. The two-camera set-up was slightly high on average (+3%).
 
-![Figure 7. Comparison of mean estimated density across different survey designs with varying input density levels (1x, 0.75x, 0.5x, 0.25x). The input densities are indicated by the dashed lines.](figures/Fig%207.jpg)
+![Mean relative density estimate (estimated / true density) for each design and WMU. Error bars show the average 95% confidence limits of single surveys. From Hambrecht et al. (2026), CC BY.](figures/mp_fig4_relative_density.png){fig-alt="Relative density estimates for eight designs in five WMUs. All points lie near 1. Error bars are widest for the two-camera and quadcopter nadir designs."}
 
-## Key Findings
+### The camera set the precision
 
-**Helicopters remain robust but tend to underestimate.** The conventional segmented grid design achieved the highest survey coverage and performed well at low densities, but it systematically underestimated moose density — likely due to observer fatigue and imperfect detection near the transect line.
+| Camera set-up | Effective strip half-width | Coverage of the WMU | CV |
+|---|---|---|---|
+| Helicopter observers | 176 m | 88% | 0.077 |
+| Gimbal (fixed-wing or quadcopter) | 187 m | 37–47% | 0.071–0.083 |
+| Two fixed cameras | 73 m | 10–12% | 0.125–0.128 |
+| Nadir camera (quadcopter) | 35 m | 5% | 0.149 |
 
-**Fixed-wing drones are the most accurate alternative.** Across all five WMUs and all density scenarios, fixed-wing drones using systematic or zigzag transects produced the most accurate density estimates. Even at low moose densities, the fixed-wing platform tracked the true density closely. The zigzag design was particularly efficient, spending up to 96.6% of flight time on-transect — compared to 80.5% for the helicopter.
+: Averages across WMUs at the observed density.
 
-**Quadcopters with nadir cameras significantly overestimate density.** Because the nadir configuration assumes perfect, uniform detection within a narrow 40 m strip, it severely overestimates moose numbers. With an average survey coverage of less than 10% of the study area, the quadcopter nadir design is poorly suited for low-density, large-area surveys.
+With the same distance flown, the gimbal camera detected as many moose as helicopter observers, because its effective strip was as wide. Coverage did not determine precision; the number of detections did. To match gimbal precision, narrow camera set-ups would need roughly 2.5–3.5 times as much flying.
 
-**Quadcopters improve substantially with a gimbal camera.** When equipped with a gimbal that mimics the wider scanning angle of a helicopter observer, quadcopter estimates become much more comparable to fixed-wing results. However, coverage limitations persist — quadcopters simply cannot cover the same ground per unit time as a fixed-wing drone.
+![Coverage of the WMU by each design. From Hambrecht et al. (2026), CC BY.](figures/mp_fig3_coverage.png){fig-alt="Box plots of coverage. Helicopter about 0.88, gimbal designs about 0.4, two-camera about 0.11, nadir about 0.05."}
 
-**Efficiency matters.** The zigzag fixed-wing design achieved the highest on-transect proportion (96.6%), minimizing time and fuel spent repositioning between transect lines. The helicopter design, despite its high coverage, spent nearly 20% of flight time off-transect transitioning between segments.
+![Summary statistics averaged across WMUs: relative density (A), bias (B), relative RMSE (C), confidence interval coverage (D), standard error (E), CV (F), encounter rate (G) and its standard error (H). From Hambrecht et al. (2026), CC BY.](figures/mp_fig5_summary.png){fig-alt="Eight panels of summary statistics for each design."}
 
-## Recommendations
+### Time on transect
 
-1. **Use fixed-wing drones** as the primary alternative to helicopters for large-area, low-density moose surveys. They deliver accurate estimates with comparable efficiency.
-2. **Avoid nadir-only quadcopter configurations** for population estimation — the narrow detection strip leads to severe overestimation.
-3. **Equip quadcopters with a gimbal or dual-camera setup** if they must be used, substantially improving accuracy while acknowledging remaining coverage constraints.
-4. **Apply zigzag transect designs** for fixed-wing platforms to maximize on-transect efficiency.
+| Design | Share of flight distance on transect |
+|---|---|
+| Fixed-wing zigzag | 95.0% |
+| Fixed-wing systematic | 91.3% |
+| Helicopter segment grid | 80.5% |
+| Quadcopter blocks | 78.3% (10.8% returning to the launch site) |
 
-## Looking Ahead
+A whole WMU needed 61–346 quadcopter blocks. Driving between launch sites, not flying, becomes the limit for quadcopters at this scale.
 
-These simulation results provide strong evidence that drone-based surveys can match or exceed helicopter performance under the right conditions. However, real-world factors — canopy cover, snow conditions, temperature, and regulatory airspace restrictions — will influence operational outcomes. This work sets the stage for field validation and practical deployment guidelines for drone-based moose monitoring across Canada's boreal forest.
+### Sample blocks worked as well as the full grid
 
----
+Concentrating drone effort in sample blocks gave estimates as accurate and precise as spreading the same effort over the whole helicopter grid. The helicopter's real advantage is even spatial coverage, not precision.
 
-*Hambrecht, L., Coops, N. C., & Stenhouse, G. Optimizing wildlife survey design: Simulating drone and helicopter surveys for moose detection and population estimation. Manuscript in preparation.*
+### Low densities
+
+At 25% of the observed density, all designs stayed unbiased, but precision dropped. In WMU 517 the CV roughly doubled, from 0.10–0.11 to 0.20–0.22, with only about 45 detections per survey.
+
+![Relative density estimates at 1×, 0.75×, 0.5× and 0.25× the observed density in WMUs 503 and 517. From Hambrecht et al. (2026), CC BY.](figures/mp_fig6_low_density.png){fig-alt="Relative density estimates for fixed-wing gimbal, quadcopter gimbal and helicopter at four density levels. All are near 1; error bars widen at lower density."}
+
+## What this means for managers
+
+- A fixed-wing drone with a gimbal camera can replace a helicopter survey without losing precision, for the same transect distance.
+- Choose the camera first: a wide effective strip gives more detections per kilometre.
+- Use zigzag or continuous parallel lines to keep the aircraft on transect.
+- Sample blocks are a valid way to concentrate effort.
+- At low density, plan for more effort or repeated surveys.
+
+## Limits
+
+- The drone detection function was based on a fixed-wing thermal survey of deer, because no moose data were available at the time. The later [RMNP field survey](rmnp.qmd) measured an effective strip of about 188 m for a gimbal camera, close to the 187 m assumed.
+- Canopy, snow, temperature and animal movement were not simulated.
+- Practical limits such as permits, take-off and landing sites, and weather are not part of the simulation.
+
+## Citation
+
+Hambrecht, L., Coops, N. C., & Stenhouse, G. (2026). Optimizing wildlife survey design: Simulating drone and helicopter surveys for moose detection and population estimation. *Ecology and Evolution*, 16, e74734. [https://doi.org/10.1002/ece3.74734](https://doi.org/10.1002/ece3.74734)

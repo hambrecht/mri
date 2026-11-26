@@ -1,0 +1,52 @@
+---
+title: "How do I turn video into counts?"
+---
+
+::: {.in-short}
+**In short:** a drone survey produces hours of video. Every detection should be confirmed by a person. Automated detection can help find animals in the footage, but it is not accurate enough to count them on its own.
+:::
+
+## How should the footage be reviewed?
+
+- [Have a trained reviewer confirm species and group size for every detection]{.action}, using the colour video where the thermal image is unclear. In RMNP, a few detections could not be identified and were left out of the analysis. [Field]{.ev .ev-field}
+- [Check the automatically recorded positions.]{.action} Remove or correct detections without coordinates, off the transect, or after dusk, and record why. [Field]{.ev .ev-field}
+- [Keep the original footage.]{.action} It allows audits, second opinions and new analyses as methods improve. [Field]{.ev .ev-field}
+
+<!-- GAP: person-hours of footage review per flight hour; reviewer training and agreement between reviewers (literature / practice) -->
+
+## Can AI find and count the animals?
+
+A study of thermal drone video from Manitoba compared two detectors. Both were trained on some survey days and tested on days they had not seen, which is how they would be used in practice. [Field]{.ev .ev-field}
+
+| | Best model (transformer, LT-DETR) | Common model (YOLOv11) |
+|---|---|---|
+| Detections that were real animals (precision) | 75% | 58% |
+| Animals found (recall) | 62% | 53% |
+| Moose found | about 70% | |
+| Deer found | about 54% | |
+
+: From [Deep learning](../dl.qmd).
+
+- Moose were more often labelled as deer than missed. Deer were missed in groups and confused with logs, rocks and fences.
+- Both models undercounted deer. A count from AI alone would be biased, and biased differently for each species.
+- Accuracy varied between survey days with canopy, background and light.
+- The footage had already been framed by the pilot on each animal. Performance on continuous, unedited survey video has not been tested.
+
+## What to do
+
+- [Use AI to screen footage, not to count.]{.action} Let it flag candidate animals; a person confirms each one. [Field]{.ev .ev-field}
+- [Test any model on your own footage]{.action}, from survey days it was not trained on. Results from one area or season do not transfer automatically. [Field]{.ev .ev-field}
+- [Don't pick the biggest model.]{.action} Mid-sized models did better than the largest one on a dataset of this size. [Field]{.ev .ev-field}
+- [Account for animals the process misses.]{.action} Missed detections, by people or AI, need to be estimated (for example in the detection function) before counts become population estimates. [Field]{.ev .ev-field}
+
+The dataset and trained models are public: [doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687).
+
+## What is not known
+
+- **AI on continuous video.** The detectors were tested on clips framed by the pilot on each animal, not on full survey video.
+- **Review time.** The hours of review needed per flight hour have not been measured.
+
+## Evidence
+
+- [Deep learning](../dl.qmd)
+- [RMNP field survey](../rmnp.qmd)

@@ -1,0 +1,94 @@
+---
+title: "Fixed-wing Drone Survey of Riding Mountain National Park"
+subtitle: "How canopy affects drone detection of moose, elk and deer"
+---
+
+**Authors**: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse
+
+**Status**: manuscript in preparation. Numbers on this page come from the current analysis code and may change before publication.
+
+---
+
+## In brief
+
+A fixed-wing drone with a gimbal-mounted thermal and colour camera surveyed all of Riding Mountain National Park, Manitoba (2,969 km²), in February 2025. Distance sampling produced population estimates for moose, elk, deer, bison and wolves from one survey. The drone's effective search strip was about 188 m on each side, close to what the simulations assumed. Detection fell with canopy density. Lidar gave the best model, closely followed by a national satellite canopy product; canopy estimated from the video did worse.
+
+## The survey
+
+- **Aircraft and camera:** Superwake SW-117 fixed-wing drone (up to 6 h endurance, 65 km/h) with a NextVision NightHawk2-UZ gimbal combining thermal and colour zoom cameras. A dedicated camera operator steered the camera.
+- **Design:** north–south line transects 600 m apart (1.6 km in some areas), 3,490 km in total.
+- **Procedure:** thermal and colour video recorded continuously. At each detection the aircraft circled the group to count and identify all animals, then backtracked to rejoin the line without a gap.
+- **Positions:** each animal's location was calculated by projecting the camera's direction and angle onto a terrain model. Its perpendicular distance to the line followed from that location.
+
+![Riding Mountain National Park, Manitoba.](figures/rmnp_map.png){fig-alt="Satellite map of Riding Mountain National Park outlined in red, with an inset map of Canada showing its location in southwestern Manitoba."}
+
+## Detections
+
+After removing detections without coordinates, off the transect, after dusk or unidentified, 357 detections of 5 species remained. Detections beyond 261 m (the farthest 5%) were left out of the analysis.
+
+| Species | Detections (groups) | Animals |
+|---|---|---|
+| Moose | 169 | 272 |
+| Deer | 116 | 187 |
+| Elk | 44 | 121 |
+| Bison | 5 | 40 |
+| Wolf | 5 | 17 |
+
+: Detections before truncation.
+
+## Detection and canopy
+
+All species were analysed together in one detection function, with species and canopy as covariates. Three canopy sources were compared:
+
+- airborne lidar (10 m resolution);
+- NTEMS, a national satellite-based forest structure product (30 m);
+- canopy cover judged by observers from the colour video.
+
+The best model used **species** and **lidar canopy density** (the share of lidar returns above the mean canopy height). A model with the satellite canopy product fit almost as well (ΔAIC 1.1), as did a model with species alone (ΔAIC 1.6). Models with visual canopy estimates fit worse (ΔAIC 3.5). Detection fell with canopy density, but the size of the effect is uncertain.
+
+- **Effective strip:** about 188 m on each side, averaged over all detections (the simulations assumed 187 m for a gimbal camera).
+- **Average detection probability** within 261 m: 0.69.
+- **Body size mattered:** moose and elk were detected far more reliably than deer.
+
+![Chance of detection with distance from the flight line, in open, median and dense canopy (10th, 50th and 90th percentile of canopy density at detections).](figures/rmnp_detection_canopy.png){fig-alt="Three panels for moose, elk and deer. Detection probability declines with distance, faster under dense canopy, and much faster for deer."}
+
+| Species | Open canopy (12%) | Median (23%) | Dense canopy (40%) |
+|---|---|---|---|
+| Moose | 0.86 | 0.82 | 0.73 |
+| Elk | 0.87 | 0.83 | 0.75 |
+| Deer | 0.63 | 0.56 | 0.45 |
+
+: Average detection probability within 261 m of the line, by canopy density at the animal.
+
+Visual canopy estimates from the video differed between observers by about 5 percentage points. They are also available only where animals were seen, so they cannot be used to map density. Lidar covers the whole area.
+
+## Population estimates
+
+Density surface models related counts along transect segments of about 520 m to habitat. Elevation was the strongest predictor for all three main species, followed by a lidar canopy metric. Including canopy and habitat lowered the uncertainty compared with a simple spatial model (moose CV 0.11 → 0.10; elk 0.24 → 0.19; deer 0.14 → 0.12).
+
+| Species | Estimate | 95% confidence interval | CV |
+|---|---|---|---|
+| Moose | 417 | 343–507 | 0.10 |
+| Deer | 553 | 437–700 | 0.12 |
+| Elk | 192 | 132–278 | 0.19 |
+| Bison | 61 | 20–184 | 0.61 |
+| Wolf | 39 | 13–113 | 0.59 |
+
+: Bison and wolf estimates are based on five detections each and are indicative only. Pooling species in the detection function made it possible to estimate them at all.
+
+## What this means for managers
+
+- A fixed-wing drone with a gimbal camera can survey a large, forested area and estimate several ungulate species at once.
+- The effective strip measured in the field supports the gimbal camera assumption in the [simulations](sim_multiplatform.qmd).
+- Include canopy in the detection function. Use lidar where it exists; the national satellite product is a reasonable substitute.
+- Continuous video gives a permanent record that can be checked later.
+
+## Limits
+
+- Few detections were under canopy denser than 40%. It is therefore unknown at what canopy density animals are completely hidden (availability bias).
+- The analysis assumes every animal directly under the aircraft was detected.
+- One survey, one aircraft and camera system, one winter, in aspen parkland and boreal forest.
+
+## Reproduce the analysis
+
+The [R workflow](workflow/index.qmd) walks through the analysis steps with example data from this survey.

@@ -1,0 +1,50 @@
+---
+title: "What does it cost, and what is still unknown?"
+---
+
+::: {.in-short}
+**In short:** drone survey costs are still uncertain, so compare quotes on transect length and expected detections, not on area. Several questions remain open; they are listed below with what is known so far.
+:::
+
+## What does a survey cost?
+
+::: {.callout-warning}
+## Draft: figures under review
+These figures are from 2024 and are likely not representative of current costs. They are shown for orientation only.
+:::
+
+Indicative costs per 1,000 km² surveyed, from a 2024 Manitoba review of aerial survey methods: [Practice]{.ev .ev-practice}
+
+| Method | Approximate cost per 1,000 km² | Crew |
+|---|---|---|
+| Helicopter survey (traditional) | about \$26,000, plus wages of 5–7 staff | Contracted pilot and 3 agency staff on board |
+| Crewed fixed-wing plane with infrared camera | about \$15,500, plus wages of 2 staff | Contracted pilot and biologist/operator; 1–2 agency staff on the ground |
+| Infrared drone (solar-powered fixed-wing) | about \$30,000, plus wages of 2 staff | At least 2 contracted staff to operate and observe |
+
+: Source: Manitoba Wildlife Branch (2024), *Big Game Aerial Survey Methods: Frequently Asked Questions*. Actual cost depends on the shape of the survey area.
+
+Drone costs depend strongly on transect length, distance to launch sites and weather days. Compare quotes for the same transect length and detections, not the same area. A drone survey that covers 40% of a WMU can match the precision of a helicopter that covers 88% (see [Platform and camera](platform.qmd)).
+
+<!-- GAP: any recent published cost comparison of drone vs helicopter ungulate surveys -->
+
+## What is still unknown?
+
+These are the main open questions. Where possible, the guide says how to reduce the risk they pose.
+
+| Question | Why it matters | What we know |
+|---|---|---|
+| How many animals are completely hidden under dense canopy? | Hidden animals are not corrected for, so estimates in dense forest may be too low | Few detections above 40% canopy density; availability not measured ([Canopy](canopy.qmd)) |
+| Is every animal directly under the aircraft detected? | Distance sampling assumes so | Not tested under canopy |
+| Can sex, age, antlers or tick hair loss be classified from drone video in winter? | Herd composition and health are standard survey outputs | Not tested in this project <!-- GAP: literature --> |
+| How do drone estimates relate to earlier helicopter estimates? | Trend monitoring needs continuity | No side-by-side comparison yet ([Analysis](analysis.qmd)) |
+| How well does AI work on continuous survey video? | Determines review time and cost | Tested only on clips framed by the pilot ([Footage](footage.qmd)) |
+| How many hours of review does each flight hour need? | Staffing and cost | Not measured |
+| Which temperatures, times of day and snow conditions give the best thermal contrast? | Flight windows and planning | Operator experience only ([Flying](flying.qmd)) |
+| How well do strip counts work in forest? | Downward-camera counts assume every animal in the strip is seen | Tested in simulation, with perfect detection assumed |
+| What are current costs? | Budgeting and method choice | 2024 figures only |
+
+## Where do these results apply?
+
+- The simulation results use moose densities and survey units from Alberta's boreal mixedwood, and a drone detection function derived before field data were available. The field survey (RMNP, Manitoba) later gave a very similar effective strip width.
+- The field results come from one winter survey with one aircraft and camera system, in a mix of aspen parkland and boreal forest.
+- Recommendations will be updated as new results become available.

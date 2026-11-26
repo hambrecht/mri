@@ -4,6 +4,8 @@ title: "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Dee
 
 **Authors**: Hiroto Goto, Nicholas C. Coops, Gordon Stenhouse, Kwang Moo Yi, Leonard Hambrecht, Kirsten Solmundson
 
+**Published**: *Ecological Informatics* 99, 104068 (2026). [doi.org/10.1016/j.ecoinf.2026.104068](https://doi.org/10.1016/j.ecoinf.2026.104068)
+
 **Keywords**: *Alces alces*, *Odocoileus* spp., object detection, deep learning, thermal imagery, UAV, wildlife monitoring
 
 ---
@@ -88,4 +90,6 @@ The dataset and trained models from this study are publicly available.
 
 ---
 
-*Goto, H., Coops, N. C., Stenhouse, G., Yi, K. M., Hambrecht, L., & Solmundson, K. Automated detection of moose and deer in thermal imagery using unmanned aerial vehicles and deep learning.* Ecological Informatics*. Dataset: [10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687)*
+Goto, H., Coops, N. C., Stenhouse, G., Yi, K. M., Hambrecht, L., & Solmundson, K. (2026). Automated detection of moose and deer in thermal imagery using unmanned aerial vehicles and deep learning. *Ecological Informatics*, 99, 104068. [https://doi.org/10.1016/j.ecoinf.2026.104068](https://doi.org/10.1016/j.ecoinf.2026.104068)
+
+Dataset: [https://doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687)

@@ -1,11 +1,34 @@
 ---
 title: "Moose Research Initiative - Theme 4"
-css: styles.css
 ---
 
-This site is a **best practice guide** for using drones in wildlife surveys, developed as part of the [Moose Research Initiative](https://friresearch.ca/project/moose-research-initiative), Theme 4. It turns our simulation and deep learning research into practical recommendations for choosing a survey platform, designing a flight plan, configuring cameras, and processing imagery.
+::: {.hero}
+![](figures/hero.png){.no-lightbox fig-alt="A fixed-wing solar drone seen from above, flying towards a bull moose standing in snow."}
+:::
 
-**Start here → [Best Practice Guide](guide.qmd)**
+[Drones for moose and ungulate surveys: what they can do, and how to use them.]{.hero-tagline}
+
+This site is a **best practice guide** for using drones in moose and other ungulate surveys, developed as part of the [Moose Research Initiative](https://friresearch.ca/project/moose-research-initiative), Theme 4. It turns simulation studies, a full-scale drone survey and research on automated detection into practical advice: what drones can and cannot do, which platform and camera to use, how much to fly, and how to turn footage into a population estimate.
+
+[Start the guide →](guide/index.qmd){.btn-start}
+
+::: {.card-grid}
+::: {.nav-card}
+[Best practice guide](guide/index.qmd)
+
+Platform, flying effort, survey procedure, canopy, footage review and analysis, in plain language.
+:::
+::: {.nav-card}
+[Supporting research](sim.qmd)
+
+Simulation studies, the Riding Mountain field survey and automated detection: methods and full results.
+:::
+::: {.nav-card}
+[R workflow](workflow/index.qmd)
+
+Step-by-step code to design, simulate and analyse a drone survey.
+:::
+:::
 
 Theme 4 focuses on examining how historical and current forest management practices, along with conservation efforts aimed at species such as woodland caribou, impact moose populations and their habitat in Alberta. It assesses the feasibility and potential of unmanned aerial systems (drones) for wildlife surveys compared with current survey methods, across four objectives:
 
@@ -14,15 +37,14 @@ Theme 4 focuses on examining how historical and current forest management practi
 3. Full-scale proof of concept and scaling to fixed-wing operational solutions
 4. Best practice guide (this site)
 
-The [supporting research](sim.qmd) behind these recommendations — simulation studies and a deep learning detection pipeline — is available for anyone who wants the full methodology and results.
+The [supporting research](sim.qmd) behind these recommendations (two simulation studies, a fixed-wing drone survey of Riding Mountain National Park, and a deep learning detection study) is summarised for anyone who wants the methods and full results.
 
 ## Members
-| Name | Photo |
-|:--:|:--:|
-| Nicholas C. Coops | ![](https://irss.sites.olt.ubc.ca/files/2021/06/Nicholas3-scaled.jpg){.member-photo} |
-| Gord Stenhouse | ![](https://friresearch.ca/data/Gord.jpg){.member-photo} |
-| Leonard Hambrecht | ![](https://irss.sites.olt.ubc.ca/files/2025/05/Leonard-Hambrecht-05-25-Website-1-scaled.jpg){.member-photo} |
-| Hiroto Goto | ![](https://irss.sites.olt.ubc.ca/files/2025/05/Hiroto-Goto-05-25-cropped.jpg){.member-photo} |
+
+- **Nicholas C. Coops**: Theme 4 lead; Canada Research Chair in Remote Sensing, Faculty of Forestry, University of British Columbia
+- **Gord Stenhouse**: Theme 4 co-lead and coordinator with Government of Alberta staff and survey operators; fRI Research
+- **Leonard Hambrecht**: Postdoctoral researcher, Faculty of Forestry, University of British Columbia
+- **Hiroto Goto**: MSc student, Faculty of Forestry, University of British Columbia
 
 ## Contact
 | Name | Email |
@@ -33,8 +55,11 @@ The [supporting research](sim.qmd) behind these recommendations — simulation s
 
 This work was carried out at the Integrated Remote Sensing Studio (IRSS), University of British Columbia, as part of the Moose Research Initiative with fRI Research and the Government of Alberta. It was funded by the Forest Resource Improvement Association of Alberta (grant FRI-24-08). We thank Kanwar Johal of Superwake, whose team flew the 2025 Riding Mountain National Park survey, for facilitating access to the data and for generous support throughout, including many calls to answer our questions about the survey.
 
-The [R workflow](workflow/index.qmd) builds directly on the case studies and package articles published by the team behind [distancesampling.org](https://distancesampling.org) at the Centre for Research into Ecological and Environmental Modelling (CREEM), University of St Andrews. We thank Laura Marshall for discussing the code contributions to `dsims` and `dssd`. We also thank Stephen Buckland, who with co-authors quite literally wrote the book on distance sampling (Buckland et al. 2001, *Introduction to Distance Sampling*, Oxford University Press).
+The [R workflow](workflow/index.qmd) builds directly on the case studies and package articles published by the team behind [distancesampling.org](https://distancesampling.org) at the Centre for Research into Ecological and Environmental Modelling (CREEM), University of St Andrews. We thank Laura Marshall for discussing the code contributions to `dsims` and `dssd`. We also thank Stephen Buckland, who with co-authors quite literally wrote the book on distance sampling (Buckland et al. 2015, *Distance Sampling: Methods and Applications*, Springer).
 
-## Website
-[IRSS](https://irsslab.forestry.ubc.ca/){target="_blank"}
-[fRI Research](https://friresearch.ca/){target="_blank"}
+## Partners
+
+::: {.logo-strip}
+[![The University of British Columbia](figures/logos/ubc.svg){.no-lightbox}](https://irsslab.forestry.ubc.ca/){target="_blank"}
+[![fRI Research](figures/logos/fri.svg){.no-lightbox}](https://friresearch.ca/){target="_blank"}
+:::

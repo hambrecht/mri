@@ -1,17 +1,35 @@
 ---
-title: "Simulations"
+title: "Supporting research"
 ---
 
-Two complementary simulation studies compare aerial platforms and survey designs for moose population monitoring in Alberta's boreal forest.
+The [best practice guide](guide/index.qmd) draws on four completed studies and one in progress. Each page below summarises one study in plain language, with its methods, results and limits.
 
-## [Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose](sim_multiplatform.qmd)
+## [Simulating drone and helicopter surveys for moose](sim_multiplatform.qmd)
 
-Fixed-wing drones, quadcopters, and conventional helicopters are compared across five Wildlife Management Units using line-transect distance sampling, testing how platform, camera configuration, and transect design affect accuracy and efficiency.
+Helicopters, fixed-wing drones and quadcopters compared in simulated surveys of five Alberta Wildlife Management Units. All designs were unbiased; the camera set the precision.
 
-**Authors**: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse
+*Ecology and Evolution* (2026). Hambrecht, Coops, Stenhouse.
 
-## [When Is a Quadcopter the Right Tool for Wildlife Surveys?](sim_quadcopter.qmd)
+## [When is a quadcopter the right tool?](sim_quadcopter.qmd)
 
-A systematic evaluation of five quadcopter survey designs across ten wildlife density levels, identifying the density thresholds and flight designs needed for reliable population estimates.
+Quadcopter flight designs and numbers of sample blocks compared across ten animal densities in a 100 km² area. Overlap adds flying, not precision.
 
-**Authors**: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse, Philip DeWitt, Jason Airst
+Manuscript in revision. Hambrecht, Coops, Stenhouse, DeWitt, Airst.
+
+## [Fixed-wing drone survey of Riding Mountain National Park](rmnp.qmd)
+
+A full-scale thermal drone survey of a 2,969 km² park. Detection of moose, elk and deer measured against lidar, satellite and visual canopy data.
+
+Manuscript in preparation. Hambrecht, Coops, Stenhouse.
+
+## [From Manitoba to Alberta](alberta.qmd)
+
+What the drone detection measured in Riding Mountain would mean for a survey of a real Alberta Wildlife Management Unit, compared with the helicopter. Work in progress.
+
+Analysis under way. Hambrecht, Coops, Stenhouse.
+
+## [Automated detection in thermal drone video](dl.qmd)
+
+Two deep learning detectors tested on thermal footage of moose and deer from new survey days. A screening aid, not yet a counter.
+
+*Ecological Informatics* (2026). Goto, Coops, Stenhouse, Yi, Hambrecht, Solmundson.
