@@ -44,7 +44,7 @@ Helicopters spread effort most evenly over a WMU and gave the most even spatial 
 
 | Setting | Value used in the research | Why |
 |---|---|---|
-| Flight height | 120 m above ground | Within the 400 ft (122 m) limit for drone operations in Canada; gives a wide footprint |
+| Flight height | 120 m above ground | Within the 400 ft (122 m) limit for drone operations in Canada; the camera sees a wider strip of ground |
 | Camera | Gimbal with thermal + colour zoom | Thermal finds the animal; colour zoom confirms species and counts group members |
 | Thermal sensor | 640 × 512 pixels | A moose covers more than 20 pixels at 120 m looking straight down (about 11 cm per pixel) |
 | Recording | Continuous thermal and colour video | Permanent record for review and audit |

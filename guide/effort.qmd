@@ -40,12 +40,12 @@ Use the table as a first check, not a design. Dense canopy narrows the effective
 ## How should I lay out the lines?
 
 - [Use a zigzag or continuous parallel lines.]{.action} A zigzag kept 95% of the flight on transect, parallel lines 91%, and a segmented helicopter-style grid 80%. Less time turning and repositioning means more survey per flight. [Simulation]{.ev .ev-sim}
-- [Space lines so that strips don't overlap.]{.action} Lines should be more than twice the truncation distance apart, so the same animal is not recorded from two lines. In RMNP, detections were used to 262 m from the line and lines were 600 m apart. [Field]{.ev .ev-field}
+- [Space lines so that strips don't overlap.]{.action} In the analysis, detections are kept only up to a set distance from the line, the [truncation distance](glossary.qmd#truncation-distance); the few animals seen farther out are left out. Lines should be more than twice this distance apart, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 261 m and lines were 600 m apart. [Field]{.ev .ev-field}
 - [Concentrating effort in sample blocks is fine.]{.action} Surveying a set of randomly placed blocks gave estimates as accurate and precise as spreading the same effort over the whole unit. Place blocks at random, or on a grid with a random start, never where animals are expected. [Simulation]{.ev .ev-sim}
 
 ## What if animals are scarce?
 
-At a quarter of the observed densities, estimates stayed unbiased, but precision fell (CV of about 0.20 in the least dense WMU). Single surveys can be far off even when the method is unbiased on average. [Simulation]{.ev .ev-sim}
+When moose densities were cut to a quarter of those found in recent surveys, estimates stayed unbiased, but precision fell (CV of about 0.20 in the least dense WMU). Unbiased means the average over many surveys is right; with low precision, any single survey can still come out well above or below the true number. [Simulation]{.ev .ev-sim}
 
 For low-density populations, increase effort, combine repeat surveys, or consider a different method.
 

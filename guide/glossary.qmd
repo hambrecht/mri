@@ -36,7 +36,7 @@ Effective strip width (half-width)
 : The width on each side of the line that would contain the same number of detections if every animal inside it were seen and none outside. A measure of how much ground the camera effectively searches.
 
 Fixed-wing drone
-: A drone with wings, flying like a small aeroplane. It stays in the air for hours and can survey a whole WMU along line transects. The main platform in this guide.
+: A drone with wings, flying like a small airplane. It stays in the air for hours and can survey a whole WMU along line transects. The main platform in this guide.
 
 Gimbal camera
 : A stabilised camera mount that an operator can turn and tilt, here used to sweep from side to side across the flight line.
@@ -68,8 +68,8 @@ Quadcopter
 Strip transect
 : A survey along lines where every animal inside a fixed strip is assumed to be counted.
 
-Truncation distance
-: The distance beyond which detections are left out of the analysis, usually the farthest 5%.
+[Truncation distance]{#truncation-distance}
+: How far from the line detections are kept for the analysis. Detections farther out, usually the farthest 5%, are left out, because the few animals seen that far away add noise rather than information.
 
 Zigzag design
 : Transect lines that zigzag across the survey area, so the aircraft doesn't have to fly off-transect between lines.

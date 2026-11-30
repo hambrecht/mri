@@ -378,7 +378,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This guide is for wildlife managers who plan or commission aerial surveys of moose and other ungulates. It explains what drones can and cannot do for population surveys, and how to use them so the results can be trusted. It is based on simulation studies of Alberta Wildlife Management Units (WMUs), a full-scale fixed-wing drone survey of Riding Mountain National Park in Manitoba, and a study of automated detection in thermal video.</p>
+<p>This guide is for wildlife and land managers involved in planning and commissioning aerial surveys of moose and other ungulates. It explains what drones can and cannot do for population surveys, and how to use them so the results can be trusted. It is based on simulation studies of Alberta Wildlife Management Units (WMUs), a full-scale fixed-wing drone survey of Riding Mountain National Park in Manitoba, and a study of automated detection in thermal video.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -391,7 +391,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="callout-body-container callout-body">
 <p>In this guide, a <strong>drone</strong> is any uncrewed aircraft. Two types are discussed:</p>
 <ul>
-<li><strong>Fixed-wing drones</strong> fly like a small aeroplane, stay in the air for hours and can survey a whole WMU along line transects. Most of this guide is about them.</li>
+<li><strong>Fixed-wing drones</strong> fly like a small airplane, stay in the air for hours and can survey a whole WMU along line transects. Most of this guide is about them.</li>
 <li><strong>Quadcopters</strong> (multirotor drones) hover, fly for about half an hour per battery and survey small areas. They are a special case, covered in a separate section at the end of each chapter where they differ.</li>
 </ul>
 </div>
@@ -464,14 +464,14 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../figures/guide_infographic.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Same flying effort, different camera footprints. All designs gave unbiased estimates; precision was set by how wide a strip the camera could search."><img src="../figures/guide_infographic.png" class="img-fluid figure-img" alt="Infographic comparing a helicopter, a fixed-wing drone with gimbal camera, a fixed-wing drone with two fixed cameras and a quadcopter with a downward camera. All four give unbiased density estimates; the helicopter and gimbal drone have a CV of 0.08, two cameras 0.13 and the quadcopter 0.15."></a></p>
-<figcaption>Same flying effort, different camera footprints. All designs gave unbiased estimates; precision was set by how wide a strip the camera could search.</figcaption>
+<p><a href="../figures/guide_infographic.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Same flying effort, but each camera searched a different width of ground on either side of the line. All designs gave unbiased estimates; precision was set by how wide a strip the camera could search."><img src="../figures/guide_infographic.png" class="img-fluid figure-img" alt="Infographic comparing a helicopter, a fixed-wing drone with gimbal camera, a fixed-wing drone with two fixed cameras and a quadcopter with a downward camera. All four give unbiased density estimates; the helicopter and gimbal drone have a CV of 0.08, two cameras 0.13 and the quadcopter 0.15."></a></p>
+<figcaption>Same flying effort, but each camera searched a different width of ground on either side of the line. All designs gave unbiased estimates; precision was set by how wide a strip the camera could search.</figcaption>
 </figure>
 </div>
 <section id="what-drones-can-do" class="level2">
 <h2 class="anchored" data-anchor-id="what-drones-can-do">What drones can do</h2>
 <ul>
-<li><strong>Give unbiased population estimates.</strong> In simulations of five Alberta WMUs, every drone design estimated moose density without bias, at full density and down to a quarter of it. <span class="ev ev-sim">Simulation</span></li>
+<li><strong>Give unbiased population estimates.</strong> In simulations of five Alberta WMUs, every drone design estimated moose density without bias, both at the moose densities found in recent Alberta surveys and when those densities were cut to a quarter, to mimic a much sparser population. <span class="ev ev-sim">Simulation</span></li>
 <li><strong>Match helicopter precision for the same transect distance</strong>, if a fixed-wing drone carries a thermal camera on a gimbal that an operator sweeps from side to side. <span class="ev ev-sim">Simulation</span></li>
 <li><strong>Survey large areas.</strong> A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,490 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. <span class="ev ev-field">Field</span></li>
 <li><strong>Measure how detection changes with canopy</strong>, so the estimate accounts for animals missed under trees. <span class="ev ev-field">Field</span></li>
@@ -521,7 +521,7 @@ ul.task-list li input[type="checkbox"] {
 <li><span class="action">Plan for the number of detections, not the area covered.</span> Aim for at least 60–80 detections per species and 150–200 for a CV of about 0.15. <span class="ev ev-sim">Simulation</span> <span class="ev ev-lit">Literature</span> → <a href="../guide/effort.html">How much flying</a></li>
 <li><span class="action">Use zigzag or continuous parallel lines for fixed-wing drones.</span> A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. <span class="ev ev-sim">Simulation</span> → <a href="../guide/effort.html">How much flying</a></li>
 <li><span class="action">Sampling blocks are fine, if they are placed at random.</span> Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. <span class="ev ev-sim">Simulation</span> → <a href="../guide/effort.html">How much flying</a></li>
-<li><span class="action">Space lines more than twice the truncation distance apart.</span> Then no animal is recorded from two lines. In RMNP, detections were used to 262 m from the line and lines were 600 m apart. <span class="ev ev-field">Field</span> → <a href="../guide/effort.html">How much flying</a></li>
+<li><span class="action">Space lines more than twice the truncation distance apart.</span> The truncation distance is how far from the line detections are kept for the analysis; the few animals seen farther out are left out. Lines spaced more than twice this distance apart cannot record the same animal twice. In RMNP, the truncation distance was 261 m and lines were 600 m apart. <span class="ev ev-field">Field</span> → <a href="../guide/effort.html">How much flying</a></li>
 <li><span class="action">Record video continuously, and circle each detection, then backtrack.</span> Circling allows a full count and classification; returning to the line before the detection point avoids gaps. <span class="ev ev-field">Field</span> → <a href="../guide/flying.html">Flying the survey</a></li>
 <li><span class="action">Record where each animal is, not only where the aircraft is.</span> Perpendicular distances are the basis of the estimate. <span class="ev ev-field">Field</span> → <a href="../guide/flying.html">Flying the survey</a></li>
 <li><span class="action">Describe canopy at each detection from mapped data.</span> Lidar gave the best model and a national satellite canopy map was nearly as good; canopy judged from the video did worse. <span class="ev ev-field">Field</span> → <a href="../guide/canopy.html">Canopy and detection</a></li>

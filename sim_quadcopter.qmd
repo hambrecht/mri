@@ -24,7 +24,7 @@ Quadcopters are affordable, easy to launch and widely used for wildlife work. A 
 - **Designs:** strip transects with 65%, 10% or 0% side overlap, or lines 200 m apart; and a gimbal camera sweeping to 290 m each side, analysed as line transects.
 - **Replicates:** each of 120 scenarios was simulated 999 times. The target was a CV of 0.15 or less with bias within 10%.
 
-![Footprint of a downward-pointing thermal camera at 120 m above ground. From the manuscript in revision.](figures/quad_fig1.png){fig-alt="Diagram of nadir camera geometry showing the strip width on the ground."}
+![Area of ground seen by a downward-pointing thermal camera at 120 m above ground. From the manuscript in revision.](figures/quad_fig1.png){fig-alt="Diagram of nadir camera geometry showing the strip width on the ground."}
 
 ## Results
 

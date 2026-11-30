@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../reference code"
+		},
+		{
+			"path": "../reference manuscripts"
+		},
+		{
+			"path": "../../../2_Areas/MooseProject"
+		}
+	],
+	"settings": {}
+}
