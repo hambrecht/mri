@@ -377,13 +377,13 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="how-do-i-analyse-line-transects">How do I analyse line transects?</h2>
 <ol type="1">
 <li><strong>Clean the detections.</strong> Match each detection to the transect flown that day, and calculate its perpendicular distance from the line. Remove off-effort detections. <span class="ev ev-field">Field</span></li>
-<li><strong>Truncate the far detections.</strong> Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 261 m. <span class="ev ev-field">Field</span></li>
+<li><strong>Truncate the far detections.</strong> Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 272 m. <span class="ev ev-field">Field</span></li>
 <li><strong>Fit a detection function</strong> (multiple-covariate distance sampling) with species and lidar canopy as covariates, and compare candidate models by AIC. <span class="ev ev-field">Field</span></li>
 <li><strong>Estimate density and abundance</strong>, either for the whole area (design-based) or with a density surface model (step 5).</li>
 <li><strong>Optional: map density with a density surface model (DSM).</strong> This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map and can reduce uncertainty. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.24 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 4–10%. <span class="ev ev-field">Field</span></li>
 </ol>
 <ul>
-<li><span class="action">Pool species in one detection function</span>, with species as a covariate. With only five detections, bison and wolf could not have been estimated alone. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Pool species in one detection function</span>, with species as a covariate. With only three and five detections, bison and wolf could not have been estimated alone. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Check that you have enough detections</span> before fitting a detection function: at least 60–80 in total. <span class="ev ev-lit">Literature</span></li>
 <li><span class="action">Report the CV and confidence interval with every estimate.</span></li>
 </ul>
@@ -406,13 +406,13 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Canopy cover and height</td>
-<td>Airborne lidar</td>
+<td>Airborne lidar, ideally flown leaf-off</td>
 <td>Best predictor of detection in RMNP</td>
 </tr>
 <tr class="even">
 <td>Canopy cover</td>
-<td>NTEMS (national satellite-based forest structure, 30 m)</td>
-<td>Covers all of Canada; nearly as good as lidar in RMNP</td>
+<td>Satellite-based maps such as NTEMS (30 m)</td>
+<td>The version tested in RMNP added no information on detection: too noisy at 30 m, and it shows summer canopy. Not a substitute for lidar in the detection function</td>
 </tr>
 <tr class="odd">
 <td>Elevation</td>

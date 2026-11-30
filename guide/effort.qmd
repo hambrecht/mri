@@ -12,24 +12,24 @@ The precision of a survey estimate depends mostly on the number of detections. F
 
 These are minimums. If animals are very clumped, the counts vary more from line to line and you need more.
 
-For moose, a "detection" is a group. In the RMNP winter survey a moose group held 1.6 animals on average. [Field]{.ev .ev-field}
+For moose, a "detection" is a group. In the RMNP winter survey a moose group held 1.5 animals on average. [Field]{.ev .ev-field}
 
 ## How many kilometres of transect?
 
 Expected detections = density × transect length × width of the effective strip (both sides) ÷ group size.
 
-The table turns this around. It shows the **kilometres of transect** a fixed-wing drone needs at typical Alberta moose densities (the five WMUs in the simulations ranged from 0.085 to 0.44 moose per km²). It assumes 1.6 moose per group and the effective strips measured or assumed in this project.
+The table turns this around. It shows the **kilometres of transect** a fixed-wing drone needs at typical Alberta moose densities (the five WMUs in the simulations ranged from 0.085 to 0.44 moose per km²). It assumes 1.5 moose per group and the effective strips measured or assumed in this project.
 
 | Moose per km² | Gimbal camera: 60 groups | Gimbal camera: 150 groups | Two fixed cameras: 150 groups |
 |---|---|---|---|
-| 0.1 | 2,550 km | 6,300 km | 16,450 km |
-| 0.2 | 1,250 km | 3,150 km | 8,200 km |
-| 0.3 | 850 km | 2,100 km | 5,500 km |
-| 0.4 | 650 km | 1,600 km | 4,100 km |
+| 0.1 | 2,500 km | 6,200 km | 15,400 km |
+| 0.2 | 1,250 km | 3,100 km | 7,700 km |
+| 0.3 | 850 km | 2,050 km | 5,150 km |
+| 0.4 | 600 km | 1,550 km | 3,850 km |
 
-: Transect length needed for a given number of moose groups. Gimbal: 190 m effective strip each side ([RMNP](../rmnp.qmd)); two fixed cameras: 73 m ([Multi-platform simulations](../sim_multiplatform.qmd)). Rounded to 50 km. {tbl-colwidths="[19,27,27,27]"}
+: Transect length needed for a given number of moose groups. Gimbal: 181 m effective strip each side ([RMNP](../rmnp.qmd)); two fixed cameras: 73 m ([Multi-platform simulations](../sim_multiplatform.qmd)). Rounded to 50 km. {tbl-colwidths="[19,27,27,27]"}
 
-At 65 km/h, 3,150 km of transect is about 48 hours on transect for a fixed-wing drone, before circling detections, transit and weather days. [Field]{.ev .ev-field}
+At 65 km/h, 3,100 km of transect is about 48 hours on transect for a fixed-wing drone, before circling detections, transit and weather days. [Field]{.ev .ev-field}
 
 Use the table as a first check, not a design. Dense canopy narrows the effective strip, so plan for more flying in heavily forested units (see [Canopy and detection](canopy.qmd)).
 
@@ -40,7 +40,7 @@ Use the table as a first check, not a design. Dense canopy narrows the effective
 ## How should I lay out the lines?
 
 - [Use a zigzag or continuous parallel lines.]{.action} A zigzag kept 95% of the flight on transect, parallel lines 91%, and a segmented helicopter-style grid 80%. Less time turning and repositioning means more survey per flight. [Simulation]{.ev .ev-sim}
-- [Space lines so that strips don't overlap.]{.action} In the analysis, detections are kept only up to a set distance from the line, the [truncation distance](glossary.qmd#truncation-distance); the few animals seen farther out are left out. Lines should be more than twice this distance apart, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 261 m and lines were 600 m apart. [Field]{.ev .ev-field}
+- [Space lines so that strips don't overlap.]{.action} In the analysis, detections are kept only up to a set distance from the line, the [truncation distance](glossary.qmd#truncation-distance); the few animals seen farther out are left out. Lines should be more than twice this distance apart, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field}
 - [Concentrating effort in sample blocks is fine.]{.action} Surveying a set of randomly placed blocks gave estimates as accurate and precise as spreading the same effort over the whole unit. Place blocks at random, or on a grid with a random start, never where animals are expected. [Simulation]{.ev .ev-sim}
 
 ## What if animals are scarce?

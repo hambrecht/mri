@@ -105,14 +105,14 @@ The fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopt
 
 For a fixed-wing drone survey:
 
-1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways searched about 190 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Platform and camera](platform.qmd)
+1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways searched about 180 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Platform and camera](platform.qmd)
 2. [Plan for the number of detections, not the area covered.]{.action} Aim for at least 60–80 detections per species and 150–200 for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit} → [How much flying](effort.qmd)
 3. [Use zigzag or continuous parallel lines for fixed-wing drones.]{.action} A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
 4. [Sampling blocks are fine, if they are placed at random.]{.action} Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
-5. [Space lines more than twice the truncation distance apart.]{.action} The truncation distance is how far from the line detections are kept for the analysis; the few animals seen farther out are left out. Lines spaced more than twice this distance apart cannot record the same animal twice. In RMNP, the truncation distance was 261 m and lines were 600 m apart. [Field]{.ev .ev-field} → [How much flying](effort.qmd)
+5. [Space lines more than twice the truncation distance apart.]{.action} The truncation distance is how far from the line detections are kept for the analysis; the few animals seen farther out are left out. Lines spaced more than twice this distance apart cannot record the same animal twice. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field} → [How much flying](effort.qmd)
 6. [Record video continuously, and circle each detection, then backtrack.]{.action} Circling allows a full count and classification; returning to the line before the detection point avoids gaps. [Field]{.ev .ev-field} → [Flying the survey](flying.qmd)
 7. [Record where each animal is, not only where the aircraft is.]{.action} Perpendicular distances are the basis of the estimate. [Field]{.ev .ev-field} → [Flying the survey](flying.qmd)
-8. [Describe canopy at each detection from mapped data.]{.action} Lidar gave the best model and a national satellite canopy map was nearly as good; canopy judged from the video did worse. [Field]{.ev .ev-field} → [Canopy and detection](canopy.qmd)
+8. [Describe canopy at each detection from mapped data.]{.action} Airborne lidar gave the best model; a 30 m satellite canopy map added nothing, and canopy judged from the video did worse. [Field]{.ev .ev-field} → [Canopy and detection](canopy.qmd)
 9. [Have a person confirm every detection.]{.action} Use automated detection to screen footage, not to count. [Field]{.ev .ev-field} → [Reviewing footage and AI](footage.qmd)
 10. [Fit a detection function with species and canopy as covariates.]{.action} One model for all species lets rare species be estimated too. [Field]{.ev .ev-field} → [Analysis](analysis.qmd)
 

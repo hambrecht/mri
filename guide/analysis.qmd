@@ -9,12 +9,12 @@ title: "How do I get a population estimate?"
 ## How do I analyse line transects?
 
 1. **Clean the detections.** Match each detection to the transect flown that day, and calculate its perpendicular distance from the line. Remove off-effort detections. [Field]{.ev .ev-field}
-2. **Truncate the far detections.** Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 261 m. [Field]{.ev .ev-field}
+2. **Truncate the far detections.** Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 272 m. [Field]{.ev .ev-field}
 3. **Fit a detection function** (multiple-covariate distance sampling) with species and lidar canopy as covariates, and compare candidate models by AIC. [Field]{.ev .ev-field}
 4. **Estimate density and abundance**, either for the whole area (design-based) or with a density surface model (step 5).
 5. **Optional: map density with a density surface model (DSM).** This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map and can reduce uncertainty. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.24 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 4–10%. [Field]{.ev .ev-field}
 
-- [Pool species in one detection function]{.action}, with species as a covariate. With only five detections, bison and wolf could not have been estimated alone. [Field]{.ev .ev-field}
+- [Pool species in one detection function]{.action}, with species as a covariate. With only three and five detections, bison and wolf could not have been estimated alone. [Field]{.ev .ev-field}
 - [Check that you have enough detections]{.action} before fitting a detection function: at least 60–80 in total. [Literature]{.ev .ev-lit}
 - [Report the CV and confidence interval with every estimate.]{.action}
 
@@ -22,8 +22,8 @@ title: "How do I get a population estimate?"
 
 | Covariate | Source | Note |
 |---|---|---|
-| Canopy cover and height | Airborne lidar | Best predictor of detection in RMNP |
-| Canopy cover | NTEMS (national satellite-based forest structure, 30 m) | Covers all of Canada; nearly as good as lidar in RMNP |
+| Canopy cover and height | Airborne lidar, ideally flown leaf-off | Best predictor of detection in RMNP |
+| Canopy cover | Satellite-based maps such as NTEMS (30 m) | The version tested in RMNP added no information on detection: too noisy at 30 m, and it shows summer canopy. Not a substitute for lidar in the detection function |
 | Elevation | Lidar ground model or national elevation data | Strongest habitat predictor of density in RMNP |
 
 <!-- GAP: Alberta-specific sources (GoA lidar program / open data portal) with links -->

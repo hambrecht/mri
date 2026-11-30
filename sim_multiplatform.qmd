@@ -88,7 +88,7 @@ At 25% of the observed density, all designs stayed unbiased, but precision dropp
 
 ## Limits
 
-- The drone detection function was based on a fixed-wing thermal survey of deer, because no moose data were available at the time. The later [RMNP field survey](rmnp.qmd) measured an effective strip of about 188 m for a gimbal camera, close to the 187 m assumed.
+- The drone detection function was based on a fixed-wing thermal survey of deer, because no moose data were available at the time. The later [RMNP field survey](rmnp.qmd) measured an effective strip of about 181 m for a gimbal camera, close to the 187 m assumed.
 - Canopy, snow, temperature and animal movement were not simulated.
 - Practical limits such as permits, take-off and landing sites, and weather are not part of the simulation.
 

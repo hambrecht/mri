@@ -21,7 +21,7 @@ Simulated surveys of five Alberta WMUs gave every platform the same transect dis
 
 The fixed-wing drone with a gimbal camera matched the helicopter's precision while covering less than half the area. Covering the whole area is not what matters; detecting enough animals is.
 
-The field survey in Riding Mountain National Park confirmed this for a real gimbal camera. Averaged over all species, the effective strip was about 188 m to each side, almost exactly the 187 m assumed in the simulations. [Field]{.ev .ev-field} ([RMNP field survey](../rmnp.qmd))
+The field survey in Riding Mountain National Park confirmed this for a real gimbal camera. Averaged over all species, the effective strip was about 181 m to each side, close to the 187 m assumed in the simulations. [Field]{.ev .ev-field} ([RMNP field survey](../rmnp.qmd))
 
 ## Which fixed-wing set-up?
 

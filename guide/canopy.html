@@ -371,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="in-short">
-<p><strong>In short:</strong> trees hide animals. The camera misses more animals the denser the canopy and the farther they are from the line. Measure canopy at every detection, preferably with lidar, and include it in the analysis.</p>
+<p><strong>In short:</strong> trees hide animals. The camera misses more animals the denser the canopy and the farther they are from the line. Measure canopy at every detection with lidar, and include it in the analysis.</p>
 </div>
 <section id="how-much-does-canopy-reduce-detection" class="level2">
 <h2 class="anchored" data-anchor-id="how-much-does-canopy-reduce-detection">How much does canopy reduce detection?</h2>
@@ -383,7 +383,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <table class="caption-top table">
-<caption>Average chance of detecting a group within 261 m of the line. From the <a href="../rmnp.html">RMNP field survey</a>.</caption>
+<caption>Average chance of detecting a group within 272 m of the line. From the <a href="../rmnp.html">RMNP field survey</a>.</caption>
 <thead>
 <tr class="header">
 <th>Species</th>
@@ -394,24 +394,24 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Moose</td>
-<td>0.86</td>
-<td>0.73</td>
+<td>0.85</td>
+<td>0.70</td>
 </tr>
 <tr class="even">
 <td>Elk</td>
 <td>0.87</td>
-<td>0.75</td>
+<td>0.74</td>
 </tr>
 <tr class="odd">
 <td>Deer</td>
-<td>0.63</td>
-<td>0.45</td>
+<td>0.62</td>
+<td>0.43</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><strong>Bigger animals are easier to detect.</strong> Moose and elk were detected far more reliably than deer.</li>
-<li><strong>Canopy changes the effective strip.</strong> For moose, the effective strip shrank from about 224 m to 192 m on each side between open and dense canopy.</li>
+<li><strong>Canopy changes the effective strip.</strong> For moose, the effective strip shrank from about 230 m to 190 m on each side between open and dense canopy.</li>
 <li><strong>The effect is moderate and uncertain.</strong> A model with canopy fit only slightly better than one with species alone. Still, an analysis without canopy gives a moose in dense forest the same chance of detection as one in the open. Where forest cover varies more than in RMNP, the estimate and the density map can be biased.</li>
 </ul>
 </section>
@@ -419,10 +419,11 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="what-to-do">What to do</h2>
 <ul>
 <li><span class="action">Measure canopy at every detection.</span> Canopy is needed in the detection function. <span class="ev ev-field">Field</span></li>
-<li><span class="action">Use airborne lidar where available; otherwise the national satellite product.</span> Lidar canopy gave the best detection model. The satellite-based NTEMS canopy product, available across Canada, was nearly as good. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Use airborne lidar, ideally flown leaf-off.</span> Lidar canopy gave the best detection model. The RMNP lidar was flown in October, after leaf fall, so it showed the canopy as the camera sees it in winter. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Don’t substitute a 30 m satellite canopy map.</span> The satellite-based NTEMS canopy cover tested in RMNP added nothing beyond species. At 30 m it was dominated by pixel-level noise, and it shows summer (leaf-on) canopy. Such maps can still describe forest structure over larger areas. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Don’t rely on canopy judged from the video.</span> It fit worse, differed by about 5 percentage points between observers, and exists only where animals were seen, so it cannot be used for maps. <span class="ev ev-field">Field</span></li>
-<li><span class="action">Prefer fine-resolution canopy data.</span> The lidar metrics were used at 10 m resolution, the satellite product at 30 m. <span class="ev ev-field">Field</span></li>
-<li><span class="action">Fit one detection function for all species, with species and canopy as covariates.</span> This makes the most of the data and allowed even species with five detections to be estimated. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Prefer fine-resolution canopy data.</span> The lidar metrics were used at 10 m resolution, close to the scale of a single detection. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Fit one detection function for all species, with species and canopy as covariates.</span> This makes the most of the data and allowed even species with three to five detections to be estimated. <span class="ev ev-field">Field</span></li>
 </ul>
 <!-- GAP: availability of airborne lidar in Alberta (GoA provincial lidar, CanElevation coverage) and where to get it -->
 </section>
