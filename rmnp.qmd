@@ -5,7 +5,7 @@ subtitle: "How canopy affects drone detection of moose, elk and deer"
 
 **Authors**: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse
 
-**Status**: manuscript in preparation. Numbers on this page come from the current analysis code and may change before publication.
+**Status**: manuscript submitted to *The Journal of Wildlife Management*. Numbers on this page come from the current analysis code and may change before publication.
 
 ---
 

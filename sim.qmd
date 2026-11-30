@@ -20,7 +20,7 @@ Manuscript in revision. Hambrecht, Coops, Stenhouse, DeWitt, Airst.
 
 A full-scale thermal drone survey of a 2,969 km² park. Detection of moose, elk and deer measured against lidar, satellite and visual canopy data.
 
-Manuscript in preparation. Hambrecht, Coops, Stenhouse.
+Manuscript submitted, *The Journal of Wildlife Management*. Hambrecht, Coops, Stenhouse.
 
 ## [From Manitoba to Alberta](alberta.qmd)
 
