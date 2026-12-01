@@ -16,7 +16,7 @@ A fixed-wing drone with a gimbal-mounted thermal and colour camera surveyed all 
 ## The survey
 
 - **Aircraft and camera:** Superwake SW-117 fixed-wing drone (up to 6 h endurance, 65 km/h) with a NextVision NightHawk2-UZ gimbal combining thermal and colour zoom cameras. A dedicated camera operator steered the camera.
-- **Design:** north–south line transects 600 m apart (1.6 km in some areas), 3,490 km in total.
+- **Design:** north–south line transects 600 m apart (1.6 km in some areas), 3,528 km in total.
 - **Procedure:** thermal and colour video recorded continuously. At each detection the aircraft circled the group to count and identify all animals, then backtracked to rejoin the line without a gap.
 - **Positions:** each animal's location was calculated by projecting the camera's direction and angle onto a terrain model. Its perpendicular distance to the line followed from that location.
 
@@ -64,15 +64,17 @@ Visual canopy estimates from the video differed between observers by about 5 per
 
 ## Population estimates
 
-Density surface models related counts along transect segments of about 540 m to habitat. Elevation was the strongest predictor for all three main species. Moose density was also related to lidar canopy height, and elk density to lidar canopy density; deer density to elevation alone. Including canopy and habitat lowered the uncertainty compared with a simple spatial model (moose CV 0.11 → 0.10; elk 0.24 → 0.19; deer 0.14 → 0.12).
+Density surface models related counts along transect segments of about 540 m to habitat. Elevation was the strongest predictor for all three main species. Moose density was also related to lidar canopy height, and elk density to lidar canopy density; deer density to elevation alone.
+
+![Predicted density (animals per km²) from the selected habitat models for moose, elk and deer. For comparison, "Moose (Null)" shows a simple model with no covariates in the detection function and only a smooth of location for density: it follows the broad east–west trend but none of the habitat detail.](figures/rmnp_density.png){fig-alt="Four maps of Riding Mountain National Park. Moose, elk and deer density from the habitat models vary with terrain, with deer highest along the eastern escarpment. The moose null model shows a smooth gradient from higher density in the west to lower in the east."}
 
 | Species | Estimate | 95% confidence interval | CV |
 |---|---|---|---|
-| Moose | 411 | 338–500 | 0.10 |
-| Deer | 554 | 438–703 | 0.12 |
-| Elk | 183 | 126–264 | 0.19 |
-| Bison | 43 | 10–176 | 0.83 |
-| Wolf | 39 | 14–115 | 0.59 |
+| Moose | 434 | 356–528 | 0.10 |
+| Deer | 621 | 488–792 | 0.12 |
+| Elk | 189 | 131–273 | 0.19 |
+| Bison | 46 | 11–189 | 0.83 |
+| Wolf | 42 | 15–123 | 0.59 |
 
 : Bison and wolf estimates are based on three and five detections and are indicative only. Pooling species in the detection function made it possible to estimate them at all.
 

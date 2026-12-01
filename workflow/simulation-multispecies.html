@@ -482,33 +482,37 @@ div.csl-indent {
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">groups =</span> <span class="fu">sapply</span>(pop_descs, <span class="cf">function</span>(p) p<span class="sc">@</span>N))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      animals mean_group_size groups
-Moose     458            1.52    301
-Deer      545            1.59    342
-Elk       230            2.67     86</code></pre>
+Moose     494            1.52    324
+Deer      619            1.59    388
+Elk       239            2.56     94</code></pre>
 </div>
 </div>
-<p>Each species gets its own detectability, from the pooled detection function of the RMNP analysis. The hazard-rate shape and the canopy coefficient are shared; the scale differs by species. As in <a href="../workflow/simulation-detectability.html"><em>Simulating spatially varying detectability</em></a>, canopy cover enters through the lidar raster.</p>
+<p>Each species gets its own detectability, from the pooled detection function fitted in <a href="../workflow/detection-function.html"><em>Estimating the detection function</em></a> (the list <code>det_par</code>). The key function and the canopy coefficient are shared; the scale differs by species. As in <a href="../workflow/simulation-detectability.html"><em>Simulating spatially varying detectability</em></a>, canopy cover enters through the lidar raster. We reuse the canopy raster prepared there, reprojected to the region and with its gaps filled, so both articles simulate detectability from the same surface.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove2_zmax_10m.tif"</span>))</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>canopy_file <span class="ot">&lt;-</span> <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"pabove2_10m.tif"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(lidar[[<span class="dv">1</span>]], canopy_file, <span class="at">overwrite =</span> <span class="cn">TRUE</span>, <span class="at">names =</span> <span class="st">"pabove2"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>canopy_file <span class="ot">&lt;-</span> <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"pabove2_10m.tif"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">file.exists</span>(canopy_file)) <span class="co"># written by the detectability article</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>canopy <span class="ot">&lt;-</span> <span class="fu">rast</span>(canopy_file)</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>detects <span class="ot">&lt;-</span> <span class="fu">lapply</span>(SIM_SPECIES, <span class="cf">function</span>(s) {</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make.detectability</span>(<span class="at">key.function =</span> <span class="st">"hr"</span>, <span class="at">scale.param =</span> scale_species[[s]], <span class="at">shape.param =</span> shape,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                     <span class="at">cov.param =</span> <span class="fu">list</span>(<span class="at">pabove2 =</span> beta_pabove2),</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                     <span class="at">cov.surface =</span> <span class="fu">list</span>(<span class="at">pabove2 =</span> canopy_file), <span class="at">truncation =</span> TRUNCATION_M)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(detects) <span class="ot">&lt;-</span> SIM_SPECIES</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make.detectability</span>(<span class="at">key.function =</span> det_par<span class="sc">$</span>key, <span class="at">scale.param =</span> det_par<span class="sc">$</span>scale[[s]],</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                     <span class="at">shape.param =</span> det_par<span class="sc">$</span>shape,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                     <span class="at">cov.param =</span> <span class="fu">list</span>(<span class="at">pabove2 =</span> det_par<span class="sc">$</span>beta_pabove2),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                     <span class="at">cov.surface =</span> <span class="fu">list</span>(<span class="at">pabove2 =</span> canopy_file), <span class="at">truncation =</span> det_par<span class="sc">$</span>truncation)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(detects) <span class="ot">&lt;-</span> SIM_SPECIES</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>g_hr <span class="ot">&lt;-</span> <span class="cf">function</span>(x, sigma, b) <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>(x <span class="sc">/</span> sigma)<span class="sc">^</span>(<span class="sc">-</span>b))</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">median</span>(<span class="fu">values</span>(lidar[[<span class="dv">1</span>]]), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>curves <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">distance =</span> <span class="fu">seq</span>(<span class="dv">1</span>, TRUNCATION_M, <span class="at">length.out =</span> <span class="dv">200</span>), <span class="at">species =</span> SIM_SPECIES)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>curves<span class="sc">$</span>p <span class="ot">&lt;-</span> <span class="fu">g_hr</span>(curves<span class="sc">$</span>distance, scale_species[<span class="fu">as.character</span>(curves<span class="sc">$</span>species)] <span class="sc">*</span> <span class="fu">exp</span>(beta_pabove2 <span class="sc">*</span> z), shape)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(curves, <span class="fu">aes</span>(distance, p, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance (m)"</span>, <span class="at">y =</span> <span class="st">"Detection probability"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="cf">function</span>(x, sigma) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (det_par<span class="sc">$</span>key <span class="sc">==</span> <span class="st">"hn"</span>) <span class="fu">exp</span>(<span class="sc">-</span>x<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> sigma<span class="sc">^</span><span class="dv">2</span>)) <span class="cf">else</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>(x <span class="sc">/</span> sigma)<span class="sc">^</span>(<span class="sc">-</span>det_par<span class="sc">$</span>shape))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">median</span>(<span class="fu">values</span>(canopy), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>curves <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">distance =</span> <span class="fu">seq</span>(<span class="dv">1</span>, TRUNCATION_M, <span class="at">length.out =</span> <span class="dv">200</span>), <span class="at">species =</span> SIM_SPECIES)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>curves<span class="sc">$</span>p <span class="ot">&lt;-</span> <span class="fu">g</span>(curves<span class="sc">$</span>distance,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>              det_par<span class="sc">$</span>scale[<span class="fu">as.character</span>(curves<span class="sc">$</span>species)] <span class="sc">*</span> <span class="fu">exp</span>(det_par<span class="sc">$</span>beta_pabove2 <span class="sc">*</span> z))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(curves, <span class="fu">aes</span>(distance, p, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance (m)"</span>, <span class="at">y =</span> <span class="st">"Detection probability"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-detection-species" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -552,24 +556,25 @@ Figure&nbsp;1: Detection functions for the three species at the median canopy co
 <span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>one<span class="sc">$</span>truth</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Moose  Deer   Elk 
-  467   559   232 </code></pre>
+  502   604   230 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(one<span class="sc">$</span>data<span class="sc">$</span>Species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
  Deer   Elk Moose 
-   79    31    78 </code></pre>
+   80    33   109 </code></pre>
 </div>
 </div>
 <p>The survey data contain one row per detected group, with its distance, group size, species and canopy cover, and one row for each transect without detections. This is the “flat file” format that <code>Distance</code> uses.</p>
+<p><code>new("Survey.LT", ...)</code> and <code>run.survey(survey, region)</code> are internal to <code>dsims</code> and may change between versions; this article was checked with the <code>dsims</code> fork 1.2.0. A route that stays within the public interface is a <code>population.generator</code> (see <a href="../workflow/simulation-design.html#comparing-designs-on-the-same-populations"><em>Comparing designs on the same populations</em></a>) that returns the stacked population of all species. <code>dsims</code> would then run the survey, but its analysis estimates one total rather than one abundance per species, so the per-species analysis below would still be needed.</p>
 </section>
 <section id="analysing-the-survey" class="level2">
 <h2 class="anchored" data-anchor-id="analysing-the-survey">Analysing the survey</h2>
-<p>The pooled analysis follows the RMNP analysis: one hazard-rate detection function with species and canopy cover, and abundance by species with <code>dht2()</code>. <code>stratification = "object"</code> tells <code>dht2()</code> that species is a property of the detected groups rather than of the area, so each species gets its own estimate from the same transects.</p>
+<p>The pooled analysis follows the real analysis: one detection function with species and canopy cover, with the same key function, and abundance by species with <code>dht2()</code>. <code>stratification = "object"</code> tells <code>dht2()</code> that species is a property of the detected groups rather than of the area, so each species gets its own estimate from the same transects.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>analyse_pooled <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  data<span class="sc">$</span>Species <span class="ot">&lt;-</span> <span class="fu">factor</span>(data<span class="sc">$</span>Species, <span class="at">levels =</span> SIM_SPECIES)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">ds</span>(data[<span class="sc">!</span><span class="fu">is.na</span>(data<span class="sc">$</span>distance), ], <span class="at">truncation =</span> TRUNCATION_M, <span class="at">key =</span> <span class="st">"hr"</span>,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">ds</span>(data[<span class="sc">!</span><span class="fu">is.na</span>(data<span class="sc">$</span>distance), ], <span class="at">truncation =</span> TRUNCATION_M, <span class="at">key =</span> det_par<span class="sc">$</span>key,</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">formula =</span> <span class="sc">~</span>Species <span class="sc">+</span> pabove2, <span class="at">adjustment =</span> <span class="cn">NULL</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> <span class="fu">dht2</span>(fit, <span class="at">flatfile =</span> data, <span class="at">strat_formula =</span> <span class="sc">~</span>Species,</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">stratification =</span> <span class="st">"object"</span>, <span class="at">convert_units =</span> <span class="dv">1</span>)</span>
@@ -579,19 +584,19 @@ Figure&nbsp;1: Detection functions for the three species at the median canopy co
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">analyse_pooled</span>(one<span class="sc">$</span>data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Fitting hazard-rate key function</code></pre>
+<pre><code>Fitting half-normal key function</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>AIC= 2062.076</code></pre>
+<pre><code>AIC= 2436.655</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  species        N        cv      lcl       ucl
-1   Moose 400.1749 0.1741160 284.9772  561.9396
-2    Deer 708.3020 0.2042664 476.0685 1053.8227
-3     Elk 229.0746 0.2881275 131.4884  399.0859</code></pre>
+<pre><code>  species        N        cv      lcl      ucl
+1   Moose 599.6866 0.1377892 458.0977 785.0378
+2    Deer 669.3575 0.1614898 488.4251 917.3145
+3     Elk 241.2610 0.2877407 138.6253 419.8863</code></pre>
 </div>
 </div>
-<p>For comparison, <code>analyse_separate()</code> fits a detection function to each species on its own, as if the species had been surveyed separately. It keeps that species’ detections and one empty row for every transect on which it was not seen, and fits a hazard-rate model without covariates.</p>
+<p>For comparison, <code>analyse_separate()</code> fits a detection function to each species on its own, as if the species had been surveyed separately. It keeps that species’ detections and one empty row for every transect on which it was not seen, and fits a model with the same key function but without covariates.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>analyse_separate <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(SIM_SPECIES, <span class="cf">function</span>(s) {</span>
@@ -600,7 +605,7 @@ Figure&nbsp;1: Detection functions for the three species at the median canopy co
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    empty[, <span class="fu">c</span>(<span class="st">"object"</span>, <span class="st">"distance"</span>, <span class="st">"size"</span>, <span class="st">"Species"</span>, <span class="st">"pabove2"</span>)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    flat <span class="ot">&lt;-</span> <span class="fu">rbind</span>(own, empty)</span>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    est <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>({</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>      fit <span class="ot">&lt;-</span> <span class="fu">ds</span>(own, <span class="at">truncation =</span> TRUNCATION_M, <span class="at">key =</span> <span class="st">"hr"</span>, <span class="at">adjustment =</span> <span class="cn">NULL</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>      fit <span class="ot">&lt;-</span> <span class="fu">ds</span>(own, <span class="at">truncation =</span> TRUNCATION_M, <span class="at">key =</span> det_par<span class="sc">$</span>key, <span class="at">adjustment =</span> <span class="cn">NULL</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.data.frame</span>(<span class="fu">dht2</span>(fit, <span class="at">flatfile =</span> flat, <span class="at">strat_formula =</span> <span class="sc">~</span><span class="dv">1</span>, <span class="at">convert_units =</span> <span class="dv">1</span>))</span>
 <span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    }, <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NULL</span>)</span>
 <span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(est)) <span class="fu">return</span>(<span class="fu">data.frame</span>(<span class="at">species =</span> s, <span class="at">N =</span> <span class="cn">NA</span>, <span class="at">cv =</span> <span class="cn">NA</span>, <span class="at">lcl =</span> <span class="cn">NA</span>, <span class="at">ucl =</span> <span class="cn">NA</span>))</span>
@@ -609,34 +614,34 @@ Figure&nbsp;1: Detection functions for the three species at the median canopy co
 <span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="fu">analyse_separate</span>(one<span class="sc">$</span>data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Fitting hazard-rate key function</code></pre>
+<pre><code>Fitting half-normal key function</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>AIC= 869.845</code></pre>
+<pre><code>AIC= 1211.51</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Fitting hazard-rate key function</code></pre>
+<pre><code>Fitting half-normal key function</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>AIC= 856.958</code></pre>
+<pre><code>AIC= 853.962</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Fitting hazard-rate key function</code></pre>
+<pre><code>Fitting half-normal key function</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>AIC= 346.429</code></pre>
+<pre><code>AIC= 371.328</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  species        N        cv      lcl       ucl
-1   Moose 362.6747 0.1642869 263.1026  499.9303
-2    Deer 778.0058 0.2590363 470.1614 1287.4155
-3     Elk 240.2399 0.2126533 158.7805  363.4907</code></pre>
+<pre><code>  species        N        cv      lcl      ucl
+1   Moose 600.7054 0.1385106 458.1244 787.6615
+2    Deer 660.4331 0.1603832 482.8115 903.4000
+3     Elk 250.0815 0.2816159 144.7928 431.9329</code></pre>
 </div>
 </div>
 </section>
 <section id="running-the-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="running-the-simulation">Running the simulation</h2>
-<p>Each repetition takes about 20 seconds, most of it fitting detection functions, so we run the repetitions in parallel with the <code>parallel</code> package. On Linux and macOS the workers are forked from the running session (see <a href="../workflow/simulation-density.html#running-simulations-on-linux"><em>Running simulations on Linux</em></a>); on Windows they are separate R sessions, so <code>clusterEvalQ()</code> and <code>clusterExport()</code> load the packages and copy the objects they need. <code>clusterSetRNGStream()</code> gives every worker its own reproducible stream of random numbers.</p>
+<p>Each repetition takes about 20 seconds, most of it fitting detection functions, so we run the repetitions in parallel. <code>run.simulation()</code> would do this itself with <code>mirai</code> workers, but our repetitions are a function of our own, so we use the <code>parallel</code> package. On Linux and macOS the workers are forked from the running session (see <a href="../workflow/simulation-density.html#running-simulations-in-parallel"><em>Running simulations in parallel</em></a>); on Windows they are separate R sessions, so <code>clusterEvalQ()</code> and <code>clusterExport()</code> load the packages and copy the objects they need. <code>clusterSetRNGStream()</code> gives every worker its own reproducible stream of random numbers.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>REPS <span class="ot">&lt;-</span> <span class="dv">100</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>one_rep <span class="ot">&lt;-</span> <span class="cf">function</span>(i) {</span>
@@ -651,7 +656,7 @@ Figure&nbsp;1: Detection functions for the three species at the median canopy co
 <span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="fu">clusterSetRNGStream</span>(cl, <span class="dv">2025</span>)</span>
 <span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">clusterEvalQ</span>(cl, { <span class="fu">library</span>(dsims); <span class="fu">library</span>(Distance) }))</span>
 <span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="fu">clusterExport</span>(cl, <span class="fu">c</span>(<span class="st">"survey_once"</span>, <span class="st">"analyse_pooled"</span>, <span class="st">"analyse_separate"</span>, <span class="st">"design_seg"</span>,</span>
-<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"pop_descs"</span>, <span class="st">"detects"</span>, <span class="st">"region"</span>, <span class="st">"SIM_SPECIES"</span>, <span class="st">"TRUNCATION_M"</span>))</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"pop_descs"</span>, <span class="st">"detects"</span>, <span class="st">"region"</span>, <span class="st">"SIM_SPECIES"</span>, <span class="st">"TRUNCATION_M"</span>, <span class="st">"det_par"</span>))</span>
 <span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>reps <span class="ot">&lt;-</span> <span class="fu">parLapply</span>(cl, <span class="fu">seq_len</span>(REPS), one_rep)</span>
 <span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)</span>
 <span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a></span>
@@ -669,24 +674,27 @@ Figure&nbsp;1: Detection functions for the three species at the median canopy co
 <span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">bias_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(r<span class="sc">$</span>error <span class="sc">/</span> r<span class="sc">$</span>truth, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">rrmse =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(r<span class="sc">$</span>error<span class="sc">^</span><span class="dv">2</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">/</span> <span class="fu">mean</span>(r<span class="sc">$</span>truth),</span>
 <span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">ci_coverage =</span> <span class="fu">mean</span>(r<span class="sc">$</span>lcl <span class="sc">&lt;=</span> r<span class="sc">$</span>truth <span class="sc">&amp;</span> r<span class="sc">$</span>truth <span class="sc">&lt;=</span> r<span class="sc">$</span>ucl, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">mean_cv =</span> <span class="fu">mean</span>(r<span class="sc">$</span>cv, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">failed =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(r<span class="sc">$</span>N)))</span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>results<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">factor</span>(results<span class="sc">$</span>species, <span class="at">levels =</span> SIM_SPECIES)</span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> results[<span class="fu">order</span>(results<span class="sc">$</span>species, results<span class="sc">$</span>analysis), ]</span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(results) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(results, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">mean_cv =</span> <span class="fu">mean</span>(r<span class="sc">$</span>cv, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">emp_cv =</span> <span class="fu">sd</span>(r<span class="sc">$</span>N, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">/</span> <span class="fu">mean</span>(r<span class="sc">$</span>N, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">failed =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(r<span class="sc">$</span>N)))</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>results<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">factor</span>(results<span class="sc">$</span>species, <span class="at">levels =</span> SIM_SPECIES)</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> results[<span class="fu">order</span>(results<span class="sc">$</span>species, results<span class="sc">$</span>analysis), ]</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(results) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(results, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 10%">
-<col style="width: 12%">
 <col style="width: 9%">
-<col style="width: 10%">
-<col style="width: 12%">
+<col style="width: 11%">
 <col style="width: 8%">
-<col style="width: 16%">
-<col style="width: 10%">
 <col style="width: 9%">
+<col style="width: 11%">
+<col style="width: 7%">
+<col style="width: 14%">
+<col style="width: 9%">
+<col style="width: 8%">
+<col style="width: 8%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -698,6 +706,7 @@ Figure&nbsp;1: Detection functions for the three species at the median canopy co
 <th style="text-align: right;">rrmse</th>
 <th style="text-align: right;">ci_coverage</th>
 <th style="text-align: right;">mean_cv</th>
+<th style="text-align: right;">emp_cv</th>
 <th style="text-align: right;">failed</th>
 </tr>
 </thead>
@@ -705,67 +714,73 @@ Figure&nbsp;1: Detection functions for the three species at the median canopy co
 <tr class="odd">
 <td style="text-align: left;">Moose</td>
 <td style="text-align: left;">pooled</td>
-<td style="text-align: right;">455.17</td>
-<td style="text-align: right;">459.443</td>
-<td style="text-align: right;">0.924</td>
-<td style="text-align: right;">0.143</td>
+<td style="text-align: right;">491.69</td>
+<td style="text-align: right;">490.722</td>
+<td style="text-align: right;">-0.132</td>
+<td style="text-align: right;">0.149</td>
 <td style="text-align: right;">0.97</td>
-<td style="text-align: right;">0.145</td>
+<td style="text-align: right;">0.178</td>
+<td style="text-align: right;">0.149</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Moose</td>
 <td style="text-align: left;">separate</td>
-<td style="text-align: right;">455.17</td>
-<td style="text-align: right;">458.962</td>
-<td style="text-align: right;">0.811</td>
-<td style="text-align: right;">0.148</td>
+<td style="text-align: right;">491.69</td>
+<td style="text-align: right;">490.231</td>
+<td style="text-align: right;">-0.239</td>
+<td style="text-align: right;">0.150</td>
 <td style="text-align: right;">0.96</td>
-<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.151</td>
+<td style="text-align: right;">0.150</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Deer</td>
 <td style="text-align: left;">pooled</td>
-<td style="text-align: right;">545.81</td>
-<td style="text-align: right;">560.400</td>
-<td style="text-align: right;">2.648</td>
-<td style="text-align: right;">0.220</td>
-<td style="text-align: right;">0.94</td>
-<td style="text-align: right;">0.187</td>
+<td style="text-align: right;">619.39</td>
+<td style="text-align: right;">630.478</td>
+<td style="text-align: right;">1.784</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">0.164</td>
+<td style="text-align: right;">0.159</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Deer</td>
 <td style="text-align: left;">separate</td>
-<td style="text-align: right;">545.81</td>
-<td style="text-align: right;">562.155</td>
-<td style="text-align: right;">3.006</td>
-<td style="text-align: right;">0.205</td>
-<td style="text-align: right;">0.95</td>
-<td style="text-align: right;">0.198</td>
+<td style="text-align: right;">619.39</td>
+<td style="text-align: right;">619.870</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">0.153</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">0.156</td>
+<td style="text-align: right;">0.156</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Elk</td>
 <td style="text-align: left;">pooled</td>
-<td style="text-align: right;">228.29</td>
-<td style="text-align: right;">230.947</td>
-<td style="text-align: right;">1.329</td>
-<td style="text-align: right;">0.285</td>
-<td style="text-align: right;">0.95</td>
-<td style="text-align: right;">0.296</td>
+<td style="text-align: right;">242.66</td>
+<td style="text-align: right;">238.633</td>
+<td style="text-align: right;">-1.658</td>
+<td style="text-align: right;">0.278</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">0.289</td>
+<td style="text-align: right;">0.290</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Elk</td>
 <td style="text-align: left;">separate</td>
-<td style="text-align: right;">228.29</td>
-<td style="text-align: right;">238.792</td>
-<td style="text-align: right;">4.846</td>
-<td style="text-align: right;">0.321</td>
-<td style="text-align: right;">0.98</td>
-<td style="text-align: right;">0.334</td>
+<td style="text-align: right;">242.66</td>
+<td style="text-align: right;">239.070</td>
+<td style="text-align: right;">-1.443</td>
+<td style="text-align: right;">0.270</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.289</td>
+<td style="text-align: right;">0.280</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
@@ -798,9 +813,9 @@ Figure&nbsp;2: Abundance estimates relative to the true abundance, by species an
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>separate <span class="ot">&lt;-</span> results[results<span class="sc">$</span>analysis <span class="sc">==</span> <span class="st">"separate"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong>Pooled analysis.</strong> The pooled detection function estimates all three species with a bias between 0.9% and 2.6%. Its RRMSE ranges from 0.14 to 0.29.</li>
-<li><strong>Separate analyses.</strong> With a detection function per species, the RRMSE ranges from 0.15 to 0.32. For moose and deer the two analyses perform similarly. Pooling helps most for elk, the species with the fewest detections, whose separate model has only its own sightings to estimate the shape of the detection function from: RRMSE 0.29 pooled against 0.32 separate, and bias 1.3% against 4.8%.</li>
-<li><strong>Confidence intervals.</strong> Coverage ranges from 0.94 to 0.98. With 100 repetitions, coverage has a Monte Carlo standard error of about 0.02.</li>
+<li><strong>Pooled analysis.</strong> The pooled detection function estimates all three species with a bias between -1.7% and 1.8%. Its RRMSE ranges from 0.15 to 0.28.</li>
+<li><strong>Separate analyses.</strong> With a detection function per species, the RRMSE ranges from 0.15 to 0.27. The two analyses perform similarly for all three species, including elk, the species with the fewest detections: RRMSE 0.28 pooled against 0.27 separate, and bias -1.7% against -1.4%. The detection function here is a half-normal, which has a single parameter, and the 33 elk detections of the example survey above are enough to fit it alone. Pooling matters more for species seen only a handful of times, such as bison and wolves in the real survey, and for detection functions with more parameters, such as the hazard-rate.</li>
+<li><strong>Confidence intervals.</strong> Coverage ranges from 0.92 to 0.97. With 100 repetitions, coverage has a Monte Carlo standard error of about 0.02.</li>
 </ul>
 </section>
 <section id="discussion" class="level2">

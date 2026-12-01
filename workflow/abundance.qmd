@@ -114,6 +114,16 @@ abundance <- do.call(rbind, Map(abundance_row, names(dsm_species), dsm_species))
 abundance
 ```
 
+A total for all species is sometimes needed, for example for ungulate biomass. Adding the estimates is straightforward; the standard error is not. If the species estimates were independent, the variances would add:
+
+```{r}
+#| label: total
+se_total <- sqrt(sum(abundance$SE^2))
+c(N = sum(abundance$N), SE = round(se_total), CV = round(se_total / sum(abundance$N), 3))
+```
+
+They are not independent: all species share one detection function, so an error in its scale or in the canopy effect moves every species' estimate in the same direction. This SE is therefore too small. A bootstrap over transects that refits the detection function and all DSMs in each resample would capture the dependence, at considerable computing cost.
+
 ## Habitat or space?
 
 How much do the habitat covariates change the answer? We compare the moose habitat model with the spatial model `s(x, y)` from the [previous article](dsm.qmd).
@@ -144,7 +154,13 @@ ggplot(maps) +
   theme_minimal()
 ```
 
-The spatial model reproduces where moose were seen; the habitat model predicts from the forest structure everywhere in the park. The two models have similar precision but differ in their totals, which shows that the choice of covariates matters for the estimate, not only for the map. Neither model explains much deviance, so this difference is itself uncertain. The habitat model has the advantage that it can be transferred to years or areas without survey data, as long as the covariates stay within the sampled range (see [Extrapolation](dsm.qmd#extrapolation)).
+The spatial model reproduces where moose were seen; the habitat model predicts from the forest structure everywhere in the park. The two models have similar precision but differ in their totals, which shows that the choice of covariates matters for the estimate, not only for the map. Neither model explains much deviance, so this difference is itself uncertain. The habitat model has the advantage that it can be transferred to years or areas without survey data, as long as the covariates stay within the sampled range (see [Extrapolation](dsm.qmd#extrapolation)). Its disadvantage showed in the [model checks](dsm.qmd#spatial-structure-in-the-residuals): it leaves spatial pattern unexplained, so its CV is probably optimistic.
+
+## What the estimates assume
+
+Every number in this article rests on the assumption that animals directly under the aircraft are always detected: the detection function equals 1 at distance zero. Nothing here corrects for animals that could not be seen at all, for example a moose bedded under dense spruce (availability bias), or for animals that were visible but missed on the line (perception bias). Both make the estimates too low, by an unknown amount. In RMNP, few detections came from dense canopy, so it is not known at what canopy density animals become invisible.
+
+Correcting for this needs extra information: animals with GPS collars, of which the share seen can be counted; two independent observers or cameras (mark–recapture distance sampling); or sightability models from other surveys. Until then, treat drone estimates, like most aerial survey estimates, as minimum counts corrected for distance and canopy, but not for animals that were hidden.
 
 ## Saving
 

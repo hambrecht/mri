@@ -73,7 +73,7 @@ Each recommendation carries a label showing where the evidence comes from:
 
 - **Give unbiased population estimates.** In simulations of five Alberta WMUs, every drone design estimated moose density without bias, both at the moose densities found in recent Alberta surveys and when those densities were cut to a quarter, to mimic a much sparser population. [Simulation]{.ev .ev-sim}
 - **Match helicopter precision for the same transect distance**, if a fixed-wing drone carries a thermal camera on a gimbal that an operator sweeps from side to side. [Simulation]{.ev .ev-sim}
-- **Survey large areas.** A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,490 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. [Field]{.ev .ev-field}
+- **Survey large areas.** A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,528 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. [Field]{.ev .ev-field}
 - **Measure how detection changes with canopy**, so the estimate accounts for animals missed under trees. [Field]{.ev .ev-field}
 - **Keep a permanent record.** Continuous thermal and colour video can be re-checked, audited and re-analysed later. [Field]{.ev .ev-field}
 - **Take crews out of low-level flight**, the main safety risk of helicopter surveys. [Literature]{.ev .ev-lit}

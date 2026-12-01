@@ -71,6 +71,8 @@ vis.gam(dsm_xy, view = c("x", "y"), plot.type = "contour", too.far = 0.05,
         main = "", asp = 1)
 ```
 
+This spatial model uses the same detection function as the habitat models below, so the two differ only in the density part. The RMNP analysis used a stricter baseline for comparison: a spatial model with a detection function for moose alone and without covariates, the simplest analysis one could run. Comparing against that shows the combined gain from canopy in the detection function and habitat in the density model.
+
 ## Habitat models
 
 We have two candidate habitat covariates: canopy cover (`pabove2`) and canopy height (`zmax`). Each enters as a thin-plate shrinkage smooth (`bs = "ts"`) with `k = 5`, which caps each smooth at about four degrees of freedom. This keeps the fitted responses simple enough to interpret and to trust outside the exact conditions sampled. The shrinkage basis can shrink a smooth all the way to zero, so an unhelpful covariate effectively drops out.
@@ -141,6 +143,36 @@ Randomized quantile residuals avoid that problem [@dunn1996]. If the model is ad
 rqgam_check(dsm_hab)
 ```
 
+### Spatial structure in the residuals
+
+A habitat model assumes that, once habitat is accounted for, counts in neighbouring segments are independent. Animals that move in herds, or detectability that changed from one flight to the next, break that assumption. Residuals are then correlated in space, and the variance is underestimated.
+
+Two checks help. `dsm_cor()` plots the correlation between residuals of segments at increasing lags along each transect. Bars well above zero at small lags mean neighbouring segments are more alike than the model expects.
+
+```{r}
+#| label: fig-dsm-cor
+#| fig-cap: "Autocorrelation of residuals between segments along the same transect, by lag (number of segments apart)."
+dsm_cor(dsm_hab, Transect.Label = "Transect", Segment.Label = "Sample.Label", max.lag = 10)
+```
+
+The second check adds a smooth of the coordinates to the habitat model. If it lowers AIC clearly, the habitat covariates leave spatial pattern unexplained.
+
+```{r}
+#| label: space-check
+dsm_hab_xy <- update(dsm_hab, . ~ . + s(x, y, bs = "ts"))
+c(habitat = AIC(dsm_hab), habitat_plus_xy = AIC(dsm_hab_xy))
+```
+
+Adding the coordinates lowers AIC by `r round(AIC(dsm_hab) - AIC(dsm_hab_xy))` units: canopy height alone leaves much of the spatial pattern in moose counts unexplained. This is not specific to the small covariate set used here. In the RMNP analysis, which also used elevation, adding a spatial smooth to the habitat models still lowered AIC substantially for moose and deer.
+
+There are three ways to respond:
+
+- **Find the missing covariates.** Elevation, distance to forest edge, or recent burns and cutblocks may explain the pattern and keep the model interpretable.
+- **Keep the spatial smooth** alongside the habitat covariates. Predictions then follow the observed pattern more closely, but the habitat effects can be absorbed by the smooth.
+- **Keep the habitat model and say so.** Its estimate of total abundance is still valid, but its variance is probably too small.
+
+We continue with the habitat model to keep the workflow simple. The coefficients of variation in the [next article](abundance.qmd) should be read with this in mind.
+
 ## Extrapolation
 
 A DSM is only reliable where the prediction grid resembles the conditions that were surveyed. `dsmextra` identifies prediction cells whose covariate values lie outside the range of the segments (univariate extrapolation) or in combinations not seen in the segments (combinatorial extrapolation) [@bouchet2020].
@@ -169,6 +201,15 @@ ggplot(pred) +
 ```
 
 The flight lines covered the park systematically, so almost all prediction cells fall within the range of sampled canopy conditions.
+
+Here we check extrapolation after choosing the model, because there are only two candidate covariates and both are well sampled. With many candidates, do it the other way round, as the RMNP analysis did:
+
+1. Screen every candidate set of covariates with `dsmextra` and drop sets that would put many prediction cells outside the sampled conditions.
+2. Among the remaining sets, shortlist those that trade off extrapolation and deviance explained best: no other set has both less extrapolation and more deviance explained.
+3. From each group of concurve covariates, keep the one that explains most deviance on its own.
+4. Fit the model with the shortlisted covariates and remove, one at a time, smooths that are not significant ($p > 0.05$) or are shrunk away (EDF below 0.85).
+
+Screening first means the selected model is one that can be trusted over the whole prediction grid, not just the best fit to the segments.
 
 ## Other species
 

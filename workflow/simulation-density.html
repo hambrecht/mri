@@ -428,7 +428,7 @@ window.Quarto = {
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
-  <li><a href="#running-simulations-on-linux" id="toc-running-simulations-on-linux" class="nav-link" data-scroll-target="#running-simulations-on-linux">Running simulations on Linux</a></li>
+  <li><a href="#running-simulations-in-parallel" id="toc-running-simulations-in-parallel" class="nav-link" data-scroll-target="#running-simulations-in-parallel">Running simulations in parallel</a></li>
   </ul></li>
   <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites">Prerequisites</a></li>
   <li><a href="#setting-up-the-region" id="toc-setting-up-the-region" class="nav-link" data-scroll-target="#setting-up-the-region">Setting up the region</a></li>
@@ -484,9 +484,11 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Simulation lets us test a survey design before flying it: we generate many populations of animals, survey each one with the design, analyse the simulated data and compare the estimates with the true values. The <a href="https://distancesampling.org/dsims/"><code>dsims</code></a> package does this. It builds a simulation from a region, a population, a detection process, a survey design and an analysis. Its article <a href="https://distancesampling.org/dsims/articles/GettingStarted.html"><em>Getting started</em></a> introduces these components with an invented density surface made of hotspots.</p>
 <p>For a realistic test, the simulated animals should be distributed like the real ones and detected like the real ones. In this article we turn the results of the analysis into the objects that <code>dsims</code> expects: the density surface models from <a href="../workflow/dsm.html"><em>Fitting a density surface model</em></a>, the group sizes, and the detection function from <a href="../workflow/detection-function.html"><em>Estimating the detection function</em></a>. We do this for moose, deer and elk, the three species with enough sightings. The conversion from a DSM to a <code>dsims</code> density is not covered in the <code>dsims</code> documentation.</p>
-<section id="running-simulations-on-linux" class="level3">
-<h3 class="anchored" data-anchor-id="running-simulations-on-linux">Running simulations on Linux</h3>
-<p>The simulation articles run on any operating system with the repetitions set as shown. If you are an advanced user who wants to run many different simulations, or many more repetitions, consider running them on Linux, or on Windows through the <a href="https://learn.microsoft.com/en-us/windows/wsl/">Windows Subsystem for Linux (WSL)</a>. On Linux, R can start parallel workers by forking the running session, so they share its loaded packages and data instead of each starting a fresh R session and receiving its own copy, as on Windows. Parallel simulations therefore start faster and use less memory. Windows remains perfectly usable for following these articles, but it is not the platform of choice for heavy simulation work.</p>
+<section id="running-simulations-in-parallel" class="level3">
+<h3 class="anchored" data-anchor-id="running-simulations-in-parallel">Running simulations in parallel</h3>
+<p>The simulation articles run on any operating system with the repetitions set as shown. With the <code>dsims</code> fork (version 1.1.0 or later), <code>run.simulation()</code> runs repetitions in parallel by default, using background R processes started with the <a href="https://mirai.r-lib.org/"><code>mirai</code></a> package. This works the same way on Windows, macOS and Linux. Each repetition draws from its own stream of random numbers, so a simulation started after <code>set.seed()</code> gives the same results every time, whether it runs in parallel or not and on however many cores. A repetition that fails, for example because no detection function could be fitted, is skipped instead of stopping the run; we therefore always report how many repetitions were used.</p>
+<p>Results for a given seed differ from those of <code>dsims</code> 1.0.x, which used one random stream for the whole run.</p>
+<p>Only the <a href="../workflow/simulation-multispecies.html">multi-species article</a> runs its own parallel loop with the <code>parallel</code> package. There, Linux has an advantage: workers are forked from the running session and share its packages and data, while on Windows each worker is a fresh R session that receives its own copy. For heavy simulation work outside <code>dsims</code>, consider Linux, or the <a href="https://learn.microsoft.com/en-us/windows/wsl/">Windows Subsystem for Linux (WSL)</a>.</p>
 </section>
 </section>
 <section id="prerequisites" class="level2">
@@ -501,7 +503,7 @@ window.Quarto = {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(exactextractr)</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The simulation articles use forks of <code>dsims</code> and <code>dssd</code> (see <a href="../workflow/index.html#packages">Packages</a>). This article runs with the CRAN versions as well, but <a href="../workflow/simulation-detectability.html"><em>Simulating spatially varying detectability</em></a> and <a href="../workflow/simulation-multispecies.html"><em>Simulating a multi-species survey</em></a> need the <code>dsims</code> fork:</p>
+<p>The simulation articles use forks of <code>dsims</code> (version 1.2.0) and <code>dssd</code> (see <a href="../workflow/index.html#packages">Packages</a>). This article runs with the CRAN versions as well, but the later articles need the forks:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="fu">c</span>(<span class="st">"hambrecht/dssd"</span>, <span class="st">"hambrecht/dsims"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>We load the data and prediction grid from <a href="../workflow/covariates.html"><em>Adding covariates and building a prediction grid</em></a>, the per-species DSMs from <a href="../workflow/dsm.html"><em>Fitting a density surface model</em></a>, and the detection function from <a href="../workflow/detection-function.html"><em>Estimating the detection function</em></a>.</p>
 <div class="cell">
@@ -560,16 +562,17 @@ Projected CRS: NAD83(CSRS) / Canada Atlas Lambert
 </section>
 <section id="covariates-for-the-grid" class="level3">
 <h3 class="anchored" data-anchor-id="covariates-for-the-grid">Covariates for the grid</h3>
-<p>A habitat DSM needs its covariates to make a prediction, so we extract them for each cell of the <code>dsims</code> grid, exactly as we did for the prediction grid. A few cells lie outside the lidar coverage. We give them the median value from the surveyed segments, as the original RMNP analysis did for segments with missing values.</p>
+<p>A habitat DSM needs its covariates to make a prediction, so we extract them for each cell of the <code>dsims</code> grid, exactly as we did for the prediction grid: the cells are transformed to the lidar’s own CRS for the extraction (see <a href="../workflow/covariates.html#covariate-rasters"><em>Adding covariates</em></a>).</p>
+<p>A few cells lie outside the lidar coverage. For the prediction grid we dropped such cells, but a <code>dsims</code> density grid must have a value in every cell of the region. We give them the median value of the surveyed segments, so they get a typical density. The same rule fills the gaps in the canopy raster used for detectability in the later articles, so the two stay consistent.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove2_zmax_10m.tif"</span>))</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(lidar) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>cell_covs <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(lidar, cells, <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>cell_covs <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(lidar, <span class="fu">st_transform</span>(cells, <span class="fu">crs</span>(lidar)), <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(cell_covs) <span class="ot">&lt;-</span> <span class="fu">names</span>(lidar)</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="sc">!</span><span class="fu">complete.cases</span>(cell_covs))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 390</code></pre>
+<pre><code>[1] 391</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">names</span>(cell_covs)) cell_covs[[v]][<span class="fu">is.na</span>(cell_covs[[v]])] <span class="ot">&lt;-</span> <span class="fu">median</span>(segs[[v]])</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -591,20 +594,34 @@ Projected CRS: NAD83(CSRS) / Canada Atlas Lambert
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(N_animals)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Moose  Deer   Elk 
-  458   545   230 </code></pre>
+  494   619   239 </code></pre>
 </div>
 </div>
 <p>This is the key step. Any model that predicts animals per cell can be converted this way: a DSM with habitat covariates, a spatial smooth, or a model fitted to a previous survey. <code>make.density()</code> can also take a fitted GAM through its <code>fitted.model</code> argument, as in the <em>Getting started</em> article. That only works for models of <code>x</code> and <code>y</code> alone, though; it cannot supply habitat covariates or a cell-specific offset.</p>
+<p>As a check, the totals should be close to the estimates in <a href="../workflow/abundance.html"><em>Estimating abundance</em></a>, which used the 500 m prediction grid. The <code>dsims</code> grid is laid out differently and fills the cells without lidar, so small differences are expected. <code>dsm_var_gam()</code> on the <code>dsims</code> grid gives the CV of the simulated total as well:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>maps <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(SIM_SPECIES, <span class="cf">function</span>(s) {</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  surf <span class="ot">&lt;-</span> densities[[s]]<span class="sc">@</span>density.surface[[<span class="dv">1</span>]]</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_sf</span>(<span class="at">species =</span> s, <span class="at">D =</span> surf<span class="sc">$</span>density <span class="sc">*</span> <span class="fl">1e6</span>, <span class="at">geometry =</span> <span class="fu">st_geometry</span>(surf))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>grid_check <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(SIM_SPECIES, <span class="cf">function</span>(s) {</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">dsm_var_gam</span>(dsm_species[[s]], <span class="at">pred.data =</span> newdata, <span class="at">off.set =</span> newdata<span class="sc">$</span>area))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">N =</span> <span class="fu">round</span>(v<span class="sc">$</span>pred.est), <span class="at">CV =</span> <span class="fu">round</span>(v<span class="sc">$</span>cv, <span class="dv">3</span>))</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(maps) <span class="sc">+</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> D), <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>species, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"Animals / km²"</span>) <span class="sc">+</span></span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>grid_check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        N    CV
+Moose 494 0.100
+Deer  619 0.121
+Elk   239 0.189</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>maps <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(SIM_SPECIES, <span class="cf">function</span>(s) {</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  surf <span class="ot">&lt;-</span> densities[[s]]<span class="sc">@</span>density.surface[[<span class="dv">1</span>]]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_sf</span>(<span class="at">species =</span> s, <span class="at">D =</span> surf<span class="sc">$</span>density <span class="sc">*</span> <span class="fl">1e6</span>, <span class="at">geometry =</span> <span class="fu">st_geometry</span>(surf))</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(maps) <span class="sc">+</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> D), <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>species, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"Animals / km²"</span>) <span class="sc">+</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-densities" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -625,63 +642,76 @@ Figure&nbsp;1: Density surfaces used for the simulations (animals per km²). Elk
 <h2 class="anchored" data-anchor-id="defining-the-populations">Defining the populations</h2>
 <p>Aerial surveys detect groups rather than individuals: a group of five elk is one detection. We therefore simulate groups, with sizes drawn from a zero-truncated Poisson distribution whose mean is the observed mean group size of each species.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>seen <span class="ot">&lt;-</span> dist[dist<span class="sc">$</span>size <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> dist<span class="sc">$</span>Species <span class="sc">%in%</span> SIM_SPECIES, ]</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>group_size <span class="ot">&lt;-</span> <span class="fu">tapply</span>(seen<span class="sc">$</span>size, seen<span class="sc">$</span>Species, mean)[SIM_SPECIES]</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(group_size, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>seen <span class="ot">&lt;-</span> dist[dist<span class="sc">$</span>size <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> dist<span class="sc">$</span>Species <span class="sc">%in%</span> SIM_SPECIES, ]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>group_size <span class="ot">&lt;-</span> <span class="fu">tapply</span>(seen<span class="sc">$</span>size, seen<span class="sc">$</span>Species, mean)[SIM_SPECIES]</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(group_size, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Moose  Deer   Elk 
- 1.52  1.59  2.67 </code></pre>
+ 1.52  1.59  2.56 </code></pre>
 </div>
 </div>
-<p>When a population has a <code>size</code> covariate, <code>N</code> in <code>make.population.description()</code> is the number of groups, so we divide the DSM abundance by the mean group size. <code>fixed.N = TRUE</code> gives every simulated population exactly that many groups, placed in proportion to the density grid.</p>
+<p>When a population has a <code>size</code> covariate, <code>N</code> in <code>make.population.description()</code> is the number of groups, so we divide the DSM abundance by the mean group size. <code>fixed.N = TRUE</code> gives every simulated population exactly that many groups, placed in proportion to the density grid. <code>N</code> must then be a whole number; <code>dsims</code> 1.1.0 and later stop with an error otherwise, so we round it.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>N_groups <span class="ot">&lt;-</span> <span class="fu">round</span>(N_animals <span class="sc">/</span> group_size)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>pop_descs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(SIM_SPECIES, <span class="cf">function</span>(s) {</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make.population.description</span>(</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">region =</span> region, <span class="at">density =</span> densities[[s]],</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">covariates =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="fu">list</span>(<span class="at">distribution =</span> <span class="st">"ztruncpois"</span>, <span class="at">mean =</span> group_size[[s]])),</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">N =</span> N_groups[[s]], <span class="at">fixed.N =</span> <span class="cn">TRUE</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pop_descs) <span class="ot">&lt;-</span> SIM_SPECIES</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">animals =</span> <span class="fu">round</span>(N_animals), <span class="at">mean_group_size =</span> <span class="fu">round</span>(group_size, <span class="dv">2</span>), <span class="at">groups =</span> N_groups)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>N_groups <span class="ot">&lt;-</span> <span class="fu">round</span>(N_animals <span class="sc">/</span> group_size)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>pop_descs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(SIM_SPECIES, <span class="cf">function</span>(s) {</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make.population.description</span>(</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">region =</span> region, <span class="at">density =</span> densities[[s]],</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">covariates =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="fu">list</span>(<span class="at">distribution =</span> <span class="st">"ztruncpois"</span>, <span class="at">mean =</span> group_size[[s]])),</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">N =</span> N_groups[[s]], <span class="at">fixed.N =</span> <span class="cn">TRUE</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pop_descs) <span class="ot">&lt;-</span> SIM_SPECIES</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">animals =</span> <span class="fu">round</span>(N_animals), <span class="at">mean_group_size =</span> <span class="fu">round</span>(group_size, <span class="dv">2</span>), <span class="at">groups =</span> N_groups)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      animals mean_group_size groups
-Moose     458            1.52    301
-Deer      545            1.59    342
-Elk       230            2.67     86</code></pre>
+Moose     494            1.52    324
+Deer      619            1.59    388
+Elk       239            2.56     94</code></pre>
 </div>
 </div>
 </section>
 <section id="defining-detectability" class="level2">
 <h2 class="anchored" data-anchor-id="defining-detectability">Defining detectability</h2>
-<p>The detection process comes from the fitted detection function: a hazard-rate key whose scale depends on species and canopy cover. <code>Distance</code> reports the scale coefficients on the log scale, with moose as the reference level; <code>make.detectability()</code> expects the scale and shape on the natural scale. The scale for each species at zero canopy cover is therefore <span class="math inline">\(\exp(\beta_0 + \beta_\text{species})\)</span>.</p>
+<p>The detection process comes from the fitted detection function: a half-normal key whose scale depends on species and canopy cover. <code>Distance</code> reports the scale coefficients on the log scale, with moose as the reference level; <code>make.detectability()</code> expects the scale (and, for the hazard-rate, the shape) on the natural scale. The scale for each species at zero canopy cover is therefore <span class="math inline">\(\exp(\beta_0 + \beta_\text{species})\)</span>.</p>
+<p>We collect everything the simulations need in one list: the key function, the scales, the shape, the canopy coefficient and the truncation distance. The later articles take their parameters from this list, so they work whichever key function was selected. A half-normal key has no shape parameter; <code>make.detectability()</code> then takes <code>shape.param = numeric(0)</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>coefs <span class="ot">&lt;-</span> <span class="fu">summary</span>(df_best)<span class="sc">$</span>ds<span class="sc">$</span>coeff</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fu">setNames</span>(coefs<span class="sc">$</span>key.scale<span class="sc">$</span>estimate, <span class="fu">rownames</span>(coefs<span class="sc">$</span>key.scale))</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>scale_species <span class="ot">&lt;-</span> <span class="fu">exp</span>(beta[<span class="st">"(Intercept)"</span>] <span class="sc">+</span> <span class="fu">c</span>(<span class="at">Moose =</span> <span class="dv">0</span>, beta[<span class="fu">paste0</span>(<span class="st">"Species"</span>, SIM_SPECIES[<span class="sc">-</span><span class="dv">1</span>])]))</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(scale_species) <span class="ot">&lt;-</span> SIM_SPECIES</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>shape <span class="ot">&lt;-</span> <span class="fu">exp</span>(coefs<span class="sc">$</span>key.shape[<span class="st">"(Intercept)"</span>, <span class="st">"estimate"</span>])</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>beta_pabove2 <span class="ot">&lt;-</span> beta[[<span class="st">"pabove2"</span>]]</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(scale_species, <span class="at">shape =</span> shape, <span class="at">beta_pabove2 =</span> beta_pabove2), <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>coefs <span class="ot">&lt;-</span> <span class="fu">summary</span>(df_best)<span class="sc">$</span>ds<span class="sc">$</span>coeff</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fu">setNames</span>(coefs<span class="sc">$</span>key.scale<span class="sc">$</span>estimate, <span class="fu">rownames</span>(coefs<span class="sc">$</span>key.scale))</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>key <span class="ot">&lt;-</span> df_best<span class="sc">$</span>ddf<span class="sc">$</span>ds<span class="sc">$</span>aux<span class="sc">$</span>ddfobj<span class="sc">$</span>type</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>scale_species <span class="ot">&lt;-</span> <span class="fu">exp</span>(beta[<span class="st">"(Intercept)"</span>] <span class="sc">+</span> <span class="fu">c</span>(<span class="at">Moose =</span> <span class="dv">0</span>, beta[<span class="fu">paste0</span>(<span class="st">"Species"</span>, SIM_SPECIES[<span class="sc">-</span><span class="dv">1</span>])]))</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(scale_species) <span class="ot">&lt;-</span> SIM_SPECIES</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>det_par <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">key =</span> key,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale =</span> scale_species,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">shape =</span> <span class="cf">if</span> (key <span class="sc">==</span> <span class="st">"hr"</span>) <span class="fu">exp</span>(coefs<span class="sc">$</span>key.shape[<span class="st">"(Intercept)"</span>, <span class="st">"estimate"</span>]) <span class="cf">else</span> <span class="fu">numeric</span>(<span class="dv">0</span>),</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta_pabove2 =</span> beta[[<span class="st">"pabove2"</span>]],</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(det_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>       Moose         Deer          Elk        shape beta_pabove2 
-    258.6623     144.5871     223.8232       2.2537      -0.0101 </code></pre>
+<pre><code>List of 5
+ $ key         : chr "hn"
+ $ scale       : Named num [1:3] 256 137 231
+  ..- attr(*, "names")= chr [1:3] "Moose" "Deer" "Elk"
+ $ shape       : num(0) 
+ $ beta_pabove2: num -0.00695
+ $ truncation  : num 272</code></pre>
 </div>
 </div>
-<p>These are the parameters of the pooled detection function in the RMNP analysis: hazard-rate, with species and lidar canopy cover as covariates.</p>
+<p>These are the parameters of the pooled detection function fitted in <a href="../workflow/detection-function.html"><em>Estimating the detection function</em></a>, with species and lidar canopy cover as covariates.</p>
 <p>For the design comparison in the next article we use a single, constant detection function for moose, evaluated at the median canopy cover of the moose sightings. The later articles use the canopy covariate in full.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>pabove2_median <span class="ot">&lt;-</span> <span class="fu">median</span>(dist<span class="sc">$</span>pabove2[dist<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Moose"</span>])</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>detect_constant <span class="ot">&lt;-</span> <span class="fu">make.detectability</span>(</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">key.function =</span> <span class="st">"hr"</span>,</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale.param =</span> scale_species[[<span class="st">"Moose"</span>]] <span class="sc">*</span> <span class="fu">exp</span>(beta_pabove2 <span class="sc">*</span> pabove2_median),</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">shape.param =</span> shape,</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pabove2_median <span class="ot">&lt;-</span> <span class="fu">median</span>(dist<span class="sc">$</span>pabove2[dist<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Moose"</span>])</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>detect_constant <span class="ot">&lt;-</span> <span class="fu">make.detectability</span>(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">key.function =</span> det_par<span class="sc">$</span>key,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale.param =</span> det_par<span class="sc">$</span>scale[[<span class="st">"Moose"</span>]] <span class="sc">*</span> <span class="fu">exp</span>(det_par<span class="sc">$</span>beta_pabove2 <span class="sc">*</span> pabove2_median),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">shape.param =</span> det_par<span class="sc">$</span>shape,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> det_par<span class="sc">$</span>truncation</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(detect_constant, pop_descs<span class="sc">$</span>Moose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(detect_constant, pop_descs<span class="sc">$</span>Moose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-detectability" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -700,9 +730,9 @@ Figure&nbsp;2: Moose detection function used in the design comparison, at the me
 <h2 class="anchored" data-anchor-id="checking-the-population">Checking the population</h2>
 <p>Generating one population and plotting it is a quick visual check that groups are placed where the DSM predicts them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">&lt;-</span> <span class="fu">generate.population</span>(pop_descs<span class="sc">$</span>Moose, detect_constant, region)</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pop, region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">&lt;-</span> <span class="fu">generate.population</span>(pop_descs<span class="sc">$</span>Moose, detect_constant, region)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pop, region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-population" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -720,14 +750,14 @@ Figure&nbsp;3: One simulated population of moose groups.
 <section id="saving" class="level2">
 <h2 class="anchored" data-anchor-id="saving">Saving</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">region =</span> region, <span class="at">density =</span> density, <span class="at">densities =</span> densities, <span class="at">pop_descs =</span> pop_descs,</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">N_animals =</span> N_animals, <span class="at">group_size =</span> group_size, <span class="at">detect_constant =</span> detect_constant,</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">scale_species =</span> scale_species, <span class="at">shape =</span> shape, <span class="at">beta_pabove2 =</span> beta_pabove2,</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">SIM_SPECIES =</span> SIM_SPECIES, <span class="at">TRUNCATION_M =</span> TRUNCATION_M,</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">effort =</span> <span class="fu">sum</span>(segs<span class="sc">$</span>Effort), <span class="at">LOCAL =</span> LOCAL),</span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"simulation_setup.rds"</span>)</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">region =</span> region, <span class="at">density =</span> density, <span class="at">densities =</span> densities, <span class="at">pop_descs =</span> pop_descs,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">N_animals =</span> N_animals, <span class="at">group_size =</span> group_size, <span class="at">detect_constant =</span> detect_constant,</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">det_par =</span> det_par, <span class="at">segs_median =</span> <span class="fu">sapply</span>(segs[, <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)], median),</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">SIM_SPECIES =</span> SIM_SPECIES, <span class="at">TRUNCATION_M =</span> TRUNCATION_M,</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">effort =</span> <span class="fu">sum</span>(segs<span class="sc">$</span>Effort), <span class="at">LOCAL =</span> LOCAL),</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"simulation_setup.rds"</span>)</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Next:</strong> <a href="../workflow/simulation-design.html">Survey designs with subplots</a>.</p>
 </section>

@@ -11,9 +11,13 @@ Simulation lets us test a survey design before flying it: we generate many popul
 
 For a realistic test, the simulated animals should be distributed like the real ones and detected like the real ones. In this article we turn the results of the analysis into the objects that `dsims` expects: the density surface models from [*Fitting a density surface model*](dsm.qmd), the group sizes, and the detection function from [*Estimating the detection function*](detection-function.qmd). We do this for moose, deer and elk, the three species with enough sightings. The conversion from a DSM to a `dsims` density is not covered in the `dsims` documentation.
 
-### Running simulations on Linux
+### Running simulations in parallel
 
-The simulation articles run on any operating system with the repetitions set as shown. If you are an advanced user who wants to run many different simulations, or many more repetitions, consider running them on Linux, or on Windows through the [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/). On Linux, R can start parallel workers by forking the running session, so they share its loaded packages and data instead of each starting a fresh R session and receiving its own copy, as on Windows. Parallel simulations therefore start faster and use less memory. Windows remains perfectly usable for following these articles, but it is not the platform of choice for heavy simulation work.
+The simulation articles run on any operating system with the repetitions set as shown. With the `dsims` fork (version 1.1.0 or later), `run.simulation()` runs repetitions in parallel by default, using background R processes started with the [`mirai`](https://mirai.r-lib.org/) package. This works the same way on Windows, macOS and Linux. Each repetition draws from its own stream of random numbers, so a simulation started after `set.seed()` gives the same results every time, whether it runs in parallel or not and on however many cores. A repetition that fails, for example because no detection function could be fitted, is skipped instead of stopping the run; we therefore always report how many repetitions were used.
+
+Results for a given seed differ from those of `dsims` 1.0.x, which used one random stream for the whole run.
+
+Only the [multi-species article](simulation-multispecies.qmd) runs its own parallel loop with the `parallel` package. There, Linux has an advantage: workers are forked from the running session and share its packages and data, while on Windows each worker is a fresh R session that receives its own copy. For heavy simulation work outside `dsims`, consider Linux, or the [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/).
 
 ## Prerequisites
 
@@ -30,7 +34,7 @@ library(exactextractr)
 library(ggplot2)
 ```
 
-The simulation articles use forks of `dsims` and `dssd` (see [Packages](index.qmd#packages)). This article runs with the CRAN versions as well, but [*Simulating spatially varying detectability*](simulation-detectability.qmd) and [*Simulating a multi-species survey*](simulation-multispecies.qmd) need the `dsims` fork:
+The simulation articles use forks of `dsims` (version 1.2.0) and `dssd` (see [Packages](index.qmd#packages)). This article runs with the CRAN versions as well, but the later articles need the forks:
 
 ```r
 remotes::install_github(c("hambrecht/dssd", "hambrecht/dsims"))
@@ -82,14 +86,16 @@ summary(cells$area)
 
 ### Covariates for the grid
 
-A habitat DSM needs its covariates to make a prediction, so we extract them for each cell of the `dsims` grid, exactly as we did for the prediction grid. A few cells lie outside the lidar coverage. We give them the median value from the surveyed segments, as the original RMNP analysis did for segments with missing values.
+A habitat DSM needs its covariates to make a prediction, so we extract them for each cell of the `dsims` grid, exactly as we did for the prediction grid: the cells are transformed to the lidar's own CRS for the extraction (see [*Adding covariates*](covariates.qmd#covariate-rasters)).
+
+A few cells lie outside the lidar coverage. For the prediction grid we dropped such cells, but a `dsims` density grid must have a value in every cell of the region. We give them the median value of the surveyed segments, so they get a typical density. The same rule fills the gaps in the canopy raster used for detectability in the later articles, so the two stay consistent.
 
 ```{r}
 #| label: grid-covariates
 lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
 names(lidar) <- c("pabove2", "zmax")
 
-cell_covs <- exact_extract(lidar, cells, fun = "mean", progress = FALSE)
+cell_covs <- exact_extract(lidar, st_transform(cells, crs(lidar)), fun = "mean", progress = FALSE)
 names(cell_covs) <- names(lidar)
 sum(!complete.cases(cell_covs))
 for (v in names(cell_covs)) cell_covs[[v]][is.na(cell_covs[[v]])] <- median(segs[[v]])
@@ -115,6 +121,17 @@ round(N_animals)
 ```
 
 This is the key step. Any model that predicts animals per cell can be converted this way: a DSM with habitat covariates, a spatial smooth, or a model fitted to a previous survey. `make.density()` can also take a fitted GAM through its `fitted.model` argument, as in the *Getting started* article. That only works for models of `x` and `y` alone, though; it cannot supply habitat covariates or a cell-specific offset.
+
+As a check, the totals should be close to the estimates in [*Estimating abundance*](abundance.qmd), which used the 500 m prediction grid. The `dsims` grid is laid out differently and fills the cells without lidar, so small differences are expected. `dsm_var_gam()` on the `dsims` grid gives the CV of the simulated total as well:
+
+```{r}
+#| label: grid-check
+grid_check <- t(sapply(SIM_SPECIES, function(s) {
+  v <- summary(dsm_var_gam(dsm_species[[s]], pred.data = newdata, off.set = newdata$area))
+  c(N = round(v$pred.est), CV = round(v$cv, 3))
+}))
+grid_check
+```
 
 ```{r}
 #| label: fig-densities
@@ -145,7 +162,7 @@ group_size <- tapply(seen$size, seen$Species, mean)[SIM_SPECIES]
 round(group_size, 2)
 ```
 
-When a population has a `size` covariate, `N` in `make.population.description()` is the number of groups, so we divide the DSM abundance by the mean group size. `fixed.N = TRUE` gives every simulated population exactly that many groups, placed in proportion to the density grid.
+When a population has a `size` covariate, `N` in `make.population.description()` is the number of groups, so we divide the DSM abundance by the mean group size. `fixed.N = TRUE` gives every simulated population exactly that many groups, placed in proportion to the density grid. `N` must then be a whole number; `dsims` 1.1.0 and later stop with an error otherwise, so we round it.
 
 ```{r}
 #| label: populations
@@ -163,20 +180,29 @@ data.frame(animals = round(N_animals), mean_group_size = round(group_size, 2), g
 
 ## Defining detectability
 
-The detection process comes from the fitted detection function: a hazard-rate key whose scale depends on species and canopy cover. `Distance` reports the scale coefficients on the log scale, with moose as the reference level; `make.detectability()` expects the scale and shape on the natural scale. The scale for each species at zero canopy cover is therefore $\exp(\beta_0 + \beta_\text{species})$.
+The detection process comes from the fitted detection function: a `r if (df_best$ddf$ds$aux$ddfobj$type == "hn") "half-normal" else "hazard-rate"` key whose scale depends on species and canopy cover. `Distance` reports the scale coefficients on the log scale, with moose as the reference level; `make.detectability()` expects the scale (and, for the hazard-rate, the shape) on the natural scale. The scale for each species at zero canopy cover is therefore $\exp(\beta_0 + \beta_\text{species})$.
+
+We collect everything the simulations need in one list: the key function, the scales, the shape, the canopy coefficient and the truncation distance. The later articles take their parameters from this list, so they work whichever key function was selected. A half-normal key has no shape parameter; `make.detectability()` then takes `shape.param = numeric(0)`.
 
 ```{r}
 #| label: detection-parameters
 coefs <- summary(df_best)$ds$coeff
 beta <- setNames(coefs$key.scale$estimate, rownames(coefs$key.scale))
+key <- df_best$ddf$ds$aux$ddfobj$type
 scale_species <- exp(beta["(Intercept)"] + c(Moose = 0, beta[paste0("Species", SIM_SPECIES[-1])]))
 names(scale_species) <- SIM_SPECIES
-shape <- exp(coefs$key.shape["(Intercept)", "estimate"])
-beta_pabove2 <- beta[["pabove2"]]
-round(c(scale_species, shape = shape, beta_pabove2 = beta_pabove2), 4)
+
+det_par <- list(
+  key = key,
+  scale = scale_species,
+  shape = if (key == "hr") exp(coefs$key.shape["(Intercept)", "estimate"]) else numeric(0),
+  beta_pabove2 = beta[["pabove2"]],
+  truncation = TRUNCATION_M
+)
+str(det_par)
 ```
 
-These are the parameters of the pooled detection function in the RMNP analysis: hazard-rate, with species and lidar canopy cover as covariates.
+These are the parameters of the pooled detection function fitted in [*Estimating the detection function*](detection-function.qmd), with species and lidar canopy cover as covariates.
 
 For the design comparison in the next article we use a single, constant detection function for moose, evaluated at the median canopy cover of the moose sightings. The later articles use the canopy covariate in full.
 
@@ -184,10 +210,10 @@ For the design comparison in the next article we use a single, constant detectio
 #| label: detectability-constant
 pabove2_median <- median(dist$pabove2[dist$Species == "Moose"])
 detect_constant <- make.detectability(
-  key.function = "hr",
-  scale.param = scale_species[["Moose"]] * exp(beta_pabove2 * pabove2_median),
-  shape.param = shape,
-  truncation = TRUNCATION_M
+  key.function = det_par$key,
+  scale.param = det_par$scale[["Moose"]] * exp(det_par$beta_pabove2 * pabove2_median),
+  shape.param = det_par$shape,
+  truncation = det_par$truncation
 )
 ```
 
@@ -216,7 +242,7 @@ plot(pop, region)
 saveRDS(
   list(region = region, density = density, densities = densities, pop_descs = pop_descs,
        N_animals = N_animals, group_size = group_size, detect_constant = detect_constant,
-       scale_species = scale_species, shape = shape, beta_pabove2 = beta_pabove2,
+       det_par = det_par, segs_median = sapply(segs[, c("pabove2", "zmax")], median),
        SIM_SPECIES = SIM_SPECIES, TRUNCATION_M = TRUNCATION_M,
        effort = sum(segs$Effort), LOCAL = LOCAL),
   here("workflow", "outputs", "simulation_setup.rds")

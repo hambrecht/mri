@@ -449,7 +449,9 @@ div.csl-indent {
 <li><strong><code>pabove2</code></strong>: the percentage of lidar returns above 2 m, a measure of canopy cover. Dense cover may hide animals from observers and also shapes where moose feed and shelter.</li>
 <li><strong><code>zmax</code></strong>: the maximum canopy height (m), which separates open areas, shrubs, young regenerating stands and mature forest.</li>
 </ul>
-<p>Any raster layer can be used in the same way. The only requirements are that it covers the whole study area and that it describes something plausibly linked to detectability or density.</p>
+<p>The lidar is from the federal CanElevation programme and was flown on 12–27 October 2020, after leaf fall. Leaf-off lidar shows the canopy much as a thermal camera sees it in a winter survey: in broadleaf stands, cover above 2 m is far lower than in summer. Check the acquisition date of any lidar you use; leaf-on data overstate winter cover in deciduous forest. Both metrics were computed from all returns of all classes.</p>
+<p>We use cover above a fixed height (2 m) rather than above the mean canopy height of each cell. A fixed threshold means the same thing everywhere, so the covariate transfers to other study areas; a threshold that changes from cell to cell does not.</p>
+<p>Any raster layer can be used in the same way. The only requirements are that it covers the whole study area and that it describes something plausibly linked to detectability or density. In RMNP, a 30 m satellite-based canopy cover product added no information on detection: at the scale of a single sighting, its pixel values were dominated by noise, and it modelled summer canopy.</p>
 </section>
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
@@ -472,20 +474,22 @@ div.csl-indent {
 </section>
 <section id="covariate-rasters" class="level2">
 <h2 class="anchored" data-anchor-id="covariate-rasters">Covariate rasters</h2>
-<p>Both metrics are stored as the two layers of a single GeoTIFF, as whole numbers (percent and metres) to keep the file small. The raster is already in the workflow CRS; if yours is not, reproject it once with <code>terra::project()</code> before starting, rather than in every script.</p>
+<p>Both metrics are stored as the two layers of a single GeoTIFF, as whole numbers (percent and metres) to keep the file small. The raster is on its native grid, NAD83(CSRS) / UTM zone 14N, not in the workflow CRS. We leave it there. Reprojecting a raster resamples every cell: in RMNP, <code>pabove2</code> reprojected to EPSG:3979 with bilinear interpolation correlated only about r = 0.9 with the original values at the sightings. Vector data can be transformed exactly, so we transform the points and polygons to the raster’s CRS for each extraction instead.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove2_zmax_10m.tif"</span>))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(lidar) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">same.crs</span>(lidar, <span class="fu">paste0</span>(<span class="st">"EPSG:"</span>, LOCAL)))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>LIDAR_CRS <span class="ot">&lt;-</span> <span class="fu">crs</span>(lidar)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>lidar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>class       : SpatRaster
-size        : 6531, 11192, 2  (nrow, ncol, nlyr)
+size        : 5866, 10899, 2  (nrow, ncol, nlyr)
 resolution  : 10, 10  (x, y)
-extent      : -428030, -316110, 178430, 243740  (xmin, xmax, ymin, ymax)
-coord. ref. : NAD83(CSRS) / Canada Atlas Lambert (EPSG:3979)
+extent      : 352880, 461870, 5595030, 5653690  (xmin, xmax, ymin, ymax)
+coord. ref. : NAD83(CSRS) / UTM zone 14N (EPSG:3158)
 source      : lidar_pabove2_zmax_10m.tif
-names       : pabove2, zmax</code></pre>
+names       : pabove2, zmax
+min values  :       0,    0
+max values  :     100,  199</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -506,27 +510,29 @@ Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy h
 </section>
 <section id="detection-covariates-at-sightings" class="level2">
 <h2 class="anchored" data-anchor-id="detection-covariates-at-sightings">Detection covariates at sightings</h2>
-<p>Vegetation near an animal may hide it from observers, so both metrics at each sighting location are candidate covariates for the detection function. They are extracted at the sighting points.</p>
+<p>Vegetation near an animal may hide it from observers, so both metrics at each sighting location are candidate covariates for the detection function. They are extracted at the sighting points, after transforming the points to the raster’s CRS.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pts <span class="ot">&lt;-</span> <span class="fu">vect</span>(dist, <span class="at">geom =</span> <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>), <span class="at">crs =</span> <span class="fu">paste0</span>(<span class="st">"EPSG:"</span>, LOCAL))</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> <span class="fu">cbind</span>(dist, <span class="fu">extract</span>(lidar, pts, <span class="at">ID =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dist[, <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pts <span class="ot">&lt;-</span> <span class="fu">vect</span>(dist, <span class="at">geom =</span> <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>), <span class="at">crs =</span> <span class="fu">paste0</span>(<span class="st">"EPSG:"</span>, LOCAL)) <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">project</span>(LIDAR_CRS)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> <span class="fu">cbind</span>(dist, <span class="fu">extract</span>(lidar, pts, <span class="at">ID =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dist[, <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>    pabove2           zmax      
- Min.   : 0.00   Min.   : 0.00  
- 1st Qu.:11.00   1st Qu.:11.00  
- Median :21.00   Median :16.00  
- Mean   :22.28   Mean   :14.87  
- 3rd Qu.:31.00   3rd Qu.:20.00  
- Max.   :80.00   Max.   :28.00  </code></pre>
+<pre><code>    pabove2          zmax      
+ Min.   : 0.0   Min.   : 0.00  
+ 1st Qu.: 7.0   1st Qu.:11.00  
+ Median :19.0   Median :16.00  
+ Mean   :21.2   Mean   :14.78  
+ 3rd Qu.:31.0   3rd Qu.:20.00  
+ Max.   :92.0   Max.   :30.00  </code></pre>
 </div>
 </div>
+<p>We use the value of the 10 m cell the animal is in. Sighting positions are accurate to roughly 10 m, and the camera looks at the animal from the side, through the canopy around it. In RMNP, the mean cover within 30 m of the sighting fitted the detection function slightly better than the single cell (by about 3–5 AIC). Taking the mean over a small buffer (<code>exact_extract()</code> on <code>st_buffer(points, 30)</code>) is worth trying with your own data.</p>
 </section>
 <section id="segment-covariates" class="level2">
 <h2 class="anchored" data-anchor-id="segment-covariates">Segment covariates</h2>
 <p>For segments we summarise each covariate over the strip actually searched: the segment buffered by the truncation distance. <code>exact_extract()</code> weights each raster cell by the fraction of it inside the strip, and we take the mean.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>strips <span class="ot">&lt;-</span> <span class="fu">st_buffer</span>(segs, <span class="at">dist =</span> TRUNCATION_M)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>strips <span class="ot">&lt;-</span> <span class="fu">st_buffer</span>(segs, <span class="at">dist =</span> TRUNCATION_M) <span class="sc">|&gt;</span> <span class="fu">st_transform</span>(LIDAR_CRS)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>seg_means <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(lidar, strips, <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(seg_means) <span class="ot">&lt;-</span> <span class="fu">names</span>(lidar)</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -539,15 +545,15 @@ Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy h
 <div class="cell-output cell-output-stdout">
 <pre><code>    pabove2           zmax      
  Min.   : 0.00   Min.   : 0.00  
- 1st Qu.:18.74   1st Qu.:11.47  
- Median :24.84   Median :14.27  
- Mean   :24.89   Mean   :13.75  
- 3rd Qu.:30.88   3rd Qu.:16.48  
- Max.   :65.25   Max.   :24.15  
+ 1st Qu.:18.53   1st Qu.:11.47  
+ Median :24.79   Median :14.13  
+ Mean   :24.79   Mean   :13.70  
+ 3rd Qu.:30.76   3rd Qu.:16.44  
+ Max.   :65.39   Max.   :24.15  
  NAs    :1       NAs    :1      </code></pre>
 </div>
 </div>
-<p>One segment lies outside the lidar coverage. It has no sightings, so we can drop it; had it contained sightings, those would need to be dropped from <code>dist</code> and <code>obs</code> too.</p>
+<p>Segments outside the lidar coverage would have no covariate values. Here every segment is covered, so the next chunk changes nothing, but in general such segments must be dropped; if they contained sightings, those would need to be dropped from <code>dist</code> and <code>obs</code> too. Dropping is better than filling the gaps with a typical value such as the median: a filled-in value describes no real place, and the model would treat it as data.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>segs <span class="ot">&lt;-</span> segs[<span class="fu">complete.cases</span>(segs[, <span class="fu">names</span>(lidar)]), ]</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(obs<span class="sc">$</span>Sample.Label <span class="sc">%in%</span> segs<span class="sc">$</span>Sample.Label))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -575,14 +581,14 @@ Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy h
 </div>
 <p>The same covariates are then extracted for every cell.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pred_means <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(lidar, pred, <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pred_means <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(lidar, <span class="fu">st_transform</span>(pred, LIDAR_CRS), <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pred_means) <span class="ot">&lt;-</span> <span class="fu">names</span>(lidar)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">bind_cols</span>(pred, pred_means)</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> pred[<span class="fu">complete.cases</span>(<span class="fu">st_drop_geometry</span>(pred)), ]</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(pred)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 12214</code></pre>
+<pre><code>[1] 12213</code></pre>
 </div>
 </div>
 <p>Cells with missing covariate values fall outside the lidar coverage and are dropped: predicting there would mean predicting without data.</p>

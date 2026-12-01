@@ -386,7 +386,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="the-survey">The survey</h2>
 <ul>
 <li><strong>Aircraft and camera:</strong> Superwake SW-117 fixed-wing drone (up to 6 h endurance, 65 km/h) with a NextVision NightHawk2-UZ gimbal combining thermal and colour zoom cameras. A dedicated camera operator steered the camera.</li>
-<li><strong>Design:</strong> north–south line transects 600 m apart (1.6 km in some areas), 3,490 km in total.</li>
+<li><strong>Design:</strong> north–south line transects 600 m apart (1.6 km in some areas), 3,528 km in total.</li>
 <li><strong>Procedure:</strong> thermal and colour video recorded continuously. At each detection the aircraft circled the group to count and identify all animals, then backtracked to rejoin the line without a gap.</li>
 <li><strong>Positions:</strong> each animal’s location was calculated by projecting the camera’s direction and angle onto a terrain model. Its perpendicular distance to the line followed from that location.</li>
 </ul>
@@ -493,7 +493,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="population-estimates" class="level2">
 <h2 class="anchored" data-anchor-id="population-estimates">Population estimates</h2>
-<p>Density surface models related counts along transect segments of about 540 m to habitat. Elevation was the strongest predictor for all three main species. Moose density was also related to lidar canopy height, and elk density to lidar canopy density; deer density to elevation alone. Including canopy and habitat lowered the uncertainty compared with a simple spatial model (moose CV 0.11 → 0.10; elk 0.24 → 0.19; deer 0.14 → 0.12).</p>
+<p>Density surface models related counts along transect segments of about 540 m to habitat. Elevation was the strongest predictor for all three main species. Moose density was also related to lidar canopy height, and elk density to lidar canopy density; deer density to elevation alone.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/rmnp_density.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Predicted density (animals per km²) from the selected habitat models for moose, elk and deer. For comparison, “Moose (Null)” shows a simple model with no covariates in the detection function and only a smooth of location for density: it follows the broad east–west trend but none of the habitat detail."><img src="figures/rmnp_density.png" class="img-fluid figure-img" alt="Four maps of Riding Mountain National Park. Moose, elk and deer density from the habitat models vary with terrain, with deer highest along the eastern escarpment. The moose null model shows a smooth gradient from higher density in the west to lower in the east."></a></p>
+<figcaption>Predicted density (animals per km²) from the selected habitat models for moose, elk and deer. For comparison, “Moose (Null)” shows a simple model with no covariates in the detection function and only a smooth of location for density: it follows the broad east–west trend but none of the habitat detail.</figcaption>
+</figure>
+</div>
 <table class="caption-top table">
 <caption>Bison and wolf estimates are based on three and five detections and are indicative only. Pooling species in the detection function made it possible to estimate them at all.</caption>
 <thead>
@@ -507,32 +513,32 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Moose</td>
-<td>411</td>
-<td>338–500</td>
+<td>434</td>
+<td>356–528</td>
 <td>0.10</td>
 </tr>
 <tr class="even">
 <td>Deer</td>
-<td>554</td>
-<td>438–703</td>
+<td>621</td>
+<td>488–792</td>
 <td>0.12</td>
 </tr>
 <tr class="odd">
 <td>Elk</td>
-<td>183</td>
-<td>126–264</td>
+<td>189</td>
+<td>131–273</td>
 <td>0.19</td>
 </tr>
 <tr class="even">
 <td>Bison</td>
-<td>43</td>
-<td>10–176</td>
+<td>46</td>
+<td>11–189</td>
 <td>0.83</td>
 </tr>
 <tr class="odd">
 <td>Wolf</td>
-<td>39</td>
-<td>14–115</td>
+<td>42</td>
+<td>15–123</td>
 <td>0.59</td>
 </tr>
 </tbody>

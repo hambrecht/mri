@@ -86,9 +86,14 @@ new_checklist <- function() {
   list(record = record, info = info, result = result)
 }
 
+# Optional date check: `date` names the sightings column with the survey date,
+# and `transect_date` gives the date each transect was flown (a column name in
+# `transects`, or a vector with one value per transect). Both must use the same
+# format, e.g. "YYYY-MM-DD" in local time.
 check_survey_data <- function(sightings, transects, area, crs,
                               species = "Species", size = "size",
                               coords = c("Longitude", "Latitude"), coords_crs = 4326,
+                              date = NULL, transect_date = NULL,
                               covariates = NULL, stop_on_fail = TRUE) {
   cl <- new_checklist()
   rec <- cl$record
@@ -126,7 +131,8 @@ check_survey_data <- function(sightings, transects, area, crs,
   sz <- sightings[[size]]
   rec("sightings: group size numeric", is.numeric(sz), class(sz)[1])
   if (is.numeric(sz)) {
-    rec("sightings: group size present", !anyNA(sz), sprintf("%d missing", sum(is.na(sz))))
+    rec("sightings: group size present", !anyNA(sz),
+        sprintf("%d missing (if the group was not tallied, set the size to 1)", sum(is.na(sz))), level = "WARN")
     rec("sightings: group size > 0", all(sz > 0, na.rm = TRUE), sprintf("%d <= 0", sum(sz <= 0, na.rm = TRUE)))
     rec("sightings: group size whole numbers", all(sz == round(sz), na.rm = TRUE),
         sprintf("%d non-integer", sum(sz != round(sz), na.rm = TRUE)), level = "WARN")
@@ -156,6 +162,12 @@ check_survey_data <- function(sightings, transects, area, crs,
   rec("area: CRS defined", !is.na(st_crs(area)))
   rec("transects: valid geometries", all(st_is_valid(transects)), sprintf("%d invalid", sum(!st_is_valid(transects))))
   rec("area: valid geometry", all(st_is_valid(area)), "fix with sf::st_make_valid()")
+  # A line stored twice counts its effort twice, but sightings can only link to one copy.
+  dup_of <- vapply(st_equals(transects), min, integer(1))
+  is_dup <- dup_of != seq_len(nrow(transects))
+  rec("transects: no duplicate lines", !any(is_dup),
+      sprintf("%d lines repeat another line's geometry (rows %s); effort is counted twice",
+              sum(is_dup), paste(which(is_dup), collapse = ", ")), level = "WARN")
 
   target <- st_crs(crs)
   projected_m <- !is.na(target) && !isTRUE(target$IsGeographic) && identical(target$units_gdal, "metre")
@@ -185,6 +197,26 @@ check_survey_data <- function(sightings, transects, area, crs,
   rec("distances: no extreme outliers", max(d) <= 3 * q95,
       sprintf("%d sightings > 3x the 95th percentile (off-effort, or wrong transect?)", sum(d > 3 * q95)),
       level = "WARN")
+
+  # --- Dates (optional) -------------------------------------------------------
+  if (!is.null(date) && !is.null(transect_date)) {
+    td <- if (length(transect_date) == 1 && transect_date %in% names(transects)) {
+      transects[[transect_date]]
+    } else {
+      transect_date
+    }
+    sd <- as.character(pts[[date]])
+    td <- as.character(td)
+    rec("dates: every sighting has a date", !anyNA(sd), sprintf("%d missing", sum(is.na(sd))), level = "WARN")
+    no_flight <- !is.na(sd) & !sd %in% td
+    rec("dates: a transect was flown on each sighting's date", !any(no_flight),
+        sprintf("%d sightings on dates with no flight", sum(no_flight)), level = "WARN")
+    nearest_date <- td[st_nearest_feature(pts, transects)]
+    other_day <- !is.na(sd) & !no_flight & nearest_date != sd
+    rec("dates: nearest transect flown on the same date", !any(other_day),
+        sprintf("%d sightings are nearest to a transect flown on another date (link them to a same-date transect)",
+                sum(other_day)), level = "WARN")
+  }
 
   # --- Covariate rasters (optional) -----------------------------------------
   if (!is.null(covariates)) {
@@ -284,9 +316,19 @@ check_dsm_data <- function(dist, segs, obs, pred = NULL, covariates = NULL,
 
 
 ## -----------------------------------------------------------------------------
+flight_local_date <- function(track_name, tz = "America/Winnipeg") {
+  utc <- as.POSIXct(track_name, format = "%Y-%m-%d %H-%M-%S", tz = "UTC")
+  format(utc, tz = tz, "%Y-%m-%d")
+}
+transects_raw$Date <- flight_local_date(transects_raw$Name)
+table(transects_raw$Date) |> head()
+
+
+## -----------------------------------------------------------------------------
 checks <- check_survey_data(
   sightings_raw, transects_raw, area_raw, crs = LOCAL,
   species = "Species", size = "size", coords = c("Longitude", "Latitude"),
+  date = "Date", transect_date = "Date",
   covariates = lidar, stop_on_fail = FALSE
 )
 
@@ -297,13 +339,24 @@ sightings_raw[sightings_raw$size <= 0, ]
 
 ## -----------------------------------------------------------------------------
 sightings_raw <- filter(sightings_raw, size > 0)
+
+
+## -----------------------------------------------------------------------------
+dup_of <- vapply(st_equals(transects_raw), min, integer(1))
+is_dup <- dup_of != seq_len(nrow(transects_raw))
+sum(is_dup)
+sum(st_length(transects_raw[is_dup, ])) |> set_units("km")
+transects_raw <- transects_raw[!is_dup, ]
+
+
+## -----------------------------------------------------------------------------
 checks <- check_survey_data(sightings_raw, transects_raw, area_raw, crs = LOCAL,
-                            covariates = lidar)
+                            date = "Date", transect_date = "Date", covariates = lidar)
 
 
 ## -----------------------------------------------------------------------------
 sightings <- sightings_raw |>
-  select(Species, size, Latitude, Longitude) |>
+  select(Species, size, Date, Latitude, Longitude) |>
   st_as_sf(coords = c("Longitude", "Latitude"), crs = GLOBAL, remove = FALSE) |>
   st_transform(LOCAL)
 sightings$object <- seq_len(nrow(sightings))
@@ -330,7 +383,21 @@ ggplot() +
 
 
 ## -----------------------------------------------------------------------------
-nearest_line <- st_nearest_feature(sightings, transects)
+nearest_same_date <- function(x, lines, x_date, line_date) {
+  idx <- st_nearest_feature(x, lines)
+  redo <- which(line_date[idx] != x_date & x_date %in% line_date)
+  for (i in redo) {
+    cand <- which(line_date == x_date[i])
+    idx[i] <- cand[st_nearest_feature(x[i, ], lines[cand, ])]
+  }
+  idx
+}
+
+
+## -----------------------------------------------------------------------------
+nearest_any <- st_nearest_feature(sightings, transects)
+nearest_line <- nearest_same_date(sightings, transects, sightings$Date, transects$Date)
+sum(nearest_line != nearest_any) # sightings relinked to a same-date line
 sightings$distance <- as.numeric(
   st_distance(sightings, transects[nearest_line, ], by_element = TRUE)
 )
@@ -392,7 +459,7 @@ summary(segs$Effort)
 
 
 ## -----------------------------------------------------------------------------
-nearest_seg <- st_nearest_feature(sightings, segs)
+nearest_seg <- nearest_same_date(sightings, segs, sightings$Date, segs$Date)
 sightings$Sample.Label <- segs$Sample.Label[nearest_seg]
 
 dist <- sightings |>
@@ -452,7 +519,7 @@ list2env(survey, envir = environment())
 ## -----------------------------------------------------------------------------
 lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
 names(lidar) <- c("pabove2", "zmax")
-stopifnot(same.crs(lidar, paste0("EPSG:", LOCAL)))
+LIDAR_CRS <- crs(lidar)
 lidar
 
 
@@ -461,13 +528,14 @@ plot(lidar, nc = 2)
 
 
 ## -----------------------------------------------------------------------------
-pts <- vect(dist, geom = c("X", "Y"), crs = paste0("EPSG:", LOCAL))
+pts <- vect(dist, geom = c("X", "Y"), crs = paste0("EPSG:", LOCAL)) |>
+  project(LIDAR_CRS)
 dist <- cbind(dist, extract(lidar, pts, ID = FALSE))
 summary(dist[, c("pabove2", "zmax")])
 
 
 ## -----------------------------------------------------------------------------
-strips <- st_buffer(segs, dist = TRUNCATION_M)
+strips <- st_buffer(segs, dist = TRUNCATION_M) |> st_transform(LIDAR_CRS)
 seg_means <- exact_extract(lidar, strips, fun = "mean", progress = FALSE)
 names(seg_means) <- names(lidar)
 
@@ -500,7 +568,7 @@ nrow(pred)
 
 
 ## -----------------------------------------------------------------------------
-pred_means <- exact_extract(lidar, pred, fun = "mean", progress = FALSE)
+pred_means <- exact_extract(lidar, st_transform(pred, LIDAR_CRS), fun = "mean", progress = FALSE)
 names(pred_means) <- names(lidar)
 pred <- bind_cols(pred, pred_means)
 
@@ -610,7 +678,7 @@ model_table[model_table[["Delta AIC"]] < 2, c("Key function", "Formula", "Delta 
 
 
 ## -----------------------------------------------------------------------------
-df_best <- df_cov[["hr Species + pabove2"]]
+df_best <- df_cov[["hn Species + pabove2"]]
 summary(df_best)
 
 
@@ -620,6 +688,15 @@ gof_ds(df_best)
 
 ## -----------------------------------------------------------------------------
 plot(df_best, showpoints = TRUE, pch = 20, cex = 0.5)
+
+
+## -----------------------------------------------------------------------------
+dist$survey_day <- as.numeric(as.Date(dist$Date) - min(as.Date(dist$Date)))
+df_day <- ds(dist, truncation = TRUNCATION_M, key = df_best$ddf$ds$aux$ddfobj$type,
+             adjustment = NULL, formula = ~ Species + pabove2 + survey_day)
+data.frame(model = c("selected", "+ survey day"),
+           AIC = c(AIC(df_best)$AIC, AIC(df_day)$AIC),
+           avg_p = c(summary(df_best)$ds$average.p, summary(df_day)$ds$average.p))
 
 
 ## -----------------------------------------------------------------------------
@@ -698,6 +775,15 @@ gam.check(dsm_hab)
 
 ## -----------------------------------------------------------------------------
 rqgam_check(dsm_hab)
+
+
+## -----------------------------------------------------------------------------
+dsm_cor(dsm_hab, Transect.Label = "Transect", Segment.Label = "Sample.Label", max.lag = 10)
+
+
+## -----------------------------------------------------------------------------
+dsm_hab_xy <- update(dsm_hab, . ~ . + s(x, y, bs = "ts"))
+c(habitat = AIC(dsm_hab), habitat_plus_xy = AIC(dsm_hab_xy))
 
 
 ## -----------------------------------------------------------------------------
@@ -815,6 +901,11 @@ abundance_row <- function(species, model) {
 
 abundance <- do.call(rbind, Map(abundance_row, names(dsm_species), dsm_species))
 abundance
+
+
+## -----------------------------------------------------------------------------
+se_total <- sqrt(sum(abundance$SE^2))
+c(N = sum(abundance$N), SE = round(se_total), CV = round(se_total / sum(abundance$N), 3))
 
 
 ## -----------------------------------------------------------------------------

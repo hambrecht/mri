@@ -64,6 +64,19 @@ plot(region, transects_seg)
 
 This is the default design in the [following articles](simulation-detectability.qmd). Its effort is set by the spacing and segment length rather than matched to the 2025 survey, so it flies less transect than the design below.
 
+`seg.threshold` decides what happens to segments cut by the boundary. A low threshold keeps short pieces of segment along the edge, which keeps coverage near the boundary even but adds many short, costly segments; a higher threshold (the Alberta simulations used 20%) drops more of them, saving flying time at the cost of thinner coverage along the edge.
+
+To compare designs fairly, they should fly the same length of transect. Instead of the spacing, `make.design()` can take the target `line.length`, and `dssd` then chooses the spacing that delivers it. We add a second segmented grid with the same effort as the 2025 survey.
+
+```{r}
+#| label: design-seg-effort
+design_seg_eff <- make.design(
+  region = region, transect.type = "line", design = "segmentedgrid",
+  line.length = effort, seg.length = 10000, seg.threshold = 10, design.angle = 0,
+  edge.protocol = "minus", truncation = TRUNCATION_M, coverage.grid = cover
+)
+```
+
 ## A design across the whole park
 
 The 2025 survey flew `r round(effort / 1000)` km on effort over the park. As a baseline, we use systematic north–south lines across the whole park with the spacing that gives the same effort: the park area divided by the line length.
@@ -201,7 +214,9 @@ plot(region, transects_zz)
 
 ## Coverage and effort
 
-`run.coverage()` repeats the transect generation and summarises coverage, line length and total flight distance across repetitions. We use 100 repetitions per design, run in parallel (`run.parallel` is available in the `dssd` fork).
+`run.coverage()` repeats the transect generation and summarises coverage, line length and total flight distance across repetitions. We use 100 repetitions per design, run in parallel (`run.parallel` is available in the `dssd` fork). As in `dsims`, each repetition has its own random number stream, so the results after `set.seed()` are the same in parallel and in sequence.
+
+The coverage scores are computed for the truncation distance stored in the design. If you change `design@truncation` afterwards, for example to reuse a design for a platform that searches a wider strip, the stored coverage no longer applies; the `dssd` fork warns about this. Run `run.coverage()` again after any such change.
 
 ```{r}
 #| label: run-coverage
@@ -212,20 +227,26 @@ design_full <- run.coverage(design_full, reps = 100, run.parallel = TRUE)
 design_sys <- run.coverage(design_sys, reps = 100, run.parallel = TRUE)
 design_zz <- run.coverage(design_zz, reps = 100, run.parallel = TRUE)
 design_seg <- run.coverage(design_seg, reps = 100, run.parallel = TRUE)
+design_seg_eff <- run.coverage(design_seg_eff, reps = 100, run.parallel = TRUE)
 ```
 
-The design statistics distinguish three distances: `line.length` is the length of transect on effort; `trackline` adds the travel between transects; and `cyclictrackline` adds the return from the last transect to the start. Coverage (`p.cov.area`) is the percentage of the region inside the searched strips.
+The design statistics distinguish three distances: `line.length` is the length of transect on effort; `trackline` adds the travel between transects; and `cyclictrackline` adds the return from the last transect to the start. From them we split each flight into the share on effort, the share travelling between transects, and the share returning to the start. Coverage (`p.cov.area`) is the percentage of the region inside the searched strips.
 
 ```{r}
 #| label: design-metrics
 design_metrics <- function(design, name) {
   s <- design@design.statistics
+  on <- s$line.length["Mean", "Total"]
+  track <- s$trackline["Mean", "Total"]
+  cyclic <- s$cyclictrackline["Mean", "Total"]
   data.frame(
     design = name,
-    on_effort_km = s$line.length["Mean", "Total"] / 1000,
-    trackline_km = s$trackline["Mean", "Total"] / 1000,
-    cyclic_km = s$cyclictrackline["Mean", "Total"] / 1000,
-    on_effort_pct = 100 * s$line.length["Mean", "Total"] / s$cyclictrackline["Mean", "Total"],
+    transects = s$sampler.count["Mean", "Total"],
+    on_effort_km = on / 1000,
+    cyclic_km = cyclic / 1000,
+    on_effort_pct = 100 * on / cyclic,
+    between_pct = 100 * (track - on) / cyclic,
+    return_pct = 100 * (cyclic - track) / cyclic,
     covered_pct = s$p.cov.area["Mean", "Total"]
   )
 }
@@ -234,18 +255,21 @@ metrics <- rbind(
   design_metrics(design_full, "whole park, systematic"),
   design_metrics(design_sys, "subplots, systematic"),
   design_metrics(design_zz, "subplots, zigzag"),
-  design_metrics(design_seg, "segmented grid")
+  design_metrics(design_seg, "segmented grid"),
+  design_metrics(design_seg_eff, "segmented grid, same effort")
 )
 metrics$covered_pct[2:3] <- metrics$covered_pct[2:3] * sum(sub_region@area) / region@area
 knitr::kable(metrics, digits = 1)
 ```
+
+The return to the start is small for every design here (`r round(min(metrics$return_pct))`–`r round(max(metrics$return_pct))`% of the flight). It matters most for a drone that must land where it took off and flies short blocks, where the way back is a larger part of each flight.
 
 Coverage for the subplot designs is given as a percentage of the park rather than of the subplots, so all rows are comparable. Four points stand out:
 
 - **Less effort than planned.** The subplot designs fly about `r round(100 * (1 - 1000 * metrics$on_effort_km[2] / effort))`% less transect than planned, because the park boundary clips some subplots. This was a common difficulty in the Alberta study as well: fixed-size subplots rarely fit an irregular study area exactly.
 - **Less of the park covered.** With less effort and all of it inside the subplots, the subplot designs cover `r round(metrics$covered_pct[2])`% of the park, against `r round(metrics$covered_pct[1])`% for the whole-park design.
 - **More flying on effort with the zigzag.** The zigzag spends a larger share of the flight on effort than systematic lines in the same subplots (`r round(metrics$on_effort_pct[3])`% against `r round(metrics$on_effort_pct[2])`%), because it avoids the turns between parallel lines.
-- **The segmented grid.** The segmented grid flies `r round(metrics$on_effort_km[4])` km on effort and covers `r round(metrics$covered_pct[4])`% of the park. Because its segments are short, `r round(100 - metrics$on_effort_pct[4])`% of its flight is spent travelling between them.
+- **The segmented grid.** With 1.2 km spacing, the segmented grid flies `r round(metrics$on_effort_km[4])` km on effort and covers `r round(metrics$covered_pct[4])`% of the park. Because its segments are short, `r round(metrics$between_pct[4])`% of its flight is spent travelling between them. Set to the survey's effort, it flies `r round(metrics$on_effort_km[5])` km, with its lines placed closer together, and covers `r round(metrics$covered_pct[5])`% of the park.
 
 ```{r}
 #| label: fig-coverage
@@ -289,18 +313,18 @@ pop_desc_sub <- make.population.description(
 
 Now we can run each design many times and see how well it estimates moose density. For this comparison, detectability is constant: the moose detection function at the median canopy cover (see [*From density surface model to simulation*](simulation-density.qmd#defining-detectability)). The next article makes detectability depend on canopy.
 
-Each simulated survey is analysed with a hazard-rate detection function without covariates. For the subplot designs, the subplots are strata of the design but are analysed together, like the grouped strata in the `dsims` article [*Grouped strata*](https://distancesampling.org/dsims/articles/dsims_grouped_strata.html). `group.strata` maps every subplot to a single analysis stratum.
+Each simulated survey is analysed with a detection function of the same key as the one that generated the data, without covariates. For the subplot designs, the subplots are strata of the design but are analysed together, like the grouped strata in the `dsims` article [*Grouped strata*](https://distancesampling.org/dsims/articles/dsims_grouped_strata.html). `group.strata` maps every subplot to a single analysis stratum.
 
 ```{r}
 #| label: analyses
-analysis <- make.ds.analysis(dfmodel = ~1, key = "hr", truncation = TRUNCATION_M)
+analysis <- make.ds.analysis(dfmodel = ~1, key = det_par$key, truncation = TRUNCATION_M)
 analysis_sub <- make.ds.analysis(
-  dfmodel = ~1, key = "hr", truncation = TRUNCATION_M,
+  dfmodel = ~1, key = det_par$key, truncation = TRUNCATION_M,
   group.strata = data.frame(design.id = sub_region@strata.name, analysis.id = "subplots")
 )
 ```
 
-Each of the 100 repetitions generates a new population, a new set of transects and new detections, and fits the detection function. The simulations run in parallel and take a few minutes each; for your own designs, start with 20 repetitions to check the setup.
+Each of the 100 repetitions generates a new population, a new set of transects and new detections, and fits the detection function. The simulations run in parallel and take a few minutes each; for your own designs, start with 20 repetitions to check the setup. With the `dsims` fork, `set.seed()` makes the whole run reproducible.
 
 ```{r}
 #| label: simulate-designs
@@ -315,43 +339,178 @@ run <- function(design, pop, analysis) {
 }
 sims <- list(
   "segmented grid" = run(design_seg, pop_descs$Moose, analysis),
+  "segmented grid, same effort" = run(design_seg_eff, pop_descs$Moose, analysis),
   "whole park, systematic" = run(design_full, pop_descs$Moose, analysis),
   "subplots, systematic" = run(design_sys, pop_desc_sub, analysis_sub),
   "subplots, zigzag" = run(design_zz, pop_desc_sub, analysis_sub)
 )
 ```
 
-We compare the designs on density, because the subplot designs estimate density within the subplots, not across the whole park. For each design we extract the true and mean estimated density of individuals (animals per km²), the bias, the root mean squared error relative to the true density (RRMSE), the proportion of 95% confidence intervals that contain the true density, and the mean coefficient of variation.
+We compare the designs on density, because the subplot designs estimate density within the subplots, not across the whole park. For each design we extract:
+
+- the true and mean estimated density of individuals (animals per km²) and the bias;
+- the root mean squared error relative to the true density (RRMSE);
+- the proportion of 95% confidence intervals that contain the true density;
+- two coefficients of variation: the *mean CV*, the average of the CVs that each survey reports for itself, and the *empirical CV*, the standard deviation of the estimates across repetitions divided by their mean. The empirical CV is the real spread; if the mean CV is much smaller, single surveys understate their uncertainty;
+- the number of repetitions used: those in which the detection function could be fitted.
 
 ```{r}
 #| label: design-results
 sim_metrics <- function(sim) {
   D <- summary(sim, description.summary = FALSE)@individuals$D
   D <- D[nrow(D), ] # the total, or the single analysis stratum
+  reps <- sim@reps
+  used <- sum(sim@results$Detection[1, "SuccessfulModels", seq_len(reps)] > 0, na.rm = TRUE)
   data.frame(true_D = D$Truth * 1e6, mean_D = D$mean.Estimate * 1e6,
              bias_pct = D$percent.bias, rrmse = D$RMSE / D$Truth,
-             ci_coverage = D$CI.coverage.prob, mean_cv = D$mean.se / D$mean.Estimate)
+             ci_coverage = D$CI.coverage.prob, mean_cv = D$mean.se / D$mean.Estimate,
+             emp_cv = D$sd.of.means / D$mean.Estimate, reps_used = used)
 }
 design_results <- cbind(design = names(sims), do.call(rbind, lapply(sims, sim_metrics)))
 rownames(design_results) <- NULL
 knitr::kable(design_results, digits = 3)
 ```
 
-With 100 repetitions, the Monte Carlo standard error of the bias is about one percentage point, so only larger differences are meaningful. The bias ranges from `r round(min(design_results$bias_pct), 1)`% to `r round(max(design_results$bias_pct), 1)`% and the RRMSE from `r round(min(design_results$rrmse), 2)` to `r round(max(design_results$rrmse), 2)`. Precision follows effort. The whole-park systematic design flies the most transect and has the lowest RRMSE (`r round(design_results$rrmse[design_results$design == "whole park, systematic"], 2)`). The segmented grid flies the least and has the highest RRMSE (`r round(design_results$rrmse[design_results$design == "segmented grid"], 2)`). The subplot designs lie in between.
+With 100 repetitions, the Monte Carlo standard error of the bias is about one percentage point, so only larger differences are meaningful. The bias ranges from `r round(min(design_results$bias_pct), 1)`% to `r round(max(design_results$bias_pct), 1)`% and the RRMSE from `r round(min(design_results$rrmse), 2)` to `r round(max(design_results$rrmse), 2)`. With 1.2 km spacing, the segmented grid flies the least and has the highest RRMSE (`r round(design_results$rrmse[design_results$design == "segmented grid"], 2)`). Given the same effort as the survey, its RRMSE (`r round(design_results$rrmse[design_results$design == "segmented grid, same effort"], 2)`) is close to that of systematic lines across the whole park (`r round(design_results$rrmse[design_results$design == "whole park, systematic"], 2)`): at equal effort, the layout of the lines matters much less than how much is flown. The remaining differences between designs are about the size of the Monte Carlo error of the RRMSE (roughly 0.01 with 100 repetitions). The subplot designs look slightly better than their effort suggests, but they are judged against the density inside the subplots, a smaller target; the next section compares all designs against the same truth. The mean CV that single surveys report is close to the empirical CV, or larger, so single surveys do not understate their uncertainty.
 
 Two caveats apply:
 
 - **The estimate is for the subplots, not the park.** To estimate abundance for the whole park from subplots, the survey data have to be modelled with a DSM, predicting from habitat covariates as in [*Fitting a density surface model*](dsm.qmd).
-- **The subplots here happen to be representative.** Their true density is close to the park's. Subplots placed in unrepresentative habitat would estimate a different density.
+- **The subplots here happen to be representative.** Their true density is close to the park's. Subplots placed in unrepresentative habitat would estimate a different density. The next section tests this directly.
+
+## Comparing designs on the same populations
+
+Above, each design saw its own random populations, and the subplot designs were judged against the density inside the subplots. Two improvements are possible with the `population.generator` argument of `make.simulation()` (`dsims` fork 1.2.0):
+
+- **One population for the whole park, surveyed by every design.** A generator is a function that `dsims` calls once per repetition to create the population. It can generate animals over the whole park and return only those inside the subplots, together with the true density *of the whole park*. Bias is then measured against what a manager wants to know, and an unrepresentative set of subplots shows up as bias.
+- **Paired comparisons.** If the generator sets its own seed from the repetition number, every design sees exactly the same populations in the same repetition. `dsims` keeps the generator's random numbers separate from those for transects and detections, so this does not change anything else. Differences between designs are then not blurred by differences between populations.
+
+`make_generator()` returns such a function. With `plots = NULL` it returns the whole-park population; otherwise it keeps the animals inside the subplots and labels each with its subplot as the stratum. Everything the generator needs is passed in as an argument, because in parallel runs it is sent to separate R processes that cannot see the global environment. The `force()` calls matter: R evaluates arguments only when they are first used, so without them `pop_descs$Moose` would be looked up on the worker, where `pop_descs` does not exist, and every repetition would fail.
+
+```{r}
+#| label: generator
+make_generator <- function(pop_desc, detect, region, plots = NULL, seed = 1000) {
+  force(pop_desc); force(detect); force(region); force(plots); force(seed)
+  function(simulation, rep) {
+    set.seed(seed + rep)
+    pop <- dsims::generate.population(pop_desc, detect, region)
+    D_truth <- sum(pop@population$size) / region@area # animals per m2, whole park
+    if (!is.null(plots)) {
+      df <- pop@population
+      pts <- sf::st_as_sf(df, coords = c("x", "y"), crs = sf::st_crs(plots), remove = FALSE)
+      hit <- sf::st_intersects(pts, plots)
+      inside <- lengths(hit) > 0
+      df <- df[inside, ]
+      df$Region.Label <- plots$ID[vapply(hit[inside], `[`, integer(1), 1)]
+      pop@population <- df
+      pop@N <- c(table(factor(df$Region.Label, levels = plots$ID)))
+      pop@region.name <- "subplots"
+      pop@strata.names <- plots$ID
+    }
+    list(population = pop, truth = c(D = D_truth))
+  }
+}
+```
+
+The true density is the number of animals in the whole park's population of that repetition, divided by the park's area: the quantity the summary compares the estimates of individuals with. `make.simulation()` still needs a population description for the design's region, so the subplot simulations keep `pop_desc_sub`; the generator replaces it when the population is created.
+
+```{r}
+#| label: simulate-paired
+#| cache: true
+#| warning: false
+set.seed(2025)
+gen_park <- make_generator(pop_descs$Moose, detect_constant, region)
+gen_sub <- make_generator(pop_descs$Moose, detect_constant, region, plots = plots)
+run_gen <- function(design, pop, analysis, gen) {
+  sim <- make.simulation(reps = REPS, design = design, population.description = pop,
+                         detectability = detect_constant, ds.analysis = analysis,
+                         population.generator = gen)
+  run.simulation(sim, run.parallel = TRUE)
+}
+sims_paired <- list(
+  "segmented grid, same effort" = run_gen(design_seg_eff, pop_descs$Moose, analysis, gen_park),
+  "whole park, systematic" = run_gen(design_full, pop_descs$Moose, analysis, gen_park),
+  "subplots, systematic" = run_gen(design_sys, pop_desc_sub, analysis_sub, gen_sub),
+  "subplots, zigzag" = run_gen(design_zz, pop_desc_sub, analysis_sub, gen_sub)
+)
+paired_results <- cbind(design = names(sims_paired), do.call(rbind, lapply(sims_paired, sim_metrics)))
+rownames(paired_results) <- NULL
+knitr::kable(paired_results, digits = 3)
+```
+
+Now every row has the same truth: the moose density of the whole park. The subplot designs estimate it with a bias of `r round(paired_results$bias_pct[3], 1)`% and `r round(paired_results$bias_pct[4], 1)`%, so these subplots represent the park well. On the same populations, the zigzag in subplots is less precise than systematic lines in the same subplots (RRMSE `r round(paired_results$rrmse[4], 2)` against `r round(paired_results$rrmse[3], 2)`), although it flies about the same length on effort. Because the populations are paired, the estimates of two designs can also be compared repetition by repetition:
+
+```{r}
+#| label: paired-differences
+est_D <- function(sim) {
+  D <- sim@results$individuals$D
+  D[dim(D)[1], "Estimate", seq_len(sim@reps)] * 1e6
+}
+est_zz <- est_D(sims_paired[["subplots, zigzag"]])
+est_sys <- est_D(sims_paired[["subplots, systematic"]])
+paired <- c(mean_difference = mean(est_zz - est_sys, na.rm = TRUE),
+            sd_difference = sd(est_zz - est_sys, na.rm = TRUE),
+            sd_if_independent = sqrt(var(est_zz, na.rm = TRUE) + var(est_sys, na.rm = TRUE)),
+            cor = cor(est_zz, est_sys, use = "complete.obs"))
+round(paired, 3)
+```
+
+The estimates of the two subplot designs are correlated across repetitions (r = `r round(paired[["cor"]], 2)`), because they survey the same animals. The standard deviation of their difference (`r round(paired[["sd_difference"]], 3)`) is therefore smaller than it would be for independent populations (`r round(paired[["sd_if_independent"]], 3)`), and a smaller difference between designs can be detected with the same number of repetitions. The correlation is only moderate here because each design still draws its own transects and detections; the populations are the only shared part.
+
+## How much effort for a target precision?
+
+A common planning question is how much flying is needed to reach a given CV. As a rule of thumb, the CV falls with the square root of effort: doubling the transect length reduces the CV by a factor of $\sqrt{2}$ [@buckland2001]. Simulation can check this for a real density surface. We fly the whole-park systematic design at several multiples of the survey's effort, with fewer repetitions per run, and fit $\log(\text{CV})$ against $\log(\text{effort})$.
+
+```{r}
+#| label: effort-curve
+#| cache: true
+#| warning: false
+MULTIPLIERS <- c(0.25, 0.5, 1, 2)
+set.seed(2025)
+effort_runs <- lapply(MULTIPLIERS, function(m) {
+  design_m <- make.design(
+    region = region, transect.type = "line", design = "systematic",
+    line.length = m * effort, design.angle = 0, edge.protocol = "minus",
+    truncation = TRUNCATION_M
+  )
+  sim <- make.simulation(reps = 50, design = design_m, population.description = pop_descs$Moose,
+                         detectability = detect_constant, ds.analysis = analysis)
+  run.simulation(sim, run.parallel = TRUE)
+})
+effort_cv <- data.frame(multiplier = MULTIPLIERS,
+                        do.call(rbind, lapply(effort_runs, sim_metrics))[, c("bias_pct", "emp_cv", "mean_cv")])
+fit_cv <- lm(log(emp_cv) ~ log(multiplier), data = effort_cv)
+effort_cv
+coef(fit_cv)
+```
+
+```{r}
+#| label: fig-effort-curve
+#| fig-cap: "Empirical CV of moose density against effort, relative to the 2025 survey (log scales). Points: simulations; line: fitted power law; dashed: the square-root rule from the survey's own CV."
+cv_target <- 0.10
+mult_needed <- exp((log(cv_target) - coef(fit_cv)[1]) / coef(fit_cv)[2])
+ggplot(effort_cv, aes(multiplier, emp_cv)) +
+  geom_point(size = 2) +
+  geom_line(aes(y = exp(predict(fit_cv)))) +
+  geom_line(aes(y = emp_cv[multiplier == 1] / sqrt(multiplier)), linetype = "dashed") +
+  geom_hline(yintercept = cv_target, colour = "grey50") +
+  scale_x_log10() + scale_y_log10() +
+  labs(x = "Effort (multiple of the 2025 survey)", y = "Empirical CV") +
+  theme_minimal()
+```
+
+The fitted slope is `r round(coef(fit_cv)[2], 2)`, close to the −0.5 of the square-root rule. To reach a CV of `r cv_target` for moose would take about `r round(mult_needed, 1)` times the 2025 effort, or `r round(mult_needed * effort / 1000, -2)` km of transect. Two cautions: the simulation assumes constant detectability and a population that does not change, so the real CV will be somewhat higher; and in this park, at very high effort, lines would come so close that their strips overlap.
 
 ## Saving
 
 ```{r}
 #| label: save
 saveRDS(
-  list(design_seg = design_seg, design_full = design_full, design_sys = design_sys, design_zz = design_zz,
+  list(design_seg = design_seg, design_seg_eff = design_seg_eff, design_full = design_full,
+       design_sys = design_sys, design_zz = design_zz,
        sub_region = sub_region, pop_desc_sub = pop_desc_sub, plots = plots,
-       metrics = metrics, design_results = design_results),
+       metrics = metrics, design_results = design_results, paired_results = paired_results,
+       effort_cv = effort_cv),
   here("workflow", "outputs", "simulation_designs.rds")
 )
 ```

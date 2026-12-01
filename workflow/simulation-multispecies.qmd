@@ -54,18 +54,19 @@ data.frame(animals = round(N_animals), mean_group_size = round(group_size, 2),
            groups = sapply(pop_descs, function(p) p@N))
 ```
 
-Each species gets its own detectability, from the pooled detection function of the RMNP analysis. The hazard-rate shape and the canopy coefficient are shared; the scale differs by species. As in [*Simulating spatially varying detectability*](simulation-detectability.qmd), canopy cover enters through the lidar raster.
+Each species gets its own detectability, from the pooled detection function fitted in [*Estimating the detection function*](detection-function.qmd) (the list `det_par`). The key function and the canopy coefficient are shared; the scale differs by species. As in [*Simulating spatially varying detectability*](simulation-detectability.qmd), canopy cover enters through the lidar raster. We reuse the canopy raster prepared there, reprojected to the region and with its gaps filled, so both articles simulate detectability from the same surface.
 
 ```{r}
 #| label: detectability
-lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
 canopy_file <- here("workflow", "outputs", "pabove2_10m.tif")
-writeRaster(lidar[[1]], canopy_file, overwrite = TRUE, names = "pabove2")
+stopifnot(file.exists(canopy_file)) # written by the detectability article
+canopy <- rast(canopy_file)
 
 detects <- lapply(SIM_SPECIES, function(s) {
-  make.detectability(key.function = "hr", scale.param = scale_species[[s]], shape.param = shape,
-                     cov.param = list(pabove2 = beta_pabove2),
-                     cov.surface = list(pabove2 = canopy_file), truncation = TRUNCATION_M)
+  make.detectability(key.function = det_par$key, scale.param = det_par$scale[[s]],
+                     shape.param = det_par$shape,
+                     cov.param = list(pabove2 = det_par$beta_pabove2),
+                     cov.surface = list(pabove2 = canopy_file), truncation = det_par$truncation)
 })
 names(detects) <- SIM_SPECIES
 ```
@@ -73,10 +74,13 @@ names(detects) <- SIM_SPECIES
 ```{r}
 #| label: fig-detection-species
 #| fig-cap: "Detection functions for the three species at the median canopy cover of the park."
-g_hr <- function(x, sigma, b) 1 - exp(-(x / sigma)^(-b))
-z <- median(values(lidar[[1]]), na.rm = TRUE)
+g <- function(x, sigma) {
+  if (det_par$key == "hn") exp(-x^2 / (2 * sigma^2)) else 1 - exp(-(x / sigma)^(-det_par$shape))
+}
+z <- median(values(canopy), na.rm = TRUE)
 curves <- expand.grid(distance = seq(1, TRUNCATION_M, length.out = 200), species = SIM_SPECIES)
-curves$p <- g_hr(curves$distance, scale_species[as.character(curves$species)] * exp(beta_pabove2 * z), shape)
+curves$p <- g(curves$distance,
+              det_par$scale[as.character(curves$species)] * exp(det_par$beta_pabove2 * z))
 ggplot(curves, aes(distance, p, colour = species)) +
   geom_line(linewidth = 1) +
   labs(x = "Distance (m)", y = "Detection probability", colour = NULL) +
@@ -117,15 +121,17 @@ table(one$data$Species)
 
 The survey data contain one row per detected group, with its distance, group size, species and canopy cover, and one row for each transect without detections. This is the "flat file" format that `Distance` uses.
 
+`new("Survey.LT", ...)` and `run.survey(survey, region)` are internal to `dsims` and may change between versions; this article was checked with the `dsims` fork 1.2.0. A route that stays within the public interface is a `population.generator` (see [*Comparing designs on the same populations*](simulation-design.qmd#comparing-designs-on-the-same-populations)) that returns the stacked population of all species. `dsims` would then run the survey, but its analysis estimates one total rather than one abundance per species, so the per-species analysis below would still be needed.
+
 ## Analysing the survey
 
-The pooled analysis follows the RMNP analysis: one hazard-rate detection function with species and canopy cover, and abundance by species with `dht2()`. `stratification = "object"` tells `dht2()` that species is a property of the detected groups rather than of the area, so each species gets its own estimate from the same transects.
+The pooled analysis follows the real analysis: one detection function with species and canopy cover, with the same key function, and abundance by species with `dht2()`. `stratification = "object"` tells `dht2()` that species is a property of the detected groups rather than of the area, so each species gets its own estimate from the same transects.
 
 ```{r}
 #| label: analyse-pooled
 analyse_pooled <- function(data) {
   data$Species <- factor(data$Species, levels = SIM_SPECIES)
-  fit <- ds(data[!is.na(data$distance), ], truncation = TRUNCATION_M, key = "hr",
+  fit <- ds(data[!is.na(data$distance), ], truncation = TRUNCATION_M, key = det_par$key,
             formula = ~Species + pabove2, adjustment = NULL, quiet = TRUE)
   est <- dht2(fit, flatfile = data, strat_formula = ~Species,
               stratification = "object", convert_units = 1)
@@ -136,7 +142,7 @@ analyse_pooled <- function(data) {
 analyse_pooled(one$data)
 ```
 
-For comparison, `analyse_separate()` fits a detection function to each species on its own, as if the species had been surveyed separately. It keeps that species' detections and one empty row for every transect on which it was not seen, and fits a hazard-rate model without covariates.
+For comparison, `analyse_separate()` fits a detection function to each species on its own, as if the species had been surveyed separately. It keeps that species' detections and one empty row for every transect on which it was not seen, and fits a model with the same key function but without covariates.
 
 ```{r}
 #| label: analyse-separate
@@ -147,7 +153,7 @@ analyse_separate <- function(data) {
     empty[, c("object", "distance", "size", "Species", "pabove2")] <- NA
     flat <- rbind(own, empty)
     est <- tryCatch({
-      fit <- ds(own, truncation = TRUNCATION_M, key = "hr", adjustment = NULL, quiet = TRUE)
+      fit <- ds(own, truncation = TRUNCATION_M, key = det_par$key, adjustment = NULL, quiet = TRUE)
       as.data.frame(dht2(fit, flatfile = flat, strat_formula = ~1, convert_units = 1))
     }, error = function(e) NULL)
     if (is.null(est)) return(data.frame(species = s, N = NA, cv = NA, lcl = NA, ucl = NA))
@@ -159,7 +165,7 @@ analyse_separate(one$data)
 
 ## Running the simulation
 
-Each repetition takes about 20 seconds, most of it fitting detection functions, so we run the repetitions in parallel with the `parallel` package. On Linux and macOS the workers are forked from the running session (see [*Running simulations on Linux*](simulation-density.qmd#running-simulations-on-linux)); on Windows they are separate R sessions, so `clusterEvalQ()` and `clusterExport()` load the packages and copy the objects they need. `clusterSetRNGStream()` gives every worker its own reproducible stream of random numbers.
+Each repetition takes about 20 seconds, most of it fitting detection functions, so we run the repetitions in parallel. `run.simulation()` would do this itself with `mirai` workers, but our repetitions are a function of our own, so we use the `parallel` package. On Linux and macOS the workers are forked from the running session (see [*Running simulations in parallel*](simulation-density.qmd#running-simulations-in-parallel)); on Windows they are separate R sessions, so `clusterEvalQ()` and `clusterExport()` load the packages and copy the objects they need. `clusterSetRNGStream()` gives every worker its own reproducible stream of random numbers.
 
 ```{r}
 #| label: simulate
@@ -177,7 +183,7 @@ cl <- makeCluster(min(detectCores() - 1, 20),
 clusterSetRNGStream(cl, 2025)
 invisible(clusterEvalQ(cl, { library(dsims); library(Distance) }))
 clusterExport(cl, c("survey_once", "analyse_pooled", "analyse_separate", "design_seg",
-                    "pop_descs", "detects", "region", "SIM_SPECIES", "TRUNCATION_M"))
+                    "pop_descs", "detects", "region", "SIM_SPECIES", "TRUNCATION_M", "det_par"))
 reps <- parLapply(cl, seq_len(REPS), one_rep)
 stopCluster(cl)
 
@@ -197,7 +203,9 @@ results <- do.call(rbind, lapply(split(reps, list(reps$species, reps$analysis)),
              bias_pct = 100 * mean(r$error / r$truth, na.rm = TRUE),
              rrmse = sqrt(mean(r$error^2, na.rm = TRUE)) / mean(r$truth),
              ci_coverage = mean(r$lcl <= r$truth & r$truth <= r$ucl, na.rm = TRUE),
-             mean_cv = mean(r$cv, na.rm = TRUE), failed = sum(is.na(r$N)))
+             mean_cv = mean(r$cv, na.rm = TRUE),
+             emp_cv = sd(r$N, na.rm = TRUE) / mean(r$N, na.rm = TRUE),
+             failed = sum(is.na(r$N)))
 }))
 results$species <- factor(results$species, levels = SIM_SPECIES)
 results <- results[order(results$species, results$analysis), ]
@@ -224,7 +232,7 @@ separate <- results[results$analysis == "separate", ]
 ```
 
 - **Pooled analysis.** The pooled detection function estimates all three species with a bias between `r round(min(pooled$bias_pct), 1)`% and `r round(max(pooled$bias_pct), 1)`%. Its RRMSE ranges from `r round(min(pooled$rrmse), 2)` to `r round(max(pooled$rrmse), 2)`.
-- **Separate analyses.** With a detection function per species, the RRMSE ranges from `r round(min(separate$rrmse), 2)` to `r round(max(separate$rrmse), 2)`. For moose and deer the two analyses perform similarly. Pooling helps most for elk, the species with the fewest detections, whose separate model has only its own sightings to estimate the shape of the detection function from: RRMSE `r round(pooled$rrmse[pooled$species == "Elk"], 2)` pooled against `r round(separate$rrmse[separate$species == "Elk"], 2)` separate, and bias `r round(pooled$bias_pct[pooled$species == "Elk"], 1)`% against `r round(separate$bias_pct[separate$species == "Elk"], 1)`%.
+- **Separate analyses.** With a detection function per species, the RRMSE ranges from `r round(min(separate$rrmse), 2)` to `r round(max(separate$rrmse), 2)`. The two analyses perform similarly for all three species, including elk, the species with the fewest detections: RRMSE `r round(pooled$rrmse[pooled$species == "Elk"], 2)` pooled against `r round(separate$rrmse[separate$species == "Elk"], 2)` separate, and bias `r round(pooled$bias_pct[pooled$species == "Elk"], 1)`% against `r round(separate$bias_pct[separate$species == "Elk"], 1)`%. The detection function here is a `r if (det_par$key == "hn") "half-normal, which has a single parameter" else "hazard-rate"`, and the `r sum(one$data$Species == "Elk", na.rm = TRUE)` elk detections of the example survey above are enough to fit it alone. Pooling matters more for species seen only a handful of times, such as bison and wolves in the real survey, and for detection functions with more parameters, such as the hazard-rate.
 - **Confidence intervals.** Coverage ranges from `r round(min(results$ci_coverage), 2)` to `r round(max(results$ci_coverage), 2)`. With `r REPS` repetitions, coverage has a Monte Carlo standard error of about 0.02.
 
 ## Discussion

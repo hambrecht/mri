@@ -511,12 +511,12 @@ div.csl-indent {
 </tr>
 <tr class="odd">
 <td><a href="../workflow/simulation-design.html">Survey designs with subplots</a></td>
-<td>Sets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, and simulates all four designs</td>
+<td>Sets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, simulates the designs on the same populations, and estimates the effort needed for a target CV</td>
 <td><code>dsims</code>, <code>dssd</code></td>
 </tr>
 <tr class="even">
 <td><a href="../workflow/simulation-detectability.html">Simulating spatially varying detectability</a></td>
-<td>Makes moose detectability depend on the canopy cover at each animal, and tests whether the analysis needs the canopy covariate</td>
+<td>Makes moose detectability depend on the canopy cover at each animal, tests whether the analysis needs the canopy covariate, compares a drone with a helicopter on the same transects, and checks whether the detection function transfers to another area</td>
 <td><code>dsims</code> (fork)</td>
 </tr>
 <tr class="odd">
@@ -532,15 +532,16 @@ div.csl-indent {
 </section>
 <section id="getting-started" class="level2">
 <h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<p>Download the example data, <a href="../data/rmnp_example_data.zip"><code>rmnp_example_data.zip</code></a> (36 MB), and unzip it into a <code>data/</code> folder in your project. The <a href="../workflow/data-formatting.html">first article</a> also downloads it automatically if it is missing. The zip contains <code>RMNP/</code>:</p>
+<p>Download the example data, <a href="../data/rmnp_example_data.zip"><code>rmnp_example_data.zip</code></a> (39 MB), and unzip it into a <code>data/</code> folder in your project. The <a href="../workflow/data-formatting.html">first article</a> also downloads it automatically if it is missing. The zip contains <code>RMNP/</code>:</p>
 <ul>
-<li><code>RMNPsightings.csv</code>: quality-checked sightings with species, group size, latitude and longitude;</li>
-<li><code>SimpliedFlightTrack.shp</code>: flight lines on effort;</li>
+<li><code>RMNPsightings.csv</code>: quality-checked sightings with species, group size, survey date, latitude and longitude;</li>
+<li><code>SimpliedFlightTrack.shp</code>: flight lines on effort, named by the UTC start time of their flight (the file contains duplicated lines on purpose; the first article shows how to find and remove them);</li>
 <li><code>RMNPArea.shp</code>: the study area boundary;</li>
-<li><code>lidar/lidar_pabove2_zmax_10m.tif</code>: lidar canopy cover (<code>pabove2</code>, %) and canopy height (<code>zmax</code>, m) at 10 m.</li>
+<li><code>lidar/lidar_pabove2_zmax_10m.tif</code>: lidar canopy cover (<code>pabove2</code>, %) and canopy height (<code>zmax</code>, m) at 10 m, on the lidar’s native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.</li>
 </ul>
 <p>The code uses <code>here()</code> for file paths, so run it from an RStudio project, or any folder that contains a <code>.here</code> file or a Git repository.</p>
-<p>To use your own data, you need the same four ingredients: sightings with coordinates, species and group size; the lines flown on effort; a study area polygon; and covariate rasters covering the study area.</p>
+<p>To use your own data, you need the same four ingredients: sightings with coordinates, species and group size (and, ideally, the survey date); the lines flown on effort; a study area polygon; and covariate rasters covering the study area.</p>
+<p>The example data were updated in December 2026: the sightings gained the survey date, and the lidar is now on its native grid instead of reprojected. If you downloaded the zip before then, download it again.</p>
 </section>
 <section id="packages" class="level2">
 <h2 class="anchored" data-anchor-id="packages">Packages</h2>
@@ -573,14 +574,14 @@ div.csl-indent {
 <tr class="odd">
 <td><code>dssd</code></td>
 <td><a href="https://github.com/hambrecht/dssd">hambrecht/dssd</a></td>
-<td>Parallel <code>run.coverage()</code>, and much faster transect generation and coverage grids. Results are identical to the original.</td>
+<td>Parallel <code>run.coverage()</code> with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request <a href="https://github.com/DistanceDevelopment/dssd/pull/107">#107</a> (under review).</td>
 <td>Survey design and simulation (optional, speed only)</td>
 </tr>
 <tr class="even">
-<td><code>dsims</code></td>
+<td><code>dsims</code> (version 1.2.0)</td>
 <td><a href="https://github.com/hambrecht/dsims">hambrecht/dsims</a></td>
-<td><strong>New:</strong> detectability that varies with a raster covariate at each animal’s location (<code>cov.surface</code> in <code>make.detectability()</code>). Also faster parallel simulations. These changes are submitted to the original repository as pull requests <a href="https://github.com/DistanceDevelopment/dsims/pull/100">#100</a> and <a href="https://github.com/DistanceDevelopment/dsims/pull/101">#101</a> (under review).</td>
-<td>Simulation with spatially varying detectability (required)</td>
+<td><strong>New:</strong> detectability that varies with a raster covariate at each animal’s location (<code>cov.surface</code> in <code>make.detectability()</code>); a <code>population.generator</code> argument in <code>make.simulation()</code>, for populations generated over a larger area or shared between designs. Parallel runs with <code>mirai</code> on all operating systems, with one random number stream per repetition, so results are reproducible after <code>set.seed()</code>; failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests <a href="https://github.com/DistanceDevelopment/dsims/pull/99">#99</a>, <a href="https://github.com/DistanceDevelopment/dsims/pull/100">#100</a> and <a href="https://github.com/DistanceDevelopment/dsims/pull/101">#101</a> (under review).</td>
+<td>Simulation articles (required)</td>
 </tr>
 </tbody>
 </table>

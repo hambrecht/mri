@@ -35,8 +35,8 @@ flowchart LR
 | [Fitting a density surface model](dsm.qmd) | Fits habitat and spatial DSMs per species, checks them and assesses extrapolation | `dsm`, `dsmextra` |
 | [Estimating abundance and its uncertainty](abundance.qmd) | Predicts density, estimates variance, maps uncertainty and tabulates abundance for all species | `dsm` |
 | [From density surface model to simulation](simulation-density.qmd) | Converts the DSMs, group sizes and detection function for moose, deer and elk into the region, density, population and detectability objects of `dsims` | `dsims` |
-| [Survey designs with subplots](simulation-design.qmd) | Sets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, and simulates all four designs | `dsims`, `dssd` |
-| [Simulating spatially varying detectability](simulation-detectability.qmd) | Makes moose detectability depend on the canopy cover at each animal, and tests whether the analysis needs the canopy covariate | `dsims` (fork) |
+| [Survey designs with subplots](simulation-design.qmd) | Sets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, simulates the designs on the same populations, and estimates the effort needed for a target CV | `dsims`, `dssd` |
+| [Simulating spatially varying detectability](simulation-detectability.qmd) | Makes moose detectability depend on the canopy cover at each animal, tests whether the analysis needs the canopy covariate, compares a drone with a helicopter on the same transects, and checks whether the detection function transfers to another area | `dsims` (fork) |
 | [Simulating a multi-species survey](simulation-multispecies.qmd) | Simulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species | `dsims` (fork), `Distance` |
 
 The first five articles are the core analysis. The last four use its results to test survey designs by simulation and can be skipped if you only need estimates from your own survey.
@@ -47,16 +47,18 @@ Each article ends by saving its results to `workflow/outputs/`, and the next one
 
 ## Getting started
 
-Download the example data, [`rmnp_example_data.zip`](../data/rmnp_example_data.zip) (36 MB), and unzip it into a `data/` folder in your project. The [first article](data-formatting.qmd) also downloads it automatically if it is missing. The zip contains `RMNP/`:
+Download the example data, [`rmnp_example_data.zip`](../data/rmnp_example_data.zip) (39 MB), and unzip it into a `data/` folder in your project. The [first article](data-formatting.qmd) also downloads it automatically if it is missing. The zip contains `RMNP/`:
 
-- `RMNPsightings.csv`: quality-checked sightings with species, group size, latitude and longitude;
-- `SimpliedFlightTrack.shp`: flight lines on effort;
+- `RMNPsightings.csv`: quality-checked sightings with species, group size, survey date, latitude and longitude;
+- `SimpliedFlightTrack.shp`: flight lines on effort, named by the UTC start time of their flight (the file contains duplicated lines on purpose; the first article shows how to find and remove them);
 - `RMNPArea.shp`: the study area boundary;
-- `lidar/lidar_pabove2_zmax_10m.tif`: lidar canopy cover (`pabove2`, %) and canopy height (`zmax`, m) at 10 m.
+- `lidar/lidar_pabove2_zmax_10m.tif`: lidar canopy cover (`pabove2`, %) and canopy height (`zmax`, m) at 10 m, on the lidar's native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.
 
 The code uses `here()` for file paths, so run it from an RStudio project, or any folder that contains a `.here` file or a Git repository.
 
-To use your own data, you need the same four ingredients: sightings with coordinates, species and group size; the lines flown on effort; a study area polygon; and covariate rasters covering the study area.
+To use your own data, you need the same four ingredients: sightings with coordinates, species and group size (and, ideally, the survey date); the lines flown on effort; a study area polygon; and covariate rasters covering the study area.
+
+The example data were updated in December 2026: the sightings gained the survey date, and the lidar is now on its native grid instead of reprojected. If you downloaded the zip before then, download it again.
 
 ## Packages
 
@@ -73,8 +75,8 @@ Four packages are installed from GitHub, from forks maintained for this workflow
 |---|---|---|---|
 | `dsm` | [hambrecht/dsm](https://github.com/hambrecht/dsm) | Speed improvements to `dsm_var_gam()` and to `summary()` of variance objects. Results are identical to the original. | [Density surface model](dsm.qmd), [Abundance](abundance.qmd) (optional) |
 | `dsmextra` | [hambrecht/dsmextra](https://github.com/hambrecht/dsmextra) | Removes the dependency on the retired `rgdal` package and a deprecated `dplyr` function. `dsmextra` is not on CRAN; these changes are also merged into the [original repository](https://github.com/densitymodelling/dsmextra). | [Density surface model](dsm.qmd) (required) |
-| `dssd` | [hambrecht/dssd](https://github.com/hambrecht/dssd) | Parallel `run.coverage()`, and much faster transect generation and coverage grids. Results are identical to the original. | Survey design and simulation (optional, speed only) |
-| `dsims` | [hambrecht/dsims](https://github.com/hambrecht/dsims) | **New:** detectability that varies with a raster covariate at each animal's location (`cov.surface` in `make.detectability()`). Also faster parallel simulations. These changes are submitted to the original repository as pull requests [#100](https://github.com/DistanceDevelopment/dsims/pull/100) and [#101](https://github.com/DistanceDevelopment/dsims/pull/101) (under review). | Simulation with spatially varying detectability (required) |
+| `dssd` | [hambrecht/dssd](https://github.com/hambrecht/dssd) | Parallel `run.coverage()` with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request [#107](https://github.com/DistanceDevelopment/dssd/pull/107) (under review). | Survey design and simulation (optional, speed only) |
+| `dsims` (version 1.2.0) | [hambrecht/dsims](https://github.com/hambrecht/dsims) | **New:** detectability that varies with a raster covariate at each animal's location (`cov.surface` in `make.detectability()`); a `population.generator` argument in `make.simulation()`, for populations generated over a larger area or shared between designs. Parallel runs with `mirai` on all operating systems, with one random number stream per repetition, so results are reproducible after `set.seed()`; failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests [#99](https://github.com/DistanceDevelopment/dsims/pull/99), [#100](https://github.com/DistanceDevelopment/dsims/pull/100) and [#101](https://github.com/DistanceDevelopment/dsims/pull/101) (under review). | Simulation articles (required) |
 
 Install them in this order, so that `dsims` finds the forked `dssd`:
 

@@ -33,9 +33,14 @@ new_checklist <- function() {
   list(record = record, info = info, result = result)
 }
 
+# Optional date check: `date` names the sightings column with the survey date,
+# and `transect_date` gives the date each transect was flown (a column name in
+# `transects`, or a vector with one value per transect). Both must use the same
+# format, e.g. "YYYY-MM-DD" in local time.
 check_survey_data <- function(sightings, transects, area, crs,
                               species = "Species", size = "size",
                               coords = c("Longitude", "Latitude"), coords_crs = 4326,
+                              date = NULL, transect_date = NULL,
                               covariates = NULL, stop_on_fail = TRUE) {
   cl <- new_checklist()
   rec <- cl$record
@@ -73,7 +78,8 @@ check_survey_data <- function(sightings, transects, area, crs,
   sz <- sightings[[size]]
   rec("sightings: group size numeric", is.numeric(sz), class(sz)[1])
   if (is.numeric(sz)) {
-    rec("sightings: group size present", !anyNA(sz), sprintf("%d missing", sum(is.na(sz))))
+    rec("sightings: group size present", !anyNA(sz),
+        sprintf("%d missing (if the group was not tallied, set the size to 1)", sum(is.na(sz))), level = "WARN")
     rec("sightings: group size > 0", all(sz > 0, na.rm = TRUE), sprintf("%d <= 0", sum(sz <= 0, na.rm = TRUE)))
     rec("sightings: group size whole numbers", all(sz == round(sz), na.rm = TRUE),
         sprintf("%d non-integer", sum(sz != round(sz), na.rm = TRUE)), level = "WARN")
@@ -103,6 +109,12 @@ check_survey_data <- function(sightings, transects, area, crs,
   rec("area: CRS defined", !is.na(st_crs(area)))
   rec("transects: valid geometries", all(st_is_valid(transects)), sprintf("%d invalid", sum(!st_is_valid(transects))))
   rec("area: valid geometry", all(st_is_valid(area)), "fix with sf::st_make_valid()")
+  # A line stored twice counts its effort twice, but sightings can only link to one copy.
+  dup_of <- vapply(st_equals(transects), min, integer(1))
+  is_dup <- dup_of != seq_len(nrow(transects))
+  rec("transects: no duplicate lines", !any(is_dup),
+      sprintf("%d lines repeat another line's geometry (rows %s); effort is counted twice",
+              sum(is_dup), paste(which(is_dup), collapse = ", ")), level = "WARN")
 
   target <- st_crs(crs)
   projected_m <- !is.na(target) && !isTRUE(target$IsGeographic) && identical(target$units_gdal, "metre")
@@ -132,6 +144,26 @@ check_survey_data <- function(sightings, transects, area, crs,
   rec("distances: no extreme outliers", max(d) <= 3 * q95,
       sprintf("%d sightings > 3x the 95th percentile (off-effort, or wrong transect?)", sum(d > 3 * q95)),
       level = "WARN")
+
+  # --- Dates (optional) -------------------------------------------------------
+  if (!is.null(date) && !is.null(transect_date)) {
+    td <- if (length(transect_date) == 1 && transect_date %in% names(transects)) {
+      transects[[transect_date]]
+    } else {
+      transect_date
+    }
+    sd <- as.character(pts[[date]])
+    td <- as.character(td)
+    rec("dates: every sighting has a date", !anyNA(sd), sprintf("%d missing", sum(is.na(sd))), level = "WARN")
+    no_flight <- !is.na(sd) & !sd %in% td
+    rec("dates: a transect was flown on each sighting's date", !any(no_flight),
+        sprintf("%d sightings on dates with no flight", sum(no_flight)), level = "WARN")
+    nearest_date <- td[st_nearest_feature(pts, transects)]
+    other_day <- !is.na(sd) & !no_flight & nearest_date != sd
+    rec("dates: nearest transect flown on the same date", !any(other_day),
+        sprintf("%d sightings are nearest to a transect flown on another date (link them to a same-date transect)",
+                sum(other_day)), level = "WARN")
+  }
 
   # --- Covariate rasters (optional) -----------------------------------------
   if (!is.null(covariates)) {

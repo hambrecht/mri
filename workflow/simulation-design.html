@@ -136,6 +136,35 @@ div.csl-indent {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -412,6 +441,8 @@ div.csl-indent {
   <li><a href="#coverage-and-effort" id="toc-coverage-and-effort" class="nav-link" data-scroll-target="#coverage-and-effort">Coverage and effort</a></li>
   <li><a href="#restricting-the-population-to-the-subplots" id="toc-restricting-the-population-to-the-subplots" class="nav-link" data-scroll-target="#restricting-the-population-to-the-subplots">Restricting the population to the subplots</a></li>
   <li><a href="#simulating-the-designs" id="toc-simulating-the-designs" class="nav-link" data-scroll-target="#simulating-the-designs">Simulating the designs</a></li>
+  <li><a href="#comparing-designs-on-the-same-populations" id="toc-comparing-designs-on-the-same-populations" class="nav-link" data-scroll-target="#comparing-designs-on-the-same-populations">Comparing designs on the same populations</a></li>
+  <li><a href="#how-much-effort-for-a-target-precision" id="toc-how-much-effort-for-a-target-precision" class="nav-link" data-scroll-target="#how-much-effort-for-a-target-precision">How much effort for a target precision?</a></li>
   <li><a href="#saving" id="toc-saving" class="nav-link" data-scroll-target="#saving">Saving</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -509,25 +540,34 @@ Figure&nbsp;1: One set of transects for the segmented grid design.
 </div>
 </div>
 <p>This is the default design in the <a href="../workflow/simulation-detectability.html">following articles</a>. Its effort is set by the spacing and segment length rather than matched to the 2025 survey, so it flies less transect than the design below.</p>
+<p><code>seg.threshold</code> decides what happens to segments cut by the boundary. A low threshold keeps short pieces of segment along the edge, which keeps coverage near the boundary even but adds many short, costly segments; a higher threshold (the Alberta simulations used 20%) drops more of them, saving flying time at the cost of thinner coverage along the edge.</p>
+<p>To compare designs fairly, they should fly the same length of transect. Instead of the spacing, <code>make.design()</code> can take the target <code>line.length</code>, and <code>dssd</code> then chooses the spacing that delivers it. We add a second segmented grid with the same effort as the 2025 survey.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>design_seg_eff <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> region, <span class="at">transect.type =</span> <span class="st">"line"</span>, <span class="at">design =</span> <span class="st">"segmentedgrid"</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">line.length =</span> effort, <span class="at">seg.length =</span> <span class="dv">10000</span>, <span class="at">seg.threshold =</span> <span class="dv">10</span>, <span class="at">design.angle =</span> <span class="dv">0</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">edge.protocol =</span> <span class="st">"minus"</span>, <span class="at">truncation =</span> TRUNCATION_M, <span class="at">coverage.grid =</span> cover</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="a-design-across-the-whole-park" class="level2">
 <h2 class="anchored" data-anchor-id="a-design-across-the-whole-park">A design across the whole park</h2>
-<p>The 2025 survey flew 3756 km on effort over the park. As a baseline, we use systematic north–south lines across the whole park with the spacing that gives the same effort: the park area divided by the line length.</p>
+<p>The 2025 survey flew 3505 km on effort over the park. As a baseline, we use systematic north–south lines across the whole park with the spacing that gives the same effort: the park area divided by the line length.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>spacing_full <span class="ot">&lt;-</span> <span class="fu">round</span>(region<span class="sc">@</span>area <span class="sc">/</span> effort, <span class="sc">-</span><span class="dv">1</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>spacing_full</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>spacing_full <span class="ot">&lt;-</span> <span class="fu">round</span>(region<span class="sc">@</span>area <span class="sc">/</span> effort, <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>spacing_full</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 830</code></pre>
+<pre><code>[1] 890</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>design_full <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> region, <span class="at">transect.type =</span> <span class="st">"line"</span>, <span class="at">design =</span> <span class="st">"systematic"</span>,</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">spacing =</span> spacing_full, <span class="at">design.angle =</span> <span class="dv">0</span>, <span class="at">edge.protocol =</span> <span class="st">"minus"</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M, <span class="at">coverage.grid =</span> cover</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>transects_full <span class="ot">&lt;-</span> <span class="fu">generate.transects</span>(design_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>design_full <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> region, <span class="at">transect.type =</span> <span class="st">"line"</span>, <span class="at">design =</span> <span class="st">"systematic"</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">spacing =</span> spacing_full, <span class="at">design.angle =</span> <span class="dv">0</span>, <span class="at">edge.protocol =</span> <span class="st">"minus"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M, <span class="at">coverage.grid =</span> cover</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>transects_full <span class="ot">&lt;-</span> <span class="fu">generate.transects</span>(design_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(region, transects_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(region, transects_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-design-full" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -548,38 +588,38 @@ Figure&nbsp;2: One set of transects for the design across the whole park.
 <h3 class="anchored" data-anchor-id="number-and-size-of-subplots">Number and size of subplots</h3>
 <p>Each subplot is one flight. The Superwake SW-117 flies about 367 km in a 6-hour flight at 17 m/s, so the number of subplots is the total effort divided by one flight’s length. Within a subplot the lines are spaced twice the truncation distance apart, so the searched strips of neighbouring lines meet without gaps or overlap.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>FLIGHT_LENGTH_M <span class="ot">&lt;-</span> <span class="dv">17</span> <span class="sc">*</span> <span class="dv">6</span> <span class="sc">*</span> <span class="dv">3600</span> <span class="co"># 367.2 km per flight</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>n_plots <span class="ot">&lt;-</span> <span class="fu">round</span>(effort <span class="sc">/</span> FLIGHT_LENGTH_M)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>spacing_sub <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> TRUNCATION_M</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_plots =</span> n_plots, <span class="at">spacing =</span> spacing_sub)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>FLIGHT_LENGTH_M <span class="ot">&lt;-</span> <span class="dv">17</span> <span class="sc">*</span> <span class="dv">6</span> <span class="sc">*</span> <span class="dv">3600</span> <span class="co"># 367.2 km per flight</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>n_plots <span class="ot">&lt;-</span> <span class="fu">round</span>(effort <span class="sc">/</span> FLIGHT_LENGTH_M)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>spacing_sub <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> TRUNCATION_M</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_plots =</span> n_plots, <span class="at">spacing =</span> spacing_sub)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> n_plots  spacing 
- 10.0000 522.3025 </code></pre>
+ 10.0000 543.4649 </code></pre>
 </div>
 </div>
 <p><code>find_best_block_dim()</code> finds the subplot shape closest to a square that fits a whole number of lines at this spacing within each subplot’s share of the effort.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>find_best_block_dim <span class="ot">&lt;-</span> <span class="cf">function</span>(total_length, number_blocks, spacing) {</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  block_length <span class="ot">&lt;-</span> total_length <span class="sc">/</span> number_blocks</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  possible_lines <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, block_length <span class="sc">/</span> spacing, <span class="dv">1</span>)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">nr_lines =</span> possible_lines,</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y_length =</span> block_length <span class="sc">/</span> possible_lines,</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x_length =</span> spacing <span class="sc">*</span> possible_lines,</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">difference =</span> <span class="fu">abs</span>(block_length <span class="sc">/</span> possible_lines <span class="sc">-</span> spacing <span class="sc">*</span> possible_lines)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(total_length <span class="sc">&gt;=</span> y_length <span class="sc">*</span> nr_lines <span class="sc">*</span> number_blocks) <span class="sc">|&gt;</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(difference) <span class="sc">|&gt;</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>)</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>plot_dim <span class="ot">&lt;-</span> <span class="fu">find_best_block_dim</span>(effort, n_plots, spacing_sub)</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>plot_dim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>find_best_block_dim <span class="ot">&lt;-</span> <span class="cf">function</span>(total_length, number_blocks, spacing) {</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  block_length <span class="ot">&lt;-</span> total_length <span class="sc">/</span> number_blocks</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  possible_lines <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, block_length <span class="sc">/</span> spacing, <span class="dv">1</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">nr_lines =</span> possible_lines,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y_length =</span> block_length <span class="sc">/</span> possible_lines,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x_length =</span> spacing <span class="sc">*</span> possible_lines,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">difference =</span> <span class="fu">abs</span>(block_length <span class="sc">/</span> possible_lines <span class="sc">-</span> spacing <span class="sc">*</span> possible_lines)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(total_length <span class="sc">&gt;=</span> y_length <span class="sc">*</span> nr_lines <span class="sc">*</span> number_blocks) <span class="sc">|&gt;</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(difference) <span class="sc">|&gt;</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>plot_dim <span class="ot">&lt;-</span> <span class="fu">find_best_block_dim</span>(effort, n_plots, spacing_sub)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>plot_dim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   nr_lines y_length x_length difference
      &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;
-1       27   13911.   14102.       191.</code></pre>
+1       25   14022.   13587.       435.</code></pre>
 </div>
 </div>
 </section>
@@ -587,68 +627,68 @@ Figure&nbsp;2: One set of transects for the design across the whole park.
 <h3 class="anchored" data-anchor-id="placing-the-subplots">Placing the subplots</h3>
 <p>To spread the subplots evenly, we use <code>make.coverage()</code> in a different role: asked for a given number of grid points, it places them evenly over a region. We place the centres in the park shrunk by 1 km, so no subplot is centred right at the boundary.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>inner <span class="ot">&lt;-</span> <span class="fu">make.region</span>(<span class="at">region.name =</span> <span class="st">"inner"</span>, <span class="at">shape =</span> <span class="fu">st_buffer</span>(region<span class="sc">@</span>region, <span class="sc">-</span><span class="dv">1000</span>), <span class="at">units =</span> <span class="st">"m"</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>centres <span class="ot">&lt;-</span> <span class="fu">make.coverage</span>(inner, <span class="at">n.grid.points =</span> n_plots)<span class="sc">@</span>grid</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(centres)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>inner <span class="ot">&lt;-</span> <span class="fu">make.region</span>(<span class="at">region.name =</span> <span class="st">"inner"</span>, <span class="at">shape =</span> <span class="fu">st_buffer</span>(region<span class="sc">@</span>region, <span class="sc">-</span><span class="dv">1000</span>), <span class="at">units =</span> <span class="st">"m"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>centres <span class="ot">&lt;-</span> <span class="fu">make.coverage</span>(inner, <span class="at">n.grid.points =</span> n_plots)<span class="sc">@</span>grid</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(centres)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 11</code></pre>
 </div>
 </div>
 <p><code>make.coverage()</code> can return one or two more points than requested. We build a rectangle around each centre, clip it to the park, and keep the <code>n_plots</code> largest.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>make_subplots <span class="ot">&lt;-</span> <span class="cf">function</span>(centres, width, height) {</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(centres)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  polys <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(xy)), <span class="cf">function</span>(i) {</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_polygon</span>(<span class="fu">list</span>(<span class="fu">cbind</span>(</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>      xy[i, <span class="dv">1</span>] <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">*</span> width <span class="sc">/</span> <span class="dv">2</span>,</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>      xy[i, <span class="dv">2</span>] <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">*</span> height <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    )))</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_sf</span>(<span class="at">geometry =</span> <span class="fu">st_sfc</span>(polys, <span class="at">crs =</span> <span class="fu">st_crs</span>(centres)))</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>plots <span class="ot">&lt;-</span> <span class="fu">make_subplots</span>(centres, plot_dim<span class="sc">$</span>x_length, plot_dim<span class="sc">$</span>y_length) <span class="sc">|&gt;</span></span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_intersection</span>(<span class="fu">st_geometry</span>(region<span class="sc">@</span>region))</span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>plots <span class="ot">&lt;-</span> plots[<span class="fu">order</span>(<span class="fu">st_area</span>(plots), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="fu">seq_len</span>(n_plots)], ]</span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>plots<span class="sc">$</span>ID <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"plot%02d"</span>, <span class="fu">seq_len</span>(<span class="fu">nrow</span>(plots)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>make_subplots <span class="ot">&lt;-</span> <span class="cf">function</span>(centres, width, height) {</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(centres)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  polys <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(xy)), <span class="cf">function</span>(i) {</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_polygon</span>(<span class="fu">list</span>(<span class="fu">cbind</span>(</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>      xy[i, <span class="dv">1</span>] <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">*</span> width <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>      xy[i, <span class="dv">2</span>] <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">*</span> height <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    )))</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_sf</span>(<span class="at">geometry =</span> <span class="fu">st_sfc</span>(polys, <span class="at">crs =</span> <span class="fu">st_crs</span>(centres)))</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>plots <span class="ot">&lt;-</span> <span class="fu">make_subplots</span>(centres, plot_dim<span class="sc">$</span>x_length, plot_dim<span class="sc">$</span>y_length) <span class="sc">|&gt;</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_intersection</span>(<span class="fu">st_geometry</span>(region<span class="sc">@</span>region))</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>plots <span class="ot">&lt;-</span> plots[<span class="fu">order</span>(<span class="fu">st_area</span>(plots), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="fu">seq_len</span>(n_plots)], ]</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>plots<span class="sc">$</span>ID <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"plot%02d"</span>, <span class="fu">seq_len</span>(<span class="fu">nrow</span>(plots)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="subplots-as-a-region" class="level3">
 <h3 class="anchored" data-anchor-id="subplots-as-a-region">Subplots as a region</h3>
 <p>In <code>dsims</code>, each subplot becomes a stratum of a new region. Transects are then generated separately within each stratum.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>sub_region <span class="ot">&lt;-</span> <span class="fu">make.region</span>(<span class="at">region.name =</span> <span class="st">"subplots"</span>, <span class="at">shape =</span> plots,</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>                          <span class="at">strata.name =</span> plots<span class="sc">$</span>ID, <span class="at">units =</span> <span class="st">"m"</span>)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(sub_region<span class="sc">@</span>area) <span class="sc">/</span> region<span class="sc">@</span>area</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>sub_region <span class="ot">&lt;-</span> <span class="fu">make.region</span>(<span class="at">region.name =</span> <span class="st">"subplots"</span>, <span class="at">shape =</span> plots,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                          <span class="at">strata.name =</span> plots<span class="sc">$</span>ID, <span class="at">units =</span> <span class="st">"m"</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(sub_region<span class="sc">@</span>area) <span class="sc">/</span> region<span class="sc">@</span>area</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.5440847</code></pre>
+<pre><code>[1] 0.5288735</code></pre>
 </div>
 </div>
-<p>The subplots cover about 54% of the park.</p>
+<p>The subplots cover about 53% of the park.</p>
 </section>
 </section>
 <section id="transects-within-subplots" class="level2">
 <h2 class="anchored" data-anchor-id="transects-within-subplots">Transects within subplots</h2>
 <p>We compare two designs within the subplots. Systematic parallel lines fill each subplot as planned. An equal-spaced zigzag (<code>eszigzag</code>) reduces the flying time between lines, because the aircraft does not have to turn back at the end of each line. We give the zigzag the same line length per subplot as the systematic design, taken from one set of systematic transects.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>design_sys <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> sub_region, <span class="at">transect.type =</span> <span class="st">"line"</span>, <span class="at">design =</span> <span class="st">"systematic"</span>,</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">spacing =</span> spacing_sub, <span class="at">design.angle =</span> <span class="dv">0</span>, <span class="at">edge.protocol =</span> <span class="st">"minus"</span>,</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M, <span class="at">coverage.grid =</span> cover</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>transects_sys <span class="ot">&lt;-</span> <span class="fu">generate.transects</span>(design_sys)</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>design_zz <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> sub_region, <span class="at">transect.type =</span> <span class="st">"line"</span>, <span class="at">design =</span> <span class="st">"eszigzag"</span>,</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">line.length =</span> transects_sys<span class="sc">@</span>line.length, <span class="at">design.angle =</span> <span class="dv">0</span>, <span class="at">edge.protocol =</span> <span class="st">"minus"</span>,</span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M, <span class="at">coverage.grid =</span> cover</span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>transects_zz <span class="ot">&lt;-</span> <span class="fu">generate.transects</span>(design_zz)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>design_sys <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> sub_region, <span class="at">transect.type =</span> <span class="st">"line"</span>, <span class="at">design =</span> <span class="st">"systematic"</span>,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">spacing =</span> spacing_sub, <span class="at">design.angle =</span> <span class="dv">0</span>, <span class="at">edge.protocol =</span> <span class="st">"minus"</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M, <span class="at">coverage.grid =</span> cover</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>transects_sys <span class="ot">&lt;-</span> <span class="fu">generate.transects</span>(design_sys)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>design_zz <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> sub_region, <span class="at">transect.type =</span> <span class="st">"line"</span>, <span class="at">design =</span> <span class="st">"eszigzag"</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">line.length =</span> transects_sys<span class="sc">@</span>line.length, <span class="at">design.angle =</span> <span class="dv">0</span>, <span class="at">edge.protocol =</span> <span class="st">"minus"</span>,</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M, <span class="at">coverage.grid =</span> cover</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>transects_zz <span class="ot">&lt;-</span> <span class="fu">generate.transects</span>(design_zz)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(region, transects_sys)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(region, transects_zz)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(region, transects_sys)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(region, transects_zz)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-design-subplots-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -677,102 +717,133 @@ Figure&nbsp;4: Systematic (left) and zigzag (right) transects within the subplot
 </section>
 <section id="coverage-and-effort" class="level2">
 <h2 class="anchored" data-anchor-id="coverage-and-effort">Coverage and effort</h2>
-<p><code>run.coverage()</code> repeats the transect generation and summarises coverage, line length and total flight distance across repetitions. We use 100 repetitions per design, run in parallel (<code>run.parallel</code> is available in the <code>dssd</code> fork).</p>
+<p><code>run.coverage()</code> repeats the transect generation and summarises coverage, line length and total flight distance across repetitions. We use 100 repetitions per design, run in parallel (<code>run.parallel</code> is available in the <code>dssd</code> fork). As in <code>dsims</code>, each repetition has its own random number stream, so the results after <code>set.seed()</code> are the same in parallel and in sequence.</p>
+<p>The coverage scores are computed for the truncation distance stored in the design. If you change <code>design@truncation</code> afterwards, for example to reuse a design for a platform that searches a wider strip, the stored coverage no longer applies; the <code>dssd</code> fork warns about this. Run <code>run.coverage()</code> again after any such change.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>design_full <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_full, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>design_sys <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_sys, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>design_zz <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_zz, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>design_seg <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_seg, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>design_full <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_full, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>design_sys <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_sys, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>design_zz <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_zz, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>design_seg <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_seg, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>design_seg_eff <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_seg_eff, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The design statistics distinguish three distances: <code>line.length</code> is the length of transect on effort; <code>trackline</code> adds the travel between transects; and <code>cyclictrackline</code> adds the return from the last transect to the start. Coverage (<code>p.cov.area</code>) is the percentage of the region inside the searched strips.</p>
+<p>The design statistics distinguish three distances: <code>line.length</code> is the length of transect on effort; <code>trackline</code> adds the travel between transects; and <code>cyclictrackline</code> adds the return from the last transect to the start. From them we split each flight into the share on effort, the share travelling between transects, and the share returning to the start. Coverage (<code>p.cov.area</code>) is the percentage of the region inside the searched strips.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>design_metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(design, name) {</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> design<span class="sc">@</span>design.statistics</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">design =</span> name,</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">on_effort_km =</span> s<span class="sc">$</span>line.length[<span class="st">"Mean"</span>, <span class="st">"Total"</span>] <span class="sc">/</span> <span class="dv">1000</span>,</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">trackline_km =</span> s<span class="sc">$</span>trackline[<span class="st">"Mean"</span>, <span class="st">"Total"</span>] <span class="sc">/</span> <span class="dv">1000</span>,</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">cyclic_km =</span> s<span class="sc">$</span>cyclictrackline[<span class="st">"Mean"</span>, <span class="st">"Total"</span>] <span class="sc">/</span> <span class="dv">1000</span>,</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">on_effort_pct =</span> <span class="dv">100</span> <span class="sc">*</span> s<span class="sc">$</span>line.length[<span class="st">"Mean"</span>, <span class="st">"Total"</span>] <span class="sc">/</span> s<span class="sc">$</span>cyclictrackline[<span class="st">"Mean"</span>, <span class="st">"Total"</span>],</span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">covered_pct =</span> s<span class="sc">$</span>p.cov.area[<span class="st">"Mean"</span>, <span class="st">"Total"</span>]</span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_full, <span class="st">"whole park, systematic"</span>),</span>
-<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_sys, <span class="st">"subplots, systematic"</span>),</span>
-<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_zz, <span class="st">"subplots, zigzag"</span>),</span>
-<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_seg, <span class="st">"segmented grid"</span>)</span>
-<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>metrics<span class="sc">$</span>covered_pct[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> metrics<span class="sc">$</span>covered_pct[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="sc">*</span> <span class="fu">sum</span>(sub_region<span class="sc">@</span>area) <span class="sc">/</span> region<span class="sc">@</span>area</span>
-<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(metrics, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>design_metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(design, name) {</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> design<span class="sc">@</span>design.statistics</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  on <span class="ot">&lt;-</span> s<span class="sc">$</span>line.length[<span class="st">"Mean"</span>, <span class="st">"Total"</span>]</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  track <span class="ot">&lt;-</span> s<span class="sc">$</span>trackline[<span class="st">"Mean"</span>, <span class="st">"Total"</span>]</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  cyclic <span class="ot">&lt;-</span> s<span class="sc">$</span>cyclictrackline[<span class="st">"Mean"</span>, <span class="st">"Total"</span>]</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">design =</span> name,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">transects =</span> s<span class="sc">$</span>sampler.count[<span class="st">"Mean"</span>, <span class="st">"Total"</span>],</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">on_effort_km =</span> on <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">cyclic_km =</span> cyclic <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">on_effort_pct =</span> <span class="dv">100</span> <span class="sc">*</span> on <span class="sc">/</span> cyclic,</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">between_pct =</span> <span class="dv">100</span> <span class="sc">*</span> (track <span class="sc">-</span> on) <span class="sc">/</span> cyclic,</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">return_pct =</span> <span class="dv">100</span> <span class="sc">*</span> (cyclic <span class="sc">-</span> track) <span class="sc">/</span> cyclic,</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">covered_pct =</span> s<span class="sc">$</span>p.cov.area[<span class="st">"Mean"</span>, <span class="st">"Total"</span>]</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>metrics <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_full, <span class="st">"whole park, systematic"</span>),</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_sys, <span class="st">"subplots, systematic"</span>),</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_zz, <span class="st">"subplots, zigzag"</span>),</span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_seg, <span class="st">"segmented grid"</span>),</span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">design_metrics</span>(design_seg_eff, <span class="st">"segmented grid, same effort"</span>)</span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>metrics<span class="sc">$</span>covered_pct[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="ot">&lt;-</span> metrics<span class="sc">$</span>covered_pct[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>] <span class="sc">*</span> <span class="fu">sum</span>(sub_region<span class="sc">@</span>area) <span class="sc">/</span> region<span class="sc">@</span>area</span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(metrics, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 27%">
-<col style="width: 15%">
-<col style="width: 15%">
+<col style="width: 25%">
+<col style="width: 9%">
 <col style="width: 11%">
-<col style="width: 16%">
-<col style="width: 14%">
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">design</th>
+<th style="text-align: right;">transects</th>
 <th style="text-align: right;">on_effort_km</th>
-<th style="text-align: right;">trackline_km</th>
 <th style="text-align: right;">cyclic_km</th>
 <th style="text-align: right;">on_effort_pct</th>
+<th style="text-align: right;">between_pct</th>
+<th style="text-align: right;">return_pct</th>
 <th style="text-align: right;">covered_pct</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">whole park, systematic</td>
-<td style="text-align: right;">3758.7</td>
-<td style="text-align: right;">3951.7</td>
-<td style="text-align: right;">4063.2</td>
-<td style="text-align: right;">92.5</td>
-<td style="text-align: right;">62.7</td>
+<td style="text-align: right;">123.9</td>
+<td style="text-align: right;">3505.4</td>
+<td style="text-align: right;">3794.6</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">60.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">subplots, systematic</td>
-<td style="text-align: right;">3248.8</td>
-<td style="text-align: right;">3399.1</td>
-<td style="text-align: right;">3538.1</td>
-<td style="text-align: right;">91.8</td>
-<td style="text-align: right;">53.8</td>
+<td style="text-align: right;">243.8</td>
+<td style="text-align: right;">3035.1</td>
+<td style="text-align: right;">3311.1</td>
+<td style="text-align: right;">91.7</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">52.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">subplots, zigzag</td>
-<td style="text-align: right;">3250.2</td>
-<td style="text-align: right;">3281.2</td>
-<td style="text-align: right;">3424.5</td>
-<td style="text-align: right;">94.9</td>
-<td style="text-align: right;">53.8</td>
+<td style="text-align: right;">251.9</td>
+<td style="text-align: right;">3025.2</td>
+<td style="text-align: right;">3183.6</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">52.1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">segmented grid</td>
-<td style="text-align: right;">2313.6</td>
-<td style="text-align: right;">2735.5</td>
-<td style="text-align: right;">2845.5</td>
+<td style="text-align: right;">298.5</td>
+<td style="text-align: right;">2312.7</td>
+<td style="text-align: right;">2844.1</td>
 <td style="text-align: right;">81.3</td>
-<td style="text-align: right;">38.6</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">40.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">segmented grid, same effort</td>
+<td style="text-align: right;">450.2</td>
+<td style="text-align: right;">3492.7</td>
+<td style="text-align: right;">4042.2</td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">60.6</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+<p>The return to the start is small for every design here (3–4% of the flight). It matters most for a drone that must land where it took off and flies short blocks, where the way back is a larger part of each flight.</p>
 <p>Coverage for the subplot designs is given as a percentage of the park rather than of the subplots, so all rows are comparable. Four points stand out:</p>
 <ul>
-<li><strong>Less effort than planned.</strong> The subplot designs fly about 14% less transect than planned, because the park boundary clips some subplots. This was a common difficulty in the Alberta study as well: fixed-size subplots rarely fit an irregular study area exactly.</li>
-<li><strong>Less of the park covered.</strong> With less effort and all of it inside the subplots, the subplot designs cover 54% of the park, against 63% for the whole-park design.</li>
+<li><strong>Less effort than planned.</strong> The subplot designs fly about 13% less transect than planned, because the park boundary clips some subplots. This was a common difficulty in the Alberta study as well: fixed-size subplots rarely fit an irregular study area exactly.</li>
+<li><strong>Less of the park covered.</strong> With less effort and all of it inside the subplots, the subplot designs cover 52% of the park, against 61% for the whole-park design.</li>
 <li><strong>More flying on effort with the zigzag.</strong> The zigzag spends a larger share of the flight on effort than systematic lines in the same subplots (95% against 92%), because it avoids the turns between parallel lines.</li>
-<li><strong>The segmented grid.</strong> The segmented grid flies 2314 km on effort and covers 39% of the park. Because its segments are short, 19% of its flight is spent travelling between them.</li>
+<li><strong>The segmented grid.</strong> With 1.2 km spacing, the segmented grid flies 2313 km on effort and covers 40% of the park. Because its segments are short, 15% of its flight is spent travelling between them. Set to the survey’s effort, it flies 3493 km, with its lines placed closer together, and covers 61% of the park.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(design_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(design_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-coverage" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -791,85 +862,98 @@ Figure&nbsp;5: Coverage scores for the whole-park design: the proportion of repe
 <h2 class="anchored" data-anchor-id="restricting-the-population-to-the-subplots">Restricting the population to the subplots</h2>
 <p><code>dsims</code> estimates density for the region it is given. A design confined to subplots cannot provide an estimate for the whole park, so the population in the simulation must also be confined to the subplots: the estimates are then compared with the true density <em>inside the subplots</em>. We therefore cut the moose density grid to the subplots, label each piece with its subplot as the stratum, and set the number of groups in each stratum to its expected abundance under the DSM divided by the mean group size.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>density_moose <span class="ot">&lt;-</span> densities<span class="sc">$</span>Moose</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>cells_sub <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(density_moose<span class="sc">@</span>density.surface[[<span class="dv">1</span>]], plots) <span class="sc">|&gt;</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">strata =</span> ID) <span class="sc">|&gt;</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(strata, density, x, y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>density_moose <span class="ot">&lt;-</span> densities<span class="sc">$</span>Moose</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>cells_sub <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(density_moose<span class="sc">@</span>density.surface[[<span class="dv">1</span>]], plots) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">strata =</span> ID) <span class="sc">|&gt;</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(strata, density, x, y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: attribute variables are assumed to be spatially constant throughout
 all geometries</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>density_sub <span class="ot">&lt;-</span> density_moose</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>density_sub<span class="sc">@</span>density.surface <span class="ot">&lt;-</span> <span class="fu">list</span>(cells_sub)</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>density_sub<span class="sc">@</span>region.name <span class="ot">&lt;-</span> sub_region<span class="sc">@</span>region.name</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>density_sub<span class="sc">@</span>strata.name <span class="ot">&lt;-</span> sub_region<span class="sc">@</span>strata.name</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>N_sub <span class="ot">&lt;-</span> <span class="fu">tapply</span>(cells_sub<span class="sc">$</span>density <span class="sc">*</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(cells_sub)), cells_sub<span class="sc">$</span>strata, sum)</span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>N_sub <span class="ot">&lt;-</span> <span class="fu">round</span>(N_sub[sub_region<span class="sc">@</span>strata.name] <span class="sc">/</span> group_size[[<span class="st">"Moose"</span>]])</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>N_sub</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>density_sub <span class="ot">&lt;-</span> density_moose</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>density_sub<span class="sc">@</span>density.surface <span class="ot">&lt;-</span> <span class="fu">list</span>(cells_sub)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>density_sub<span class="sc">@</span>region.name <span class="ot">&lt;-</span> sub_region<span class="sc">@</span>region.name</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>density_sub<span class="sc">@</span>strata.name <span class="ot">&lt;-</span> sub_region<span class="sc">@</span>strata.name</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>N_sub <span class="ot">&lt;-</span> <span class="fu">tapply</span>(cells_sub<span class="sc">$</span>density <span class="sc">*</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(cells_sub)), cells_sub<span class="sc">$</span>strata, sum)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>N_sub <span class="ot">&lt;-</span> <span class="fu">round</span>(N_sub[sub_region<span class="sc">@</span>strata.name] <span class="sc">/</span> group_size[[<span class="st">"Moose"</span>]])</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>N_sub</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>plot01 plot02 plot03 plot04 plot05 plot06 plot07 plot08 plot09 plot10 
-    19     20     15     20     20     19     14     16      9     13 </code></pre>
+    20     21     16     21     20     20     15     17     10     13 </code></pre>
 </div>
 </div>
 <p><code>N_sub</code> is ordered to match the strata of the region, because <code>make.population.description()</code> matches the population sizes to the strata by position.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>pop_desc_sub <span class="ot">&lt;-</span> <span class="fu">make.population.description</span>(</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> sub_region, <span class="at">density =</span> density_sub,</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="fu">list</span>(<span class="at">distribution =</span> <span class="st">"ztruncpois"</span>, <span class="at">mean =</span> group_size[[<span class="st">"Moose"</span>]])),</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">as.numeric</span>(N_sub), <span class="at">fixed.N =</span> <span class="cn">TRUE</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>pop_desc_sub <span class="ot">&lt;-</span> <span class="fu">make.population.description</span>(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> sub_region, <span class="at">density =</span> density_sub,</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariates =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="fu">list</span>(<span class="at">distribution =</span> <span class="st">"ztruncpois"</span>, <span class="at">mean =</span> group_size[[<span class="st">"Moose"</span>]])),</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">as.numeric</span>(N_sub), <span class="at">fixed.N =</span> <span class="cn">TRUE</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="simulating-the-designs" class="level2">
 <h2 class="anchored" data-anchor-id="simulating-the-designs">Simulating the designs</h2>
 <p>Now we can run each design many times and see how well it estimates moose density. For this comparison, detectability is constant: the moose detection function at the median canopy cover (see <a href="../workflow/simulation-density.html#defining-detectability"><em>From density surface model to simulation</em></a>). The next article makes detectability depend on canopy.</p>
-<p>Each simulated survey is analysed with a hazard-rate detection function without covariates. For the subplot designs, the subplots are strata of the design but are analysed together, like the grouped strata in the <code>dsims</code> article <a href="https://distancesampling.org/dsims/articles/dsims_grouped_strata.html"><em>Grouped strata</em></a>. <code>group.strata</code> maps every subplot to a single analysis stratum.</p>
+<p>Each simulated survey is analysed with a detection function of the same key as the one that generated the data, without covariates. For the subplot designs, the subplots are strata of the design but are analysed together, like the grouped strata in the <code>dsims</code> article <a href="https://distancesampling.org/dsims/articles/dsims_grouped_strata.html"><em>Grouped strata</em></a>. <code>group.strata</code> maps every subplot to a single analysis stratum.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(<span class="at">dfmodel =</span> <span class="sc">~</span><span class="dv">1</span>, <span class="at">key =</span> <span class="st">"hr"</span>, <span class="at">truncation =</span> TRUNCATION_M)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>analysis_sub <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">dfmodel =</span> <span class="sc">~</span><span class="dv">1</span>, <span class="at">key =</span> <span class="st">"hr"</span>, <span class="at">truncation =</span> TRUNCATION_M,</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">group.strata =</span> <span class="fu">data.frame</span>(<span class="at">design.id =</span> sub_region<span class="sc">@</span>strata.name, <span class="at">analysis.id =</span> <span class="st">"subplots"</span>)</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(<span class="at">dfmodel =</span> <span class="sc">~</span><span class="dv">1</span>, <span class="at">key =</span> det_par<span class="sc">$</span>key, <span class="at">truncation =</span> TRUNCATION_M)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>analysis_sub <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">dfmodel =</span> <span class="sc">~</span><span class="dv">1</span>, <span class="at">key =</span> det_par<span class="sc">$</span>key, <span class="at">truncation =</span> TRUNCATION_M,</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">group.strata =</span> <span class="fu">data.frame</span>(<span class="at">design.id =</span> sub_region<span class="sc">@</span>strata.name, <span class="at">analysis.id =</span> <span class="st">"subplots"</span>)</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Each of the 100 repetitions generates a new population, a new set of transects and new detections, and fits the detection function. The simulations run in parallel and take a few minutes each; for your own designs, start with 20 repetitions to check the setup.</p>
+<p>Each of the 100 repetitions generates a new population, a new set of transects and new detections, and fits the detection function. The simulations run in parallel and take a few minutes each; for your own designs, start with 20 repetitions to check the setup. With the <code>dsims</code> fork, <code>set.seed()</code> makes the whole run reproducible.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>REPS <span class="ot">&lt;-</span> <span class="dv">100</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="cf">function</span>(design, pop, analysis) {</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  sim <span class="ot">&lt;-</span> <span class="fu">make.simulation</span>(<span class="at">reps =</span> REPS, <span class="at">design =</span> design, <span class="at">population.description =</span> pop,</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>                         <span class="at">detectability =</span> detect_constant, <span class="at">ds.analysis =</span> analysis)</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run.simulation</span>(sim, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>sims <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"segmented grid"</span> <span class="ot">=</span> <span class="fu">run</span>(design_seg, pop_descs<span class="sc">$</span>Moose, analysis),</span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"whole park, systematic"</span> <span class="ot">=</span> <span class="fu">run</span>(design_full, pop_descs<span class="sc">$</span>Moose, analysis),</span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"subplots, systematic"</span> <span class="ot">=</span> <span class="fu">run</span>(design_sys, pop_desc_sub, analysis_sub),</span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"subplots, zigzag"</span> <span class="ot">=</span> <span class="fu">run</span>(design_zz, pop_desc_sub, analysis_sub)</span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>We compare the designs on density, because the subplot designs estimate density within the subplots, not across the whole park. For each design we extract the true and mean estimated density of individuals (animals per km²), the bias, the root mean squared error relative to the true density (RRMSE), the proportion of 95% confidence intervals that contain the true density, and the mean coefficient of variation.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>sim_metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(sim) {</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  D <span class="ot">&lt;-</span> <span class="fu">summary</span>(sim, <span class="at">description.summary =</span> <span class="cn">FALSE</span>)<span class="sc">@</span>individuals<span class="sc">$</span>D</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  D <span class="ot">&lt;-</span> D[<span class="fu">nrow</span>(D), ] <span class="co"># the total, or the single analysis stratum</span></span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">true_D =</span> D<span class="sc">$</span>Truth <span class="sc">*</span> <span class="fl">1e6</span>, <span class="at">mean_D =</span> D<span class="sc">$</span>mean.Estimate <span class="sc">*</span> <span class="fl">1e6</span>,</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">bias_pct =</span> D<span class="sc">$</span>percent.bias, <span class="at">rrmse =</span> D<span class="sc">$</span>RMSE <span class="sc">/</span> D<span class="sc">$</span>Truth,</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">ci_coverage =</span> D<span class="sc">$</span>CI.coverage.prob, <span class="at">mean_cv =</span> D<span class="sc">$</span>mean.se <span class="sc">/</span> D<span class="sc">$</span>mean.Estimate)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>REPS <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="cf">function</span>(design, pop, analysis) {</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  sim <span class="ot">&lt;-</span> <span class="fu">make.simulation</span>(<span class="at">reps =</span> REPS, <span class="at">design =</span> design, <span class="at">population.description =</span> pop,</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>                         <span class="at">detectability =</span> detect_constant, <span class="at">ds.analysis =</span> analysis)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run.simulation</span>(sim, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>design_results <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">design =</span> <span class="fu">names</span>(sims), <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(sims, sim_metrics)))</span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(design_results) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(design_results, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>sims <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"segmented grid"</span> <span class="ot">=</span> <span class="fu">run</span>(design_seg, pop_descs<span class="sc">$</span>Moose, analysis),</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"segmented grid, same effort"</span> <span class="ot">=</span> <span class="fu">run</span>(design_seg_eff, pop_descs<span class="sc">$</span>Moose, analysis),</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"whole park, systematic"</span> <span class="ot">=</span> <span class="fu">run</span>(design_full, pop_descs<span class="sc">$</span>Moose, analysis),</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"subplots, systematic"</span> <span class="ot">=</span> <span class="fu">run</span>(design_sys, pop_desc_sub, analysis_sub),</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"subplots, zigzag"</span> <span class="ot">=</span> <span class="fu">run</span>(design_zz, pop_desc_sub, analysis_sub)</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>We compare the designs on density, because the subplot designs estimate density within the subplots, not across the whole park. For each design we extract:</p>
+<ul>
+<li>the true and mean estimated density of individuals (animals per km²) and the bias;</li>
+<li>the root mean squared error relative to the true density (RRMSE);</li>
+<li>the proportion of 95% confidence intervals that contain the true density;</li>
+<li>two coefficients of variation: the <em>mean CV</em>, the average of the CVs that each survey reports for itself, and the <em>empirical CV</em>, the standard deviation of the estimates across repetitions divided by their mean. The empirical CV is the real spread; if the mean CV is much smaller, single surveys understate their uncertainty;</li>
+<li>the number of repetitions used: those in which the detection function could be fitted.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>sim_metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(sim) {</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  D <span class="ot">&lt;-</span> <span class="fu">summary</span>(sim, <span class="at">description.summary =</span> <span class="cn">FALSE</span>)<span class="sc">@</span>individuals<span class="sc">$</span>D</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  D <span class="ot">&lt;-</span> D[<span class="fu">nrow</span>(D), ] <span class="co"># the total, or the single analysis stratum</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  reps <span class="ot">&lt;-</span> sim<span class="sc">@</span>reps</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  used <span class="ot">&lt;-</span> <span class="fu">sum</span>(sim<span class="sc">@</span>results<span class="sc">$</span>Detection[<span class="dv">1</span>, <span class="st">"SuccessfulModels"</span>, <span class="fu">seq_len</span>(reps)] <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">true_D =</span> D<span class="sc">$</span>Truth <span class="sc">*</span> <span class="fl">1e6</span>, <span class="at">mean_D =</span> D<span class="sc">$</span>mean.Estimate <span class="sc">*</span> <span class="fl">1e6</span>,</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">bias_pct =</span> D<span class="sc">$</span>percent.bias, <span class="at">rrmse =</span> D<span class="sc">$</span>RMSE <span class="sc">/</span> D<span class="sc">$</span>Truth,</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">ci_coverage =</span> D<span class="sc">$</span>CI.coverage.prob, <span class="at">mean_cv =</span> D<span class="sc">$</span>mean.se <span class="sc">/</span> D<span class="sc">$</span>mean.Estimate,</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">emp_cv =</span> D<span class="sc">$</span>sd.of.means <span class="sc">/</span> D<span class="sc">$</span>mean.Estimate, <span class="at">reps_used =</span> used)</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>design_results <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">design =</span> <span class="fu">names</span>(sims), <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(sims, sim_metrics)))</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(design_results) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(design_results, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 31%">
+<col style="width: 29%">
+<col style="width: 7%">
+<col style="width: 7%">
 <col style="width: 9%">
-<col style="width: 9%">
+<col style="width: 6%">
 <col style="width: 12%">
 <col style="width: 8%">
-<col style="width: 16%">
-<col style="width: 11%">
+<col style="width: 7%">
+<col style="width: 10%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -880,65 +964,293 @@ all geometries</code></pre>
 <th style="text-align: right;">rrmse</th>
 <th style="text-align: right;">ci_coverage</th>
 <th style="text-align: right;">mean_cv</th>
+<th style="text-align: right;">emp_cv</th>
+<th style="text-align: right;">reps_used</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">segmented grid</td>
-<td style="text-align: right;">0.147</td>
-<td style="text-align: right;">0.153</td>
-<td style="text-align: right;">4.259</td>
-<td style="text-align: right;">0.176</td>
-<td style="text-align: right;">0.95</td>
-<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.162</td>
+<td style="text-align: right;">2.204</td>
+<td style="text-align: right;">0.156</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.146</td>
+<td style="text-align: right;">0.152</td>
+<td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">whole park, systematic</td>
-<td style="text-align: right;">0.147</td>
-<td style="text-align: right;">0.149</td>
-<td style="text-align: right;">1.533</td>
-<td style="text-align: right;">0.100</td>
-<td style="text-align: right;">0.96</td>
-<td style="text-align: right;">0.124</td>
+<td style="text-align: left;">segmented grid, same effort</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">0.257</td>
+<td style="text-align: right;">0.106</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">0.107</td>
+<td style="text-align: right;">100</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">subplots, systematic</td>
-<td style="text-align: right;">0.148</td>
-<td style="text-align: right;">0.153</td>
-<td style="text-align: right;">3.739</td>
-<td style="text-align: right;">0.138</td>
-<td style="text-align: right;">0.96</td>
-<td style="text-align: right;">0.140</td>
+<td style="text-align: left;">whole park, systematic</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">-0.772</td>
+<td style="text-align: right;">0.117</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.119</td>
+<td style="text-align: right;">0.118</td>
+<td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">subplots, systematic</td>
+<td style="text-align: right;">0.160</td>
+<td style="text-align: right;">0.162</td>
+<td style="text-align: right;">1.438</td>
+<td style="text-align: right;">0.103</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.101</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">subplots, zigzag</td>
-<td style="text-align: right;">0.148</td>
-<td style="text-align: right;">0.152</td>
-<td style="text-align: right;">2.618</td>
-<td style="text-align: right;">0.133</td>
-<td style="text-align: right;">0.96</td>
-<td style="text-align: right;">0.131</td>
+<td style="text-align: right;">0.160</td>
+<td style="text-align: right;">0.161</td>
+<td style="text-align: right;">0.726</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">100</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>With 100 repetitions, the Monte Carlo standard error of the bias is about one percentage point, so only larger differences are meaningful. The bias ranges from 1.5% to 4.3% and the RRMSE from 0.1 to 0.18. Precision follows effort. The whole-park systematic design flies the most transect and has the lowest RRMSE (0.1). The segmented grid flies the least and has the highest RRMSE (0.18). The subplot designs lie in between.</p>
+<p>With 100 repetitions, the Monte Carlo standard error of the bias is about one percentage point, so only larger differences are meaningful. The bias ranges from -0.8% to 2.2% and the RRMSE from 0.1 to 0.16. With 1.2 km spacing, the segmented grid flies the least and has the highest RRMSE (0.16). Given the same effort as the survey, its RRMSE (0.11) is close to that of systematic lines across the whole park (0.12): at equal effort, the layout of the lines matters much less than how much is flown. The remaining differences between designs are about the size of the Monte Carlo error of the RRMSE (roughly 0.01 with 100 repetitions). The subplot designs look slightly better than their effort suggests, but they are judged against the density inside the subplots, a smaller target; the next section compares all designs against the same truth. The mean CV that single surveys report is close to the empirical CV, or larger, so single surveys do not understate their uncertainty.</p>
 <p>Two caveats apply:</p>
 <ul>
 <li><strong>The estimate is for the subplots, not the park.</strong> To estimate abundance for the whole park from subplots, the survey data have to be modelled with a DSM, predicting from habitat covariates as in <a href="../workflow/dsm.html"><em>Fitting a density surface model</em></a>.</li>
-<li><strong>The subplots here happen to be representative.</strong> Their true density is close to the park’s. Subplots placed in unrepresentative habitat would estimate a different density.</li>
+<li><strong>The subplots here happen to be representative.</strong> Their true density is close to the park’s. Subplots placed in unrepresentative habitat would estimate a different density. The next section tests this directly.</li>
 </ul>
+</section>
+<section id="comparing-designs-on-the-same-populations" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-designs-on-the-same-populations">Comparing designs on the same populations</h2>
+<p>Above, each design saw its own random populations, and the subplot designs were judged against the density inside the subplots. Two improvements are possible with the <code>population.generator</code> argument of <code>make.simulation()</code> (<code>dsims</code> fork 1.2.0):</p>
+<ul>
+<li><strong>One population for the whole park, surveyed by every design.</strong> A generator is a function that <code>dsims</code> calls once per repetition to create the population. It can generate animals over the whole park and return only those inside the subplots, together with the true density <em>of the whole park</em>. Bias is then measured against what a manager wants to know, and an unrepresentative set of subplots shows up as bias.</li>
+<li><strong>Paired comparisons.</strong> If the generator sets its own seed from the repetition number, every design sees exactly the same populations in the same repetition. <code>dsims</code> keeps the generator’s random numbers separate from those for transects and detections, so this does not change anything else. Differences between designs are then not blurred by differences between populations.</li>
+</ul>
+<p><code>make_generator()</code> returns such a function. With <code>plots = NULL</code> it returns the whole-park population; otherwise it keeps the animals inside the subplots and labels each with its subplot as the stratum. Everything the generator needs is passed in as an argument, because in parallel runs it is sent to separate R processes that cannot see the global environment. The <code>force()</code> calls matter: R evaluates arguments only when they are first used, so without them <code>pop_descs$Moose</code> would be looked up on the worker, where <code>pop_descs</code> does not exist, and every repetition would fail.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>make_generator <span class="ot">&lt;-</span> <span class="cf">function</span>(pop_desc, detect, region, <span class="at">plots =</span> <span class="cn">NULL</span>, <span class="at">seed =</span> <span class="dv">1000</span>) {</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">force</span>(pop_desc); <span class="fu">force</span>(detect); <span class="fu">force</span>(region); <span class="fu">force</span>(plots); <span class="fu">force</span>(seed)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(simulation, rep) {</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set.seed</span>(seed <span class="sc">+</span> rep)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    pop <span class="ot">&lt;-</span> dsims<span class="sc">::</span><span class="fu">generate.population</span>(pop_desc, detect, region)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    D_truth <span class="ot">&lt;-</span> <span class="fu">sum</span>(pop<span class="sc">@</span>population<span class="sc">$</span>size) <span class="sc">/</span> region<span class="sc">@</span>area <span class="co"># animals per m2, whole park</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(plots)) {</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>      df <span class="ot">&lt;-</span> pop<span class="sc">@</span>population</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>      pts <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>(df, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> sf<span class="sc">::</span><span class="fu">st_crs</span>(plots), <span class="at">remove =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>      hit <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_intersects</span>(pts, plots)</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>      inside <span class="ot">&lt;-</span> <span class="fu">lengths</span>(hit) <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>      df <span class="ot">&lt;-</span> df[inside, ]</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>      df<span class="sc">$</span>Region.Label <span class="ot">&lt;-</span> plots<span class="sc">$</span>ID[<span class="fu">vapply</span>(hit[inside], <span class="st">`</span><span class="at">[</span><span class="st">`</span>, <span class="fu">integer</span>(<span class="dv">1</span>), <span class="dv">1</span>)]</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>      pop<span class="sc">@</span>population <span class="ot">&lt;-</span> df</span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>      pop<span class="sc">@</span>N <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">table</span>(<span class="fu">factor</span>(df<span class="sc">$</span>Region.Label, <span class="at">levels =</span> plots<span class="sc">$</span>ID)))</span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>      pop<span class="sc">@</span>region.name <span class="ot">&lt;-</span> <span class="st">"subplots"</span></span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>      pop<span class="sc">@</span>strata.names <span class="ot">&lt;-</span> plots<span class="sc">$</span>ID</span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="at">population =</span> pop, <span class="at">truth =</span> <span class="fu">c</span>(<span class="at">D =</span> D_truth))</span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The true density is the number of animals in the whole park’s population of that repetition, divided by the park’s area: the quantity the summary compares the estimates of individuals with. <code>make.simulation()</code> still needs a population description for the design’s region, so the subplot simulations keep <code>pop_desc_sub</code>; the generator replaces it when the population is created.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>gen_park <span class="ot">&lt;-</span> <span class="fu">make_generator</span>(pop_descs<span class="sc">$</span>Moose, detect_constant, region)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>gen_sub <span class="ot">&lt;-</span> <span class="fu">make_generator</span>(pop_descs<span class="sc">$</span>Moose, detect_constant, region, <span class="at">plots =</span> plots)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>run_gen <span class="ot">&lt;-</span> <span class="cf">function</span>(design, pop, analysis, gen) {</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  sim <span class="ot">&lt;-</span> <span class="fu">make.simulation</span>(<span class="at">reps =</span> REPS, <span class="at">design =</span> design, <span class="at">population.description =</span> pop,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">detectability =</span> detect_constant, <span class="at">ds.analysis =</span> analysis,</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>                         <span class="at">population.generator =</span> gen)</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run.simulation</span>(sim, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>sims_paired <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"segmented grid, same effort"</span> <span class="ot">=</span> <span class="fu">run_gen</span>(design_seg_eff, pop_descs<span class="sc">$</span>Moose, analysis, gen_park),</span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"whole park, systematic"</span> <span class="ot">=</span> <span class="fu">run_gen</span>(design_full, pop_descs<span class="sc">$</span>Moose, analysis, gen_park),</span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"subplots, systematic"</span> <span class="ot">=</span> <span class="fu">run_gen</span>(design_sys, pop_desc_sub, analysis_sub, gen_sub),</span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"subplots, zigzag"</span> <span class="ot">=</span> <span class="fu">run_gen</span>(design_zz, pop_desc_sub, analysis_sub, gen_sub)</span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>paired_results <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">design =</span> <span class="fu">names</span>(sims_paired), <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(sims_paired, sim_metrics)))</span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(paired_results) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(paired_results, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 6%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">design</th>
+<th style="text-align: right;">true_D</th>
+<th style="text-align: right;">mean_D</th>
+<th style="text-align: right;">bias_pct</th>
+<th style="text-align: right;">rrmse</th>
+<th style="text-align: right;">ci_coverage</th>
+<th style="text-align: right;">mean_cv</th>
+<th style="text-align: right;">emp_cv</th>
+<th style="text-align: right;">reps_used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">segmented grid, same effort</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">0.491</td>
+<td style="text-align: right;">0.102</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.119</td>
+<td style="text-align: right;">0.104</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">whole park, systematic</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.160</td>
+<td style="text-align: right;">1.263</td>
+<td style="text-align: right;">0.094</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.119</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">subplots, systematic</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.160</td>
+<td style="text-align: right;">1.198</td>
+<td style="text-align: right;">0.106</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">subplots, zigzag</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">-0.099</td>
+<td style="text-align: right;">0.139</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.144</td>
+<td style="text-align: right;">100</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Now every row has the same truth: the moose density of the whole park. The subplot designs estimate it with a bias of 1.2% and -0.1%, so these subplots represent the park well. On the same populations, the zigzag in subplots is less precise than systematic lines in the same subplots (RRMSE 0.14 against 0.11), although it flies about the same length on effort. Because the populations are paired, the estimates of two designs can also be compared repetition by repetition:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>est_D <span class="ot">&lt;-</span> <span class="cf">function</span>(sim) {</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  D <span class="ot">&lt;-</span> sim<span class="sc">@</span>results<span class="sc">$</span>individuals<span class="sc">$</span>D</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  D[<span class="fu">dim</span>(D)[<span class="dv">1</span>], <span class="st">"Estimate"</span>, <span class="fu">seq_len</span>(sim<span class="sc">@</span>reps)] <span class="sc">*</span> <span class="fl">1e6</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>est_zz <span class="ot">&lt;-</span> <span class="fu">est_D</span>(sims_paired[[<span class="st">"subplots, zigzag"</span>]])</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>est_sys <span class="ot">&lt;-</span> <span class="fu">est_D</span>(sims_paired[[<span class="st">"subplots, systematic"</span>]])</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>paired <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">mean_difference =</span> <span class="fu">mean</span>(est_zz <span class="sc">-</span> est_sys, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">sd_difference =</span> <span class="fu">sd</span>(est_zz <span class="sc">-</span> est_sys, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">sd_if_independent =</span> <span class="fu">sqrt</span>(<span class="fu">var</span>(est_zz, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> <span class="fu">var</span>(est_sys, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">cor =</span> <span class="fu">cor</span>(est_zz, est_sys, <span class="at">use =</span> <span class="st">"complete.obs"</span>))</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(paired, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  mean_difference     sd_difference sd_if_independent               cor 
+           -0.002             0.024             0.029             0.319 </code></pre>
+</div>
+</div>
+<p>The estimates of the two subplot designs are correlated across repetitions (r = 0.32), because they survey the same animals. The standard deviation of their difference (0.024) is therefore smaller than it would be for independent populations (0.029), and a smaller difference between designs can be detected with the same number of repetitions. The correlation is only moderate here because each design still draws its own transects and detections; the populations are the only shared part.</p>
+</section>
+<section id="how-much-effort-for-a-target-precision" class="level2">
+<h2 class="anchored" data-anchor-id="how-much-effort-for-a-target-precision">How much effort for a target precision?</h2>
+<p>A common planning question is how much flying is needed to reach a given CV. As a rule of thumb, the CV falls with the square root of effort: doubling the transect length reduces the CV by a factor of <span class="math inline">\(\sqrt{2}\)</span> <span class="citation" data-cites="buckland2001">(<a href="#ref-buckland2001" role="doc-biblioref">Buckland et al. 2001</a>)</span>. Simulation can check this for a real density surface. We fly the whole-park systematic design at several multiples of the survey’s effort, with fewer repetitions per run, and fit <span class="math inline">\(\log(\text{CV})\)</span> against <span class="math inline">\(\log(\text{effort})\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>MULTIPLIERS <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>effort_runs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(MULTIPLIERS, <span class="cf">function</span>(m) {</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  design_m <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">region =</span> region, <span class="at">transect.type =</span> <span class="st">"line"</span>, <span class="at">design =</span> <span class="st">"systematic"</span>,</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">line.length =</span> m <span class="sc">*</span> effort, <span class="at">design.angle =</span> <span class="dv">0</span>, <span class="at">edge.protocol =</span> <span class="st">"minus"</span>,</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">truncation =</span> TRUNCATION_M</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  sim <span class="ot">&lt;-</span> <span class="fu">make.simulation</span>(<span class="at">reps =</span> <span class="dv">50</span>, <span class="at">design =</span> design_m, <span class="at">population.description =</span> pop_descs<span class="sc">$</span>Moose,</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>                         <span class="at">detectability =</span> detect_constant, <span class="at">ds.analysis =</span> analysis)</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run.simulation</span>(sim, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>effort_cv <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">multiplier =</span> MULTIPLIERS,</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>                        <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(effort_runs, sim_metrics))[, <span class="fu">c</span>(<span class="st">"bias_pct"</span>, <span class="st">"emp_cv"</span>, <span class="st">"mean_cv"</span>)])</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>fit_cv <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(emp_cv) <span class="sc">~</span> <span class="fu">log</span>(multiplier), <span class="at">data =</span> effort_cv)</span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>effort_cv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  multiplier   bias_pct     emp_cv    mean_cv
+1       0.25  0.4495905 0.20903495 0.24538799
+2       0.50 -3.2771420 0.14474494 0.17066458
+3       1.00 -2.3154970 0.11324184 0.11959305
+4       2.00  1.1157503 0.07130788 0.08426975</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit_cv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    (Intercept) log(multiplier) 
+     -2.2528500      -0.5008938 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>cv_target <span class="ot">&lt;-</span> <span class="fl">0.10</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>mult_needed <span class="ot">&lt;-</span> <span class="fu">exp</span>((<span class="fu">log</span>(cv_target) <span class="sc">-</span> <span class="fu">coef</span>(fit_cv)[<span class="dv">1</span>]) <span class="sc">/</span> <span class="fu">coef</span>(fit_cv)[<span class="dv">2</span>])</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(effort_cv, <span class="fu">aes</span>(multiplier, emp_cv)) <span class="sc">+</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">exp</span>(<span class="fu">predict</span>(fit_cv)))) <span class="sc">+</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> emp_cv[multiplier <span class="sc">==</span> <span class="dv">1</span>] <span class="sc">/</span> <span class="fu">sqrt</span>(multiplier)), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> cv_target, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span> <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Effort (multiple of the 2025 survey)"</span>, <span class="at">y =</span> <span class="st">"Empirical CV"</span>) <span class="sc">+</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-effort-curve" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-effort-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="simulation-design_files/figure-html/fig-effort-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Empirical CV of moose density against effort, relative to the 2025 survey (log scales). Points: simulations; line: fitted power law; dashed: the square-root rule from the survey’s own CV."><img src="simulation-design_files/figure-html/fig-effort-curve-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-effort-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Empirical CV of moose density against effort, relative to the 2025 survey (log scales). Points: simulations; line: fitted power law; dashed: the square-root rule from the survey’s own CV.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The fitted slope is -0.5, close to the −0.5 of the square-root rule. To reach a CV of 0.1 for moose would take about 1.1 times the 2025 effort, or 3900 km of transect. Two cautions: the simulation assumes constant detectability and a population that does not change, so the real CV will be somewhat higher; and in this park, at very high effort, lines would come so close that their strips overlap.</p>
 </section>
 <section id="saving" class="level2">
 <h2 class="anchored" data-anchor-id="saving">Saving</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">design_seg =</span> design_seg, <span class="at">design_full =</span> design_full, <span class="at">design_sys =</span> design_sys, <span class="at">design_zz =</span> design_zz,</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">sub_region =</span> sub_region, <span class="at">pop_desc_sub =</span> pop_desc_sub, <span class="at">plots =</span> plots,</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">metrics =</span> metrics, <span class="at">design_results =</span> design_results),</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"simulation_designs.rds"</span>)</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">design_seg =</span> design_seg, <span class="at">design_seg_eff =</span> design_seg_eff, <span class="at">design_full =</span> design_full,</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">design_sys =</span> design_sys, <span class="at">design_zz =</span> design_zz,</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">sub_region =</span> sub_region, <span class="at">pop_desc_sub =</span> pop_desc_sub, <span class="at">plots =</span> plots,</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">metrics =</span> metrics, <span class="at">design_results =</span> design_results, <span class="at">paired_results =</span> paired_results,</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">effort_cv =</span> effort_cv),</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"simulation_designs.rds"</span>)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Next:</strong> <a href="../workflow/simulation-detectability.html">Simulating spatially varying detectability</a>.</p>
 </section>
@@ -947,6 +1259,9 @@ all geometries</code></pre>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-aep2016" class="csl-entry" role="listitem">
 Alberta Environment and Parks. 2016. <em>Aerial Ungulate Surveys Using Distance Sampling Techniques: Protocol Manual</em>. Environmental Monitoring; Science Division, Government of Alberta. <a href="https://open.alberta.ca/dataset/71c53d7b-0802-4800-9f95-0520b64b63c2/resource/ee933caa-bfc7-4334-a4d0-6085ebf198e7/download/aep-aerial-ungulate-surveys-using-distance-sampling-2016.pdf">https://open.alberta.ca/dataset/71c53d7b-0802-4800-9f95-0520b64b63c2/resource/ee933caa-bfc7-4334-a4d0-6085ebf198e7/download/aep-aerial-ungulate-surveys-using-distance-sampling-2016.pdf</a>.
+</div>
+<div id="ref-buckland2001" class="csl-entry" role="listitem">
+Buckland, S. T., D. R. Anderson, K. P. Burnham, J. L. Laake, D. L. Borchers, and L. Thomas. 2001. <em>Introduction to Distance Sampling: Estimating Abundance of Biological Populations</em>. Oxford University Press.
 </div>
 </div>
 

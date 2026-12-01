@@ -434,7 +434,10 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#concurvity" id="toc-concurvity" class="nav-link" data-scroll-target="#concurvity">Concurvity</a></li>
   </ul></li>
-  <li><a href="#model-checking" id="toc-model-checking" class="nav-link" data-scroll-target="#model-checking">Model checking</a></li>
+  <li><a href="#model-checking" id="toc-model-checking" class="nav-link" data-scroll-target="#model-checking">Model checking</a>
+  <ul class="collapse">
+  <li><a href="#spatial-structure-in-the-residuals" id="toc-spatial-structure-in-the-residuals" class="nav-link" data-scroll-target="#spatial-structure-in-the-residuals">Spatial structure in the residuals</a></li>
+  </ul></li>
   <li><a href="#extrapolation" id="toc-extrapolation" class="nav-link" data-scroll-target="#extrapolation">Extrapolation</a></li>
   <li><a href="#other-species" id="toc-other-species" class="nav-link" data-scroll-target="#other-species">Other species</a></li>
   <li><a href="#saving" id="toc-saving" class="nav-link" data-scroll-target="#saving">Saving</a></li>
@@ -513,11 +516,11 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>obs_moose <span class="ot">&lt;-</span> obs[obs<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Moose"</span>, ]</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(obs_moose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 169</code></pre>
+<pre><code>[1] 170</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="sc">!</span>segs<span class="sc">$</span>Sample.Label <span class="sc">%in%</span> obs_moose<span class="sc">$</span>Sample.Label)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9777113</code></pre>
+<pre><code>[1] 0.9755876</code></pre>
 </div>
 </div>
 <p>Almost 98% of segments have no moose. This is typical of aerial surveys and it shapes the choice of response distribution.</p>
@@ -537,7 +540,7 @@ window.Quarto = {
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dsm_xy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Family: Tweedie(p=1.147) 
+Family: Tweedie(p=1.149) 
 Link function: log 
 
 Formula:
@@ -545,18 +548,18 @@ abundance.est ~ s(x, y, bs = "ts") + offset(off.set)
 
 Parametric coefficients:
             Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) -16.2509     0.1327  -122.5   &lt;2e-16 ***
+(Intercept) -16.1085     0.1271  -126.8   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Approximate significance of smooth terms:
-         edf Ref.df     F p-value    
-s(x,y) 6.404     29 2.931  &lt;2e-16 ***
+         edf Ref.df    F p-value    
+s(x,y) 5.824     29 2.76  &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-R-sq.(adj) =  0.0134   Deviance explained = 12.8%
--REML = 670.98  Scale est. = 3.2688    n = 7358</code></pre>
+R-sq.(adj) =  0.0135   Deviance explained = 12.1%
+-REML =  659.7  Scale est. = 3.4824    n = 6595</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -575,6 +578,7 @@ Figure&nbsp;1: Fitted spatial smooth for moose (link scale).
 </div>
 </div>
 </div>
+<p>This spatial model uses the same detection function as the habitat models below, so the two differ only in the density part. The RMNP analysis used a stricter baseline for comparison: a spatial model with a detection function for moose alone and without covariates, the simplest analysis one could run. Comparing against that shows the combined gain from canopy in the detection function and habitat in the density model.</p>
 </section>
 <section id="habitat-models" class="level2">
 <h2 class="anchored" data-anchor-id="habitat-models">Habitat models</h2>
@@ -594,14 +598,14 @@ Figure&nbsp;1: Fitted spatial smooth for moose (link scale).
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(segs<span class="sc">$</span>pabove2, segs<span class="sc">$</span>zmax)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.7133894</code></pre>
+<pre><code>[1] 0.7144642</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">concurvity</span>(dsm_both, <span class="at">full =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>estimate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                   para   s(pabove2)      s(zmax)
-para       1.000000e+00 6.274191e-32 3.345868e-33
-s(pabove2) 9.880595e-31 1.000000e+00 5.712405e-01
-s(zmax)    5.875180e-32 4.605427e-01 1.000000e+00</code></pre>
+para       1.000000e+00 7.562191e-32 6.232315e-32
+s(pabove2) 4.746323e-30 1.000000e+00 5.708058e-01
+s(zmax)    1.209547e-30 4.606108e-01 1.000000e+00</code></pre>
 </div>
 </div>
 <p>Here the concurvity is moderate (about 0.5). With the full set of lidar metrics, however, cover and height metrics reached concurvity of 0.98 in the RMNP analysis, so every cover metric was paired with a height metric in a banned list, and only one of the two families may enter a model. We keep that rule here. Following <span class="citation" data-cites="roberts2016">Roberts et al. (<a href="#ref-roberts2016" role="doc-biblioref">2016</a>)</span>, we choose the covariate that explains more deviance on its own, and then retain it only if its smooth is significant (<span class="math inline">\(p \le 0.05\)</span>) and not shrunk away (effective degrees of freedom, EDF, of at least 0.85).</p>
@@ -613,8 +617,8 @@ s(zmax)    5.875180e-32 4.605427e-01 1.000000e+00</code></pre>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       model   dev_expl      AIC
-1 s(pabove2) 0.01652254 1946.692
-2    s(zmax) 0.03792701 1929.707</code></pre>
+1 s(pabove2) 0.01526152 1907.854
+2    s(zmax) 0.04094149 1887.876</code></pre>
 </div>
 </div>
 <p>Canopy height explains more than twice as much deviance as canopy cover. Neither explains much: a few percent of deviance explained is common for DSMs of sparse sightings, where most of the variation between segments is the chance of seeing an animal at all.</p>
@@ -623,7 +627,7 @@ s(zmax)    5.875180e-32 4.605427e-01 1.000000e+00</code></pre>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dsm_hab)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
-Family: Tweedie(p=1.155) 
+Family: Tweedie(p=1.156) 
 Link function: log 
 
 Formula:
@@ -631,18 +635,18 @@ abundance.est ~ s(zmax, bs = "ts", k = 5) + offset(off.set)
 
 Parametric coefficients:
              Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) -15.80143    0.09328  -169.4   &lt;2e-16 ***
+(Intercept) -15.72534    0.09495  -165.6   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Approximate significance of smooth terms:
-         edf Ref.df     F  p-value    
-s(zmax) 2.65      4 7.371 3.87e-07 ***
+          edf Ref.df     F  p-value    
+s(zmax) 2.717      4 7.675 5.01e-07 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-R-sq.(adj) =  0.00372   Deviance explained = 3.79%
--REML = 692.97  Scale est. = 3.526     n = 7358</code></pre>
+R-sq.(adj) =  0.00464   Deviance explained = 4.09%
+-REML = 678.14  Scale est. = 3.7153    n = 6595</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -670,17 +674,17 @@ Figure&nbsp;2: Estimated effect of the selected habitat covariate on moose abund
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Method: REML   Optimizer: outer newton
-full convergence after 9 iterations.
-Gradient range [-2.253881e-05,8.444614e-06]
-(score 692.9719 &amp; scale 3.526048).
-Hessian positive definite, eigenvalue range [1.061253,923.0742].
+full convergence after 8 iterations.
+Gradient range [-3.313439e-05,8.019966e-06]
+(score 678.1359 &amp; scale 3.715307).
+Hessian positive definite, eigenvalue range [0.9658167,883.4076].
 Model rank =  5 / 5 
 
 Basis dimension (k) checking results. Low p-value (k-index&lt;1) may
 indicate that k is too low, especially if edf is close to k'.
 
           k'  edf k-index p-value
-s(zmax) 4.00 2.65    0.78    0.66</code></pre>
+s(zmax) 4.00 2.72     0.8    0.65</code></pre>
 </div>
 <div class="cell-output-display">
 <div id="fig-gam-check" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -714,19 +718,56 @@ Figure&nbsp;4: Randomized quantile residuals against the linear predictor.
 </div>
 </div>
 </div>
+<section id="spatial-structure-in-the-residuals" class="level3">
+<h3 class="anchored" data-anchor-id="spatial-structure-in-the-residuals">Spatial structure in the residuals</h3>
+<p>A habitat model assumes that, once habitat is accounted for, counts in neighbouring segments are independent. Animals that move in herds, or detectability that changed from one flight to the next, break that assumption. Residuals are then correlated in space, and the variance is underestimated.</p>
+<p>Two checks help. <code>dsm_cor()</code> plots the correlation between residuals of segments at increasing lags along each transect. Bars well above zero at small lags mean neighbouring segments are more alike than the model expects.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dsm_cor</span>(dsm_hab, <span class="at">Transect.Label =</span> <span class="st">"Transect"</span>, <span class="at">Segment.Label =</span> <span class="st">"Sample.Label"</span>, <span class="at">max.lag =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-dsm-cor" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dsm-cor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="dsm_files/figure-html/fig-dsm-cor-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Autocorrelation of residuals between segments along the same transect, by lag (number of segments apart)."><img src="dsm_files/figure-html/fig-dsm-cor-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dsm-cor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Autocorrelation of residuals between segments along the same transect, by lag (number of segments apart).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The second check adds a smooth of the coordinates to the habitat model. If it lowers AIC clearly, the habitat covariates leave spatial pattern unexplained.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>dsm_hab_xy <span class="ot">&lt;-</span> <span class="fu">update</span>(dsm_hab, . <span class="sc">~</span> . <span class="sc">+</span> <span class="fu">s</span>(x, y, <span class="at">bs =</span> <span class="st">"ts"</span>))</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">habitat =</span> <span class="fu">AIC</span>(dsm_hab), <span class="at">habitat_plus_xy =</span> <span class="fu">AIC</span>(dsm_hab_xy))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        habitat habitat_plus_xy 
+       1887.876        1804.991 </code></pre>
+</div>
+</div>
+<p>Adding the coordinates lowers AIC by 83 units: canopy height alone leaves much of the spatial pattern in moose counts unexplained. This is not specific to the small covariate set used here. In the RMNP analysis, which also used elevation, adding a spatial smooth to the habitat models still lowered AIC substantially for moose and deer.</p>
+<p>There are three ways to respond:</p>
+<ul>
+<li><strong>Find the missing covariates.</strong> Elevation, distance to forest edge, or recent burns and cutblocks may explain the pattern and keep the model interpretable.</li>
+<li><strong>Keep the spatial smooth</strong> alongside the habitat covariates. Predictions then follow the observed pattern more closely, but the habitat effects can be absorbed by the smooth.</li>
+<li><strong>Keep the habitat model and say so.</strong> Its estimate of total abundance is still valid, but its variance is probably too small.</li>
+</ul>
+<p>We continue with the habitat model to keep the workflow simple. The coefficients of variation in the <a href="../workflow/abundance.html">next article</a> should be read with this in mind.</p>
+</section>
 </section>
 <section id="extrapolation" class="level2">
 <h2 class="anchored" data-anchor-id="extrapolation">Extrapolation</h2>
 <p>A DSM is only reliable where the prediction grid resembles the conditions that were surveyed. <code>dsmextra</code> identifies prediction cells whose covariate values lie outside the range of the segments (univariate extrapolation) or in combinations not seen in the segments (combinatorial extrapolation) <span class="citation" data-cites="bouchet2020">(<a href="#ref-bouchet2020" role="doc-biblioref">Bouchet et al. 2020</a>)</span>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>covs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>extrap <span class="ot">&lt;-</span> <span class="fu">compute_extrapolation</span>(</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">samples =</span> segs[, covs],</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariate.names =</span> covs,</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">prediction.grid =</span> <span class="fu">st_drop_geometry</span>(pred)[, <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>, covs)],</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">coordinate.system =</span> sp<span class="sc">::</span><span class="fu">CRS</span>(<span class="at">SRS_string =</span> <span class="fu">paste0</span>(<span class="st">"EPSG:"</span>, LOCAL))</span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(extrap)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>covs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>extrap <span class="ot">&lt;-</span> <span class="fu">compute_extrapolation</span>(</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">samples =</span> segs[, covs],</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">covariate.names =</span> covs,</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">prediction.grid =</span> <span class="fu">st_drop_geometry</span>(pred)[, <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>, covs)],</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">coordinate.system =</span> sp<span class="sc">::</span><span class="fu">CRS</span>(<span class="at">SRS_string =</span> <span class="fu">paste0</span>(<span class="st">"EPSG:"</span>, LOCAL))</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(extrap)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 
@@ -734,10 +775,10 @@ Table: Extrapolation
 
 Type          Count         Percentage  
 ------------  ------------  ------------
-Univariate    9             0.07        
+Univariate    8             0.07        
 Analogue      12205         99.93       
 -----------   -----------   ----------- 
-Total         12214         100         
+Total         12213         100         
 
 
 Table: Most influential covariates (MIC)
@@ -745,56 +786,64 @@ Table: Most influential covariates (MIC)
 Type          Covariate     Count         Percentage  
 ------------  ------------  ------------  ------------
 Univariate    zmax          6             0.049       
-Univariate    pabove2       3             0.025       
+Univariate    pabove2       2             0.016       
 -----------   -----------   -----------   ----------- 
-Total                       9             0.074       </code></pre>
+Total                       8             0.066       </code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>ExDet <span class="ot">&lt;-</span> extrap<span class="sc">$</span>data<span class="sc">$</span>all<span class="sc">$</span>ExDet</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pred) <span class="sc">+</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> ExDet), <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">"#b2182b"</span>, <span class="at">mid =</span> <span class="st">"grey95"</span>, <span class="at">high =</span> <span class="st">"#2166ac"</span>, <span class="at">midpoint =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>ExDet <span class="ot">&lt;-</span> extrap<span class="sc">$</span>data<span class="sc">$</span>all<span class="sc">$</span>ExDet</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pred) <span class="sc">+</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> ExDet), <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">"#b2182b"</span>, <span class="at">mid =</span> <span class="st">"grey95"</span>, <span class="at">high =</span> <span class="st">"#2166ac"</span>, <span class="at">midpoint =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-extrapolation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-extrapolation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dsm_files/figure-html/fig-extrapolation-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Extrapolation (ExDet) across the prediction grid. Values below 0 are univariate extrapolation, values above 1 combinatorial; values between 0 and 1 are within the sampled conditions."><img src="dsm_files/figure-html/fig-extrapolation-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="dsm_files/figure-html/fig-extrapolation-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Extrapolation (ExDet) across the prediction grid. Values below 0 are univariate extrapolation, values above 1 combinatorial; values between 0 and 1 are within the sampled conditions."><img src="dsm_files/figure-html/fig-extrapolation-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-extrapolation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Extrapolation (ExDet) across the prediction grid. Values below 0 are univariate extrapolation, values above 1 combinatorial; values between 0 and 1 are within the sampled conditions.
+Figure&nbsp;6: Extrapolation (ExDet) across the prediction grid. Values below 0 are univariate extrapolation, values above 1 combinatorial; values between 0 and 1 are within the sampled conditions.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The flight lines covered the park systematically, so almost all prediction cells fall within the range of sampled canopy conditions.</p>
+<p>Here we check extrapolation after choosing the model, because there are only two candidate covariates and both are well sampled. With many candidates, do it the other way round, as the RMNP analysis did:</p>
+<ol type="1">
+<li>Screen every candidate set of covariates with <code>dsmextra</code> and drop sets that would put many prediction cells outside the sampled conditions.</li>
+<li>Among the remaining sets, shortlist those that trade off extrapolation and deviance explained best: no other set has both less extrapolation and more deviance explained.</li>
+<li>From each group of concurve covariates, keep the one that explains most deviance on its own.</li>
+<li>Fit the model with the shortlisted covariates and remove, one at a time, smooths that are not significant (<span class="math inline">\(p &gt; 0.05\)</span>) or are shrunk away (EDF below 0.85).</li>
+</ol>
+<p>Screening first means the selected model is one that can be trusted over the whole prediction grid, not just the best fit to the segments.</p>
 </section>
 <section id="other-species" class="level2">
 <h2 class="anchored" data-anchor-id="other-species">Other species</h2>
 <p>The same procedure applies to the other species. Following <span class="citation" data-cites="roberts2016">Roberts et al. (<a href="#ref-roberts2016" role="doc-biblioref">2016</a>)</span>, the model’s complexity depends on how often a species was seen. Species with at least 40 sightings get a habitat model chosen as above. Species with fewer than 20 get an intercept-only model: this estimates the average density across the study area without trying to map it.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>fit_species <span class="ot">&lt;-</span> <span class="cf">function</span>(species, <span class="at">covariates =</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)) {</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  obs_sp <span class="ot">&lt;-</span> obs[obs<span class="sc">$</span>Species <span class="sc">==</span> species, ]</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="cf">function</span>(rhs) {</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dsm</span>(<span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"abundance.est ~"</span>, rhs)), df_best, segs, obs_sp,</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">family =</span> <span class="fu">tw</span>(), <span class="at">gamma =</span> <span class="fl">1.4</span>, <span class="at">method =</span> <span class="st">"REML"</span>)</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">nrow</span>(obs_sp) <span class="sc">&lt;</span> <span class="dv">20</span>) <span class="fu">return</span>(<span class="fu">fit</span>(<span class="st">"1"</span>))</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># One covariate (they are concurve): the one with most deviance explained</span></span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>  singles <span class="ot">&lt;-</span> <span class="fu">lapply</span>(covariates, <span class="cf">function</span>(v) <span class="fu">fit</span>(<span class="fu">sprintf</span>(<span class="st">"s(%s, bs = 'ts', k = 5)"</span>, v)))</span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>  best <span class="ot">&lt;-</span> singles[[<span class="fu">which.max</span>(<span class="fu">sapply</span>(singles, <span class="cf">function</span>(m) <span class="fu">summary</span>(m)<span class="sc">$</span>dev.expl))]]</span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Keep it only if significant and not shrunk away</span></span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">summary</span>(best)<span class="sc">$</span>s.table</span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (st[<span class="dv">1</span>, <span class="st">"p-value"</span>] <span class="sc">&lt;=</span> <span class="fl">0.05</span> <span class="sc">&amp;&amp;</span> st[<span class="dv">1</span>, <span class="st">"edf"</span>] <span class="sc">&gt;=</span> <span class="fl">0.85</span>) best <span class="cf">else</span> <span class="fu">fit</span>(<span class="st">"1"</span>)</span>
-<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>species_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Moose"</span>, <span class="st">"Deer"</span>, <span class="st">"Elk"</span>, <span class="st">"Bison"</span>, <span class="st">"Wolf"</span>)</span>
-<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>dsm_species <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">setNames</span>(species_list, species_list), fit_species)</span>
-<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(dsm_species, <span class="cf">function</span>(m) <span class="fu">deparse</span>(<span class="fu">formula</span>(m)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>fit_species <span class="ot">&lt;-</span> <span class="cf">function</span>(species, <span class="at">covariates =</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)) {</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  obs_sp <span class="ot">&lt;-</span> obs[obs<span class="sc">$</span>Species <span class="sc">==</span> species, ]</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="cf">function</span>(rhs) {</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">dsm</span>(<span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"abundance.est ~"</span>, rhs)), df_best, segs, obs_sp,</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">family =</span> <span class="fu">tw</span>(), <span class="at">gamma =</span> <span class="fl">1.4</span>, <span class="at">method =</span> <span class="st">"REML"</span>)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">nrow</span>(obs_sp) <span class="sc">&lt;</span> <span class="dv">20</span>) <span class="fu">return</span>(<span class="fu">fit</span>(<span class="st">"1"</span>))</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># One covariate (they are concurve): the one with most deviance explained</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>  singles <span class="ot">&lt;-</span> <span class="fu">lapply</span>(covariates, <span class="cf">function</span>(v) <span class="fu">fit</span>(<span class="fu">sprintf</span>(<span class="st">"s(%s, bs = 'ts', k = 5)"</span>, v)))</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  best <span class="ot">&lt;-</span> singles[[<span class="fu">which.max</span>(<span class="fu">sapply</span>(singles, <span class="cf">function</span>(m) <span class="fu">summary</span>(m)<span class="sc">$</span>dev.expl))]]</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Keep it only if significant and not shrunk away</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">summary</span>(best)<span class="sc">$</span>s.table</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (st[<span class="dv">1</span>, <span class="st">"p-value"</span>] <span class="sc">&lt;=</span> <span class="fl">0.05</span> <span class="sc">&amp;&amp;</span> st[<span class="dv">1</span>, <span class="st">"edf"</span>] <span class="sc">&gt;=</span> <span class="fl">0.85</span>) best <span class="cf">else</span> <span class="fu">fit</span>(<span class="st">"1"</span>)</span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>species_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Moose"</span>, <span class="st">"Deer"</span>, <span class="st">"Elk"</span>, <span class="st">"Bison"</span>, <span class="st">"Wolf"</span>)</span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>dsm_species <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">setNames</span>(species_list, species_list), fit_species)</span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(dsm_species, <span class="cf">function</span>(m) <span class="fu">deparse</span>(<span class="fu">formula</span>(m)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                                          Moose 
 "abundance.est ~ s(zmax, bs = \"ts\", k = 5) + offset(off.set)" 
@@ -813,8 +862,8 @@ Figure&nbsp;5: Extrapolation (ExDet) across the prediction grid. Values below 0 
 <section id="saving" class="level2">
 <h2 class="anchored" data-anchor-id="saving">Saving</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(<span class="fu">list</span>(<span class="at">dsm_species =</span> dsm_species, <span class="at">dsm_xy =</span> dsm_xy),</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>        <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"dsm_models.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(<span class="fu">list</span>(<span class="at">dsm_species =</span> dsm_species, <span class="at">dsm_xy =</span> dsm_xy),</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>        <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"dsm_models.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Next:</strong> <a href="../workflow/abundance.html">Estimating abundance and its uncertainty</a>.</p>
 </section>

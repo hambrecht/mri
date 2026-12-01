@@ -14,7 +14,11 @@ We use two canopy metrics derived from airborne lidar over Riding Mountain Natio
 - **`pabove2`**: the percentage of lidar returns above 2 m, a measure of canopy cover. Dense cover may hide animals from observers and also shapes where moose feed and shelter.
 - **`zmax`**: the maximum canopy height (m), which separates open areas, shrubs, young regenerating stands and mature forest.
 
-Any raster layer can be used in the same way. The only requirements are that it covers the whole study area and that it describes something plausibly linked to detectability or density.
+The lidar is from the federal CanElevation programme and was flown on 12–27 October 2020, after leaf fall. Leaf-off lidar shows the canopy much as a thermal camera sees it in a winter survey: in broadleaf stands, cover above 2 m is far lower than in summer. Check the acquisition date of any lidar you use; leaf-on data overstate winter cover in deciduous forest. Both metrics were computed from all returns of all classes.
+
+We use cover above a fixed height (2 m) rather than above the mean canopy height of each cell. A fixed threshold means the same thing everywhere, so the covariate transfers to other study areas; a threshold that changes from cell to cell does not.
+
+Any raster layer can be used in the same way. The only requirements are that it covers the whole study area and that it describes something plausibly linked to detectability or density. In RMNP, a 30 m satellite-based canopy cover product added no information on detection: at the scale of a single sighting, its pixel values were dominated by noise, and it modelled summer canopy.
 
 ## Prerequisites
 
@@ -39,13 +43,13 @@ list2env(survey, envir = environment())
 
 ## Covariate rasters
 
-Both metrics are stored as the two layers of a single GeoTIFF, as whole numbers (percent and metres) to keep the file small. The raster is already in the workflow CRS; if yours is not, reproject it once with `terra::project()` before starting, rather than in every script.
+Both metrics are stored as the two layers of a single GeoTIFF, as whole numbers (percent and metres) to keep the file small. The raster is on its native grid, NAD83(CSRS) / UTM zone 14N, not in the workflow CRS. We leave it there. Reprojecting a raster resamples every cell: in RMNP, `pabove2` reprojected to EPSG:3979 with bilinear interpolation correlated only about r = 0.9 with the original values at the sightings. Vector data can be transformed exactly, so we transform the points and polygons to the raster's CRS for each extraction instead.
 
 ```{r}
 #| label: rasters
 lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
 names(lidar) <- c("pabove2", "zmax")
-stopifnot(same.crs(lidar, paste0("EPSG:", LOCAL)))
+LIDAR_CRS <- crs(lidar)
 lidar
 ```
 
@@ -59,14 +63,17 @@ plot(lidar, nc = 2)
 
 ## Detection covariates at sightings
 
-Vegetation near an animal may hide it from observers, so both metrics at each sighting location are candidate covariates for the detection function. They are extracted at the sighting points.
+Vegetation near an animal may hide it from observers, so both metrics at each sighting location are candidate covariates for the detection function. They are extracted at the sighting points, after transforming the points to the raster's CRS.
 
 ```{r}
 #| label: point-covariates
-pts <- vect(dist, geom = c("X", "Y"), crs = paste0("EPSG:", LOCAL))
+pts <- vect(dist, geom = c("X", "Y"), crs = paste0("EPSG:", LOCAL)) |>
+  project(LIDAR_CRS)
 dist <- cbind(dist, extract(lidar, pts, ID = FALSE))
 summary(dist[, c("pabove2", "zmax")])
 ```
+
+We use the value of the 10 m cell the animal is in. Sighting positions are accurate to roughly 10 m, and the camera looks at the animal from the side, through the canopy around it. In RMNP, the mean cover within 30 m of the sighting fitted the detection function slightly better than the single cell (by about 3–5 AIC). Taking the mean over a small buffer (`exact_extract()` on `st_buffer(points, 30)`) is worth trying with your own data.
 
 ## Segment covariates
 
@@ -74,7 +81,7 @@ For segments we summarise each covariate over the strip actually searched: the s
 
 ```{r}
 #| label: segment-covariates
-strips <- st_buffer(segs, dist = TRUNCATION_M)
+strips <- st_buffer(segs, dist = TRUNCATION_M) |> st_transform(LIDAR_CRS)
 seg_means <- exact_extract(lidar, strips, fun = "mean", progress = FALSE)
 names(seg_means) <- names(lidar)
 
@@ -86,7 +93,7 @@ segs <- segs |>
 summary(segs[, names(lidar)])
 ```
 
-One segment lies outside the lidar coverage. It has no sightings, so we can drop it; had it contained sightings, those would need to be dropped from `dist` and `obs` too.
+Segments outside the lidar coverage would have no covariate values. Here every segment is covered, so the next chunk changes nothing, but in general such segments must be dropped; if they contained sightings, those would need to be dropped from `dist` and `obs` too. Dropping is better than filling the gaps with a typical value such as the median: a filled-in value describes no real place, and the model would treat it as data.
 
 ```{r}
 #| label: drop-na-segments
@@ -118,7 +125,7 @@ The same covariates are then extracted for every cell.
 
 ```{r}
 #| label: grid-covariates
-pred_means <- exact_extract(lidar, pred, fun = "mean", progress = FALSE)
+pred_means <- exact_extract(lidar, st_transform(pred, LIDAR_CRS), fun = "mean", progress = FALSE)
 names(pred_means) <- names(lidar)
 pred <- bind_cols(pred, pred_means)
 

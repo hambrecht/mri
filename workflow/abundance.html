@@ -432,6 +432,7 @@ window.Quarto = {
   <li><a href="#variance-estimation" id="toc-variance-estimation" class="nav-link" data-scroll-target="#variance-estimation">Variance estimation</a></li>
   <li><a href="#abundance-of-all-species" id="toc-abundance-of-all-species" class="nav-link" data-scroll-target="#abundance-of-all-species">Abundance of all species</a></li>
   <li><a href="#habitat-or-space" id="toc-habitat-or-space" class="nav-link" data-scroll-target="#habitat-or-space">Habitat or space?</a></li>
+  <li><a href="#what-the-estimates-assume" id="toc-what-the-estimates-assume" class="nav-link" data-scroll-target="#what-the-estimates-assume">What the estimates assume</a></li>
   <li><a href="#saving" id="toc-saving" class="nav-link" data-scroll-target="#saving">Saving</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -508,7 +509,7 @@ window.Quarto = {
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>area_km2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(pred_df<span class="sc">$</span>area) <span class="sc">/</span> <span class="fl">1e6</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>area_km2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 3053.5</code></pre>
+<pre><code>[1] 3053.25</code></pre>
 </div>
 </div>
 </section>
@@ -520,7 +521,7 @@ window.Quarto = {
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>N_moose <span class="ot">&lt;-</span> <span class="fu">predict</span>(dsm_moose, pred_df, <span class="at">off.set =</span> pred_df<span class="sc">$</span>area)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(pred<span class="sc">$</span>N_moose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 446.2028</code></pre>
+<pre><code>[1] 480.6325</code></pre>
 </div>
 </div>
 <p>Dividing by cell area in km² gives density, which is easier to compare between studies.</p>
@@ -561,14 +562,14 @@ Figure&nbsp;1: Predicted moose density (animals per km²).
 
 Approximate asymptotic confidence interval:
     2.5%     Mean    97.5% 
-363.7005 446.2028 547.4201 
+395.6008 480.6325 583.9413 
 (Using log-Normal approximation)
 
-Point estimate                 : 446.2028 
-CV of detection function       : 0.06172208 
-CV from GAM                    : 0.0844 
-Total standard error           : 46.67007 
-Total coefficient of variation : 0.1046 </code></pre>
+Point estimate                 : 480.6325 
+CV of detection function       : 0.0513231 
+CV from GAM                    : 0.0853 
+Total standard error           : 47.86275 
+Total coefficient of variation : 0.0996 </code></pre>
 </div>
 </div>
 <p>For a map of uncertainty we need the variance of each cell separately, so we split the grid into one data frame per cell. The per-cell values include only the GAM uncertainty. The map therefore shows where uncertainty from the density surface is largest.</p>
@@ -616,46 +617,56 @@ Figure&nbsp;2: Coefficient of variation of predicted moose abundance per cell (G
 <span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>abundance</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      Species                     Model   N Density_km2 SE    CV Lower95
-Moose   Moose s(zmax, bs = "ts", k = 5) 446       0.146 47 0.105     364
-Deer     Deer s(zmax, bs = "ts", k = 5) 535       0.175 66 0.124     419
-Elk       Elk                         1 225       0.074 44 0.194     155
-Bison   Bison                         1  62       0.020 38 0.612      20
-Wolf     Wolf                         1  30       0.010 18 0.614      10
+Moose   Moose s(zmax, bs = "ts", k = 5) 481       0.157 48 0.100     396
+Deer     Deer s(zmax, bs = "ts", k = 5) 607       0.199 74 0.121     480
+Elk       Elk                         1 234       0.077 44 0.189     162
+Bison   Bison                         1  47       0.015 39 0.825      11
+Wolf     Wolf                         1  37       0.012 23 0.613      12
       Upper95
-Moose     547
-Deer      681
-Elk       329
-Bison     187
-Wolf       90</code></pre>
+Moose     584
+Deer      769
+Elk       339
+Bison     192
+Wolf      111</code></pre>
 </div>
 </div>
+<p>A total for all species is sometimes needed, for example for ungulate biomass. Adding the estimates is straightforward; the standard error is not. If the species estimates were independent, the variances would add:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>se_total <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(abundance<span class="sc">$</span>SE<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">N =</span> <span class="fu">sum</span>(abundance<span class="sc">$</span>N), <span class="at">SE =</span> <span class="fu">round</span>(se_total), <span class="at">CV =</span> <span class="fu">round</span>(se_total <span class="sc">/</span> <span class="fu">sum</span>(abundance<span class="sc">$</span>N), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       N       SE       CV 
+1406.000  108.000    0.077 </code></pre>
+</div>
+</div>
+<p>They are not independent: all species share one detection function, so an error in its scale or in the canopy effect moves every species’ estimate in the same direction. This SE is therefore too small. A bootstrap over transects that refits the detection function and all DSMs in each resample would capture the dependence, at considerable computing cost.</p>
 </section>
 <section id="habitat-or-space" class="level2">
 <h2 class="anchored" data-anchor-id="habitat-or-space">Habitat or space?</h2>
 <p>How much do the habitat covariates change the answer? We compare the moose habitat model with the spatial model <code>s(x, y)</code> from the <a href="../workflow/dsm.html">previous article</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>N_moose_xy <span class="ot">&lt;-</span> <span class="fu">predict</span>(dsm_xy, pred_df, <span class="at">off.set =</span> pred_df<span class="sc">$</span>area)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>s_xy <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">dsm_var_gam</span>(dsm_xy, <span class="at">pred.data =</span> pred_df, <span class="at">off.set =</span> pred_df<span class="sc">$</span>area))</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Model =</span> <span class="fu">c</span>(<span class="st">"habitat"</span>, <span class="st">"spatial s(x, y)"</span>),</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">N =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">summary</span>(var_moose)<span class="sc">$</span>pred.est, s_xy<span class="sc">$</span>pred.est)),</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">CV =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">summary</span>(var_moose)<span class="sc">$</span>cv, s_xy<span class="sc">$</span>cv), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>N_moose_xy <span class="ot">&lt;-</span> <span class="fu">predict</span>(dsm_xy, pred_df, <span class="at">off.set =</span> pred_df<span class="sc">$</span>area)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>s_xy <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">dsm_var_gam</span>(dsm_xy, <span class="at">pred.data =</span> pred_df, <span class="at">off.set =</span> pred_df<span class="sc">$</span>area))</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Model =</span> <span class="fu">c</span>(<span class="st">"habitat"</span>, <span class="st">"spatial s(x, y)"</span>),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">N =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">summary</span>(var_moose)<span class="sc">$</span>pred.est, s_xy<span class="sc">$</span>pred.est)),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">CV =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">summary</span>(var_moose)<span class="sc">$</span>cv, s_xy<span class="sc">$</span>cv), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>            Model   N    CV
-1         habitat 446 0.105
-2 spatial s(x, y) 379 0.105</code></pre>
+<pre><code>            Model   N  CV
+1         habitat 481 0.1
+2 spatial s(x, y) 404 0.1</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>maps <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> <span class="st">"habitat"</span>, <span class="at">D =</span> pred<span class="sc">$</span>D_moose, <span class="at">geometry =</span> pred<span class="sc">$</span>geometry),</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> <span class="st">"spatial s(x, y)"</span>, <span class="at">D =</span> pred<span class="sc">$</span>N_moose_xy <span class="sc">/</span> (pred_df<span class="sc">$</span>area <span class="sc">/</span> <span class="fl">1e6</span>),</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">geometry =</span> pred<span class="sc">$</span>geometry)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> <span class="fu">st_as_sf</span>()</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(maps) <span class="sc">+</span></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> D), <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"Moose / km²"</span>) <span class="sc">+</span></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>maps <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> <span class="st">"habitat"</span>, <span class="at">D =</span> pred<span class="sc">$</span>D_moose, <span class="at">geometry =</span> pred<span class="sc">$</span>geometry),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">model =</span> <span class="st">"spatial s(x, y)"</span>, <span class="at">D =</span> pred<span class="sc">$</span>N_moose_xy <span class="sc">/</span> (pred_df<span class="sc">$</span>area <span class="sc">/</span> <span class="fl">1e6</span>),</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">geometry =</span> pred<span class="sc">$</span>geometry)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> <span class="fu">st_as_sf</span>()</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(maps) <span class="sc">+</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> D), <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"Moose / km²"</span>) <span class="sc">+</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-compare-xy" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -669,15 +680,20 @@ Figure&nbsp;3: Predicted moose density from the habitat model (left) and the spa
 </div>
 </div>
 </div>
-<p>The spatial model reproduces where moose were seen; the habitat model predicts from the forest structure everywhere in the park. The two models have similar precision but differ in their totals, which shows that the choice of covariates matters for the estimate, not only for the map. Neither model explains much deviance, so this difference is itself uncertain. The habitat model has the advantage that it can be transferred to years or areas without survey data, as long as the covariates stay within the sampled range (see <a href="../workflow/dsm.html#extrapolation">Extrapolation</a>).</p>
+<p>The spatial model reproduces where moose were seen; the habitat model predicts from the forest structure everywhere in the park. The two models have similar precision but differ in their totals, which shows that the choice of covariates matters for the estimate, not only for the map. Neither model explains much deviance, so this difference is itself uncertain. The habitat model has the advantage that it can be transferred to years or areas without survey data, as long as the covariates stay within the sampled range (see <a href="../workflow/dsm.html#extrapolation">Extrapolation</a>). Its disadvantage showed in the <a href="../workflow/dsm.html#spatial-structure-in-the-residuals">model checks</a>: it leaves spatial pattern unexplained, so its CV is probably optimistic.</p>
+</section>
+<section id="what-the-estimates-assume" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-estimates-assume">What the estimates assume</h2>
+<p>Every number in this article rests on the assumption that animals directly under the aircraft are always detected: the detection function equals 1 at distance zero. Nothing here corrects for animals that could not be seen at all, for example a moose bedded under dense spruce (availability bias), or for animals that were visible but missed on the line (perception bias). Both make the estimates too low, by an unknown amount. In RMNP, few detections came from dense canopy, so it is not known at what canopy density animals become invisible.</p>
+<p>Correcting for this needs extra information: animals with GPS collars, of which the share seen can be counted; two independent observers or cameras (mark–recapture distance sampling); or sightability models from other surveys. Until then, treat drone estimates, like most aerial survey estimates, as minimum counts corrected for distance and canopy, but not for animals that were hidden.</p>
 </section>
 <section id="saving" class="level2">
 <h2 class="anchored" data-anchor-id="saving">Saving</h2>
 <p>The moose density surface is the starting point for <a href="../workflow/simulation-density.html">simulating survey designs</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(pred[, <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"area"</span>, <span class="st">"N_moose"</span>, <span class="st">"D_moose"</span>, <span class="st">"CV_moose"</span>)],</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>        <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"moose_density.rds"</span>))</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(abundance, <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"abundance.csv"</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(pred[, <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"area"</span>, <span class="st">"N_moose"</span>, <span class="st">"D_moose"</span>, <span class="st">"CV_moose"</span>)],</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>        <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"moose_density.rds"</span>))</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(abundance, <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"abundance.csv"</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="references" class="level2">

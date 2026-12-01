@@ -433,6 +433,7 @@ window.Quarto = {
   <li><a href="#adding-covariates-to-the-detection-function" id="toc-adding-covariates-to-the-detection-function" class="nav-link" data-scroll-target="#adding-covariates-to-the-detection-function">Adding covariates to the detection function</a></li>
   <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection">Model selection</a></li>
   <li><a href="#goodness-of-fit" id="toc-goodness-of-fit" class="nav-link" data-scroll-target="#goodness-of-fit">Goodness of fit</a></li>
+  <li><a href="#does-detectability-change-during-the-survey" id="toc-does-detectability-change-during-the-survey" class="nav-link" data-scroll-target="#does-detectability-change-during-the-survey">Does detectability change during the survey?</a></li>
   <li><a href="#saving" id="toc-saving" class="nav-link" data-scroll-target="#saving">Saving</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -553,24 +554,24 @@ Figure&nbsp;2: Distance against canopy cover (percentage of lidar returns above 
 <pre><code>
 Summary for distance analysis 
 Number of observations :  337 
-Distance range         :  0  -  261.1512 
+Distance range         :  0  -  271.7325 
 
 Model       : Hazard-rate key function 
-AIC         :  3714.685 
+AIC         :  3735.694 
 Optimisation:  mrds (nlminb) 
 
 Detection function parameters
 Scale coefficient(s):  
             estimate        se
-(Intercept) 5.088875 0.1161706
+(Intercept) 5.078501 0.1192606
 
 Shape coefficient(s):  
              estimate        se
-(Intercept) 0.7062033 0.3031966
+(Intercept) 0.6942213 0.2818931
 
                        Estimate          SE         CV
-Average p             0.7379299  0.04617706 0.06257648
-N in covered region 456.6829246 31.28685218 0.06850892</code></pre>
+Average p             0.7170443  0.04593174 0.06405704
+N in covered region 469.9848997 33.04276470 0.07030601</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -634,27 +635,27 @@ Figure&nbsp;3: Half-normal (left) and hazard-rate (right) detection functions.
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(model_table[, <span class="sc">-</span><span class="dv">1</span>], <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Key function            Formula C-vM $p$-value Average detectability
-4   Half-normal           ~Species      0.1382301             0.6880180
-14  Half-normal ~Species + pabove2      0.1249168             0.6858968
-15  Hazard-rate ~Species + pabove2      0.2176036             0.7146805
-5   Hazard-rate           ~Species      0.2404013             0.7190473
-12  Half-normal    ~Species + size      0.1334928             0.6873846
-16  Half-normal    ~Species + zmax      0.1384754             0.6878383
-13  Hazard-rate    ~Species + size      0.2421826             0.7210369
-17  Hazard-rate    ~Species + zmax      0.2447069             0.7182970
-19  Hazard-rate    ~size + pabove2      0.2821516             0.7243433
-9   Hazard-rate           ~pabove2      0.3265923             0.7268709
+14  Half-normal ~Species + pabove2      0.1370652             0.6688169
+4   Half-normal           ~Species      0.1545472             0.6700724
+16  Half-normal    ~Species + zmax      0.1767880             0.6708682
+15  Hazard-rate ~Species + pabove2      0.2445699             0.6962665
+5   Hazard-rate           ~Species      0.2689833             0.7013378
+12  Half-normal    ~Species + size      0.1599340             0.6701579
+17  Hazard-rate    ~Species + zmax      0.3282423             0.7074865
+13  Hazard-rate    ~Species + size      0.2664640             0.7015626
+9   Hazard-rate           ~pabove2      0.3644124             0.7073887
+2   Hazard-rate                 ~1      0.4553296             0.7170443
    se(Average detectability) Delta AIC
-4                 0.03600954 0.0000000
-14                0.03588324 0.3541592
-15                0.04411156 0.6525022
-5                 0.04417496 1.1705708
-12                0.03601764 1.9260263
-16                0.03603379 1.9664900
-13                0.04342033 2.2408043
-17                0.04408378 2.7661723
-19                0.04517043 4.1146098
-9                 0.04654677 4.6735810</code></pre>
+14                0.03432576 0.0000000
+4                 0.03421246 0.2413405
+16                0.03468980 0.7277476
+15                0.04548137 1.0575476
+5                 0.04300177 1.6104298
+12                0.03442829 2.1287811
+17                0.04388734 2.7586532
+13                0.04292118 3.5586844
+9                 0.04626652 7.0949260
+2                 0.04593174 7.7804599</code></pre>
 </div>
 </div>
 <p>Models within about two AIC units of the lowest are practically as well supported. Here the top models, with and without canopy cover, all fall within that range, and their average detection probabilities differ by less than their standard errors. AIC alone cannot choose between them.</p>
@@ -662,48 +663,44 @@ Figure&nbsp;3: Half-normal (left) and hazard-rate (right) detection functions.
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>model_table[model_table[[<span class="st">"Delta AIC"</span>]] <span class="sc">&lt;</span> <span class="dv">2</span>, <span class="fu">c</span>(<span class="st">"Key function"</span>, <span class="st">"Formula"</span>, <span class="st">"Delta AIC"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Key function            Formula Delta AIC
-4   Half-normal           ~Species 0.0000000
-14  Half-normal ~Species + pabove2 0.3541592
-15  Hazard-rate ~Species + pabove2 0.6525022
-5   Hazard-rate           ~Species 1.1705708
-12  Half-normal    ~Species + size 1.9260263
-16  Half-normal    ~Species + zmax 1.9664900</code></pre>
+14  Half-normal ~Species + pabove2 0.0000000
+4   Half-normal           ~Species 0.2413405
+16  Half-normal    ~Species + zmax 0.7277476
+15  Hazard-rate ~Species + pabove2 1.0575476
+5   Hazard-rate           ~Species 1.6104298</code></pre>
 </div>
 </div>
-<p>When models are tied, the choice should rest on what we know about the survey. Canopy cover is an established cause of missed animals in aerial surveys, and a detection function with canopy can describe detectability in parts of the park the survey sampled differently. We therefore carry forward the hazard-rate model with species and canopy cover (<code>pabove2</code>). This is also the model selected in the RMNP analysis.</p>
+<p>When models are tied, the choice should rest on what we know about the survey. Canopy cover is an established cause of missed animals in aerial surveys, and a detection function with canopy can describe detectability in parts of the park the survey sampled differently. Here the model with the lowest AIC, a half-normal with species and canopy cover (<code>pabove2</code>), is also the one we would choose on these grounds, so we carry it forward.</p>
+<p>Whichever rule you use, decide it before looking at the estimates, and report it. The RMNP analysis compared a larger set of lidar metrics and took the lowest-AIC model automatically; it selected a half-normal model with species and the share of returns above the <em>mean</em> canopy height. That metric uses a height threshold that changes from cell to cell. We use <code>pabove2</code>, with its fixed 2 m threshold, because it means the same thing in every forest and so carries over to other study areas, such as the simulations later in this workflow.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>df_best <span class="ot">&lt;-</span> df_cov[[<span class="st">"hr Species + pabove2"</span>]]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>df_best <span class="ot">&lt;-</span> df_cov[[<span class="st">"hn Species + pabove2"</span>]]</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df_best)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Summary for distance analysis 
 Number of observations :  337 
-Distance range         :  0  -  261.1512 
+Distance range         :  0  -  271.7325 
 
-Model       : Hazard-rate key function 
-AIC         :  3709.111 
+Model       : Half-normal key function 
+AIC         :  3727.914 
 Optimisation:  mrds (nlminb) 
 
 Detection function parameters
 Scale coefficient(s):  
-                estimate           se
-(Intercept)   5.55552337 2.084457e-01
-SpeciesBison  1.34198373 2.346007e+03
-SpeciesDeer  -0.58164161 2.078230e-01
-SpeciesElk   -0.14466684 2.911897e-01
-SpeciesWolf   0.28128606 1.186971e+00
-pabove2      -0.01008017 6.202909e-03
-
-Shape coefficient(s):  
-             estimate       se
-(Intercept) 0.8125708 0.278635
+                 estimate           se
+(Intercept)   5.543422559 2.209229e-01
+SpeciesBison  3.828812978 3.962932e+03
+SpeciesDeer  -0.625780253 1.983796e-01
+SpeciesElk   -0.099062621 3.380246e-01
+SpeciesWolf  -0.100328586 1.082689e+00
+pabove2      -0.006945949 4.280733e-03
 
                        Estimate          SE         CV
-Average p             0.7146805  0.04411156 0.06172208
-N in covered region 471.5393941 32.47924255 0.06887917</code></pre>
+Average p             0.6688169  0.03432576 0.05132310
+N in covered region 503.8748393 30.68019422 0.06088852</code></pre>
 </div>
 </div>
-<p>Detection falls off faster for deer than for moose, and faster in denser canopy (the <code>pabove2</code> coefficient is negative). The coefficients for bison and wolves have very large standard errors: with five sightings each, their detection scale cannot be estimated. This does not affect the moose, deer and elk estimates. It does mean that these two species’ densities rest on very little information about detectability.</p>
+<p>Detection falls off faster for deer than for moose, and faster in denser canopy (the <code>pabove2</code> coefficient is negative). The coefficients for bison and wolves have very large standard errors: with three and five sightings, their detection scale cannot be estimated. This does not affect the moose, deer and elk estimates. It does mean that these two species’ densities rest on very little information about detectability.</p>
 </section>
 <section id="goodness-of-fit" class="level2">
 <h2 class="anchored" data-anchor-id="goodness-of-fit">Goodness of fit</h2>
@@ -715,7 +712,7 @@ N in covered region 471.5393941 32.47924255 0.06887917</code></pre>
 Goodness of fit results for ddf object
 
 Distance sampling Cramer-von Mises test (unweighted)
-Test statistic = 0.22905 p-value = 0.217604</code></pre>
+Test statistic = 0.297857 p-value = 0.137065</code></pre>
 </div>
 <div class="cell-output-display">
 <div id="fig-gof" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -747,10 +744,32 @@ Figure&nbsp;5: Selected detection function.
 </div>
 </div>
 </section>
+<section id="does-detectability-change-during-the-survey" class="level2">
+<h2 class="anchored" data-anchor-id="does-detectability-change-during-the-survey">Does detectability change during the survey?</h2>
+<p>The survey was flown over five weeks. Snow, light, temperature and the crew’s experience all change over such a period, and with them, possibly, detectability. A quick check is to add the day of the survey to the selected model as a covariate.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>dist<span class="sc">$</span>survey_day <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">as.Date</span>(dist<span class="sc">$</span>Date) <span class="sc">-</span> <span class="fu">min</span>(<span class="fu">as.Date</span>(dist<span class="sc">$</span>Date)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in strptime(x, ff): unknown timezone 'British Columbia Standard Time'
+Warning in strptime(x, ff): unknown timezone 'British Columbia Standard Time'</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>df_day <span class="ot">&lt;-</span> <span class="fu">ds</span>(dist, <span class="at">truncation =</span> TRUNCATION_M, <span class="at">key =</span> df_best<span class="sc">$</span>ddf<span class="sc">$</span>ds<span class="sc">$</span>aux<span class="sc">$</span>ddfobj<span class="sc">$</span>type,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">adjustment =</span> <span class="cn">NULL</span>, <span class="at">formula =</span> <span class="sc">~</span> Species <span class="sc">+</span> pabove2 <span class="sc">+</span> survey_day)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">"selected"</span>, <span class="st">"+ survey day"</span>),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">AIC =</span> <span class="fu">c</span>(<span class="fu">AIC</span>(df_best)<span class="sc">$</span>AIC, <span class="fu">AIC</span>(df_day)<span class="sc">$</span>AIC),</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">avg_p =</span> <span class="fu">c</span>(<span class="fu">summary</span>(df_best)<span class="sc">$</span>ds<span class="sc">$</span>average.p, <span class="fu">summary</span>(df_day)<span class="sc">$</span>ds<span class="sc">$</span>average.p))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         model      AIC     avg_p
+1     selected 3727.914 0.6688169
+2 + survey day 3726.563 0.6707596</code></pre>
+</div>
+</div>
+<p>Adding the survey day changes AIC by -1.4, within the two units that count as a tie, and the average detection probability hardly moves. In the RMNP analysis, with its own canopy metric, the improvement was larger (about 3 AIC units), again with almost no change in average detection probability. A trend in detectability matters most when parts of the study area were flown at different times of the survey: if the north was flown in the first week and the south in the last, a change in detectability would look like a change in density. If the check shows a clear effect, keep the covariate in the detection function.</p>
+</section>
 <section id="saving" class="level2">
 <h2 class="anchored" data-anchor-id="saving">Saving</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(df_best, <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"detection_function.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(df_best, <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"detection_function.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Next:</strong> <a href="../workflow/dsm.html">Fitting a density surface model</a>.</p>
 </section>

@@ -46,31 +46,43 @@ design_seg <- readRDS(here("workflow", "outputs", "simulation_designs.rds"))$des
 
 ## The covariate surface
 
-`cov.surface` takes a single-layer raster, read at the animals' `x` and `y` coordinates, so it must be in the same CRS as the region. We write the canopy cover layer to its own GeoTIFF. A file path is better than an in-memory raster for parallel runs, because each worker then reads the file itself instead of receiving a copy of the raster.
+`cov.surface` takes a single-layer raster, read at the animals' `x` and `y` coordinates, so it must be in the same CRS as the region. The lidar is on its native UTM grid (see [*Adding covariates*](covariates.qmd#covariate-rasters)), so here, unlike for extraction, we have to reproject it. Bilinear resampling smooths the 10 m cells slightly; for simulating detectability, which only needs a realistic canopy at each simulated animal, that is acceptable.
+
+We also prepare the raster so that every animal finds a value:
+
+- crop it to the region plus a buffer of one truncation distance, which keeps the file small;
+- fill cells without lidar with the median of the surveyed segments, the same rule as for the density grid in [*From density surface model to simulation*](simulation-density.qmd#covariates-for-the-grid). Otherwise `dsims` gives animals outside the raster the raster mean and warns in every repetition.
+
+We write the result to its own GeoTIFF. A file path is better than an in-memory raster for parallel runs, because each worker then reads the file itself instead of receiving a copy of the raster.
 
 ```{r}
 #| label: surface
 lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
-stopifnot(same.crs(lidar, region@region))
+names(lidar) <- c("pabove2", "zmax")
+region_vect <- vect(st_buffer(region@region, TRUNCATION_M))
+canopy <- project(lidar[["pabove2"]], crs(region_vect), method = "bilinear", res = 10) |>
+  crop(region_vect)
+set.seed(1)
+sample_pts <- spatSample(vect(region@region), 5000)
+mean(is.na(extract(canopy, sample_pts)[, 2])) # share of the region without lidar
+canopy <- subst(canopy, NA, segs_median[["pabove2"]])
 canopy_file <- here("workflow", "outputs", "pabove2_10m.tif")
-writeRaster(lidar[[1]], canopy_file, overwrite = TRUE, names = "pabove2")
+writeRaster(canopy, canopy_file, overwrite = TRUE, names = "pabove2")
 ```
-
-Animals outside the raster, here in the part of the park without lidar data, get the raster mean, and `dsims` warns when this happens.
 
 ## Detectability that depends on canopy
 
-We use the fitted hazard-rate detection function for moose: the scale parameter at zero canopy cover, the shape parameter, and the canopy coefficient. The name of the entry in `cov.surface` must match the name in `cov.param`.
+We use the fitted detection function for moose from the parameter list `det_par`: the key function, the scale parameter at zero canopy cover, the shape parameter (for a hazard-rate key), and the canopy coefficient. The name of the entry in `cov.surface` must match the name in `cov.param`.
 
 ```{r}
 #| label: detectability
 detect_canopy <- make.detectability(
-  key.function = "hr",
-  scale.param = scale_species[["Moose"]],
-  shape.param = shape,
-  cov.param = list(pabove2 = beta_pabove2),
+  key.function = det_par$key,
+  scale.param = det_par$scale[["Moose"]],
+  shape.param = det_par$shape,
+  cov.param = list(pabove2 = det_par$beta_pabove2),
   cov.surface = list(pabove2 = canopy_file),
-  truncation = TRUNCATION_M
+  truncation = det_par$truncation
 )
 ```
 
@@ -93,7 +105,8 @@ A single simulated survey shows the covariate at work. The canopy value at each 
 set.seed(2025)
 sim_one <- make.simulation(reps = 1, design = design_seg, population.description = pop_descs$Moose,
                            detectability = detect_canopy,
-                           ds.analysis = make.ds.analysis(dfmodel = ~1, key = "hr", truncation = TRUNCATION_M))
+                           ds.analysis = make.ds.analysis(dfmodel = ~1, key = det_par$key,
+                                                          truncation = TRUNCATION_M))
 survey <- run.survey(sim_one)
 detections <- survey@dist.data[!is.na(survey@dist.data$object), ]
 nrow(detections)
@@ -123,8 +136,8 @@ We run three simulations of the segmented grid design, each with 100 repetitions
 
 ```{r}
 #| label: analyses
-analysis_null <- make.ds.analysis(dfmodel = ~1, key = "hr", truncation = TRUNCATION_M)
-analysis_canopy <- make.ds.analysis(dfmodel = list(~1, ~pabove2), key = c("hr", "hr"),
+analysis_null <- make.ds.analysis(dfmodel = ~1, key = det_par$key, truncation = TRUNCATION_M)
+analysis_canopy <- make.ds.analysis(dfmodel = list(~1, ~pabove2), key = rep(det_par$key, 2),
                                     truncation = TRUNCATION_M, criteria = "AIC")
 ```
 
@@ -150,7 +163,7 @@ names(sims) <- scenarios
 
 ## Results
 
-For each simulation we extract the density of individuals (true and mean estimate, animals per km²), the bias, the root mean squared error relative to the true density (RRMSE), the proportion of 95% confidence intervals containing the true density, and the mean coefficient of variation. We also compare the true average detection probability of the groups in the covered area ($P_a$) with its estimate.
+For each simulation we extract the density of individuals (true and mean estimate, animals per km²), the bias, the root mean squared error relative to the true density (RRMSE), the proportion of 95% confidence intervals containing the true density, the mean and the empirical coefficient of variation (see [*Survey designs with subplots*](simulation-design.qmd#simulating-the-designs)), and the number of repetitions used. We also compare the true average detection probability of the groups in the covered area ($P_a$) with its estimate.
 
 ```{r}
 #| label: results
@@ -158,22 +171,26 @@ sim_metrics <- function(sim) {
   s <- summary(sim, description.summary = FALSE)
   D <- s@individuals$D[nrow(s@individuals$D), ]
   det <- s@detection
+  used <- sum(sim@results$Detection[1, "SuccessfulModels", seq_len(sim@reps)] > 0, na.rm = TRUE)
   data.frame(true_D = D$Truth * 1e6, mean_D = D$mean.Estimate * 1e6,
              bias_pct = D$percent.bias, rrmse = D$RMSE / D$Truth,
              ci_coverage = D$CI.coverage.prob, mean_cv = D$mean.se / D$mean.Estimate,
-             true_Pa = det$mean.observed.Pa[nrow(det)], est_Pa = det$mean.estimate.Pa[nrow(det)])
+             emp_cv = D$sd.of.means / D$mean.Estimate,
+             true_Pa = det$mean.observed.Pa[nrow(det)], est_Pa = det$mean.estimate.Pa[nrow(det)],
+             reps_used = used)
 }
 results <- cbind(scenario = scenarios, do.call(rbind, lapply(sims, sim_metrics)))
 rownames(results) <- NULL
 knitr::kable(results, digits = 3)
 ```
 
-How often did AIC choose the canopy model? The `Detection` results record which candidate model was selected in each repetition.
+How often did AIC choose the canopy model? The `Detection` results record which candidate model was selected in each repetition. Repetitions in which no model could be fitted are skipped by `dsims`, so we count only the successful ones.
 
 ```{r}
 #| label: selection
-selected <- sims[["canopy, AIC"]]@results$Detection[1, "SelectedModel", seq_len(REPS)]
-canopy_share <- mean(selected == 2) # model 2 is ~pabove2
+det_res <- sims[["canopy, AIC"]]@results$Detection[1, , seq_len(REPS)]
+ok <- det_res["SuccessfulModels", ] > 0 & !is.na(det_res["SelectedModel", ])
+canopy_share <- mean(det_res["SelectedModel", ok] == 2) # model 2 is ~pabove2
 canopy_share
 ```
 
@@ -194,17 +211,105 @@ ggplot(estimates, aes(D, scenario)) +
 
 With `r REPS` repetitions, the Monte Carlo standard error of the bias is roughly the RRMSE divided by 10, here one to two percentage points, and that of the confidence interval coverage about 0.02.
 
-- **Detectability.** The fitted canopy effect is weak (a coefficient of `r round(beta_pabove2, 4)` per percentage point of `pabove2`). Canopy therefore lowers the average detection probability of moose groups only slightly, from `r round(results$true_Pa[1], 2)` to `r round(results$true_Pa[2], 2)`.
+- **Detectability.** The fitted canopy effect is weak (a coefficient of `r round(det_par$beta_pabove2, 4)` per percentage point of `pabove2`). Canopy therefore lowers the average detection probability of moose groups only slightly, from `r round(results$true_Pa[1], 2)` to `r round(results$true_Pa[2], 2)`.
 - **Ignoring canopy.** With canopy-dependent detectability, a detection function without covariates (`~1`) still estimates overall density with a bias of `r round(results$bias_pct[2], 1)`% and an RRMSE of `r round(results$rrmse[2], 3)`, close to the constant-detectability reference (`r round(results$rrmse[1], 3)`). This is pooling robustness: the detection function averages over the variation in detectability, and because the design samples canopy conditions in proportion to their extent, the average is the right one.
-- **Including canopy.** AIC chose the canopy model in `r round(100 * canopy_share)`% of repetitions. Offering it made the estimates worse rather than better: the RRMSE rose to `r round(results$rrmse[3], 3)` and the bias to `r round(results$bias_pct[3], 1)`%. With an effect this weak, the extra parameter adds variance, and a hazard-rate model with a covariate is harder to fit reliably to a single survey's data than one without.
+- **Including canopy.** AIC chose the canopy model in `r round(100 * canopy_share)`% of repetitions: with an effect this weak, a single survey rarely has the data to detect it. Offering the model gave an RRMSE of `r round(results$rrmse[3], 3)` and a bias of `r round(results$bias_pct[3], 1)`%. The Monte Carlo error of the RRMSE is about 0.01, so differences of this size between the scenarios are small, and both analyses are adequate for the overall density.
 
 ## Discussion
 
-For moose in Riding Mountain National Park, the canopy effect estimated from the 10 m lidar is too weak to matter for the overall density. The simpler analysis without the covariate is both unbiased and more precise. That conclusion depends on the size of the effect. In the RMNP paper, the canopy coefficient was more than twice as strong, and in denser forest the loss of detections under canopy would be larger; rerunning this article with a stronger `cov.param` shows how the conclusions change.
+For moose in Riding Mountain National Park, the canopy effect estimated from the 10 m lidar is too weak to matter for the overall density. That conclusion depends on the size of the effect. The RMNP analysis, which used cover above the mean canopy height instead of `pabove2`, estimated a coefficient about twice as large per percentage point; the two metrics are on different scales, so this is only indicative. In denser forest the loss of detections under canopy would be larger. Rerunning this article with a stronger `cov.param` shows how the conclusions change.
 
 Pooling robustness also has limits: it does not protect estimates for parts of the area where detectability differs from the average, such as density in dense forest alone. It also requires the design to sample canopy conditions representatively [@rexstad2023]. A design whose transects under-sample dense forest, or estimates reported by habitat, need the canopy covariate in the analysis. Those are the situations where simulating detectability from the canopy raster is most useful, because constant detectability would hide the problem.
 
 The [next article](simulation-multispecies.qmd) combines it with species-specific detectability to simulate a multi-species survey.
+
+## Different platforms, same transects
+
+The same design can be flown by different platforms, each with its own detection function. A typical question is whether a drone can replace a helicopter on an existing set of transects. Each platform needs its own `make.detectability()` and its own truncation distance, and the design's truncation must match the platform's.
+
+As an illustration we add a helicopter with human observers. In the [multi-platform simulations](../sim_multiplatform.qmd), helicopter observers searched 600 m to each side with an effective strip of about 176 m. We choose the half-normal scale that gives this effective strip, and keep the canopy effect of the drone, which is an assumption.
+
+```{r}
+#| label: helicopter
+W_HELI <- 600
+esw_hn <- function(sigma, w) sigma * sqrt(2 * pi) * (pnorm(w / sigma) - 0.5)
+sigma_heli <- uniroot(function(s) esw_hn(s, W_HELI) - 176, c(50, 1000))$root
+round(sigma_heli)
+
+detect_heli <- make.detectability(
+  key.function = "hn",
+  scale.param = sigma_heli * exp(-det_par$beta_pabove2 * segs_median[["pabove2"]]),
+  cov.param = list(pabove2 = det_par$beta_pabove2),
+  cov.surface = list(pabove2 = canopy_file),
+  truncation = W_HELI
+)
+design_heli <- design_seg
+design_heli@truncation <- W_HELI
+analysis_heli <- make.ds.analysis(dfmodel = list(~1, ~pabove2), key = c("hn", "hn"),
+                                  truncation = W_HELI, criteria = "AIC")
+```
+
+The scale at zero canopy is set so that the scale at the median canopy cover gives the 176 m effective strip. Copying the design and changing `@truncation` is enough for `run.simulation()`; the coverage scores stored in the design would no longer be valid, and the `dssd` fork warns about this if you try to use them.
+
+```{r}
+#| label: simulate-heli
+#| cache: true
+#| warning: false
+set.seed(2025)
+sim_heli <- make.simulation(reps = REPS, design = design_heli, population.description = pop_descs$Moose,
+                            detectability = detect_heli, ds.analysis = analysis_heli) |>
+  run.simulation(run.parallel = TRUE)
+platforms <- rbind(cbind(platform = "drone, gimbal camera", results[3, -1]),
+                   cbind(platform = "helicopter observers", sim_metrics(sim_heli)))
+knitr::kable(platforms, digits = 3)
+```
+
+The effective strip is the average detection probability times the truncation distance: about `r round(platforms$true_Pa[1] * TRUNCATION_M)` m on each side for the drone and `r round(platforms$true_Pa[2] * W_HELI)` m for the helicopter. On the same transects, the platform with the wider effective strip detects more groups and gives the more precise estimate (RRMSE `r round(platforms$rrmse[1], 3)` for the drone, `r round(platforms$rrmse[2], 3)` for the helicopter). The drone's strip here is wider than the 187 m assumed in the multi-platform simulations, because this tutorial's detection function differs from the one fitted in the RMNP analysis. Both analyses choose between `~1` and `~pabove2` by AIC, as in a real survey. For a full comparison, also give each platform its own flight cost: the helicopter flies the transects faster, but the drone can fly longer per day at lower cost, as discussed in the [best practice guide](../guide/limits.qmd).
+
+## Can the detection function be transferred to a new site?
+
+The detection function was fitted in RMNP. Using it to plan a survey elsewhere assumes that detectability depends on canopy in the same way there, and that the new site's canopy lies within the range the function was fitted on. The second part can be checked before any flying, by comparing the canopy at the RMNP detections with the canopy over the target area. Here we use the whole park as the target, to show the steps; for a new site, read its own lidar layer instead.
+
+```{r}
+#| label: transfer
+model_data <- readRDS(here("workflow", "outputs", "model_data.rds"))
+source_cov <- model_data$dist$pabove2
+target_cov <- values(mask(canopy, vect(region@region)), na.rm = TRUE)[, 1]
+target_cov <- sample(target_cov, min(1e5, length(target_cov)))
+
+ks <- suppressWarnings(ks.test(source_cov, target_cov))
+range_src <- quantile(source_cov, c(0.01, 0.99))
+c(KS_D = unname(ks$statistic),
+  share_in_range = mean(target_cov >= range_src[1] & target_cov <= range_src[2]))
+```
+
+The Kolmogorov–Smirnov statistic $D$ is the largest gap between the two cumulative distributions (0 = identical, 1 = no overlap). The second number is the share of the target area whose canopy lies within the 1–99% range of canopy at the detections. Detections are not a random sample of the area, so some difference is expected: animals are seen more often in the open. Here $D$ is `r round(ks$statistic, 2)` and `r round(100 * mean(target_cov >= range_src[1] & target_cov <= range_src[2]))`% of the park lies within the range, so the detection function is applied almost entirely to canopy conditions it was fitted on. For a site where a large share falls outside the range, the simulated detectability there would be an extrapolation.
+
+The detection function can also be mapped onto the target area. For a half-normal key, the average detection probability within truncation distance $w$ of an animal with scale $\sigma$ has a closed form, $P_a = \sigma\sqrt{2\pi}\,(\Phi(w/\sigma) - 0.5) / w$, so each canopy value translates directly into a detection probability.
+
+```{r}
+#| label: fig-transfer
+#| fig-cap: "Canopy cover at the RMNP detections and over the target area (top), and the average detection probability of a moose group that each canopy value implies (bottom)."
+#| fig-height: 6
+pa_hn <- function(cov) {
+  sigma <- det_par$scale[["Moose"]] * exp(det_par$beta_pabove2 * cov)
+  esw_hn(sigma, det_par$truncation) / det_par$truncation
+}
+dens <- rbind(data.frame(where = "RMNP detections", pabove2 = source_cov),
+              data.frame(where = "target area", pabove2 = target_cov))
+p1 <- ggplot(dens, aes(pabove2, colour = where)) + geom_density() +
+  labs(x = NULL, y = "Density", colour = NULL) + theme_minimal()
+p2 <- ggplot(data.frame(pabove2 = 0:70), aes(pabove2, pa_hn(pabove2))) + geom_line() +
+  annotate("rect", xmin = range_src[1], xmax = range_src[2], ymin = -Inf, ymax = Inf, alpha = 0.1) +
+  labs(x = "Canopy cover, pabove2 (%)", y = expression(P[a])) + theme_minimal()
+if (det_par$key == "hn") {
+  gridExtra::grid.arrange(p1, p2, ncol = 1)
+} else {
+  p1
+}
+```
+
+The shaded band is the range of canopy covered by the detections. Outside it, the detection function is extrapolated, and the simulated detectability is an assumption rather than an estimate.
 
 ## Saving
 

@@ -43,9 +43,25 @@ quiet(check_survey_data(sightings, transects, area, crs = LOCAL, covariates = co
 
 # Missing column
 expect_fail(check_raw(s = sightings[, -2]), "sightings: required columns")
-# Missing group size
+# Missing group size is a warning (set it to 1 if the group was not tallied)
 s <- sightings; s$size[3] <- NA
-expect_fail(check_raw(s = s), "sightings: group size present")
+stopifnot(status_of(quiet(check_raw(s = s)), "sightings: group size present") == "WARN")
+# A transect stored twice
+t <- rbind(transects, transects[2, ])
+stopifnot(status_of(quiet(check_raw(t = t)), "transects: no duplicate lines") == "WARN")
+# Dates: line 1 flown on day 1, lines 2 and 3 on day 2
+transects$date <- c("2025-02-01", "2025-02-02", "2025-02-02")
+s <- sightings; s$date <- ifelse(xy[, 1] < 3500, "2025-02-01", "2025-02-02")
+res <- quiet(check_survey_data(s, transects, area, crs = LOCAL, date = "date", transect_date = "date",
+                               stop_on_fail = FALSE))
+stopifnot(status_of(res, "dates: nearest transect flown on the same date") == "PASS")
+s$date[tail(which(s$date == "2025-02-02"), 1)] <- "2025-02-01"
+s$date[2] <- "2025-03-01"
+res <- quiet(check_survey_data(s, transects, area, crs = LOCAL, date = "date", transect_date = "date",
+                               stop_on_fail = FALSE))
+stopifnot(status_of(res, "dates: nearest transect flown on the same date") == "WARN",
+          status_of(res, "dates: a transect was flown on each sighting's date") == "WARN")
+transects$date <- NULL
 # Group size stored as text
 s <- sightings; s$size <- as.character(s$size)
 expect_fail(check_raw(s = s), "sightings: group size numeric")
@@ -119,10 +135,10 @@ if (file.exists(here("data", "RMNP", "RMNPsightings.csv"))) {
   # The raw file flags two double counts with group size 0 ...
   res <- quiet(check_survey_data(obs_raw, tr, ar, crs = LOCAL, covariates = lidar, stop_on_fail = FALSE))
   stopifnot(status_of(res, "sightings: group size > 0") == "FAIL")
-  # ... and passes once they are removed
+  # ... and passes once they are removed. The duplicated flight lines are a warning.
   res <- quiet(check_survey_data(obs_raw[obs_raw$size > 0, ], tr, ar, crs = LOCAL, covariates = lidar,
                                  stop_on_fail = FALSE))
-  stopifnot(!any(res$status == "FAIL"))
+  stopifnot(!any(res$status == "FAIL"), status_of(res, "transects: no duplicate lines") == "WARN")
 }
 if (file.exists(here("workflow", "outputs", "model_data.rds"))) {
   md <- readRDS(here("workflow", "outputs", "model_data.rds"))
