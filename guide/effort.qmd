@@ -57,15 +57,14 @@ In a 10 × 10 km area divided into 2 × 2 km blocks (one block is about one day'
 
 | Animals per km² | Blocks needed (0% overlap) | Transect length |
 |---|---|---|
-| 0.9 | 9 of 25 | about 500 km |
-| 0.3–0.8 | 16 of 25 | about 900 km |
-| below 0.3 | all 25 (a full census) | about 1,400 km |
+| 0.4–0.9 | 16 of 25 | about 900 km |
+| 0.05–0.3 | all 25 (a full census) | about 1,400 km |
 
-: From [Quadcopter simulations](../sim_quadcopter.qmd). Four blocks never met the target.
+: From [Quadcopter simulations](../sim_quadcopter.qmd), with densities grouped as in the manuscript. Four and nine blocks never met the target.
 
 - [Fly strips with 0–10% overlap.]{.action} Overlap doesn't add information, because the same animals are counted again. 65% overlap needed 2.9 times the flying of 0% overlap for the same precision. A small overlap (about 10%) guards against gaps from wind drift or positioning error. [Simulation]{.ev .ev-sim}
 - [Wider line spacing saves flying but costs precision.]{.action} Lines 200 m apart were unbiased but met the target only at the highest densities with all 25 blocks. [Simulation]{.ev .ev-sim}
-- **For moose**, at Alberta densities (0.085–0.44 per km²), a quadcopter survey of a 100 km² area needs at least 16 of 25 blocks, or a full census.
+- **For moose**, at Alberta densities (0.085–0.44 per km²), a quadcopter survey of a 100 km² area needs a full census in most units; 16 of 25 blocks are enough only above about 0.4 per km².
 - **At low density**, with few blocks many surveys detect nothing at all. [Simulation]{.ev .ev-sim}
 
 ## What is not known

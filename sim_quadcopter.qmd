@@ -6,11 +6,13 @@ title: "When Is a Quadcopter the Right Tool for Wildlife Surveys?"
 
 **Status**: manuscript in revision, *Journal for Nature Conservation*. Results may change before publication.
 
+**Code and results**: [QuadcopterSurveySim](https://codeberg.org/hambrecht/QuadcopterSurveySim) (Codeberg)
+
 ---
 
 ## In brief
 
-Simulated quadcopter surveys of a 10 × 10 km area showed that strip transects with a downward thermal camera give unbiased density estimates at any overlap. Overlap does not improve precision, because overlapping strips record the same animals; it only adds flying. Precision depends on the number of sample blocks surveyed. At moose densities, a quadcopter needs at least 16 of 25 blocks, or a full census.
+Simulated quadcopter surveys of a 10 × 10 km area showed that strip transects with a downward thermal camera give unbiased density estimates at any overlap. Overlap does not improve precision, because overlapping strips record the same animals; it only adds flying. Precision depends on the number of sample blocks surveyed. At moose densities, a quadcopter needs 16 of 25 blocks at the higher densities and a full census below about 400 animals per 1,000 km².
 
 ## Why this study
 
@@ -52,12 +54,13 @@ Overlapping strips count the same animals again. All overlap levels therefore ha
 
 | Animals per 1,000 km² | 0% overlap | 10% overlap | 65% overlap | 200 m spacing | Gimbal |
 |---|---|---|---|---|---|
-| 50–200 | 25 blocks (1,400 km) | 25 blocks (1,550 km) | 25 blocks (4,000 km) | not met | not met |
-| 300–700 | 16 blocks (896 km) | 16 blocks (992 km) | 16 blocks (2,560 km) | not met | not met |
-| 800 | 16 blocks (896 km) | 16 blocks (992 km) | 16 blocks (2,560 km) | 25 blocks (500 km) | not met |
-| 900 | 9 blocks (504 km) | 9 blocks (558 km) | 9 blocks (1,440 km) | 25 blocks (500 km) | not met |
+| 50–100 | 25 blocks (1,400 km) | 25 blocks (1,550 km) | 25 blocks (4,000 km) | not met | not met |
+| 200–300 | 25 blocks (1,400 km) | 25 blocks (1,550 km) | 25 blocks (4,000 km) | not met | not met |
+| 400–500 | 16 blocks (896 km) | 16 blocks (992 km) | 16 blocks (2,560 km) | not met | not met |
+| 600–700 | 16 blocks (896 km) | 16 blocks (992 km) | 16 blocks (2,560 km) | not met | not met |
+| 800–900 | 16 blocks (896 km) | 16 blocks (992 km) | 16 blocks (2,560 km) | 25 blocks (500 km) | not met |
 
-: Smallest number of 2 × 2 km blocks meeting CV ≤ 0.15 and bias within 10%, with total transect length. Four blocks never met the target.
+: Smallest number of 2 × 2 km blocks meeting CV ≤ 0.15 and bias within 10% at both densities of the class, with total transect length (Table 2 of the manuscript). Four and nine blocks never met the target for a whole class.
 
 ![Lowest density at which each design and number of blocks met the target, against total transect length. From the manuscript in revision.](figures/quad_fig6.png){fig-alt="Plot of lowest density meeting the precision target against transect length; 0% and 10% overlap meet it at lower density with more blocks, gimbal never meets it."}
 
@@ -77,7 +80,7 @@ At low density with few blocks, many surveys detected nothing at all; with 4 blo
 
 - Use a quadcopter for small areas (up to about 100 km²) and moderate to high densities.
 - Fly strips with 0–10% overlap. Use about 10% to guard against gaps from wind drift or positioning error.
-- Plan the number of blocks from the density: for moose in Alberta (0.085–0.44 per km²), at least 16 of 25 blocks, or a full census.
+- Plan the number of blocks from the density: for moose in Alberta (0.085–0.44 per km²), a full census in most units, and 16 of 25 blocks only where density is above about 0.4 per km².
 - Use the rule of thumb to check whether your survey can deliver enough detections.
 
 ## Limits

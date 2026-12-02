@@ -380,7 +380,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Truncate the far detections.</strong> Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 272 m. <span class="ev ev-field">Field</span></li>
 <li><strong>Fit a detection function</strong> (multiple-covariate distance sampling) with species and lidar canopy as covariates, and compare candidate models by AIC. <span class="ev ev-field">Field</span></li>
 <li><strong>Estimate density and abundance</strong>, either for the whole area (design-based) or with a density surface model (step 5).</li>
-<li><strong>Optional: map density with a density surface model (DSM).</strong> This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map and can reduce uncertainty. In RMNP, the CVs of the habitat models were 0.10 for moose, 0.12 for deer and 0.19 for elk. <span class="ev ev-field">Field</span></li>
+<li><strong>Optional: map density with a density surface model (DSM).</strong> This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map and can reduce uncertainty. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.23 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 3–13%. <span class="ev ev-field">Field</span></li>
 </ol>
 <ul>
 <li><span class="action">Pool species in one detection function</span>, with species as a covariate. With only three and five detections, bison and wolf could not have been estimated alone. <span class="ev ev-field">Field</span></li>
@@ -421,7 +421,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<!-- GAP: Alberta-specific sources (GoA lidar program / open data portal) with links -->
+<p><strong>Where to get lidar.</strong> Natural Resources Canada publishes airborne lidar free of charge in its <a href="https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947">CanElevation</a> series; coverage is growing but not complete. Forest companies often hold lidar for their tenures and may share it. Check the acquisition date and season: leaf-off lidar matches what the camera sees in winter.</p>
 </section>
 <section id="can-i-compare-with-earlier-helicopter-surveys" class="level2">
 <h2 class="anchored" data-anchor-id="can-i-compare-with-earlier-helicopter-surveys">Can I compare with earlier helicopter surveys?</h2>

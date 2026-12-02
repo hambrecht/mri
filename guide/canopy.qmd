@@ -37,7 +37,7 @@ In Riding Mountain National Park, the chance of detecting an animal fell with di
 - [Prefer fine-resolution canopy data.]{.action} The lidar metrics were used at 10 m resolution, close to the scale of a single detection. [Field]{.ev .ev-field}
 - [Fit one detection function for all species, with species and canopy as covariates.]{.action} This makes the most of the data and allowed even species with three to five detections to be estimated. [Field]{.ev .ev-field}
 
-<!-- GAP: availability of airborne lidar in Alberta (GoA provincial lidar, CanElevation coverage) and where to get it -->
+- [Find out early whether lidar exists for the survey area.]{.action} Natural Resources Canada publishes airborne lidar free of charge in its [CanElevation](https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947) series, and forest companies often hold lidar for their tenures. Check when it was flown: leaf-off lidar matches what the camera sees in winter.
 
 ## What is not known
 
@@ -46,7 +46,6 @@ In Riding Mountain National Park, the chance of detecting an animal fell with di
 
 How to reduce these unknowns:
 
-- Survey when animals are more likely to be in the open. <!-- GAP: winter habitat use / time of day when moose are most exposed (literature) -->
 - Use GPS-collared animals to measure the share that are missed.
 - Use two cameras (forward and backward looking) as independent observers.
 

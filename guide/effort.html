@@ -447,7 +447,7 @@ ul.task-list li input[type="checkbox"] {
 <p>A quadcopter with a downward (nadir) camera flies <strong>strip transects</strong>: every animal inside a narrow strip is assumed to be counted. About <strong>45 detections</strong> give a CV of about 0.15. <span class="ev ev-sim">Simulation</span></p>
 <p>In a 10 × 10 km area divided into 2 × 2 km blocks (one block is about one day’s flying within visual line of sight), strip transects met a CV of 0.15 with less than 10% bias when: <span class="ev ev-sim">Simulation</span></p>
 <table class="caption-top table">
-<caption>From <a href="../sim_quadcopter.html">Quadcopter simulations</a>. Four blocks never met the target.</caption>
+<caption>From <a href="../sim_quadcopter.html">Quadcopter simulations</a>, with densities grouped as in the manuscript. Four and nine blocks never met the target.</caption>
 <thead>
 <tr class="header">
 <th>Animals per km²</th>
@@ -457,17 +457,12 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>0.9</td>
-<td>9 of 25</td>
-<td>about 500 km</td>
-</tr>
-<tr class="even">
-<td>0.3–0.8</td>
+<td>0.4–0.9</td>
 <td>16 of 25</td>
 <td>about 900 km</td>
 </tr>
-<tr class="odd">
-<td>below 0.3</td>
+<tr class="even">
+<td>0.05–0.3</td>
 <td>all 25 (a full census)</td>
 <td>about 1,400 km</td>
 </tr>
@@ -476,7 +471,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><span class="action">Fly strips with 0–10% overlap.</span> Overlap doesn’t add information, because the same animals are counted again. 65% overlap needed 2.9 times the flying of 0% overlap for the same precision. A small overlap (about 10%) guards against gaps from wind drift or positioning error. <span class="ev ev-sim">Simulation</span></li>
 <li><span class="action">Wider line spacing saves flying but costs precision.</span> Lines 200 m apart were unbiased but met the target only at the highest densities with all 25 blocks. <span class="ev ev-sim">Simulation</span></li>
-<li><strong>For moose</strong>, at Alberta densities (0.085–0.44 per km²), a quadcopter survey of a 100 km² area needs at least 16 of 25 blocks, or a full census.</li>
+<li><strong>For moose</strong>, at Alberta densities (0.085–0.44 per km²), a quadcopter survey of a 100 km² area needs a full census in most units; 16 of 25 blocks are enough only above about 0.4 per km².</li>
 <li><strong>At low density</strong>, with few blocks many surveys detect nothing at all. <span class="ev ev-sim">Simulation</span></li>
 </ul>
 </section>

@@ -484,7 +484,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="what-drones-cannot-do-yet">What drones cannot do (yet)</h2>
 <ul>
 <li><strong>See animals that are completely hidden.</strong> Detection falls as canopy gets denser, and it is not known how many animals are missed altogether under dense cover. <span class="ev ev-field">Field</span></li>
-<li><strong>Reliably tell sex and age in winter.</strong> This was not tested in this project.<!-- GAP: literature on sex/age/antler classification from drone thermal/RGB --></li>
+<li><strong>Reliably tell sex and age.</strong> The colour zoom camera can show sex and age only in good conditions: close range, little cover and good light. It cannot be relied on for every group in a survey. <span class="ev ev-practice">Practice</span></li>
 <li><strong>Count without a person checking.</strong> Automated detection finds about two thirds of animals and confuses moose with deer; it is a screening tool, not a counter. <span class="ev ev-field">Field</span></li>
 <li><strong>Cover a WMU efficiently with a quadcopter.</strong> Quadcopters with a downward camera search a narrow strip, and a WMU would need hundreds of launches. <span class="ev ev-sim">Simulation</span></li>
 <li><strong>Continue a helicopter time series automatically.</strong> A drone survey is a different method. Its estimates are not directly comparable to earlier helicopter estimates without a planned overlap.</li>
@@ -502,7 +502,7 @@ ul.task-list li input[type="checkbox"] {
   A[How large is the survey area?] --&gt;|"WMU scale&lt;br/&gt;(hundreds to thousands of km²)"| B[Fixed-wing drone&lt;br/&gt;with gimbal thermal + colour camera]
   B --&gt; B1[Line transects, zigzag or parallel lines&lt;br/&gt;Distance sampling with canopy covariate]
   A -.-&gt;|"Special case: small area&lt;br/&gt;(up to about 100 km²)"| C[Quadcopter with&lt;br/&gt;downward thermal camera]
-  C -.-&gt; C1[Strip transects in blocks, 0–10% overlap&lt;br/&gt;Below about 0.3 animals per km²:&lt;br/&gt;survey the whole area]
+  C -.-&gt; C1[Strip transects in blocks, 0–10% overlap&lt;br/&gt;Below about 0.4 animals per km²:&lt;br/&gt;survey the whole area]
   style B fill:#e3efe6,stroke:#00452c,stroke-width:2px
   style B1 fill:#e3efe6,stroke:#00452c
 </pre>
@@ -517,7 +517,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="ten-things-to-do">Ten things to do</h2>
 <p>For a fixed-wing drone survey:</p>
 <ol type="1">
-<li><span class="action">Choose the camera before the aircraft.</span> The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways searched about 180 m to each side, a downward camera 35 m. <span class="ev ev-sim">Simulation</span> <span class="ev ev-field">Field</span> → <a href="../guide/platform.html">Platform and camera</a></li>
+<li><span class="action">Choose the camera before the aircraft.</span> The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways had an effective strip of about 180 m to each side, a downward camera 35 m. <span class="ev ev-sim">Simulation</span> <span class="ev ev-field">Field</span> → <a href="../guide/platform.html">Platform and camera</a></li>
 <li><span class="action">Plan for the number of detections, not the area covered.</span> Aim for at least 60–80 detections per species and 150–200 for a CV of about 0.15. <span class="ev ev-sim">Simulation</span> <span class="ev ev-lit">Literature</span> → <a href="../guide/effort.html">How much flying</a></li>
 <li><span class="action">Use zigzag or continuous parallel lines for fixed-wing drones.</span> A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. <span class="ev ev-sim">Simulation</span> → <a href="../guide/effort.html">How much flying</a></li>
 <li><span class="action">Sampling blocks are fine, if they are placed at random.</span> Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. <span class="ev ev-sim">Simulation</span> → <a href="../guide/effort.html">How much flying</a></li>
@@ -532,12 +532,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="about-this-guide" class="level2">
 <h2 class="anchored" data-anchor-id="about-this-guide">About this guide</h2>
 <p>This guide was developed in Theme 4 of the <a href="https://friresearch.ca/project/moose-research-initiative">Moose Research Initiative</a>, a collaboration of the University of British Columbia, fRI Research and the Government of Alberta, funded by the Forest Resource Improvement Association of Alberta. The studies behind it are summarised under <a href="../sim.html">Supporting research</a>, and the analysis can be reproduced with the <a href="../workflow/index.html">R workflow</a>.</p>
-<p><strong>Authors:</strong> Leonard Hambrecht, Nicholas C. Coops, Gord Stenhouse, Hiroto Goto</p>
-<p><strong>Last updated:</strong> 26 November 2026. The guide will be revised as new results become available.</p>
+<p><strong>Authors:</strong> Leonard Hambrecht, Hiroto Goto, Nicholas C. Coops, Gord Stenhouse</p>
+<p><strong>Last updated:</strong> December 2026. The guide will be revised as new results become available.</p>
 <section id="how-to-cite-this-guide" class="level3">
 <h3 class="anchored" data-anchor-id="how-to-cite-this-guide">How to cite this guide</h3>
 <div class="cite-box">
-<p>Hambrecht, L., Coops, N. C., Stenhouse, G., &amp; Goto, H. (2026). <em>Drones for moose and ungulate surveys: a best practice guide</em>. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. <a href="https://hambrecht.github.io/mri/guide/" class="uri">https://hambrecht.github.io/mri/guide/</a></p>
+<p>Hambrecht, L., Goto, H., Coops, N. C., &amp; Stenhouse, G. (2026). <em>Drones for moose and ungulate surveys: a best practice guide</em>. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. <a href="https://hambrecht.github.io/mri/guide/" class="uri">https://hambrecht.github.io/mri/guide/</a></p>
 </div>
 
 

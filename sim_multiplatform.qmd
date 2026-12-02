@@ -6,6 +6,8 @@ title: "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surve
 
 **Published**: *Ecology and Evolution* 16, e74734 (2026), open access. [doi.org/10.1002/ece3.74734](https://doi.org/10.1002/ece3.74734)
 
+**Code and results**: [DroneSurveySimulator](https://codeberg.org/hambrecht/DroneSurveySimulator) (Codeberg)
+
 ---
 
 ## In brief

@@ -896,6 +896,7 @@ abundance_row <- function(species, model) {
   data.frame(Species = species, Model = rhs,
              N = round(N), Density_km2 = round(N / area_km2, 3),
              SE = round(s$se), CV = round(cv, 3),
+             CV_GAM = round(s$gam.cv, 3), CV_detection = round(s$detfct.cv, 3),
              Lower95 = round(N / C), Upper95 = round(N * C))
 }
 
@@ -904,8 +905,14 @@ abundance
 
 
 ## -----------------------------------------------------------------------------
-se_total <- sqrt(sum(abundance$SE^2))
-c(N = sum(abundance$N), SE = round(se_total), CV = round(se_total / sum(abundance$N), 3))
+N_sp <- abundance$N
+var_gam <- sum((N_sp * abundance$CV_GAM)^2)
+se_detection <- sum(N_sp * abundance$CV_detection)
+se_total <- sqrt(var_gam + se_detection^2)
+se_independent <- sqrt(sum(abundance$SE^2))
+data.frame(N = sum(N_sp),
+           SE = round(se_total), CV = round(se_total / sum(N_sp), 3),
+           CV_if_independent = round(se_independent / sum(N_sp), 3))
 
 
 ## -----------------------------------------------------------------------------

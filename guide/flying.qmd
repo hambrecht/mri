@@ -6,7 +6,7 @@ title: "How do I fly the survey?"
 **In short:** this page is about fixed-wing drones flying line transects; quadcopters are covered at the end. Most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.
 :::
 
-This page covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys ([Government of Alberta 2016](https://open.alberta.ca/publications/aerial-ungulate-surveys-using-distance-sampling-techniques-protocol-manual)), so you can compare the two.
+This page covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys (Government of Alberta 2016), so you can compare the two.
 
 ## When should I fly?
 
@@ -14,7 +14,6 @@ This page covers the same topics as the Alberta protocol manual for helicopter d
 - [Plan around cold, dry weather.]{.action} Thermal surveys by fixed-wing drone have been flown at roughly −30 to +10 °C, typically from November to March or April while the ground is frozen. Moisture, freezing fog and wing icing ground small fixed-wing drones; overcast skies can help thermal contrast. [Practice]{.ev .ev-practice}
 - [Build weather days into the schedule.]{.action} A fixed-wing drone can be grounded by conditions a helicopter would fly in. [Practice]{.ev .ev-practice}
 
-<!-- GAP: time-of-day and temperature window for best thermal contrast of moose (literature) -->
 
 ## Who is in the crew?
 
@@ -73,9 +72,15 @@ Fixed-wing line transects over a WMU are flown beyond visual line of sight (BVLO
 
 ## Does the drone disturb animals?
 
-Moose, elk and deer showed very little to no reaction to the fixed-wing drone, including while it circled. [Practice]{.ev .ev-practice}
+Moose, elk and deer showed no signs of disturbance from the fixed-wing drone at survey height, including while it circled. [Practice]{.ev .ev-practice}
 
-<!-- GAP (optional): published studies on ungulate response to fixed-wing / multirotor drones at survey heights -->
+This agrees with published studies. Most responses to drones are reported at close range: in African herbivores, mostly when drones flew lower than about 60 m and closer than about 100 m horizontally (Bennitt et al. 2019). Drone noise falls quickly with height, and flying higher is the main way to reduce it (Scobie & Hugenholtz 2016; Duporge et al. 2021). [Literature]{.ev .ev-lit}
+
+- [Keep to the survey height, also while circling.]{.action} At 120 m the drone is well above the heights at which responses are commonly reported. Do not descend to get a better look; use the zoom camera instead. [Literature]{.ev .ev-lit}
+- [Launch and land out of sight of animals]{.action} where possible, and avoid repeated passes over the same group. Approach distance, noise, take-off distance and repeated flights are the factors most often linked to disturbance (Mo & Bonatakis 2022). [Literature]{.ev .ev-lit}
+- Sound travels farthest in cold, dry air, the conditions of a winter survey (Scobie & Hugenholtz 2016). Watch the video for animals that move away as the drone approaches, and record it. [Literature]{.ev .ev-lit}
+
+**References.** Bennitt, E., et al. (2019). Terrestrial mammalian wildlife responses to Unmanned Aerial Systems approaches. *Scientific Reports* 9: 2142. <https://doi.org/10.1038/s41598-019-38610-x> · Duporge, I., et al. (2021). Determination of optimal flight altitude to minimise acoustic drone disturbance to wildlife using species audiograms. *Methods in Ecology and Evolution* 12: 2196–2207. <https://doi.org/10.1111/2041-210X.13691> · Mo, M., & Bonatakis, K. (2022). Approaching wildlife with drones: using scientific literature to identify factors to consider for minimising disturbance. *Australian Zoologist* 42: 1–29. <https://doi.org/10.7882/AZ.2021.015> · Scobie, C. A., & Hugenholtz, C. H. (2016). Wildlife monitoring with unmanned aerial vehicles: quantifying distance to auditory detection. *Wildlife Society Bulletin* 40: 781–785. <https://doi.org/10.1002/wsb.700>
 
 ## Is it safer than a helicopter survey?
 
@@ -88,8 +93,8 @@ Drone surveys remove the survey crew from low-level flight, historically the lea
 
 ## What is not known
 
-- **Best flight windows.** Which temperatures, times of day and snow conditions give the best thermal contrast is known from operator experience only.
-- **Herd composition.** Whether sex, age, antlers or tick hair loss can be classified from drone video in winter has not been tested.
+- **Best flight windows.** Thermal contrast is best when it is cold. Finer windows of temperature, time of day or snow conditions have not been tested.
+- **Herd composition.** Sex and age can be classified from the colour video only in good conditions: close range, little cover and good light. Whether antlers or tick hair loss can be assessed has not been tested.
 
 ## Evidence
 

@@ -107,6 +107,7 @@ abundance_row <- function(species, model) {
   data.frame(Species = species, Model = rhs,
              N = round(N), Density_km2 = round(N / area_km2, 3),
              SE = round(s$se), CV = round(cv, 3),
+             CV_GAM = round(s$gam.cv, 3), CV_detection = round(s$detfct.cv, 3),
              Lower95 = round(N / C), Upper95 = round(N * C))
 }
 
@@ -114,15 +115,28 @@ abundance <- do.call(rbind, Map(abundance_row, names(dsm_species), dsm_species))
 abundance
 ```
 
-A total for all species is sometimes needed, for example for ungulate biomass. Adding the estimates is straightforward; the standard error is not. If the species estimates were independent, the variances would add:
+`CV_GAM` and `CV_detection` are the two parts of each species' CV; `summary()` of `dsm_var_gam()` combines them by the delta method, as above. The per-cell CV map earlier contains only the GAM part.
+
+A total for all species is sometimes needed, for example for ungulate biomass. Adding the estimates is straightforward; the standard error is not. The species estimates are not independent: all species share one detection function, so an error in its scale or in the canopy effect moves every species' estimate in the same direction. Simply adding the species variances, as if they were independent, makes the total's CV too small.
+
+The two parts of the variance behave differently:
+
+- The **GAM parts** come from separate models fitted to separate counts. We treat them as independent, so their variances add.
+- The **detection-function parts** come from the same fitted detection function, so they are perfectly correlated. Their standard errors add, rather than their variances, before being combined with the GAM part.
 
 ```{r}
 #| label: total
-se_total <- sqrt(sum(abundance$SE^2))
-c(N = sum(abundance$N), SE = round(se_total), CV = round(se_total / sum(abundance$N), 3))
+N_sp <- abundance$N
+var_gam <- sum((N_sp * abundance$CV_GAM)^2)
+se_detection <- sum(N_sp * abundance$CV_detection)
+se_total <- sqrt(var_gam + se_detection^2)
+se_independent <- sqrt(sum(abundance$SE^2))
+data.frame(N = sum(N_sp),
+           SE = round(se_total), CV = round(se_total / sum(N_sp), 3),
+           CV_if_independent = round(se_independent / sum(N_sp), 3))
 ```
 
-They are not independent: all species share one detection function, so an error in its scale or in the canopy effect moves every species' estimate in the same direction. This SE is therefore too small. A bootstrap over transects that refits the detection function and all DSMs in each resample would capture the dependence, at considerable computing cost.
+Treating the species as independent understates the CV of the total. The correct value is still slightly optimistic: the GAM parts are not quite independent either, because every species' counts were corrected with the same detection probabilities. A bootstrap over transects that refits the detection function and all DSMs in each resample would capture all of the dependence, at considerable computing cost.
 
 ## Habitat or space?
 

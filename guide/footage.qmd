@@ -12,7 +12,6 @@ title: "How do I turn video into counts?"
 - [Check the automatically recorded positions.]{.action} Remove or correct detections without coordinates, off the transect, or after dusk, and record why. [Field]{.ev .ev-field}
 - [Keep the original footage.]{.action} It allows audits, second opinions and new analyses as methods improve. [Field]{.ev .ev-field}
 
-<!-- GAP: person-hours of footage review per flight hour; reviewer training and agreement between reviewers (literature / practice) -->
 
 ## Can AI find and count the animals?
 

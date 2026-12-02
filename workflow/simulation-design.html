@@ -540,7 +540,7 @@ Figure&nbsp;1: One set of transects for the segmented grid design.
 </div>
 </div>
 <p>This is the default design in the <a href="../workflow/simulation-detectability.html">following articles</a>. Its effort is set by the spacing and segment length rather than matched to the 2025 survey, so it flies less transect than the design below.</p>
-<p><code>seg.threshold</code> decides what happens to segments cut by the boundary. A low threshold keeps short pieces of segment along the edge, which keeps coverage near the boundary even but adds many short, costly segments; a higher threshold (the Alberta simulations used 20%) drops more of them, saving flying time at the cost of thinner coverage along the edge.</p>
+<p><code>seg.threshold</code> decides what happens to segments cut by the boundary. A low threshold keeps short pieces of segment along the edge, which keeps coverage near the boundary even but adds many short, costly segments; a higher threshold drops more of them, saving flying time at the cost of thinner coverage along the edge.</p>
 <p>To compare designs fairly, they should fly the same length of transect. Instead of the spacing, <code>make.design()</code> can take the target <code>line.length</code>, and <code>dssd</code> then chooses the spacing that delivers it. We add a second segmented grid with the same effort as the 2025 survey.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>design_seg_eff <span class="ot">&lt;-</span> <span class="fu">make.design</span>(</span>
@@ -608,13 +608,16 @@ Figure&nbsp;2: One set of transects for the design across the whole park.
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x_length =</span> spacing <span class="sc">*</span> possible_lines,</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">difference =</span> <span class="fu">abs</span>(block_length <span class="sc">/</span> possible_lines <span class="sc">-</span> spacing <span class="sc">*</span> possible_lines)</span>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(total_length <span class="sc">&gt;=</span> y_length <span class="sc">*</span> nr_lines <span class="sc">*</span> number_blocks) <span class="sc">|&gt;</span></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(difference) <span class="sc">|&gt;</span></span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>)</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>plot_dim <span class="ot">&lt;-</span> <span class="fu">find_best_block_dim</span>(effort, n_plots, spacing_sub)</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>plot_dim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># small tolerance: an exact comparison of floating-point numbers can drop</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># near-square candidates at random and pick long, thin blocks instead</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(y_length <span class="sc">*</span> nr_lines <span class="sc">*</span> number_blocks <span class="sc">&lt;=</span> total_length <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fl">1e-9</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(difference) <span class="sc">|&gt;</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    (\(best) <span class="cf">if</span> (<span class="fu">nrow</span>(best) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">stop</span>(<span class="st">"no block shape fits the effort"</span>) <span class="cf">else</span> best)()</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>plot_dim <span class="ot">&lt;-</span> <span class="fu">find_best_block_dim</span>(effort, n_plots, spacing_sub)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>plot_dim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   nr_lines y_length x_length difference
@@ -1033,6 +1036,12 @@ all geometries</code></pre>
 <ul>
 <li><strong>The estimate is for the subplots, not the park.</strong> To estimate abundance for the whole park from subplots, the survey data have to be modelled with a DSM, predicting from habitat covariates as in <a href="../workflow/dsm.html"><em>Fitting a density surface model</em></a>.</li>
 <li><strong>The subplots here happen to be representative.</strong> Their true density is close to the park’s. Subplots placed in unrepresentative habitat would estimate a different density. The next section tests this directly.</li>
+<li><strong>Strips at the subplot edges.</strong> <code>dssd</code> places the systematic lines with a random start, so the strip of the outermost line can reach up to one truncation distance beyond the subplot, where the simulated population has no animals. The analysis still counts that strip as searched, so density is slightly underestimated and the detection function is fitted too narrow. In the quadcopter simulations behind the <a href="../sim_quadcopter.html">best practice guide</a>, this biased density by about −1% for a downward camera and −5% for a gimbal camera in 2 km blocks, and the fix was to place lines centred in each block so that every strip lies inside it. The effect shrinks as subplots get larger relative to the truncation distance, and it is small for the subplots here, but check it before simulating small blocks.</li>
+</ul>
+<p>For small blocks at low density, two more options help, both used in the quadcopter simulations:</p>
+<ul>
+<li><strong>A random origin for the block grid in every repetition</strong>, wrapped at the boundary of the study area, so that every location has the same chance of being surveyed. With a single fixed set of blocks, as here, the results describe that set only. The code of the quadcopter simulations (<a href="https://codeberg.org/hambrecht/QuadcopterSurveySim">QuadcopterSurveySim</a>) shows how.</li>
+<li><strong><code>zero.n = "zero"</code> in <code>make.ds.analysis()</code></strong> (<code>dsims</code> fork 1.2.0). A repetition without any detection then gives an estimate of zero instead of failing. If such repetitions are dropped, as by default, the remaining estimates are biased upwards.</li>
 </ul>
 </section>
 <section id="comparing-designs-on-the-same-populations" class="level2">
@@ -1258,7 +1267,7 @@ Figure&nbsp;6: Empirical CV of moose density against effort, relative to the 202
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-aep2016" class="csl-entry" role="listitem">
-Alberta Environment and Parks. 2016. <em>Aerial Ungulate Surveys Using Distance Sampling Techniques: Protocol Manual</em>. Environmental Monitoring; Science Division, Government of Alberta. <a href="https://open.alberta.ca/dataset/71c53d7b-0802-4800-9f95-0520b64b63c2/resource/ee933caa-bfc7-4334-a4d0-6085ebf198e7/download/aep-aerial-ungulate-surveys-using-distance-sampling-2016.pdf">https://open.alberta.ca/dataset/71c53d7b-0802-4800-9f95-0520b64b63c2/resource/ee933caa-bfc7-4334-a4d0-6085ebf198e7/download/aep-aerial-ungulate-surveys-using-distance-sampling-2016.pdf</a>.
+Alberta Environment and Parks. 2016. <em>Aerial Ungulate Surveys Using Distance Sampling Techniques: Protocol Manual</em>. Environmental Monitoring; Science Division, Government of Alberta.
 </div>
 <div id="ref-buckland2001" class="csl-entry" role="listitem">
 Buckland, S. T., D. R. Anderson, K. P. Burnham, J. L. Laake, D. L. Borchers, and L. Thomas. 2001. <em>Introduction to Distance Sampling: Estimating Abundance of Biological Populations</em>. Oxford University Press.

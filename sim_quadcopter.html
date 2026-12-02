@@ -382,10 +382,11 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Authors</strong>: Leonard Hambrecht, Nicholas C. Coops, Gordon Stenhouse, Philip DeWitt, Jason Airst</p>
 <p><strong>Status</strong>: manuscript in revision, <em>Journal for Nature Conservation</em>. Results may change before publication.</p>
+<p><strong>Code and results</strong>: <a href="https://codeberg.org/hambrecht/QuadcopterSurveySim">QuadcopterSurveySim</a> (Codeberg)</p>
 <hr>
 <section id="in-brief" class="level2">
 <h2 class="anchored" data-anchor-id="in-brief">In brief</h2>
-<p>Simulated quadcopter surveys of a 10 × 10 km area showed that strip transects with a downward thermal camera give unbiased density estimates at any overlap. Overlap does not improve precision, because overlapping strips record the same animals; it only adds flying. Precision depends on the number of sample blocks surveyed. At moose densities, a quadcopter needs at least 16 of 25 blocks, or a full census.</p>
+<p>Simulated quadcopter surveys of a 10 × 10 km area showed that strip transects with a downward thermal camera give unbiased density estimates at any overlap. Overlap does not improve precision, because overlapping strips record the same animals; it only adds flying. Precision depends on the number of sample blocks surveyed. At moose densities, a quadcopter needs 16 of 25 blocks at the higher densities and a full census below about 400 animals per 1,000 km².</p>
 </section>
 <section id="why-this-study" class="level2">
 <h2 class="anchored" data-anchor-id="why-this-study">Why this study</h2>
@@ -468,7 +469,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="the-number-of-blocks-sets-the-precision" class="level3">
 <h3 class="anchored" data-anchor-id="the-number-of-blocks-sets-the-precision">The number of blocks sets the precision</h3>
 <table class="caption-top table">
-<caption>Smallest number of 2 × 2 km blocks meeting CV ≤ 0.15 and bias within 10%, with total transect length. Four blocks never met the target.</caption>
+<caption>Smallest number of 2 × 2 km blocks meeting CV ≤ 0.15 and bias within 10% at both densities of the class, with total transect length (Table 2 of the manuscript). Four and nine blocks never met the target for a whole class.</caption>
 <colgroup>
 <col style="width: 16%">
 <col style="width: 16%">
@@ -489,7 +490,7 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>50–200</td>
+<td>50–100</td>
 <td>25 blocks (1,400 km)</td>
 <td>25 blocks (1,550 km)</td>
 <td>25 blocks (4,000 km)</td>
@@ -497,7 +498,23 @@ ul.task-list li input[type="checkbox"] {
 <td>not met</td>
 </tr>
 <tr class="even">
-<td>300–700</td>
+<td>200–300</td>
+<td>25 blocks (1,400 km)</td>
+<td>25 blocks (1,550 km)</td>
+<td>25 blocks (4,000 km)</td>
+<td>not met</td>
+<td>not met</td>
+</tr>
+<tr class="odd">
+<td>400–500</td>
+<td>16 blocks (896 km)</td>
+<td>16 blocks (992 km)</td>
+<td>16 blocks (2,560 km)</td>
+<td>not met</td>
+<td>not met</td>
+</tr>
+<tr class="even">
+<td>600–700</td>
 <td>16 blocks (896 km)</td>
 <td>16 blocks (992 km)</td>
 <td>16 blocks (2,560 km)</td>
@@ -505,18 +522,10 @@ ul.task-list li input[type="checkbox"] {
 <td>not met</td>
 </tr>
 <tr class="odd">
-<td>800</td>
+<td>800–900</td>
 <td>16 blocks (896 km)</td>
 <td>16 blocks (992 km)</td>
 <td>16 blocks (2,560 km)</td>
-<td>25 blocks (500 km)</td>
-<td>not met</td>
-</tr>
-<tr class="even">
-<td>900</td>
-<td>9 blocks (504 km)</td>
-<td>9 blocks (558 km)</td>
-<td>9 blocks (1,440 km)</td>
 <td>25 blocks (500 km)</td>
 <td>not met</td>
 </tr>
@@ -550,7 +559,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>Use a quadcopter for small areas (up to about 100 km²) and moderate to high densities.</li>
 <li>Fly strips with 0–10% overlap. Use about 10% to guard against gaps from wind drift or positioning error.</li>
-<li>Plan the number of blocks from the density: for moose in Alberta (0.085–0.44 per km²), at least 16 of 25 blocks, or a full census.</li>
+<li>Plan the number of blocks from the density: for moose in Alberta (0.085–0.44 per km²), a full census in most units, and 16 of 25 blocks only where density is above about 0.4 per km².</li>
 <li>Use the rule of thumb to check whether your survey can deliver enough detections.</li>
 </ul>
 </section>

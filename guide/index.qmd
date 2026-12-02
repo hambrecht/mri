@@ -82,7 +82,7 @@ Each recommendation carries a label showing where the evidence comes from:
 ## What drones cannot do (yet)
 
 - **See animals that are completely hidden.** Detection falls as canopy gets denser, and it is not known how many animals are missed altogether under dense cover. [Field]{.ev .ev-field}
-- **Reliably tell sex and age in winter.** This was not tested in this project.<!-- GAP: literature on sex/age/antler classification from drone thermal/RGB -->
+- **Reliably tell sex and age.** The colour zoom camera can show sex and age only in good conditions: close range, little cover and good light. It cannot be relied on for every group in a survey. [Practice]{.ev .ev-practice}
 - **Count without a person checking.** Automated detection finds about two thirds of animals and confuses moose with deer; it is a screening tool, not a counter. [Field]{.ev .ev-field}
 - **Cover a WMU efficiently with a quadcopter.** Quadcopters with a downward camera search a narrow strip, and a WMU would need hundreds of launches. [Simulation]{.ev .ev-sim}
 - **Continue a helicopter time series automatically.** A drone survey is a different method. Its estimates are not directly comparable to earlier helicopter estimates without a planned overlap.
@@ -94,7 +94,7 @@ flowchart TD
   A[How large is the survey area?] -->|"WMU scale<br/>(hundreds to thousands of km²)"| B[Fixed-wing drone<br/>with gimbal thermal + colour camera]
   B --> B1[Line transects, zigzag or parallel lines<br/>Distance sampling with canopy covariate]
   A -.->|"Special case: small area<br/>(up to about 100 km²)"| C[Quadcopter with<br/>downward thermal camera]
-  C -.-> C1[Strip transects in blocks, 0–10% overlap<br/>Below about 0.3 animals per km²:<br/>survey the whole area]
+  C -.-> C1[Strip transects in blocks, 0–10% overlap<br/>Below about 0.4 animals per km²:<br/>survey the whole area]
   style B fill:#e3efe6,stroke:#00452c,stroke-width:2px
   style B1 fill:#e3efe6,stroke:#00452c
 ```
@@ -105,7 +105,7 @@ The fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopt
 
 For a fixed-wing drone survey:
 
-1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways searched about 180 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Platform and camera](platform.qmd)
+1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways had an effective strip of about 180 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Platform and camera](platform.qmd)
 2. [Plan for the number of detections, not the area covered.]{.action} Aim for at least 60–80 detections per species and 150–200 for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit} → [How much flying](effort.qmd)
 3. [Use zigzag or continuous parallel lines for fixed-wing drones.]{.action} A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
 4. [Sampling blocks are fine, if they are placed at random.]{.action} Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. [Simulation]{.ev .ev-sim} → [How much flying](effort.qmd)
@@ -120,12 +120,12 @@ For a fixed-wing drone survey:
 
 This guide was developed in Theme 4 of the [Moose Research Initiative](https://friresearch.ca/project/moose-research-initiative), a collaboration of the University of British Columbia, fRI Research and the Government of Alberta, funded by the Forest Resource Improvement Association of Alberta. The studies behind it are summarised under [Supporting research](../sim.qmd), and the analysis can be reproduced with the [R workflow](../workflow/index.qmd).
 
-**Authors:** Leonard Hambrecht, Nicholas C. Coops, Gord Stenhouse, Hiroto Goto
+**Authors:** Leonard Hambrecht, Hiroto Goto, Nicholas C. Coops, Gord Stenhouse
 
-**Last updated:** 26 November 2026. The guide will be revised as new results become available.
+**Last updated:** December 2026. The guide will be revised as new results become available.
 
 ### How to cite this guide
 
 ::: {.cite-box}
-Hambrecht, L., Coops, N. C., Stenhouse, G., & Goto, H. (2026). *Drones for moose and ungulate surveys: a best practice guide*. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. <https://hambrecht.github.io/mri/guide/>
+Hambrecht, L., Goto, H., Coops, N. C., & Stenhouse, G. (2026). *Drones for moose and ungulate surveys: a best practice guide*. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. <https://hambrecht.github.io/mri/guide/>
 :::

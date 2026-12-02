@@ -7,6 +7,8 @@ subtitle: "How canopy affects drone detection of moose, elk and deer"
 
 **Status**: manuscript submitted to *The Journal of Wildlife Management*. Numbers on this page come from the current analysis code and may change before publication.
 
+**Code**: [RMNP](https://codeberg.org/hambrecht/RMNP) (Codeberg)
+
 ---
 
 ## In brief
@@ -64,7 +66,7 @@ Visual canopy estimates from the video differed between observers by about 5 per
 
 ## Population estimates
 
-Density surface models related counts along transect segments of about 540 m to habitat. Elevation was the strongest predictor for all three main species. Moose density was also related to lidar canopy height, and elk density to lidar canopy density; deer density to elevation alone.
+Density surface models related counts along transect segments of about 540 m to habitat. Elevation was the strongest predictor for all three main species. Moose density was also related to lidar canopy height, and elk density to lidar canopy density; deer density to elevation alone. Including canopy and habitat lowered the uncertainty compared with a simple spatial model (moose CV 0.11 → 0.10; elk 0.23 → 0.19; deer 0.14 → 0.12), and gave estimates 3–13% higher.
 
 ![Predicted density (animals per km²) from the selected habitat models for moose, elk and deer. For comparison, "Moose (Null)" shows a simple model with no covariates in the detection function and only a smooth of location for density: it follows the broad east–west trend but none of the habitat detail.](figures/rmnp_density.png){fig-alt="Four maps of Riding Mountain National Park. Moose, elk and deer density from the habitat models vary with terrain, with deer highest along the eastern escarpment. The moose null model shows a smooth gradient from higher density in the west to lower in the east."}
 
