@@ -481,7 +481,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Not every animal within the searched strip is seen. The detection function describes how the probability of detecting an animal decreases with distance from the flight line, and it is what lets us correct counts for the animals that were missed <span class="citation" data-cites="buckland2001">(<a href="#ref-buckland2001" role="doc-biblioref">Buckland et al. 2001</a>)</span>. In this article we fit candidate detection functions to the RMNP sightings, with and without covariates, and select one to carry forward into the <a href="../workflow/dsm.html">density surface model</a>.</p>
+<p>Not every animal within the searched strip is seen. The detection function describes how the probability of detecting an animal decreases with distance from the flight line, and it is what lets us correct counts for the animals that were missed <span class="citation" data-cites="buckland2015">(<a href="#ref-buckland2015" role="doc-biblioref">Buckland et al. 2015</a>)</span>. In this article we fit candidate detection functions to the RMNP sightings, with and without covariates, and select one to carry forward into the <a href="../workflow/dsm.html">density surface model</a>.</p>
 <p>The approach follows the detection function part of the <code>dsm</code> example <a href="https://distancesampling.org/dsm/articles/lines_gomex/mexico-analysis.html"><em>A simple DSM analysis: Gulf of Mexico dolphins</em></a>. The main difference is that we pool several species and let species enter the detection function as a covariate, since bison and wolves were seen too rarely to support separate models, and pooling lets the less common species borrow strength from the others.</p>
 </section>
 <section id="prerequisites" class="level2">
@@ -778,8 +778,8 @@ Figure&nbsp;5: Selected detection function.
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-buckland2001" class="csl-entry" role="listitem">
-Buckland, S. T., D. R. Anderson, K. P. Burnham, J. L. Laake, D. L. Borchers, and L. Thomas. 2001. <em>Introduction to Distance Sampling: Estimating Abundance of Biological Populations</em>. Oxford University Press.
+<div id="ref-buckland2015" class="csl-entry" role="listitem">
+Buckland, S. T., E. A. Rexstad, T. A. Marques, and C. S. Oedekoven. 2015. <em>Distance Sampling: Methods and Applications</em>. Methods in Statistical Ecology. Springer. <a href="https://doi.org/10.1007/978-3-319-19219-2">https://doi.org/10.1007/978-3-319-19219-2</a>.
 </div>
 <div id="ref-marques2007" class="csl-entry" role="listitem">
 Marques, Tiago A., Len Thomas, Steven G. Fancy, and Stephen T. Buckland. 2007. <span>“Improving Estimates of Bird Density Using Multiple-Covariate Distance Sampling.”</span> <em>The Auk</em> 124 (4): 1229–43. <a href="https://doi.org/10.1642/0004-8038(2007)124[1229:IEOBDU]2.0.CO;2">https://doi.org/10.1642/0004-8038(2007)124[1229:IEOBDU]2.0.CO;2</a>.

@@ -21,22 +21,22 @@ Density surface model (DSM)
 : A model that relates the number of animals detected along each piece of transect to habitat and location. It produces a density map and an abundance estimate.
 
 Detection function
-: A curve describing how the chance of detecting an animal falls with distance from the line. It can include covariates such as species or canopy.
+: A curve describing how the chance of detecting an animal falls with distance from the transect line. It can include covariates such as species or canopy.
 
 Distance sampling
-: Survey methods that estimate density from counts plus the distances of detected animals from the line, correcting for animals missed farther away.
+: Survey methods that estimate density from counts plus the distances of detected animals from the transect line, correcting for animals missed farther away.
 
 Drone
 : Any uncrewed aircraft, flown remotely by a pilot (in regulations: remotely piloted aircraft system, RPAS). This guide covers fixed-wing drones and, as a special case, quadcopters.
 
 Effective strip width (half-width)
-: The width on each side of the line that would contain the same number of detections if every animal inside it were seen and none outside. A measure of how much ground the camera effectively searches.
+: The width on each side of the transect line that would contain the same number of detections if every animal inside it were seen and none outside. A measure of how much ground the camera effectively searches.
 
 Fixed-wing drone
 : A drone with wings, flying like a small airplane. It stays in the air for hours and can survey a whole WMU along line transects. The main platform in this guide.
 
 Gimbal camera
-: A stabilised camera mount that an operator can turn and tilt, here used to sweep from side to side across the flight line.
+: A stabilised camera mount that an operator can turn and tilt, here used to sweep from side to side across the transect line.
 
 Lidar (airborne laser scanning)
 : Laser measurements from aircraft that describe the height and density of vegetation and the shape of the ground.
@@ -50,11 +50,8 @@ MCDS
 Nadir camera
 : A camera pointing straight down; on quadcopters in this guide.
 
-NTEMS
-: National Terrestrial Ecosystem Monitoring System: Canada-wide satellite-based maps of forest structure, including canopy cover, at 30 m resolution.
-
 Perception bias
-: Animals that could have been seen but were missed, for example because they are partly hidden or far from the line. Corrected by the detection function.
+: Animals that could have been seen but were missed, for example because they are partly hidden or far from the transect line. Corrected by the detection function.
 
 Precision
 : How close repeated estimates are to each other. Measured by the CV.
@@ -62,11 +59,14 @@ Precision
 Quadcopter
 : A drone with four rotors (a multirotor) that can hover. Flights last about half an hour per battery, so it suits small areas only. A special case in this guide.
 
+Segmented grid
+: A design of short, separate transect segments on a regular grid, as in Alberta helicopter surveys (10 km north–south segments). The aircraft repositions between segments.
+
 Strip transect
 : A survey along lines where every animal inside a fixed strip is assumed to be counted.
 
 [Truncation distance]{#truncation-distance}
-: How far from the line detections are kept for the analysis. Detections farther out, usually the farthest 5%, are left out, because the few animals seen that far away add noise rather than information.
+: How far from the transect line detections are kept for the analysis. Detections farther out, usually the farthest 5%, are left out, because the few animals seen that far away add noise rather than information.
 
 Zigzag design
-: Transect lines that zigzag across the survey area, so the aircraft doesn't have to fly off-transect between lines.
+: Transect lines that zigzag across the survey area, so the aircraft does not have to fly off-transect between lines. The most efficient layout for a fixed-wing drone.

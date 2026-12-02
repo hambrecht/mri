@@ -470,7 +470,7 @@ The estimates of the two subplot designs are correlated across repetitions (r = 
 
 ## How much effort for a target precision?
 
-A common planning question is how much flying is needed to reach a given CV. As a rule of thumb, the CV falls with the square root of effort: doubling the transect length reduces the CV by a factor of $\sqrt{2}$ [@buckland2001]. Simulation can check this for a real density surface. We fly the whole-park systematic design at several multiples of the survey's effort, with fewer repetitions per run, and fit $\log(\text{CV})$ against $\log(\text{effort})$.
+A common planning question is how much flying is needed to reach a given CV. As a rule of thumb, the CV falls with the square root of effort: doubling the transect length reduces the CV by a factor of $\sqrt{2}$ [@buckland2015]. Simulation can check this for a real density surface. We fly the whole-park systematic design at several multiples of the survey's effort, with fewer repetitions per run, and fit $\log(\text{CV})$ against $\log(\text{effort})$.
 
 ```{r}
 #| label: effort-curve

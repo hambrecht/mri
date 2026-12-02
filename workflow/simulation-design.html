@@ -1199,7 +1199,7 @@ all geometries</code></pre>
 </section>
 <section id="how-much-effort-for-a-target-precision" class="level2">
 <h2 class="anchored" data-anchor-id="how-much-effort-for-a-target-precision">How much effort for a target precision?</h2>
-<p>A common planning question is how much flying is needed to reach a given CV. As a rule of thumb, the CV falls with the square root of effort: doubling the transect length reduces the CV by a factor of <span class="math inline">\(\sqrt{2}\)</span> <span class="citation" data-cites="buckland2001">(<a href="#ref-buckland2001" role="doc-biblioref">Buckland et al. 2001</a>)</span>. Simulation can check this for a real density surface. We fly the whole-park systematic design at several multiples of the survey’s effort, with fewer repetitions per run, and fit <span class="math inline">\(\log(\text{CV})\)</span> against <span class="math inline">\(\log(\text{effort})\)</span>.</p>
+<p>A common planning question is how much flying is needed to reach a given CV. As a rule of thumb, the CV falls with the square root of effort: doubling the transect length reduces the CV by a factor of <span class="math inline">\(\sqrt{2}\)</span> <span class="citation" data-cites="buckland2015">(<a href="#ref-buckland2015" role="doc-biblioref">Buckland et al. 2015</a>)</span>. Simulation can check this for a real density surface. We fly the whole-park systematic design at several multiples of the survey’s effort, with fewer repetitions per run, and fit <span class="math inline">\(\log(\text{CV})\)</span> against <span class="math inline">\(\log(\text{effort})\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>MULTIPLIERS <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
@@ -1276,8 +1276,8 @@ Figure&nbsp;6: Empirical CV of moose density against effort, relative to the 202
 <div id="ref-aep2016" class="csl-entry" role="listitem">
 Alberta Environment and Parks. 2016. <em>Aerial Ungulate Surveys Using Distance Sampling Techniques: Protocol Manual</em>. Environmental Monitoring; Science Division, Government of Alberta.
 </div>
-<div id="ref-buckland2001" class="csl-entry" role="listitem">
-Buckland, S. T., D. R. Anderson, K. P. Burnham, J. L. Laake, D. L. Borchers, and L. Thomas. 2001. <em>Introduction to Distance Sampling: Estimating Abundance of Biological Populations</em>. Oxford University Press.
+<div id="ref-buckland2015" class="csl-entry" role="listitem">
+Buckland, S. T., E. A. Rexstad, T. A. Marques, and C. S. Oedekoven. 2015. <em>Distance Sampling: Methods and Applications</em>. Methods in Statistical Ecology. Springer. <a href="https://doi.org/10.1007/978-3-319-19219-2">https://doi.org/10.1007/978-3-319-19219-2</a>.
 </div>
 </div>
 

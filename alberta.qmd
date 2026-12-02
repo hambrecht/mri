@@ -43,7 +43,7 @@ The answers will feed into [Survey effort](guide/index.qmd#effort) and [Canopy a
 
 ## Until then
 
-The guide's transect lengths are based on conditions in Riding Mountain National Park. Where forest is denser, a drone's effective strip is narrower, so plan conservatively in heavily forested units. See [Canopy and detection](guide/index.qmd#canopy).
+The guide's effort planning is based on conditions in Riding Mountain National Park. Where forest is denser, a drone's effective strip is narrower, so plan conservatively in heavily forested units. See [Canopy and detection](guide/index.qmd#canopy).
 
 ---
 

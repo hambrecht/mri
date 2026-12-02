@@ -42,7 +42,7 @@ The dataset and trained models are public: [doi.org/10.5281/zenodo.20018687](htt
 ## Knowledge gaps
 
 - **AI on continuous video.** The detectors were tested on clips framed by the pilot on each animal, not on full survey video.
-- **Review time.** The hours of review needed per flight hour have not been measured.
+- **Review time.** The hours of review needed per flight hour have not been measured, nor how much AI screening reduces them.
 
 ## Evidence
 

@@ -52,8 +52,6 @@ Each recommendation carries a label showing where the evidence comes from:
 | [Practice]{.ev .ev-practice} | Experience of survey operators and agencies |
 | [Literature]{.ev .ev-lit} | Published studies outside this project |
 
-![Same flying effort, but each camera searched a different width of ground on either side of the line. All designs gave unbiased estimates; precision was set by how wide a strip the camera could search.](../figures/guide_infographic.png){fig-alt="Infographic comparing a helicopter, a fixed-wing drone with gimbal camera, a fixed-wing drone with two fixed cameras and a quadcopter with a downward camera. All four give unbiased density estimates; the helicopter and gimbal drone have a CV of 0.08, two cameras 0.13 and the quadcopter 0.15."}
-
 ## Capabilities
 
 - **Give unbiased population estimates.** In simulations of five Alberta WMUs, every drone design estimated moose density without bias, both at the moose densities found in recent Alberta surveys and when those densities were cut to a quarter, to mimic a much sparser population. [Simulation]{.ev .ev-sim}
@@ -61,7 +59,7 @@ Each recommendation carries a label showing where the evidence comes from:
 - **Survey large areas.** A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,528 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. [Field]{.ev .ev-field}
 - **Measure how detection changes with canopy**, so the estimate accounts for animals missed under trees. [Field]{.ev .ev-field}
 - **Keep a permanent record.** Continuous thermal and colour video can be re-checked, audited and re-analysed later. [Field]{.ev .ev-field}
-- **Take crews out of low-level flight**, the main safety risk of helicopter surveys. [Literature]{.ev .ev-lit}
+- **Take crews out of low-level flight**, the main safety risk of helicopter surveys.^[Sasse, D. B. (2003). Job-related mortality of wildlife workers in the United States, 1937–2000. Wildlife Society Bulletin 31: 1015–1020.] [Literature]{.ev .ev-lit}
 - **Survey with little or no disturbance.** Moose, elk and deer showed no signs of disturbance from the fixed-wing drone at survey height. [Practice]{.ev .ev-practice}
 
 ## Current limitations
@@ -78,7 +76,7 @@ Each recommendation carries a label showing where the evidence comes from:
 %%| fig-width: 4.5
 flowchart TD
   A[How large is the survey area?] -->|"WMU scale<br/>(hundreds to thousands of km²)"| B[Fixed-wing drone<br/>with gimbal thermal + colour camera]
-  B --> B1[Line transects, zigzag or parallel lines<br/>Distance sampling with canopy covariate]
+  B --> B1[Line transects on the segmented<br/>helicopter grid<br/>Distance sampling with canopy covariate]
   A -.->|"Special case: small area<br/>(up to about 100 km²)"| C[Quadcopter with<br/>downward thermal camera]
   C -.-> C1[Strip transects in blocks, 0–10% overlap<br/>Below about 0.4 animals per km²:<br/>survey the whole area]
   style B fill:#e3efe6,stroke:#00452c,stroke-width:2px
@@ -92,15 +90,14 @@ The fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopt
 For a fixed-wing drone survey:
 
 1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways had an effective strip of about 180 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Platform and camera](#platform)
-2. [Plan for the number of detections, not the area covered.]{.action} Aim for at least 60–80 detections to fit a detection function, and 150–200 for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit} → [Survey effort](#effort)
-3. [Use zigzag or continuous parallel lines for fixed-wing drones.]{.action} A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. [Simulation]{.ev .ev-sim} → [Survey effort](#effort)
-4. [Sampling blocks are fine, if they are placed at random.]{.action} Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. [Simulation]{.ev .ev-sim} → [Survey effort](#effort)
-5. [Space lines more than twice the truncation distance apart]{.action}, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field} → [Survey effort](#effort)
-6. [Record video continuously, and circle each detection, then backtrack.]{.action} Circling allows a full count and classification; returning to the line before the detection point avoids gaps. [Field]{.ev .ev-field} → [Flying the survey](#flying)
-7. [Record where each animal is, not only where the aircraft is.]{.action} Perpendicular distances are the basis of the estimate. [Field]{.ev .ev-field} → [Flying the survey](#flying)
-8. [Describe canopy at each detection from mapped data.]{.action} Airborne lidar gave the best model; a 30 m satellite canopy map added nothing, and canopy judged from the video did worse. [Field]{.ev .ev-field} → [Canopy and detection](#canopy)
-9. [Have a person confirm every detection.]{.action} Use automated detection to screen footage, not to count. [Field]{.ev .ev-field} → [Footage review and automated detection](#footage)
-10. [Fit a detection function with species and canopy as covariates.]{.action} One model for all species lets rare species be estimated too. [Field]{.ev .ev-field} → [Analysis and population estimates](#analysis)
+2. [Plan for the number of detections, not the area covered.]{.action} Aim for at least 60–80 detections to fit a detection function,^[Buckland, S. T., Rexstad, E. A., Marques, T. A., & Oedekoven, C. S. (2015). Distance Sampling: Methods and Applications. Springer, Cham. <https://doi.org/10.1007/978-3-319-19219-2>] and 150–200 for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit} → [Survey effort](#effort)
+3. [Fly the segmented grid used for helicopter surveys.]{.action} It gave unbiased estimates and keeps drone and helicopter surveys comparable; allow time for repositioning between segments. [Simulation]{.ev .ev-sim} → [Survey effort](#effort)
+4. [Space transect lines more than twice the truncation distance apart]{.action}, so the same animal cannot be recorded from two transect lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field} → [Survey effort](#effort)
+5. [Record video continuously, and circle each detection, then backtrack.]{.action} Circling allows a full count and classification; returning to the transect line before the detection point avoids gaps. [Field]{.ev .ev-field} → [Flying the survey](#flying)
+6. [Record where each animal is, not only where the aircraft is.]{.action} Perpendicular distances are the basis of the estimate. [Field]{.ev .ev-field} → [Flying the survey](#flying)
+7. [Describe canopy at each detection from mapped data.]{.action} Airborne lidar gave the best model; satellite canopy products have not been found suitable, and canopy judged from the video did worse. [Field]{.ev .ev-field} → [Canopy and detection](#canopy)
+8. [Have a person confirm every detection.]{.action} Use automated detection to screen footage, not to count. [Field]{.ev .ev-field} → [Footage review and automated detection](#footage)
+9. [Fit a detection function with species and canopy as covariates.]{.action} One model for all species lets rare species be estimated too. [Field]{.ev .ev-field} → [Analysis and population estimates](#analysis)
 
 ## About this guide
 

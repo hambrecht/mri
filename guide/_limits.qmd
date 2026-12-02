@@ -13,16 +13,13 @@ These are the main open questions. Where possible, the guide says how to reduce 
 
 | Question | Why it matters | What we know |
 |---|---|---|
+| How do drone estimates compare to helicopter estimates? | Trend monitoring needs continuity | No side-by-side comparison in the same unit and year yet ([Analysis and population estimates](#analysis)) |
+| ↳ Under dense canopy, how does drone precision compare with a helicopter's? | Effort planning and method choice | Matched in simulations without canopy effects; under dense canopy being studied ([From Manitoba to Alberta](../alberta.qmd)) |
 | How many animals are completely hidden under dense canopy? | Hidden animals are not corrected for, so estimates in dense forest may be too low | Few detections above 40% canopy density; availability not measured ([Canopy and detection](#canopy)) |
 | Is every animal directly under the aircraft detected? | Distance sampling assumes so | Not tested under canopy ([Canopy and detection](#canopy)) |
 | Can sex, age, antlers or tick hair loss be classified from drone video in winter? | Herd composition and health are standard survey outputs | Only in good conditions; not reliable across a whole survey ([Flying the survey](#flying)) |
-| How do drone estimates relate to earlier helicopter estimates? | Trend monitoring needs continuity | No side-by-side comparison yet ([Analysis and population estimates](#analysis)) |
-| How well does AI work on continuous survey video? | Determines review time and cost | Tested only on clips framed by the pilot ([Footage review and automated detection](#footage)) |
-| How many hours of review does each flight hour need? | Staffing and cost | Not measured ([Footage review and automated detection](#footage)) |
-| Which temperatures, times of day and snow conditions give the best thermal contrast? | Flight windows and planning | Colder is better; finer windows not tested ([Flying the survey](#flying)) |
-| How well do quadcopter strip counts work in forest? | Downward-camera counts assume every animal in the strip is seen | Tested in simulation, with perfect detection assumed ([Survey effort](#effort-quadcopters)) |
-| How does drone precision compare with a helicopter's under dense canopy? | Effort planning and method choice | Matched in simulations without canopy effects; under dense canopy being studied ([From Manitoba to Alberta](../alberta.qmd)) |
-| What does a drone survey cost today? | Budgeting and method choice | No current cost comparison available |
+| How many hours of review does each flight hour need, and how much can AI reduce them? | Staffing and cost | Not measured. AI can flag candidate animals so that reviewers check only those, but it has been tested only on clips framed by the pilot, not on full survey video ([Footage review and automated detection](#footage)) |
+| Which temperatures, times of day and snow conditions give the best thermal contrast? | Survey planning | Colder is better; the best temperature range, time of day and snow conditions have not been tested ([Flying the survey](#flying)) |
 
 ## Scope of the results
 

@@ -769,7 +769,7 @@ Figure&nbsp;2: Histogram of perpendicular distances for all species.
 </section>
 <section id="truncation" class="level3">
 <h3 class="anchored" data-anchor-id="truncation">Truncation</h3>
-<p>Sightings far from the line carry little information about the shape of the detection function and can make fitting harder. A common rule is to discard the furthest 5% of distances <span class="citation" data-cites="buckland2001">(<a href="#ref-buckland2001" role="doc-biblioref">Buckland et al. 2001</a>)</span>. We compute the truncation distance once here and reuse it in every later step, so the segment strip width, the detection function and the density surface model all agree.</p>
+<p>Sightings far from the line carry little information about the shape of the detection function and can make fitting harder. A common rule is to discard the furthest 5% of distances <span class="citation" data-cites="buckland2015">(<a href="#ref-buckland2015" role="doc-biblioref">Buckland et al. 2015</a>)</span>. We compute the truncation distance once here and reuse it in every later step, so the segment strip width, the detection function and the density surface model all agree.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>TRUNCATION_M <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">quantile</span>(sightings<span class="sc">$</span>distance, <span class="at">probs =</span> <span class="fl">0.95</span>))</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>TRUNCATION_M</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -930,8 +930,8 @@ PASS  segs: coordinates present</code></pre>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-buckland2001" class="csl-entry" role="listitem">
-Buckland, S. T., D. R. Anderson, K. P. Burnham, J. L. Laake, D. L. Borchers, and L. Thomas. 2001. <em>Introduction to Distance Sampling: Estimating Abundance of Biological Populations</em>. Oxford University Press.
+<div id="ref-buckland2015" class="csl-entry" role="listitem">
+Buckland, S. T., E. A. Rexstad, T. A. Marques, and C. S. Oedekoven. 2015. <em>Distance Sampling: Methods and Applications</em>. Methods in Statistical Ecology. Springer. <a href="https://doi.org/10.1007/978-3-319-19219-2">https://doi.org/10.1007/978-3-319-19219-2</a>.
 </div>
 <div id="ref-miller2013" class="csl-entry" role="listitem">
 Miller, David L., M. Louise Burt, Eric A. Rexstad, and Len Thomas. 2013. <span>“Spatial Models for Distance Sampling Data: Recent Developments and Future Directions.”</span> <em>Methods in Ecology and Evolution</em> 4 (11): 1001–10. <a href="https://doi.org/10.1111/2041-210X.12105">https://doi.org/10.1111/2041-210X.12105</a>.

@@ -236,7 +236,7 @@ hist(sightings$distance, breaks = 20, main = "", xlab = "Distance (m)")
 
 ### Truncation
 
-Sightings far from the line carry little information about the shape of the detection function and can make fitting harder. A common rule is to discard the furthest 5% of distances [@buckland2001]. We compute the truncation distance once here and reuse it in every later step, so the segment strip width, the detection function and the density surface model all agree.
+Sightings far from the line carry little information about the shape of the detection function and can make fitting harder. A common rule is to discard the furthest 5% of distances [@buckland2015]. We compute the truncation distance once here and reuse it in every later step, so the segment strip width, the detection function and the density surface model all agree.
 
 ```{r}
 #| label: truncation

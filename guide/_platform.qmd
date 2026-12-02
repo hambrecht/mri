@@ -9,6 +9,8 @@ Planning a drone survey starts with the aircraft and camera; the following chapt
 
 Simulated surveys of five Alberta WMUs gave every platform the same transect distance. All designs were unbiased. They differed in how wide a strip their camera searched, and therefore in how many moose they detected. [Simulation]{.ev .ev-sim}
 
+![Same flying effort, but each camera searched a different width of ground on either side of the transect line. All designs gave unbiased estimates; precision was set by how wide a strip the camera could search.](../figures/guide_infographic.png){fig-alt="Infographic comparing a helicopter, a fixed-wing drone with gimbal camera, a fixed-wing drone with two fixed cameras and a quadcopter with a downward camera. All four give unbiased density estimates; the helicopter and gimbal drone have a CV of 0.08, two cameras 0.13 and the quadcopter 0.15."}
+
 | Platform and camera | Strip searched on each side | Share of WMU covered | Precision (CV) |
 |---|---|---|---|
 | Helicopter, human observers | about 176 m effective (600 m searched) | 88% | 0.08 |
@@ -29,7 +31,7 @@ The [field survey in Riding Mountain National Park](../rmnp.qmd) confirmed the s
 ### Recommended set-up: gimbal camera
 
 - [Use a long-endurance fixed-wing drone]{.action} with a stabilised gimbal carrying both a thermal and a colour (RGB) zoom camera. The RMNP survey used a Superwake SW-117 (up to 6 h endurance, 65 km/h cruising speed) with a NextVision NightHawk2-UZ sensor. [Field]{.ev .ev-field}
-- [Have a dedicated camera operator]{.action} who sweeps the camera from side to side across the flight line, much like a helicopter observer scans. [Field]{.ev .ev-field}
+- [Have a dedicated camera operator]{.action} who sweeps the camera from side to side across the transect line, much like a helicopter observer scans. [Field]{.ev .ev-field}
 - [Plan for take-off and landing sites.]{.action} Small fixed-wing drones need a strip of open ground; frozen lakes, fields and roads have been used. Wing icing and loss of the video link in rugged terrain can stop flights. [Practice]{.ev .ev-practice}
 - [Use an operator certified for flying beyond visual line of sight (BVLOS).]{.action} Long transects cannot be flown within sight of the pilot. See [Certificates and approvals](#certificates-and-approvals) for the Transport Canada requirements.
 
@@ -54,7 +56,7 @@ Helicopters gave the most even spatial coverage of a WMU. In the simulations wit
 
 ## Quadcopters {#platform-quadcopters}
 
-Quadcopters are cheap and easy to launch almost anywhere, but a downward thermal camera at 120 m covers only about 70 m of ground across the line, and a battery lasts about half an hour. [Simulation]{.ev .ev-sim}
+Quadcopters are cheap and easy to launch almost anywhere, but a downward thermal camera at 120 m covers only about 70 m of ground across the transect line, and a battery lasts about half an hour. [Simulation]{.ev .ev-sim}
 
 - [Use quadcopters only for areas up to about 100 km²]{.action}, where animals are at moderate to high density. See [Survey effort](#effort-quadcopters) for how many blocks you need.
 - [Don't use quadcopters for a whole WMU.]{.action} In the simulations a quadcopter WMU survey needed 61–346 separate blocks, and driving between launch sites becomes the main limit. [Simulation]{.ev .ev-sim}

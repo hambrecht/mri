@@ -7,7 +7,7 @@ bibliography: references.bib
 
 ## Introduction
 
-Not every animal within the searched strip is seen. The detection function describes how the probability of detecting an animal decreases with distance from the flight line, and it is what lets us correct counts for the animals that were missed [@buckland2001]. In this article we fit candidate detection functions to the RMNP sightings, with and without covariates, and select one to carry forward into the [density surface model](dsm.qmd).
+Not every animal within the searched strip is seen. The detection function describes how the probability of detecting an animal decreases with distance from the flight line, and it is what lets us correct counts for the animals that were missed [@buckland2015]. In this article we fit candidate detection functions to the RMNP sightings, with and without covariates, and select one to carry forward into the [density surface model](dsm.qmd).
 
 The approach follows the detection function part of the `dsm` example [*A simple DSM analysis: Gulf of Mexico dolphins*](https://distancesampling.org/dsm/articles/lines_gomex/mexico-analysis.html). The main difference is that we pool several species and let species enter the detection function as a covariate, since bison and wolves were seen too rarely to support separate models, and pooling lets the less common species borrow strength from the others.
 

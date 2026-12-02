@@ -131,7 +131,7 @@ With the weak canopy effect estimated from the 10 m lidar, the distance distribu
 We run three simulations of the segmented grid design, each with 100 repetitions:
 
 - **constant**: the constant detection function from [*From density surface model to simulation*](simulation-density.qmd#defining-detectability), analysed without covariates (`~1`). This is the reference.
-- **canopy, `~1`**: canopy-dependent detectability, analysed without covariates. The analysis relies on *pooling robustness*: a detection function without covariates can still estimate density without bias when detectability varies between animals [@buckland2001].
+- **canopy, `~1`**: canopy-dependent detectability, analysed without covariates. The analysis relies on *pooling robustness*: a detection function without covariates can still estimate density without bias when detectability varies between animals [@buckland2015].
 - **canopy, AIC**: canopy-dependent detectability, with AIC choosing between `~1` and `~pabove2`, as in the real analysis.
 
 ```{r}

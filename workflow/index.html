@@ -404,9 +404,9 @@ div.csl-indent {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#the-workflow" id="toc-the-workflow" class="nav-link" data-scroll-target="#the-workflow">The workflow</a></li>
   <li><a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started">Getting started</a></li>
   <li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">Packages</a></li>
+  <li><a href="#the-workflow" id="toc-the-workflow" class="nav-link" data-scroll-target="#the-workflow">The workflow</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -449,7 +449,66 @@ div.csl-indent {
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>This series of articles walks through a complete distance sampling analysis of an aerial survey in R: from raw sightings and flight lines to maps of density and estimates of abundance with their uncertainty. The results are then used to simulate and compare designs for future drone surveys. It uses real data from a 2025 thermal-drone survey of moose, elk, deer, bison and wolves in Riding Mountain National Park, Manitoba, flown by Superwake; their <a href="https://www.superwake.ca/s/RMNP-Report.html">survey report</a> describes the survey and maps the same detections.</p>
-<p>The articles are written in the same style as the <code>dsm</code> and <code>dsims</code> package articles on <a href="https://distancesampling.org">distancesampling.org</a>, and link to them where they cover the general method. They add the steps those examples leave out: turning flight tracks into segments, extracting covariates from raster layers, building a prediction grid, and fitting species-specific models to a multi-species survey following <span class="citation" data-cites="roberts2016">Roberts et al. (<a href="#ref-roberts2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="getting-started" class="level2">
+<h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
+<p>Download the example data, <a href="../data/rmnp_example_data.zip"><code>rmnp_example_data.zip</code></a> (39 MB), and unzip it into a <code>data/</code> folder in your project. The <a href="../workflow/data-formatting.html">first article</a> also downloads it automatically if it is missing. The zip contains <code>RMNP/</code>:</p>
+<ul>
+<li><code>RMNPsightings.csv</code>: quality-checked sightings with species, group size, survey date, latitude and longitude;</li>
+<li><code>SimpliedFlightTrack.shp</code>: flight lines on effort, named by the UTC start time of their flight (the file contains duplicated lines on purpose; the first article shows how to find and remove them);</li>
+<li><code>RMNPArea.shp</code>: the study area boundary;</li>
+<li><code>lidar/lidar_pabove2_zmax_10m.tif</code>: lidar canopy cover (<code>pabove2</code>, %) and canopy height (<code>zmax</code>, m) at 10 m, on the lidar’s native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.</li>
+</ul>
+<p>The code uses <code>here()</code> for file paths, so run it from an RStudio project, or any folder that contains a <code>.here</code> file or a Git repository.</p>
+<p>To use your own data, you need the same four ingredients: sightings with coordinates, species and group size (and, ideally, the survey date); the lines flown on effort; a study area polygon; and covariate rasters covering the study area.</p>
+<p>The example data were updated in December 2026: the sightings gained the survey date, and the lidar is now on its native grid instead of reprojected. If you downloaded the zip before then, download it again.</p>
+</section>
+<section id="packages" class="level2">
+<h2 class="anchored" data-anchor-id="packages">Packages</h2>
+<p>Most packages come from CRAN:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"Distance"</span>, <span class="st">"mgcv"</span>, <span class="st">"tweedie"</span>, <span class="st">"sf"</span>, <span class="st">"terra"</span>, <span class="st">"exactextractr"</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"dplyr"</span>, <span class="st">"units"</span>, <span class="st">"ggplot2"</span>, <span class="st">"gridExtra"</span>, <span class="st">"here"</span>, <span class="st">"remotes"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Four packages are installed from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the <a href="https://github.com/DistanceDevelopment">DistanceDevelopment</a> repositories rather than the CRAN releases. The CRAN releases of <code>dsims</code> and <code>dssd</code> date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Package</th>
+<th>Fork</th>
+<th>Changes from the development version</th>
+<th>Needed for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dsm</code></td>
+<td><a href="https://github.com/hambrecht/dsm">hambrecht/dsm</a></td>
+<td>Speed improvements to <code>dsm_var_gam()</code> and to <code>summary()</code> of variance objects. Results are identical to the original.</td>
+<td><a href="../workflow/dsm.html">Density surface model</a>, <a href="../workflow/abundance.html">Abundance</a> (optional)</td>
+</tr>
+<tr class="even">
+<td><code>dsmextra</code></td>
+<td><a href="https://github.com/hambrecht/dsmextra">hambrecht/dsmextra</a></td>
+<td>Removes the dependency on the retired <code>rgdal</code> package and a deprecated <code>dplyr</code> function. <code>dsmextra</code> is not on CRAN; these changes are also merged into the <a href="https://github.com/densitymodelling/dsmextra">original repository</a>.</td>
+<td><a href="../workflow/dsm.html">Density surface model</a> (required)</td>
+</tr>
+<tr class="odd">
+<td><code>dssd</code></td>
+<td><a href="https://github.com/hambrecht/dssd">hambrecht/dssd</a></td>
+<td>Parallel <code>run.coverage()</code> with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request <a href="https://github.com/DistanceDevelopment/dssd/pull/107">#107</a> (under review).</td>
+<td>Survey design and simulation (optional, speed only)</td>
+</tr>
+<tr class="even">
+<td><code>dsims</code> (version 1.2.0)</td>
+<td><a href="https://github.com/hambrecht/dsims">hambrecht/dsims</a></td>
+<td><strong>New:</strong> detectability that varies with a raster covariate at each animal’s location (<code>cov.surface</code> in <code>make.detectability()</code>); a <code>population.generator</code> argument in <code>make.simulation()</code>, for populations generated over a larger area or shared between designs. Parallel runs with <code>mirai</code> on all operating systems, with one random number stream per repetition, so results are reproducible after <code>set.seed()</code>; failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests <a href="https://github.com/DistanceDevelopment/dsims/pull/99">#99</a>, <a href="https://github.com/DistanceDevelopment/dsims/pull/100">#100</a> and <a href="https://github.com/DistanceDevelopment/dsims/pull/101">#101</a> (under review).</td>
+<td>Simulation articles (required)</td>
+</tr>
+</tbody>
+</table>
+<p>Install them in this order, so that <code>dsims</code> finds the forked <code>dssd</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="fu">c</span>(<span class="st">"hambrecht/dsm"</span>, <span class="st">"hambrecht/dsmextra"</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"hambrecht/dssd"</span>, <span class="st">"hambrecht/dsims"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Alternatively, the exact package versions used to build these articles are recorded with <code>renv</code> in the <a href="https://github.com/hambrecht/mri">website repository</a>. After cloning it, <code>renv::restore()</code> from the repository root installs all of them, including the forks.</p>
 </section>
 <section id="the-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="the-workflow">The workflow</h2>
@@ -460,7 +519,8 @@ div.csl-indent {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart LR
-  A["Formatting survey data&lt;br/&gt;survey_data.rds"] --&gt; B["Covariates and prediction grid&lt;br/&gt;model_data.rds"]
+  S["Example data and packages&lt;br/&gt;(Getting started)"] --&gt; A["Formatting survey data&lt;br/&gt;survey_data.rds"]
+  A --&gt; B["Covariates and prediction grid&lt;br/&gt;model_data.rds"]
   B --&gt; C["Detection function&lt;br/&gt;detection_function.rds"]
   C --&gt; D["Density surface model&lt;br/&gt;dsm_models.rds"]
   B --&gt; D
@@ -537,85 +597,23 @@ div.csl-indent {
 <p>Each article ends by saving its results to <code>workflow/outputs/</code>, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.</p>
 <p><strong>All the code of the five core articles is also available as a single script, <a href="rmnp_workflow.R"><code>rmnp_workflow.R</code></a>.</strong> It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script. The simulation articles are kept separate, because they are only needed when planning a new survey.</p>
 </section>
-<section id="getting-started" class="level2">
-<h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<p>Download the example data, <a href="../data/rmnp_example_data.zip"><code>rmnp_example_data.zip</code></a> (39 MB), and unzip it into a <code>data/</code> folder in your project. The <a href="../workflow/data-formatting.html">first article</a> also downloads it automatically if it is missing. The zip contains <code>RMNP/</code>:</p>
-<ul>
-<li><code>RMNPsightings.csv</code>: quality-checked sightings with species, group size, survey date, latitude and longitude;</li>
-<li><code>SimpliedFlightTrack.shp</code>: flight lines on effort, named by the UTC start time of their flight (the file contains duplicated lines on purpose; the first article shows how to find and remove them);</li>
-<li><code>RMNPArea.shp</code>: the study area boundary;</li>
-<li><code>lidar/lidar_pabove2_zmax_10m.tif</code>: lidar canopy cover (<code>pabove2</code>, %) and canopy height (<code>zmax</code>, m) at 10 m, on the lidar’s native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.</li>
-</ul>
-<p>The code uses <code>here()</code> for file paths, so run it from an RStudio project, or any folder that contains a <code>.here</code> file or a Git repository.</p>
-<p>To use your own data, you need the same four ingredients: sightings with coordinates, species and group size (and, ideally, the survey date); the lines flown on effort; a study area polygon; and covariate rasters covering the study area.</p>
-<p>The example data were updated in December 2026: the sightings gained the survey date, and the lidar is now on its native grid instead of reprojected. If you downloaded the zip before then, download it again.</p>
-</section>
-<section id="packages" class="level2">
-<h2 class="anchored" data-anchor-id="packages">Packages</h2>
-<p>Most packages come from CRAN:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"Distance"</span>, <span class="st">"mgcv"</span>, <span class="st">"tweedie"</span>, <span class="st">"sf"</span>, <span class="st">"terra"</span>, <span class="st">"exactextractr"</span>,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"dplyr"</span>, <span class="st">"units"</span>, <span class="st">"ggplot2"</span>, <span class="st">"gridExtra"</span>, <span class="st">"here"</span>, <span class="st">"remotes"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Four packages are installed from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the <a href="https://github.com/DistanceDevelopment">DistanceDevelopment</a> repositories rather than the CRAN releases. The CRAN releases of <code>dsims</code> and <code>dssd</code> date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Package</th>
-<th>Fork</th>
-<th>Changes from the development version</th>
-<th>Needed for</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>dsm</code></td>
-<td><a href="https://github.com/hambrecht/dsm">hambrecht/dsm</a></td>
-<td>Speed improvements to <code>dsm_var_gam()</code> and to <code>summary()</code> of variance objects. Results are identical to the original.</td>
-<td><a href="../workflow/dsm.html">Density surface model</a>, <a href="../workflow/abundance.html">Abundance</a> (optional)</td>
-</tr>
-<tr class="even">
-<td><code>dsmextra</code></td>
-<td><a href="https://github.com/hambrecht/dsmextra">hambrecht/dsmextra</a></td>
-<td>Removes the dependency on the retired <code>rgdal</code> package and a deprecated <code>dplyr</code> function. <code>dsmextra</code> is not on CRAN; these changes are also merged into the <a href="https://github.com/densitymodelling/dsmextra">original repository</a>.</td>
-<td><a href="../workflow/dsm.html">Density surface model</a> (required)</td>
-</tr>
-<tr class="odd">
-<td><code>dssd</code></td>
-<td><a href="https://github.com/hambrecht/dssd">hambrecht/dssd</a></td>
-<td>Parallel <code>run.coverage()</code> with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request <a href="https://github.com/DistanceDevelopment/dssd/pull/107">#107</a> (under review).</td>
-<td>Survey design and simulation (optional, speed only)</td>
-</tr>
-<tr class="even">
-<td><code>dsims</code> (version 1.2.0)</td>
-<td><a href="https://github.com/hambrecht/dsims">hambrecht/dsims</a></td>
-<td><strong>New:</strong> detectability that varies with a raster covariate at each animal’s location (<code>cov.surface</code> in <code>make.detectability()</code>); a <code>population.generator</code> argument in <code>make.simulation()</code>, for populations generated over a larger area or shared between designs. Parallel runs with <code>mirai</code> on all operating systems, with one random number stream per repetition, so results are reproducible after <code>set.seed()</code>; failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests <a href="https://github.com/DistanceDevelopment/dsims/pull/99">#99</a>, <a href="https://github.com/DistanceDevelopment/dsims/pull/100">#100</a> and <a href="https://github.com/DistanceDevelopment/dsims/pull/101">#101</a> (under review).</td>
-<td>Simulation articles (required)</td>
-</tr>
-</tbody>
-</table>
-<p>Install them in this order, so that <code>dsims</code> finds the forked <code>dssd</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="fu">c</span>(<span class="st">"hambrecht/dsm"</span>, <span class="st">"hambrecht/dsmextra"</span>,</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"hambrecht/dssd"</span>, <span class="st">"hambrecht/dsims"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Alternatively, the exact package versions used to build these articles are recorded with <code>renv</code> in the <a href="https://github.com/hambrecht/mri">website repository</a>. After cloning it, <code>renv::restore()</code> from the repository root installs all of them, including the forks.</p>
-</section>
 <section id="further-reading" class="level2">
 <h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
 <ul>
+<li><a href="https://distancesampling.org">distancesampling.org</a>: software, documentation and articles on distance sampling, density surface models and survey simulation. These articles follow the style of its <code>dsm</code> and <code>dsims</code> articles and link to them where they cover the general method.</li>
 <li>The <code>dsm</code> articles <a href="https://distancesampling.org/dsm/articles/data_format/dsm-data-formatting.html"><em>Data formatting</em></a> and <a href="https://distancesampling.org/dsm/articles/lines_gomex/mexico-analysis.html"><em>A simple DSM analysis</em></a>.</li>
 <li>The <code>dsims</code> articles <a href="https://distancesampling.org/dsims/articles/GettingStarted.html"><em>Getting started</em></a> and <a href="https://distancesampling.org/dsims/articles/dsims-examples.html"><em>Examples</em></a>, for simulating survey designs.</li>
-<li><span class="citation" data-cites="miller2013">Miller et al. (<a href="#ref-miller2013" role="doc-biblioref">2013</a>)</span> for an overview of density surface models, and <span class="citation" data-cites="buckland2001">Buckland et al. (<a href="#ref-buckland2001" role="doc-biblioref">2001</a>)</span> for distance sampling in general.</li>
+<li><span class="citation" data-cites="miller2013">Miller et al. (<a href="#ref-miller2013" role="doc-biblioref">2013</a>)</span> for an overview of density surface models, and <span class="citation" data-cites="buckland2015">Buckland et al. (<a href="#ref-buckland2015" role="doc-biblioref">2015</a>)</span> for distance sampling in general.</li>
 </ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-buckland2001" class="csl-entry" role="listitem">
-Buckland, S. T., D. R. Anderson, K. P. Burnham, J. L. Laake, D. L. Borchers, and L. Thomas. 2001. <em>Introduction to Distance Sampling: Estimating Abundance of Biological Populations</em>. Oxford University Press.
+<div id="ref-buckland2015" class="csl-entry" role="listitem">
+Buckland, S. T., E. A. Rexstad, T. A. Marques, and C. S. Oedekoven. 2015. <em>Distance Sampling: Methods and Applications</em>. Methods in Statistical Ecology. Springer. <a href="https://doi.org/10.1007/978-3-319-19219-2">https://doi.org/10.1007/978-3-319-19219-2</a>.
 </div>
 <div id="ref-miller2013" class="csl-entry" role="listitem">
 Miller, David L., M. Louise Burt, Eric A. Rexstad, and Len Thomas. 2013. <span>“Spatial Models for Distance Sampling Data: Recent Developments and Future Directions.”</span> <em>Methods in Ecology and Evolution</em> 4 (11): 1001–10. <a href="https://doi.org/10.1111/2041-210X.12105">https://doi.org/10.1111/2041-210X.12105</a>.
-</div>
-<div id="ref-roberts2016" class="csl-entry" role="listitem">
-Roberts, Jason J., Benjamin D. Best, Laura Mannocci, et al. 2016. <span>“Habitat-Based Cetacean Density Models for the <span>U.S.</span> <span>Atlantic</span> and <span class="nocase">Gulf of Mexico</span>.”</span> <em>Scientific Reports</em> 6: 22615. <a href="https://doi.org/10.1038/srep22615">https://doi.org/10.1038/srep22615</a>.
 </div>
 </div>
 

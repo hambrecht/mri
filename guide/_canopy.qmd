@@ -1,15 +1,15 @@
 
 ::: {.in-short}
-**In short:** trees hide animals. The camera misses more animals the denser the canopy and the farther they are from the line. Measure canopy at every detection with lidar, and include it in the analysis.
+**In short:** trees hide animals. The camera misses more animals the denser the canopy and the farther they are from the transect line. Measure canopy at every detection with lidar, and include it in the analysis.
 :::
 
 Canopy affects a survey twice: it narrows the strip the flying plan relies on, and it has to be measured so the analysis can correct for animals missed under trees.
 
 ## Effect of canopy on detection
 
-In Riding Mountain National Park, the chance of detecting an animal fell with distance from the line and with canopy density at the animal's location. [Field]{.ev .ev-field}
+In Riding Mountain National Park, the chance of detecting an animal fell with distance from the transect line and with canopy density at the animal's location. [Field]{.ev .ev-field}
 
-![Chance of detection by distance from the flight line, in open, median and dense canopy, for moose, elk and deer. Canopy density is the share of lidar returns above the mean canopy height, at the 10th, 50th and 90th percentile of detections.](../figures/rmnp_detection_canopy.png){fig-alt="Three panels for moose, elk and deer. Detection probability starts at 1 on the flight line and declines with distance. Curves for dense canopy drop fastest. Deer curves drop much faster than moose and elk."}
+![Chance of detection by distance from the transect line, in open, median and dense canopy, for moose, elk and deer. Canopy density is the share of lidar returns above the mean canopy height, at the 10th, 50th and 90th percentile of detections.](../figures/rmnp_detection_canopy.png){fig-alt="Three panels for moose, elk and deer. Detection probability starts at 1 on the transect line and declines with distance. Curves for dense canopy drop fastest. Deer curves drop much faster than moose and elk."}
 
 | Species | Open canopy (10th percentile) | Dense canopy (90th percentile) |
 |---|---|---|
@@ -17,7 +17,7 @@ In Riding Mountain National Park, the chance of detecting an animal fell with di
 | Elk | 0.87 | 0.74 |
 | Deer | 0.62 | 0.43 |
 
-: Average chance of detecting a group within 272 m of the line. From the [RMNP field survey](../rmnp.qmd).
+: Average chance of detecting a group within 272 m of the transect line. From the [RMNP field survey](../rmnp.qmd).
 
 - **Bigger animals are easier to detect.** Moose and elk were detected far more reliably than deer.
 - **Canopy changes the effective strip.** For moose, the effective strip shrank from about 230 m to 190 m on each side between open and dense canopy.
@@ -31,7 +31,7 @@ In Riding Mountain National Park, the chance of detecting an animal fell with di
 
 - [Measure canopy at every detection.]{.action} It goes into the detection function, fitted for all species together (see [Analysis and population estimates](#analysis)). [Field]{.ev .ev-field}
 - [Use airborne lidar, ideally flown leaf-off.]{.action} Lidar canopy gave the best detection model. The RMNP lidar was flown in October, after leaf fall, so it showed the canopy as the camera sees it in winter. [Field]{.ev .ev-field}
-- [Don't substitute a 30 m satellite canopy map.]{.action} The satellite-based NTEMS canopy cover tested in RMNP added nothing beyond species. At 30 m it was dominated by pixel-level noise, and it shows summer (leaf-on) canopy. Such maps can still describe forest structure over larger areas. [Field]{.ev .ev-field}
+- [Don't substitute satellite canopy maps.]{.action} Satellite-based canopy products have not been found suitable for the detection function. Their pixels are coarse compared with the scale of a single detection, and they show summer (leaf-on) canopy rather than the winter canopy the camera sees. They can still describe forest structure over larger areas. [Field]{.ev .ev-field}
 - [Don't rely on canopy judged from the video.]{.action} It fit worse, differed by about 5 percentage points between observers, and exists only where animals were seen, so it cannot be used for maps. [Field]{.ev .ev-field}
 - [Prefer fine-resolution canopy data.]{.action} The lidar metrics were used at 10 m resolution, close to the scale of a single detection. [Field]{.ev .ev-field}
 - [Find out early whether lidar exists for the survey area.]{.action} Natural Resources Canada publishes airborne lidar free of charge in its [CanElevation](https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947) series, and forest companies often hold lidar for their tenures. Check when it was flown: leaf-off lidar matches what the camera sees in winter. [Practice]{.ev .ev-practice}
@@ -39,7 +39,7 @@ In Riding Mountain National Park, the chance of detecting an animal fell with di
 ## Knowledge gaps
 
 - **Animals that can't be seen at all.** Only about 10% of detections were under canopy denser than 40%. It is therefore unknown at what canopy density animals become completely hidden. The canopy covariate corrects for animals that are harder to see, not for those that cannot be seen. [Field]{.ev .ev-field}
-- **Animals on the line.** The analysis assumes every animal directly under the aircraft is detected. This has not been tested under canopy. [Field]{.ev .ev-field}
+- **Animals on the transect line.** The analysis assumes every animal directly under the aircraft is detected. This has not been tested under canopy. [Field]{.ev .ev-field}
 
 How to reduce these unknowns:
 

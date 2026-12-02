@@ -616,7 +616,7 @@ Figure&nbsp;2: Distances of detected moose groups in one simulated survey, by ca
 <p>We run three simulations of the segmented grid design, each with 100 repetitions:</p>
 <ul>
 <li><strong>constant</strong>: the constant detection function from <a href="../workflow/simulation-density.html#defining-detectability"><em>From density surface model to simulation</em></a>, analysed without covariates (<code>~1</code>). This is the reference.</li>
-<li><strong>canopy, <code>~1</code></strong>: canopy-dependent detectability, analysed without covariates. The analysis relies on <em>pooling robustness</em>: a detection function without covariates can still estimate density without bias when detectability varies between animals <span class="citation" data-cites="buckland2001">(<a href="#ref-buckland2001" role="doc-biblioref">Buckland et al. 2001</a>)</span>.</li>
+<li><strong>canopy, <code>~1</code></strong>: canopy-dependent detectability, analysed without covariates. The analysis relies on <em>pooling robustness</em>: a detection function without covariates can still estimate density without bias when detectability varies between animals <span class="citation" data-cites="buckland2015">(<a href="#ref-buckland2015" role="doc-biblioref">Buckland et al. 2015</a>)</span>.</li>
 <li><strong>canopy, AIC</strong>: canopy-dependent detectability, with AIC choosing between <code>~1</code> and <code>~pabove2</code>, as in the real analysis.</li>
 </ul>
 <div class="cell">
@@ -939,8 +939,8 @@ Figure&nbsp;4: Canopy cover at the RMNP detections and over the target area (top
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-buckland2001" class="csl-entry" role="listitem">
-Buckland, S. T., D. R. Anderson, K. P. Burnham, J. L. Laake, D. L. Borchers, and L. Thomas. 2001. <em>Introduction to Distance Sampling: Estimating Abundance of Biological Populations</em>. Oxford University Press.
+<div id="ref-buckland2015" class="csl-entry" role="listitem">
+Buckland, S. T., E. A. Rexstad, T. A. Marques, and C. S. Oedekoven. 2015. <em>Distance Sampling: Methods and Applications</em>. Methods in Statistical Ecology. Springer. <a href="https://doi.org/10.1007/978-3-319-19219-2">https://doi.org/10.1007/978-3-319-19219-2</a>.
 </div>
 <div id="ref-rexstad2023" class="csl-entry" role="listitem">
 Rexstad, Eric, Stephen T. Buckland, Laura Marshall, and David L. Borchers. 2023. <span>“Pooling Robustness in Distance Sampling: Avoiding Bias When There Is Unmodelled Heterogeneity.”</span> <em>Ecology and Evolution</em> 13 (1): e9684. <a href="https://doi.org/10.1002/ece3.9684">https://doi.org/10.1002/ece3.9684</a>.
