@@ -53,9 +53,9 @@
   set document(title: title, keywords: keywords)
   set document(author: author-names.map(n => content-to-string(n)).join(", ", last: " & ")) if author-names != ()
 
-  // Body text: readable sans-serif, 12 pt or larger, generous letter and word
+  // Body text: readable sans-serif (11 pt, set in guide/index.qmd), generous letter and word
   // spacing, ragged right, no italics (see the authors' typography preferences)
-  set text(lang: lang, region: region, size: calc.max(fontsize.pt(), 12) * 1pt,
+  set text(lang: lang, region: region, size: fontsize,
            font: ("Verdana", "Segoe UI", "Atkinson Hyperlegible", "Lexend"),
            tracking: 0.02em, spacing: 125%)
   show emph: it => text(style: "normal", weight: "bold", it.body)
@@ -75,7 +75,7 @@
   show table.cell.where(y: 0): set text(weight: "bold")
   show table: it => block(breakable: false, it)
   show figure: set block(breakable: false, above: 1.8em, below: 1.8em)
-  show figure.caption: set text(size: 12pt, fill: guide-grey)
+  show figure.caption: set text(size: 10.5pt, fill: guide-grey)
 
   // Headings: each chapter starts on a new page
   show heading.where(level: 1): it => {
@@ -83,20 +83,20 @@
     v(1.2cm)
     block(below: 1.6em, sticky: true)[
       #if it.numbering != none [
-        #text(size: 12pt, weight: "bold", fill: guide-green, tracking: 0.08em)[SECTION #counter(heading).display("1")]
+        #text(size: 11pt, weight: "bold", fill: guide-green, tracking: 0.08em)[SECTION #counter(heading).display("1")]
         #v(0.3em)
       ]
-      #text(size: 24pt, weight: "bold", fill: guide-green)[#it.body]
+      #text(size: 22pt, weight: "bold", fill: guide-green)[#it.body]
       #v(0.2em)
       #line(length: 100%, stroke: 1.2pt + guide-green)
     ]
   }
   show heading.where(level: 2): it => block(above: 2.2em, below: 1em, sticky: true)[
-    #set text(size: 16pt, weight: "bold", fill: guide-green)
+    #set text(size: 14.5pt, weight: "bold", fill: guide-green)
     #if it.numbering != none [#counter(heading).display(it.numbering)#h(0.6em)]#it.body
   ]
   show heading.where(level: 3): it => block(above: 1.8em, below: 0.9em, sticky: true)[
-    #set text(size: 13pt, weight: "bold")
+    #set text(size: 12pt, weight: "bold")
     #it.body
   ]
 
@@ -130,10 +130,10 @@
   // ---- Publication details ----
   page(numbering: none, footer: none)[
     #v(1fr)
-    #set text(size: 12pt)
+    #set text(size: 11pt)
     #set par(spacing: 1em, leading: 0.75em)
-    #text(size: 15pt, weight: "bold", fill: guide-green)[#title]
-    #if subtitle != none [ \ #text(size: 13pt)[#subtitle]]
+    #text(size: 14pt, weight: "bold", fill: guide-green)[#title]
+    #if subtitle != none [ \ #text(size: 12pt)[#subtitle]]
 
     *Authors:* #author-names.join(", ")
 
@@ -175,9 +175,9 @@
       #v(0.2em)
       #line(length: 100%, stroke: 1.2pt + guide-green)
       #v(0.8em)
-      #set text(size: 12pt)
+      #set text(size: 11pt)
       #set par(leading: 0.45em, spacing: 0.45em)
-      #show outline.entry.where(level: 1): it => { v(0.6em, weak: true); text(size: 13pt, strong(it)) }
+      #show outline.entry.where(level: 1): it => { v(0.6em, weak: true); text(size: 12pt, strong(it)) }
       #outline(title: none, depth: 2, indent: 1.4em)
     ]
   }
@@ -186,7 +186,7 @@
   set page(
     numbering: "1",
     footer: context {
-      set text(size: 10pt, fill: guide-grey)
+      set text(size: 9pt, fill: guide-grey)
       line(length: 100%, stroke: 0.4pt + luma(200))
       v(-0.3em)
       grid(

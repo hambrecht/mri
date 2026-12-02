@@ -19,7 +19,7 @@ format:
       x: 3.2cm
       top: 2.6cm
       bottom: 2.8cm
-    fontsize: 12pt
+    fontsize: 11pt
     template-partials:
       - ../_tools/typst/typst-template.typ
     toc: true
