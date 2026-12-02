@@ -53,13 +53,13 @@
   set document(title: title, keywords: keywords)
   set document(author: author-names.map(n => content-to-string(n)).join(", ", last: " & ")) if author-names != ()
 
-  // Body text: readable sans-serif (11 pt, set in guide/index.qmd), generous letter and word
+  // Body text: readable sans-serif (Segoe UI 11 pt, size set in guide/index.qmd), light letter and word
   // spacing, ragged right, no italics (see the authors' typography preferences)
   set text(lang: lang, region: region, size: fontsize,
-           font: ("Verdana", "Segoe UI", "Atkinson Hyperlegible", "Lexend"),
-           tracking: 0.02em, spacing: 125%)
+           font: ("Segoe UI", "Verdana"),
+           tracking: 0.01em, spacing: 110%)
   show emph: it => text(style: "normal", weight: "bold", it.body)
-  set par(justify: false, leading: 0.85em, spacing: 1.3em)
+  set par(justify: false, leading: 0.72em, spacing: 1.05em)
   set list(spacing: 0.95em, indent: 0.3em, body-indent: 0.6em)
   set enum(spacing: 0.95em, indent: 0.3em, body-indent: 0.6em)
   set terms(spacing: 1.1em, hanging-indent: 1.2em)
@@ -80,7 +80,7 @@
   // Headings: each chapter starts on a new page
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
-    v(1.2cm)
+    v(0.4cm)
     block(below: 1.6em, sticky: true)[
       #if it.numbering != none [
         #text(size: 11pt, weight: "bold", fill: guide-green, tracking: 0.08em)[SECTION #counter(heading).display("1")]
@@ -91,11 +91,11 @@
       #line(length: 100%, stroke: 1.2pt + guide-green)
     ]
   }
-  show heading.where(level: 2): it => block(above: 2.2em, below: 1em, sticky: true)[
+  show heading.where(level: 2): it => block(above: 1.7em, below: 0.8em, sticky: true)[
     #set text(size: 14.5pt, weight: "bold", fill: guide-green)
     #if it.numbering != none [#counter(heading).display(it.numbering)#h(0.6em)]#it.body
   ]
-  show heading.where(level: 3): it => block(above: 1.8em, below: 0.9em, sticky: true)[
+  show heading.where(level: 3): it => block(above: 1.4em, below: 0.7em, sticky: true)[
     #set text(size: 12pt, weight: "bold")
     #it.body
   ]

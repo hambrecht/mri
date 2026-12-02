@@ -18,7 +18,9 @@ Simulated surveys of five Alberta WMUs gave every platform the same transect dis
 
 : Results from [Multi-platform simulations](../sim_multiplatform.qmd). The effective strip is the width that would hold the same number of animals if detection were perfect within it and zero beyond. A lower CV means a more precise estimate.
 
-The fixed-wing drone with a gimbal camera matched the helicopter's precision while covering less than half the area. Covering the whole area is not what matters; detecting enough animals is.
+In these simulations, the fixed-wing drone with a gimbal camera matched the helicopter's precision while covering less than half the area. Covering the whole area is not what matters; detecting enough animals is.
+
+The simulations did not include the effect of canopy on detection. Canopy reduces detection for both helicopter observers and drone cameras, and not necessarily by the same amount (see [How does forest canopy affect detection?](#canopy)). In dense forest, a drone may therefore need more transect than a helicopter to reach the same precision. How much more is being studied (see [From Manitoba to Alberta](../alberta.qmd)).
 
 The field survey in Riding Mountain National Park confirmed this for a real gimbal camera. Averaged over all species, the effective strip was about 181 m to each side, close to the 187 m assumed in the simulations. [Field]{.ev .ev-field} ([RMNP field survey](../rmnp.qmd))
 
@@ -37,7 +39,7 @@ Two cameras angled to each side widen the strip compared with one downward camer
 
 ### Where the helicopter still fits
 
-Helicopters spread effort most evenly over a WMU and gave the most even spatial coverage. Their advantage is coverage, not precision. They remain the option where drone flights are not possible or not approved. [Simulation]{.ev .ev-sim}
+Helicopters spread effort most evenly over a WMU and gave the most even spatial coverage. In the simulations without canopy effects, their advantage was coverage, not precision. They remain the option where drone flights are not possible or not approved, and a reference where a survey must continue a helicopter time series. [Simulation]{.ev .ev-sim}
 
 ## Which camera and flight settings?
 

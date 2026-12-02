@@ -5,7 +5,7 @@
 
 With the platform and transect length set, this chapter covers the survey itself: timing, crew, approvals, and what to do at each detection.
 
-This chapter covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys (Government of Alberta 2016), so you can compare the two.
+This chapter covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys, so you can compare the two.^[Alberta Environment and Parks (2016). Aerial Ungulate Surveys Using Distance Sampling Techniques: Protocol Manual. Environmental Monitoring and Science Division, Government of Alberta, Edmonton. Not publicly available.]
 
 ## When should I fly?
 
@@ -73,13 +73,11 @@ Fixed-wing line transects over a WMU are flown beyond visual line of sight (BVLO
 
 Moose, elk and deer showed no signs of disturbance from the fixed-wing drone at survey height, including while it circled. [Practice]{.ev .ev-practice}
 
-This agrees with published studies. Most responses to drones are reported at close range: in African herbivores, mostly when drones flew lower than about 60 m and closer than about 100 m horizontally (Bennitt et al. 2019). Drone noise falls quickly with height, and flying higher is the main way to reduce it (Scobie & Hugenholtz 2016; Duporge et al. 2021). [Literature]{.ev .ev-lit}
+This agrees with published studies. Most responses to drones are reported at close range: in African herbivores, mostly when drones flew lower than about 60 m and closer than about 100 m horizontally.^[Bennitt, E., et al. (2019). Terrestrial mammalian wildlife responses to Unmanned Aerial Systems approaches. Scientific Reports 9: 2142. <https://doi.org/10.1038/s41598-019-38610-x>] Drone noise falls quickly with height, and flying higher is the main way to reduce it.^[Scobie, C. A., & Hugenholtz, C. H. (2016). Wildlife monitoring with unmanned aerial vehicles: quantifying distance to auditory detection. Wildlife Society Bulletin 40: 781–785. <https://doi.org/10.1002/wsb.700>]^,^^[Duporge, I., et al. (2021). Determination of optimal flight altitude to minimise acoustic drone disturbance to wildlife using species audiograms. Methods in Ecology and Evolution 12: 2196–2207. <https://doi.org/10.1111/2041-210X.13691>] [Literature]{.ev .ev-lit}
 
 - [Keep to the survey height, also while circling.]{.action} At 120 m the drone is well above the heights at which responses are commonly reported. Do not descend to get a better look; use the zoom camera instead. [Literature]{.ev .ev-lit}
-- [Launch and land out of sight of animals]{.action} where possible, and avoid repeated passes over the same group. Approach distance, noise, take-off distance and repeated flights are the factors most often linked to disturbance (Mo & Bonatakis 2022). [Literature]{.ev .ev-lit}
-- Sound travels farthest in cold, dry air, the conditions of a winter survey (Scobie & Hugenholtz 2016). Watch the video for animals that move away as the drone approaches, and record it. [Literature]{.ev .ev-lit}
-
-**References.** Bennitt, E., et al. (2019). Terrestrial mammalian wildlife responses to Unmanned Aerial Systems approaches. *Scientific Reports* 9: 2142. <https://doi.org/10.1038/s41598-019-38610-x> · Duporge, I., et al. (2021). Determination of optimal flight altitude to minimise acoustic drone disturbance to wildlife using species audiograms. *Methods in Ecology and Evolution* 12: 2196–2207. <https://doi.org/10.1111/2041-210X.13691> · Mo, M., & Bonatakis, K. (2022). Approaching wildlife with drones: using scientific literature to identify factors to consider for minimising disturbance. *Australian Zoologist* 42: 1–29. <https://doi.org/10.7882/AZ.2021.015> · Scobie, C. A., & Hugenholtz, C. H. (2016). Wildlife monitoring with unmanned aerial vehicles: quantifying distance to auditory detection. *Wildlife Society Bulletin* 40: 781–785. <https://doi.org/10.1002/wsb.700>
+- [Launch and land out of sight of animals]{.action} where possible, and avoid repeated passes over the same group. Approach distance, noise, take-off distance and repeated flights are the factors most often linked to disturbance.^[Mo, M., & Bonatakis, K. (2022). Approaching wildlife with drones: using scientific literature to identify factors to consider for minimising disturbance. Australian Zoologist 42: 1–29. <https://doi.org/10.7882/AZ.2021.015>] [Literature]{.ev .ev-lit}
+- Sound travels farthest in cold, dry air, the conditions of a winter survey.^[Scobie & Hugenholtz (2016), see footnote above.] Watch the video for animals that move away as the drone approaches, and record it. [Literature]{.ev .ev-lit}
 
 ## Is it safer than a helicopter survey?
 

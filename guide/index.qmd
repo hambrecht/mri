@@ -7,6 +7,7 @@ format:
   html:
     shift-heading-level-by: 1
     body-classes: full-guide
+    reference-location: section # footnotes at the end of each chapter (and as hover pop-ups)
   typst:
     output-file: drone-survey-guide.pdf
     author:
