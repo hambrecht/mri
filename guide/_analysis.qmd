@@ -1,11 +1,11 @@
 
 ::: {.in-short}
-**In short:** analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The R workflow (see [Which tools can I use?](#which-tools-can-i-use)) shows every step with example data.
+**In short:** analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The R workflow (see [Software](#software)) shows every step with example data.
 :::
 
 The reviewed detections and the canopy measurements from the previous chapters come together here, in the population estimate.
 
-## How do I analyse line transects?
+## Analysing line transects
 
 1. **Clean the detections.** Match each detection to the transect flown that day, and calculate its perpendicular distance from the line. Remove off-effort detections. [Field]{.ev .ev-field}
 2. **Truncate the far detections.** Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 272 m. [Field]{.ev .ev-field}
@@ -16,28 +16,28 @@ The reviewed detections and the canopy measurements from the previous chapters c
 - [Check that you have enough detections]{.action} before fitting a detection function: at least 60–80 in total. [Literature]{.ev .ev-lit}
 - [Report the CV and confidence interval with every estimate.]{.action}
 
-## Where do I get canopy and habitat data?
+## Canopy and habitat data
 
-- **Canopy:** airborne lidar, ideally flown leaf-off. It was the best predictor of detection in RMNP; satellite canopy maps are no substitute in the detection function. Where to get lidar, and why leaf-off matters, is covered in [What to do](#canopy-what-to-do) under canopy. [Field]{.ev .ev-field}
+- **Canopy:** airborne lidar, ideally flown leaf-off. It was the best predictor of detection in RMNP; satellite canopy maps are no substitute in the detection function. Where to get lidar, and why leaf-off matters, is covered in [Recommendations](#canopy-what-to-do) under Canopy and detection. [Field]{.ev .ev-field}
 - **Elevation:** a lidar ground model or national elevation data. Elevation was the strongest habitat predictor of density in RMNP. [Field]{.ev .ev-field}
 
-## Can I compare with earlier helicopter surveys?
+## Comparing with helicopter surveys
 
 A fixed-wing drone survey is a different method, with different observers, detection functions and coverage. Don't read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.
 
-## Which tools can I use?
+## Software
 
 - The [R workflow](../workflow/index.qmd) covers formatting survey data, covariates, the detection function, the density surface model, abundance, and survey simulation.
 - It uses the R packages `Distance`, `dsm`, `dssd` and `dsims` from [distancesampling.org](https://distancesampling.org).
 
-## Special case: strip counts from a quadcopter
+## Quadcopter strip counts
 
 A quadcopter with a downward camera gives strip counts. If every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. [Simulation]{.ev .ev-sim}
 
 - This only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.
 - Animals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.
 
-## What is not known
+## Knowledge gaps
 
 - **Continuity with helicopter surveys.** No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made.
 

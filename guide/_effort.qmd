@@ -5,7 +5,7 @@
 
 Once the platform is chosen, the width of strip its camera searches tells you how much flying the survey needs. This chapter turns a precision target into kilometres of transect and a line layout.
 
-## How many detections do I need?
+## Detections needed
 
 For line transects with a gimbal camera, where detection falls with distance from the line, you need **at least 60–80 detections** to fit a detection function at all, and **150–200** for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit}
 
@@ -13,7 +13,7 @@ These are minimums. If animals are very clumped, the counts vary more from line 
 
 For moose, a "detection" is a group. In the RMNP winter survey a moose group held 1.5 animals on average. [Field]{.ev .ev-field}
 
-## How many kilometres of transect?
+## Transect length
 
 Expected detections = density × transect length × width of the effective strip (both sides) ÷ group size.
 
@@ -30,29 +30,29 @@ The table turns this around. It shows the **kilometres of transect** a fixed-win
 
 At 65 km/h, 3,100 km of transect is about 48 hours on transect for a fixed-wing drone, before circling detections, transit and weather days. [Field]{.ev .ev-field}
 
-Use the table as a first check, not a design. It assumes the effective strip measured in Riding Mountain National Park. Dense canopy narrows the strip, so plan for more flying in heavily forested units (see [How does forest canopy affect detection?](#canopy)); how much more is being studied (see [From Manitoba to Alberta](../alberta.qmd)).
+Use the table as a first check, not a design. It assumes the effective strip measured in Riding Mountain National Park. Dense canopy narrows the strip, so plan for more flying in heavily forested units (see [Canopy and detection](#canopy)); how much more is being studied (see [From Manitoba to Alberta](../alberta.qmd)).
 
 ::: {.content-visible when-profile="internal"}
 {{< include ../_internal/alberta_effort.qmd >}}
 :::
 
-## How should I lay out the lines?
+## Line layout
 
 - [Use a zigzag or continuous parallel lines.]{.action} A zigzag kept 95% of the flight on transect, parallel lines 91%, and a segmented helicopter-style grid 80%. Less time turning and repositioning means more survey per flight. [Simulation]{.ev .ev-sim}
 - [Space lines so that strips don't overlap.]{.action} In the analysis, detections are kept only up to a set distance from the line, the [truncation distance](#truncation-distance); the few animals seen farther out are left out. Lines should be more than twice this distance apart, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field}
 - [Concentrating effort in sample blocks is fine.]{.action} Surveying a set of randomly placed blocks gave estimates as accurate and precise as spreading the same effort over the whole unit. Place blocks at random, or on a grid with a random start, never where animals are expected. [Simulation]{.ev .ev-sim}
 
-## What if animals are scarce?
+## Low-density populations
 
 When moose densities were cut to a quarter of those found in recent surveys, estimates stayed unbiased, but precision fell (CV of about 0.20 in the least dense WMU). Unbiased means the average over many surveys is right; with low precision, any single survey can still come out well above or below the true number. [Simulation]{.ev .ev-sim}
 
 For low-density populations, increase effort, combine repeat surveys, or consider a different method.
 
-## Special case: quadcopters {#effort-quadcopters}
+## Quadcopters {#effort-quadcopters}
 
 A quadcopter with a downward (nadir) camera flies **strip transects**: every animal inside a narrow strip is assumed to be counted. About **45 detections** give a CV of about 0.15. [Simulation]{.ev .ev-sim}
 
-In a 10 × 10 km area divided into 2 × 2 km blocks (about one day's flying each; see [How do I fly the survey?](#flying-quadcopters) for line of sight), strip transects met a CV of 0.15 with less than 10% bias when: [Simulation]{.ev .ev-sim}
+In a 10 × 10 km area divided into 2 × 2 km blocks (about one day's flying each; see [Flying the survey](#flying-quadcopters) for line of sight), strip transects met a CV of 0.15 with less than 10% bias when: [Simulation]{.ev .ev-sim}
 
 | Animals per km² | Blocks needed (0% overlap) | Transect length |
 |---|---|---|
@@ -66,7 +66,7 @@ In a 10 × 10 km area divided into 2 × 2 km blocks (about one day's flying each
 - **For moose**, at Alberta densities (0.085–0.44 per km²), a quadcopter survey of a 100 km² area needs a full census in most units; 16 of 25 blocks are enough only above about 0.4 per km².
 - **At low density**, with few blocks many surveys detect nothing at all. [Simulation]{.ev .ev-sim}
 
-## What is not known
+## Knowledge gaps
 
 - **Quadcopter strip counts under canopy.** The block numbers assume every animal in the strip is seen. Under canopy, more blocks may be needed.
 

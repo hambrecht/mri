@@ -52,35 +52,35 @@ format-links: false
 :::
 
 
-# At a glance {#at-a-glance}
+# Overview {#at-a-glance}
 
 {{< include _glance.qmd >}}
 
-# Which drone and camera should I use? {#platform}
+# Platform and camera {#platform}
 
 {{< include _platform.qmd >}}
 
-# How much do I need to fly? {#effort}
+# Survey effort {#effort}
 
 {{< include _effort.qmd >}}
 
-# How do I fly the survey? {#flying}
+# Flying the survey {#flying}
 
 {{< include _flying.qmd >}}
 
-# How does forest canopy affect detection? {#canopy}
+# Canopy and detection {#canopy}
 
 {{< include _canopy.qmd >}}
 
-# How do I turn video into counts? {#footage}
+# Footage review and automated detection {#footage}
 
 {{< include _footage.qmd >}}
 
-# How do I get a population estimate? {#analysis}
+# Analysis and population estimates {#analysis}
 
 {{< include _analysis.qmd >}}
 
-# What does it cost, and what is still unknown? {#limits}
+# Costs, open questions and scope {#limits}
 
 {{< include _limits.qmd >}}
 

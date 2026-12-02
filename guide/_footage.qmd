@@ -5,14 +5,14 @@
 
 After the flights, the video has to become a list of detections, each with species, group size and position. That list is what the analysis works from.
 
-## How should the footage be reviewed?
+## Reviewing footage
 
 - [Have a trained reviewer confirm species and group size for every detection]{.action}, using the colour video where the thermal image is unclear. In RMNP, a few detections could not be identified and were left out of the analysis. [Field]{.ev .ev-field}
 - [Check the automatically recorded positions.]{.action} Remove or correct detections without coordinates, off the transect, or after dusk, and record why. [Field]{.ev .ev-field}
 - [Keep the original footage.]{.action} It allows audits, second opinions and new analyses as methods improve. [Field]{.ev .ev-field}
 
 
-## Can AI find and count the animals?
+## Automated detection
 
 A study of thermal video from fixed-wing drone surveys in Manitoba compared two detectors. Both were trained on some survey days and tested on days they had not seen, which is how they would be used in practice. [Field]{.ev .ev-field}
 
@@ -30,7 +30,7 @@ A study of thermal video from fixed-wing drone surveys in Manitoba compared two 
 - Accuracy varied between survey days with canopy, background and light.
 - The footage had already been framed by the pilot on each animal.
 
-## What to do {#footage-what-to-do}
+## Recommendations {#footage-what-to-do}
 
 - [Use AI to screen footage, not to count.]{.action} Let it flag candidate animals; a person confirms each one. [Field]{.ev .ev-field}
 - [Test any model on your own footage]{.action}, from survey days it was not trained on. Results from one area or season do not transfer automatically. [Field]{.ev .ev-field}
@@ -39,7 +39,7 @@ A study of thermal video from fixed-wing drone surveys in Manitoba compared two 
 
 The dataset and trained models are public: [doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687).
 
-## What is not known
+## Knowledge gaps
 
 - **AI on continuous video.** The detectors were tested on clips framed by the pilot on each animal, not on full survey video.
 - **Review time.** The hours of review needed per flight hour have not been measured.

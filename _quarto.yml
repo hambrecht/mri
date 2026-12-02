@@ -59,21 +59,21 @@ website:
       - section: "Best Practice Guide"
         href: guide/index.qmd
         contents:
-          - text: "At a glance"
+          - text: "Overview"
             href: guide/index.qmd#at-a-glance
-          - text: "Which drone and camera should I use?"
+          - text: "Platform and camera"
             href: guide/index.qmd#platform
-          - text: "How much do I need to fly?"
+          - text: "Survey effort"
             href: guide/index.qmd#effort
-          - text: "How do I fly the survey?"
+          - text: "Flying the survey"
             href: guide/index.qmd#flying
-          - text: "How does forest canopy affect detection?"
+          - text: "Canopy and detection"
             href: guide/index.qmd#canopy
-          - text: "How do I turn video into counts?"
+          - text: "Footage review and automated detection"
             href: guide/index.qmd#footage
-          - text: "How do I get a population estimate?"
+          - text: "Analysis and population estimates"
             href: guide/index.qmd#analysis
-          - text: "What does it cost, and what is still unknown?"
+          - text: "Costs, open questions and scope"
             href: guide/index.qmd#limits
           - text: "Glossary"
             href: guide/index.qmd#glossary

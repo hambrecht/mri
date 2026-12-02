@@ -39,11 +39,11 @@ The study will answer three practical questions for Alberta:
 - **Precision and effort.** How the drone's precision compares with the helicopter's on the same transects, and how many extra kilometres, if any, close the gap.
 - **Canopy limits.** How much of an Alberta unit has canopy outside the range measured in Riding Mountain, where more field data would firm up the drone detection model.
 
-The answers will feed into [How much do I need to fly?](guide/index.qmd#effort) and [How does forest canopy affect detection?](guide/index.qmd#canopy) in the guide.
+The answers will feed into [Survey effort](guide/index.qmd#effort) and [Canopy and detection](guide/index.qmd#canopy) in the guide.
 
 ## Until then
 
-The guide's transect lengths are based on conditions in Riding Mountain National Park. Where forest is denser, a drone's effective strip is narrower, so plan conservatively in heavily forested units. See [How does forest canopy affect detection?](guide/index.qmd#canopy).
+The guide's transect lengths are based on conditions in Riding Mountain National Park. Where forest is denser, a drone's effective strip is narrower, so plan conservatively in heavily forested units. See [Canopy and detection](guide/index.qmd#canopy).
 
 ---
 

@@ -5,14 +5,14 @@
 
 With the platform and transect length set, this chapter covers the survey itself: timing, crew, approvals, and what to do at each detection. It follows the topics of the Alberta protocol manual for helicopter distance sampling surveys, so you can compare the two.^[Alberta Environment and Parks (2016). Aerial Ungulate Surveys Using Distance Sampling Techniques: Protocol Manual. Environmental Monitoring and Science Division, Government of Alberta, Edmonton. Not publicly available.]
 
-## When should I fly?
+## Survey timing
 
 - [Survey in winter on snow, as for helicopter surveys.]{.action} Snow and cold give the best contrast for both thermal and colour cameras, and moose are surveyed after the hunting season and before spring dispersal (December–February in Alberta). [Practice]{.ev .ev-practice}
 - [Plan around cold, dry weather.]{.action} Thermal surveys by fixed-wing drone have been flown at roughly −30 to +10 °C, typically from November to March or April while the ground is frozen. Moisture, freezing fog and wing icing ground small fixed-wing drones; overcast skies can help thermal contrast. [Practice]{.ev .ev-practice}
 - [Build weather days into the schedule.]{.action} A fixed-wing drone can be grounded by conditions a helicopter would fly in. [Practice]{.ev .ev-practice}
 
 
-## Who is in the crew?
+## Crew roles
 
 | Helicopter survey (AEP 2016) | Fixed-wing drone survey |
 |---|---|
@@ -26,7 +26,7 @@ With the platform and transect length set, this chapter covers the survey itself
 - [Make the camera operator a trained wildlife observer]{.action}, or pair them with one. Species identification and group counts are made by this person in real time, and checked later on video. [Field]{.ev .ev-field}
 - Observer fatigue still applies to camera operators and reviewers. Plan breaks as you would for helicopter observers. [Practice]{.ev .ev-practice}
 
-## What certificates and approvals do I need?
+## Certificates and approvals
 
 Fixed-wing line transects over a WMU are flown beyond visual line of sight (BVLOS). Since 4 November 2025, lower-risk BVLOS flights no longer need a Special Flight Operations Certificate (SFOC). They fall under **Level 1 Complex operations**:
 
@@ -43,14 +43,14 @@ Fixed-wing line transects over a WMU are flown beyond visual line of sight (BVLO
 - [Check the survey area against these limits early.]{.action} Look for listed aerodromes, controlled airspace and settlements within or near the unit. Flights outside these conditions, higher than 400 ft or with drones over 150 kg, still need an SFOC or other approval from Transport Canada.
 - [Hire an operator who already holds the certificates.]{.action} Ground school, exams and a flight review take time to complete.
 
-## How do I fly each line?
+## Flying each line
 
 - [Fly the planned lines at a constant height and speed.]{.action} The research assumed 120 m above ground; the RMNP survey flew at about 65 km/h. [Field]{.ev .ev-field}
 - [Circle each detection to count and classify, then backtrack.]{.action} In RMNP the aircraft left the line to circle each group until all animals were counted and identified, then returned to the line *before* the point where it left. This is the fixed-wing drone version of the helicopter rule "return to the line before the detection point to avoid gaps". [Field]{.ev .ev-field}
 - [Treat animals seen while circling or off the line as off-effort.]{.action} Record them, but keep them out of the distance sampling analysis, as in the helicopter protocol. [Practice]{.ev .ev-practice}
 - [Define a group before the survey.]{.action} RMNP counted animals of the same species more than 50 m from another group as a separate group. [Field]{.ev .ev-field}
 
-## What should I record?
+## Data to record
 
 | Record | How | Why |
 |---|---|---|
@@ -63,10 +63,10 @@ Fixed-wing line transects over a WMU are flown beyond visual line of sight (BVLO
 [Field]{.ev .ev-field}
 
 - [Record the animal's position, not just the aircraft's.]{.action} The perpendicular distance from the line to the animal is the basis of distance sampling. Errors in these distances bias the estimate. [Field]{.ev .ev-field}
-- [Note detections after dusk or that can't be identified]{.action}, so they can be removed before analysis (see [How should the footage be reviewed?](#how-should-the-footage-be-reviewed)). [Field]{.ev .ev-field}
+- [Note detections after dusk or that can't be identified]{.action}, so they can be removed before analysis (see [Reviewing footage](#reviewing-footage)). [Field]{.ev .ev-field}
 - [Store the flight date with each detection]{.action}, so each detection can be matched to the transect flown that day. [Field]{.ev .ev-field}
 
-## Does the drone disturb animals?
+## Disturbance to wildlife
 
 Moose, elk and deer showed no signs of disturbance from the fixed-wing drone at survey height, including while it circled. [Practice]{.ev .ev-practice}
 
@@ -76,16 +76,16 @@ This agrees with published studies. Most responses to drones are reported at clo
 - [Launch and land out of sight of animals]{.action} where possible, and avoid repeated passes over the same group. Approach distance, noise, take-off distance and repeated flights are the factors most often linked to disturbance.^[Mo, M., & Bonatakis, K. (2022). Approaching wildlife with drones: using scientific literature to identify factors to consider for minimising disturbance. Australian Zoologist 42: 1–29. <https://doi.org/10.7882/AZ.2021.015>] [Literature]{.ev .ev-lit}
 - Sound travels farthest in cold, dry air, the conditions of a winter survey.^[Scobie & Hugenholtz (2016), see footnote above.] Watch the video for animals that move away as the drone approaches, and record any such response. [Literature]{.ev .ev-lit}
 
-## Is it safer than a helicopter survey?
+## Crew safety
 
 Drone surveys remove the survey crew from low-level flight, historically the leading cause of work-related deaths among wildlife biologists. Ground crews still face winter field conditions at launch sites and on frozen lakes. [Literature]{.ev .ev-lit}
 
-## Special case: quadcopters {#flying-quadcopters}
+## Quadcopters {#flying-quadcopters}
 
 - [Fly blocks with visual observers (EVLOS).]{.action} A block of about 2 × 2 km is about one day's flying. With visual observers keeping the drone in sight, the BVLOS requirements above do not apply. [Simulation]{.ev .ev-sim}
-- [Fly downward-camera strips at a constant height, with 0–10% overlap.]{.action} Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See [How much do I need to fly?](#effort-quadcopters). [Simulation]{.ev .ev-sim}
+- [Fly downward-camera strips at a constant height, with 0–10% overlap.]{.action} Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See [Survey effort](#effort-quadcopters). [Simulation]{.ev .ev-sim}
 
-## What is not known
+## Knowledge gaps
 
 - **Best flight windows.** Thermal contrast is best when it is cold. Finer windows of temperature, time of day or snow conditions have not been tested.
 - **Herd composition.** Sex and age can be classified from the colour video only in good conditions: close range, little cover and good light. Whether antlers or tick hair loss can be assessed has not been tested.

@@ -3,7 +3,7 @@ This guide is for wildlife and land managers involved in planning and commission
 
 
 ::: {.callout-note}
-## Fixed-wing drones first
+## Focus on fixed-wing drones
 In this guide, a **drone** is any uncrewed aircraft. Two types are discussed:
 
 - **Fixed-wing drones** fly like a small airplane, stay in the air for hours and can survey a whole WMU along line transects. Most of this guide is about them.
@@ -15,25 +15,25 @@ The guide follows the decisions you make when planning a survey:
 
 ::: {.card-grid}
 ::: {.nav-card}
-[[1]{.card-num}Which drone and camera should I use?](#platform)
+[[1]{.card-num}Platform and camera](#platform)
 :::
 ::: {.nav-card}
-[[2]{.card-num}How much do I need to fly?](#effort)
+[[2]{.card-num}Survey effort](#effort)
 :::
 ::: {.nav-card}
-[[3]{.card-num}How do I fly the survey?](#flying)
+[[3]{.card-num}Flying the survey](#flying)
 :::
 ::: {.nav-card}
-[[4]{.card-num}How does forest canopy affect detection?](#canopy)
+[[4]{.card-num}Canopy and detection](#canopy)
 :::
 ::: {.nav-card}
-[[5]{.card-num}How do I turn video into counts?](#footage)
+[[5]{.card-num}Footage review and automated detection](#footage)
 :::
 ::: {.nav-card}
-[[6]{.card-num}How do I get a population estimate?](#analysis)
+[[6]{.card-num}Analysis and population estimates](#analysis)
 :::
 ::: {.nav-card}
-[[7]{.card-num}What does it cost, and what is still unknown?](#limits)
+[[7]{.card-num}Costs, open questions and scope](#limits)
 :::
 ::: {.nav-card}
 [[8]{.card-num}Glossary](#glossary)
@@ -54,7 +54,7 @@ Each recommendation carries a label showing where the evidence comes from:
 
 ![Same flying effort, but each camera searched a different width of ground on either side of the line. All designs gave unbiased estimates; precision was set by how wide a strip the camera could search.](../figures/guide_infographic.png){fig-alt="Infographic comparing a helicopter, a fixed-wing drone with gimbal camera, a fixed-wing drone with two fixed cameras and a quadcopter with a downward camera. All four give unbiased density estimates; the helicopter and gimbal drone have a CV of 0.08, two cameras 0.13 and the quadcopter 0.15."}
 
-## What drones can do
+## Capabilities
 
 - **Give unbiased population estimates.** In simulations of five Alberta WMUs, every drone design estimated moose density without bias, both at the moose densities found in recent Alberta surveys and when those densities were cut to a quarter, to mimic a much sparser population. [Simulation]{.ev .ev-sim}
 - **Come close to helicopter precision for the same transect distance**, if a fixed-wing drone carries a thermal camera on a gimbal that an operator sweeps from side to side. In simulations without canopy effects the two matched; under dense canopy, plan for some extra transect. [Simulation]{.ev .ev-sim}
@@ -64,7 +64,7 @@ Each recommendation carries a label showing where the evidence comes from:
 - **Take crews out of low-level flight**, the main safety risk of helicopter surveys. [Literature]{.ev .ev-lit}
 - **Survey with little or no disturbance.** Moose, elk and deer showed no signs of disturbance from the fixed-wing drone at survey height. [Practice]{.ev .ev-practice}
 
-## What drones cannot do (yet)
+## Current limitations
 
 - **See animals that are completely hidden.** Detection falls as canopy gets denser, and it is not known how many animals are missed altogether under dense cover. [Field]{.ev .ev-field}
 - **Reliably tell sex and age.** The colour zoom camera can show sex and age only in good conditions: close range, little cover and good light. It cannot be relied on for every group in a survey. [Practice]{.ev .ev-practice}
@@ -72,7 +72,7 @@ Each recommendation carries a label showing where the evidence comes from:
 - **Cover a WMU efficiently with a quadcopter.** Quadcopters with a downward camera search a narrow strip, and a WMU would need hundreds of launches. [Simulation]{.ev .ev-sim}
 - **Continue a helicopter time series automatically.** A drone survey is a different method. Its estimates are not directly comparable to earlier helicopter estimates without a planned overlap.
 
-## Which platform?
+## Choosing a platform
 
 ```{mermaid}
 %%| fig-width: 4.5
@@ -85,22 +85,22 @@ flowchart TD
   style B1 fill:#e3efe6,stroke:#00452c
 ```
 
-The fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopters suit small areas only; see the quadcopter sections in [Which drone and camera should I use?](#special-case-quadcopters-for-small-areas) and [How much do I need to fly?](#effort-quadcopters).
+The fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopters suit small areas only; see the quadcopter sections in [Platform and camera](#platform-quadcopters) and [Survey effort](#effort-quadcopters).
 
-## Ten things to do
+## Key recommendations
 
 For a fixed-wing drone survey:
 
-1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways had an effective strip of about 180 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Which drone and camera should I use?](#platform)
-2. [Plan for the number of detections, not the area covered.]{.action} Aim for at least 60–80 detections to fit a detection function, and 150–200 for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit} → [How much do I need to fly?](#effort)
-3. [Use zigzag or continuous parallel lines for fixed-wing drones.]{.action} A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. [Simulation]{.ev .ev-sim} → [How much do I need to fly?](#effort)
-4. [Sampling blocks are fine, if they are placed at random.]{.action} Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. [Simulation]{.ev .ev-sim} → [How much do I need to fly?](#effort)
-5. [Space lines more than twice the truncation distance apart]{.action}, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field} → [How much do I need to fly?](#effort)
-6. [Record video continuously, and circle each detection, then backtrack.]{.action} Circling allows a full count and classification; returning to the line before the detection point avoids gaps. [Field]{.ev .ev-field} → [How do I fly the survey?](#flying)
-7. [Record where each animal is, not only where the aircraft is.]{.action} Perpendicular distances are the basis of the estimate. [Field]{.ev .ev-field} → [How do I fly the survey?](#flying)
-8. [Describe canopy at each detection from mapped data.]{.action} Airborne lidar gave the best model; a 30 m satellite canopy map added nothing, and canopy judged from the video did worse. [Field]{.ev .ev-field} → [How does forest canopy affect detection?](#canopy)
-9. [Have a person confirm every detection.]{.action} Use automated detection to screen footage, not to count. [Field]{.ev .ev-field} → [How do I turn video into counts?](#footage)
-10. [Fit a detection function with species and canopy as covariates.]{.action} One model for all species lets rare species be estimated too. [Field]{.ev .ev-field} → [How do I get a population estimate?](#analysis)
+1. [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways had an effective strip of about 180 m to each side, a downward camera 35 m. [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field} → [Platform and camera](#platform)
+2. [Plan for the number of detections, not the area covered.]{.action} Aim for at least 60–80 detections to fit a detection function, and 150–200 for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit} → [Survey effort](#effort)
+3. [Use zigzag or continuous parallel lines for fixed-wing drones.]{.action} A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. [Simulation]{.ev .ev-sim} → [Survey effort](#effort)
+4. [Sampling blocks are fine, if they are placed at random.]{.action} Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. [Simulation]{.ev .ev-sim} → [Survey effort](#effort)
+5. [Space lines more than twice the truncation distance apart]{.action}, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field} → [Survey effort](#effort)
+6. [Record video continuously, and circle each detection, then backtrack.]{.action} Circling allows a full count and classification; returning to the line before the detection point avoids gaps. [Field]{.ev .ev-field} → [Flying the survey](#flying)
+7. [Record where each animal is, not only where the aircraft is.]{.action} Perpendicular distances are the basis of the estimate. [Field]{.ev .ev-field} → [Flying the survey](#flying)
+8. [Describe canopy at each detection from mapped data.]{.action} Airborne lidar gave the best model; a 30 m satellite canopy map added nothing, and canopy judged from the video did worse. [Field]{.ev .ev-field} → [Canopy and detection](#canopy)
+9. [Have a person confirm every detection.]{.action} Use automated detection to screen footage, not to count. [Field]{.ev .ev-field} → [Footage review and automated detection](#footage)
+10. [Fit a detection function with species and canopy as covariates.]{.action} One model for all species lets rare species be estimated too. [Field]{.ev .ev-field} → [Analysis and population estimates](#analysis)
 
 ## About this guide
 
@@ -108,7 +108,7 @@ This guide was developed in Theme 4 of the [Moose Research Initiative](https://f
 
 
 
-### How to cite this guide
+### Citation
 
 ::: {.cite-box}
 Hambrecht, L., Goto, H., Coops, N. C., & Stenhouse, G. (2026). *Drones for moose and ungulate surveys: a best practice guide*. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. <https://hambrecht.github.io/mri/guide/>
