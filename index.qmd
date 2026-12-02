@@ -10,7 +10,7 @@ title: "Moose Research Initiative - Theme 4"
 
 This site is a **best practice guide** for using drones in moose and other ungulate surveys, developed as part of the [Moose Research Initiative](https://friresearch.ca/project/moose-research-initiative), Theme 4. It turns simulation studies, a full-scale drone survey and research on automated detection into practical advice: what drones can and cannot do, which platform and camera to use, how much to fly, and how to turn footage into a population estimate.
 
-[Start the guide →](guide/index.qmd){.btn-start}
+[Start the guide →](guide/index.qmd){.btn-start} [Download PDF](guide/drone-survey-guide.pdf){.pdf-link}
 
 ::: {.card-grid}
 ::: {.nav-card}

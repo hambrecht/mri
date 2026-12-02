@@ -1,10 +1,9 @@
----
-title: "How does forest canopy affect detection?"
----
 
 ::: {.in-short}
 **In short:** trees hide animals. The camera misses more animals the denser the canopy and the farther they are from the line. Measure canopy at every detection with lidar, and include it in the analysis.
 :::
+
+Canopy affects a survey twice: it narrows the strip the flying plan relies on, and it has to be measured so the analysis can correct for animals missed under trees.
 
 ## How much does canopy reduce detection?
 

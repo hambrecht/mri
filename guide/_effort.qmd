@@ -1,10 +1,9 @@
----
-title: "How much do I need to fly?"
----
 
 ::: {.in-short}
-**In short:** precision depends on how many animals (or groups) you detect. Work out the detections you need, then the transect length that will deliver them at your expected density. This page is about fixed-wing drones flying line transects; quadcopters are covered at the end.
+**In short:** precision depends on how many animals (or groups) you detect. Work out the detections you need, then the transect length that will deliver them at your expected density. This chapter is about fixed-wing drones flying line transects; quadcopters are covered at the end of the chapter.
 :::
+
+Once the platform is chosen, the width of strip its camera searches tells you how much flying the survey needs. This chapter turns a precision target into kilometres of transect and a line layout.
 
 ## How many detections do I need?
 
@@ -31,7 +30,7 @@ The table turns this around. It shows the **kilometres of transect** a fixed-win
 
 At 65 km/h, 3,100 km of transect is about 48 hours on transect for a fixed-wing drone, before circling detections, transit and weather days. [Field]{.ev .ev-field}
 
-Use the table as a first check, not a design. Dense canopy narrows the effective strip, so plan for more flying in heavily forested units (see [Canopy and detection](canopy.qmd)).
+Use the table as a first check, not a design. Dense canopy narrows the effective strip, so plan for more flying in heavily forested units (see [How does forest canopy affect detection?](#canopy)).
 
 ::: {.content-visible when-profile="internal"}
 {{< include ../_internal/alberta_effort.qmd >}}
@@ -40,7 +39,7 @@ Use the table as a first check, not a design. Dense canopy narrows the effective
 ## How should I lay out the lines?
 
 - [Use a zigzag or continuous parallel lines.]{.action} A zigzag kept 95% of the flight on transect, parallel lines 91%, and a segmented helicopter-style grid 80%. Less time turning and repositioning means more survey per flight. [Simulation]{.ev .ev-sim}
-- [Space lines so that strips don't overlap.]{.action} In the analysis, detections are kept only up to a set distance from the line, the [truncation distance](glossary.qmd#truncation-distance); the few animals seen farther out are left out. Lines should be more than twice this distance apart, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field}
+- [Space lines so that strips don't overlap.]{.action} In the analysis, detections are kept only up to a set distance from the line, the [truncation distance](#truncation-distance); the few animals seen farther out are left out. Lines should be more than twice this distance apart, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. [Field]{.ev .ev-field}
 - [Concentrating effort in sample blocks is fine.]{.action} Surveying a set of randomly placed blocks gave estimates as accurate and precise as spreading the same effort over the whole unit. Place blocks at random, or on a grid with a random start, never where animals are expected. [Simulation]{.ev .ev-sim}
 
 ## What if animals are scarce?

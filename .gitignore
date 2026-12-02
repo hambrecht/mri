@@ -73,3 +73,10 @@ _quarto-internal.yml
 
 # Editor workspace files
 *.code-workspace
+
+# Generated at each render by _tools/last_updated.R
+guide/_metadata.yml
+workflow/_metadata.yml
+
+/.luarc.json
+guide/index_files/figure-typst/

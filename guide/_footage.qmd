@@ -1,10 +1,9 @@
----
-title: "How do I turn video into counts?"
----
 
 ::: {.in-short}
 **In short:** a drone survey produces hours of video. Every detection should be confirmed by a person. Automated detection can help find animals in the footage, but it is not accurate enough to count them on its own.
 :::
+
+After the flights, the video has to become a list of detections, each with species, group size and position. That list is what the analysis works from.
 
 ## How should the footage be reviewed?
 

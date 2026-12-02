@@ -1,0 +1,166 @@
+<script>
+// Left sidebar navigation (replaces the right-hand "On this page" list).
+// 1. Adds the sections (h2) and subsections (h3) of the current page under the
+//    page's entry in the left sidebar. Where the sidebar already links to a
+//    section (the one-page guide's chapters), that entry is reused.
+// 2. While reading, the entry of the current section (and its parent) is bold,
+//    and only the current section's subsections are shown.
+// 3. Previous/next buttons skip sidebar entries that point into the same page.
+// 4. In-page jumps put the heading just below the visible header.
+(function () {
+  var norm = function (p) { return p.replace(/index\.html$/, ""); };
+  var pathOf = function (href) { return norm(new URL(href, location.href).pathname); };
+  var here = norm(location.pathname);
+  var GAP = 12;
+
+  function headerHeight(goingDown) {
+    var h = document.querySelector("#quarto-header");
+    if (!h) return 0;
+    // Headroom hides the header when scrolling down and shows it when scrolling up
+    if (h.classList.contains("headroom") && goingDown) return 0;
+    return h.getBoundingClientRect().height;
+  }
+  function visibleHeader() {
+    var h = document.querySelector("#quarto-header");
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
+  function headingText(h) {
+    var c = h.cloneNode(true);
+    c.querySelectorAll(".anchorjs-link, .header-section-number").forEach(function (x) { x.remove(); });
+    return c.textContent.trim();
+  }
+  function makeItem(id, text, level) {
+    var li = document.createElement("li");
+    li.className = "sidebar-item page-section level" + level;
+    li.innerHTML = '<div class="sidebar-item-container"><a class="sidebar-item-text sidebar-link" href="#' +
+      encodeURIComponent(id) + '"><span class="menu-text"></span></a></div>';
+    li.querySelector(".menu-text").textContent = text;
+    return li;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var sidebar = document.getElementById("quarto-sidebar");
+    var main = document.querySelector("main.content") || document.querySelector("main");
+    var items = [];
+
+    if (sidebar && main) {
+      var links = Array.prototype.slice.call(sidebar.querySelectorAll("a.sidebar-link"));
+      var samePage = links.filter(function (a) { return pathOf(a.href) === here; });
+      var pageLink = samePage.filter(function (a) { return !new URL(a.href).hash; })[0];
+      var byHash = {};
+      samePage.forEach(function (a) { var h = new URL(a.href).hash; if (h) byHash[decodeURIComponent(h.slice(1))] = a; });
+
+      if (pageLink) {
+        var pageLi = pageLink.closest("li");
+        var container = pageLi.querySelector(":scope > ul");
+        var firstExisting = container ? container.firstElementChild : null;
+        if (!container) { container = document.createElement("ul"); container.className = "list-unstyled page-sections"; pageLi.appendChild(container); }
+
+        main.querySelectorAll("section.level2").forEach(function (s2) {
+          var h2 = s2.querySelector(":scope > h2");
+          if (!s2.id || !h2) return;
+          if (h2.querySelector("a:not(.anchorjs-link)") && !byHash[s2.id]) return; // heading is a link to another page (already in the sidebar)
+          var li2, a2 = byHash[s2.id];
+          if (a2) { li2 = a2.closest("li"); }
+          else { li2 = makeItem(s2.id, headingText(h2), 2); container.insertBefore(li2, firstExisting); a2 = li2.querySelector("a"); }
+          var it2 = { link: a2, target: h2, level: 2, sub: null };
+          items.push(it2);
+
+          var subs = s2.querySelectorAll(":scope > section.level3");
+          if (subs.length) {
+            var ul = document.createElement("ul");
+            ul.className = "list-unstyled page-subsections";
+            li2.appendChild(ul);
+            it2.sub = ul;
+            subs.forEach(function (s3) {
+              var h3 = s3.querySelector(":scope > h3");
+              if (!s3.id || !h3) return;
+              var li3 = makeItem(s3.id, headingText(h3), 3);
+              ul.appendChild(li3);
+              items.push({ link: li3.querySelector("a"), target: h3, level: 3, parent: it2 });
+            });
+          }
+        });
+        // The page's own entry stays marked as the current page; section entries
+        // pointing to this page are not "active" by themselves.
+        items.forEach(function (it) { it.link.classList.remove("active"); });
+      }
+    }
+
+    // Reading position
+    var scroller = sidebar;
+    function keepVisible(a) {
+      if (!scroller) return;
+      var r = a.getBoundingClientRect(), c = scroller.getBoundingClientRect();
+      if (r.top < c.top + 40) scroller.scrollTop -= (c.top + 40 - r.top);
+      else if (r.bottom > c.bottom - 40) scroller.scrollTop += (r.bottom - c.bottom + 40);
+    }
+    var last = null;
+    function update() {
+      var limit = visibleHeader() + 60, current = null;
+      items.forEach(function (it) { if (it.target.getBoundingClientRect().top <= limit) current = it; });
+      var top = current ? (current.level === 3 ? current.parent : current) : null;
+      items.forEach(function (it) {
+        it.link.classList.toggle("section-active", it === current || it === top);
+        if (it.sub) it.sub.hidden = it !== top;
+      });
+      if (current && current !== last) keepVisible(current.link);
+      last = current;
+    }
+    if (items.length) {
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    }
+
+    // Previous/next buttons
+    var pages = [];
+    if (sidebar) sidebar.querySelectorAll("a.sidebar-link").forEach(function (a) {
+      var p = pathOf(a.href);
+      if (/\.pdf$/i.test(p)) return; // downloads are not pages
+      if (!pages.some(function (x) { return x.path === p; }))
+        pages.push({ path: p, href: a.href.split("#")[0], text: a.textContent.trim() });
+    });
+    var i = pages.findIndex(function (x) { return x.path === here; });
+    [["previous", -1], ["next", 1]].forEach(function (d) {
+      var nav = document.querySelector(".nav-page-" + d[0] + " a");
+      if (!nav || i < 0) return;
+      if (pathOf(nav.href) !== here && !/\.pdf$/i.test(nav.href)) return; // already a real neighbour
+      var target = pages[i + d[1]];
+      if (!target) { nav.parentNode.style.visibility = "hidden"; return; }
+      nav.href = target.href;
+      var label = nav.querySelector(".nav-page-text");
+      if (label) label.textContent = target.text;
+    });
+  });
+
+  // In-page jumps
+  function headingOf(el) {
+    if (/^H[1-6]$/.test(el.tagName)) return el;
+    return el.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4") || el;
+  }
+  function jump(id, push) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var top = headingOf(el).getBoundingClientRect().top + window.scrollY;
+    var goingDown = top > window.scrollY;
+    window.scrollTo({ top: Math.max(0, top - headerHeight(goingDown) - GAP), behavior: "instant" });
+    if (push) history.pushState(null, "", "#" + encodeURIComponent(id));
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href*='#']");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.getAttribute("role") === "tab" || a.hasAttribute("data-bs-toggle")) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || norm(url.pathname) !== here || !url.hash) return;
+    if (jump(decodeURIComponent(url.hash.slice(1)), true)) e.preventDefault();
+  }, true);
+  window.addEventListener("load", function () {
+    if (location.hash) setTimeout(function () { jump(decodeURIComponent(location.hash.slice(1)), false); }, 50);
+  });
+  window.addEventListener("popstate", function () {
+    if (location.hash) jump(decodeURIComponent(location.hash.slice(1)), false);
+  });
+})();
+</script>

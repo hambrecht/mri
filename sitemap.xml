@@ -2,23 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/simulation-multispecies.html</loc>
-    <lastmod>2026-12-01T19:42:10.355Z</lastmod>
+    <lastmod>2026-12-02T17:31:54.586Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/simulation-design.html</loc>
-    <lastmod>2026-12-02T00:01:04.703Z</lastmod>
+    <lastmod>2026-12-02T17:31:54.189Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/abundance.html</loc>
-    <lastmod>2026-12-01T22:49:18.222Z</lastmod>
+    <lastmod>2026-12-02T17:31:52.660Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/detection-function.html</loc>
-    <lastmod>2026-12-01T19:01:52.424Z</lastmod>
+    <lastmod>2026-12-02T17:31:53.466Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/data-formatting.html</loc>
-    <lastmod>2026-12-01T19:18:22.971Z</lastmod>
+    <lastmod>2026-12-02T17:31:53.157Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/dl.html</loc>
@@ -33,48 +33,16 @@
     <lastmod>2026-12-01T23:54:53.928Z</lastmod>
   </url>
   <url>
-    <loc>https://hambrecht.github.io/mri/guide/glossary.html</loc>
-    <lastmod>2026-11-30T18:10:45.284Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hambrecht.github.io/mri/guide/analysis.html</loc>
-    <lastmod>2026-12-01T23:11:48.873Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hambrecht.github.io/mri/guide/canopy.html</loc>
-    <lastmod>2026-12-01T22:48:36.179Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hambrecht.github.io/mri/guide/effort.html</loc>
-    <lastmod>2026-12-01T23:00:03.804Z</lastmod>
-  </url>
-  <url>
     <loc>https://hambrecht.github.io/mri/guide/index.html</loc>
-    <lastmod>2026-12-01T23:30:41.093Z</lastmod>
+    <lastmod>2026-12-02T19:25:59.418Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/index.html</loc>
-    <lastmod>2026-12-02T00:31:47.101Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hambrecht.github.io/mri/guide/platform.html</loc>
-    <lastmod>2026-11-30T21:58:09.294Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hambrecht.github.io/mri/guide/flying.html</loc>
-    <lastmod>2026-12-01T22:48:19.912Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hambrecht.github.io/mri/guide/footage.html</loc>
-    <lastmod>2026-12-01T23:00:04.038Z</lastmod>
-  </url>
-  <url>
-    <loc>https://hambrecht.github.io/mri/guide/limits.html</loc>
-    <lastmod>2026-12-01T23:00:04.105Z</lastmod>
+    <lastmod>2026-12-02T18:04:35.497Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/sim.html</loc>
-    <lastmod>2026-11-30T21:42:51.088Z</lastmod>
+    <lastmod>2026-12-02T17:59:13.124Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/sim_quadcopter.html</loc>
@@ -82,26 +50,26 @@
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/alberta.html</loc>
-    <lastmod>2026-11-26T21:35:13.483Z</lastmod>
+    <lastmod>2026-12-02T17:59:45.878Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/index.html</loc>
-    <lastmod>2026-12-01T19:18:17.407Z</lastmod>
+    <lastmod>2026-12-02T17:31:52.541Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/covariates.html</loc>
-    <lastmod>2026-12-01T18:55:24.393Z</lastmod>
+    <lastmod>2026-12-02T17:31:52.950Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/dsm.html</loc>
-    <lastmod>2026-12-01T19:23:51.865Z</lastmod>
+    <lastmod>2026-12-02T17:31:53.673Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/simulation-density.html</loc>
-    <lastmod>2026-12-01T19:10:10.054Z</lastmod>
+    <lastmod>2026-12-02T17:31:53.991Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/simulation-detectability.html</loc>
-    <lastmod>2026-12-01T19:38:01.262Z</lastmod>
+    <lastmod>2026-12-02T17:31:54.964Z</lastmod>
   </url>
 </urlset>

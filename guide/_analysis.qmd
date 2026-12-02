@@ -1,10 +1,9 @@
----
-title: "How do I get a population estimate?"
----
 
 ::: {.in-short}
 **In short:** analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The [R workflow](../workflow/index.qmd) shows every step with example data.
 :::
+
+The reviewed detections and the canopy measurements from the previous chapters come together here, in the population estimate.
 
 ## How do I analyse line transects?
 

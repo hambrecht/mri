@@ -1,12 +1,11 @@
----
-title: "How do I fly the survey?"
----
 
 ::: {.in-short}
-**In short:** this page is about fixed-wing drones flying line transects; quadcopters are covered at the end. Most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.
+**In short:** this chapter is about fixed-wing drones flying line transects; quadcopters are covered at the end of the chapter. Most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.
 :::
 
-This page covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys (Government of Alberta 2016), so you can compare the two.
+With the platform and transect length set, this chapter covers the survey itself: timing, crew, approvals, and what to do at each detection.
+
+This chapter covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys (Government of Alberta 2016), so you can compare the two.
 
 ## When should I fly?
 
@@ -89,7 +88,7 @@ Drone surveys remove the survey crew from low-level flight, historically the lea
 ## Special case: quadcopters
 
 - [Fly blocks within visual line of sight.]{.action} A block of about 2 × 2 km is about one day's flying and can be flown within sight of the pilot, so the BVLOS requirements above do not apply. [Simulation]{.ev .ev-sim}
-- [Fly downward-camera strips at a constant height, with 0–10% overlap.]{.action} Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See [How much flying](effort.qmd#special-case-quadcopters). [Simulation]{.ev .ev-sim}
+- [Fly downward-camera strips at a constant height, with 0–10% overlap.]{.action} Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See [How much do I need to fly?](#special-case-quadcopters). [Simulation]{.ev .ev-sim}
 
 ## What is not known
 

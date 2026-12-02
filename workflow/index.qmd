@@ -1,7 +1,6 @@
 ---
 title: "R workflow: density surface models for aerial ungulate surveys"
 author: "Leonard Hambrecht, IRSS, University of British Columbia"
-date: "September 2026"
 bibliography: references.bib
 ---
 

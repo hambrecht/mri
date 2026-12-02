@@ -1,18 +1,12 @@
 project:
   type: website
   output-dir: "."
-  pre-render: workflow/R/make_script.R
+  pre-render:
+    - workflow/R/make_script.R
+    - _tools/last_updated.R
   render:
     - index.qmd
     - guide/index.qmd
-    - guide/platform.qmd
-    - guide/effort.qmd
-    - guide/flying.qmd
-    - guide/canopy.qmd
-    - guide/footage.qmd
-    - guide/analysis.qmd
-    - guide/limits.qmd
-    - guide/glossary.qmd
     - sim.qmd
     - sim_multiplatform.qmd
     - sim_quadcopter.qmd
@@ -56,7 +50,7 @@ website:
         href: "https://github.com/hambrecht/mri"
 
   sidebar:
-    style: "docked"
+    style: "floating"
     search: true
     collapse-level: 1
     contents:
@@ -65,34 +59,36 @@ website:
       - section: "Best Practice Guide"
         href: guide/index.qmd
         contents:
-          - text: "Platform and camera"
-            href: guide/platform.qmd
-          - text: "How much flying"
-            href: guide/effort.qmd
-          - text: "Flying the survey"
-            href: guide/flying.qmd
-          - text: "Canopy and detection"
-            href: guide/canopy.qmd
-          - text: "Reviewing footage and AI"
-            href: guide/footage.qmd
-          - text: "Analysis"
-            href: guide/analysis.qmd
-          - text: "Costs and limits"
-            href: guide/limits.qmd
+          - text: "At a glance"
+            href: guide/index.qmd#at-a-glance
+          - text: "Which drone and camera should I use?"
+            href: guide/index.qmd#platform
+          - text: "How much do I need to fly?"
+            href: guide/index.qmd#effort
+          - text: "How do I fly the survey?"
+            href: guide/index.qmd#flying
+          - text: "How does forest canopy affect detection?"
+            href: guide/index.qmd#canopy
+          - text: "How do I turn video into counts?"
+            href: guide/index.qmd#footage
+          - text: "How do I get a population estimate?"
+            href: guide/index.qmd#analysis
+          - text: "What does it cost, and what is still unknown?"
+            href: guide/index.qmd#limits
           - text: "Glossary"
-            href: guide/glossary.qmd
+            href: guide/index.qmd#glossary
       - section: "Supporting Research"
         href: sim.qmd
         contents:
-          - text: "Multi-platform simulations"
+          - text: "Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose"
             href: sim_multiplatform.qmd
-          - text: "Quadcopter simulations"
+          - text: "When Is a Quadcopter the Right Tool for Wildlife Surveys?"
             href: sim_quadcopter.qmd
-          - text: "RMNP field survey"
+          - text: "Fixed-wing Drone Survey of Riding Mountain National Park"
             href: rmnp.qmd
-          - text: "Alberta (in progress)"
+          - text: "From Manitoba to Alberta: what would a drone survey deliver?"
             href: alberta.qmd
-          - text: "Deep learning"
+          - text: "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning"
             href: dl.qmd
       - section: "R Workflow"
         href: workflow/index.qmd
@@ -137,12 +133,15 @@ format:
     include-in-header:
       - text: |
           <script data-goatcounter="https://mri.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    toc: true
-    toc-location: right
+    include-after-body: _tools/sidebar-spy.html
+    date-format: "D MMMM YYYY"
+    language:
+      title-block-modified: "Last updated"
+    toc: true # kept for the page layout (balanced columns); the list itself is hidden in styles.css, sections are in the left bar
     number-sections: false
     grid:
       sidebar-width: 300px
-      body-width: 850px
-      margin-width: 250px
+      body-width: 761px # 710 px text + Quarto padding
+      margin-width: 300px # same as the sidebar, so the text column sits in the middle of the page
     fig-responsive: true
     link-external-newwindow: true

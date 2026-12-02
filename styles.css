@@ -1,7 +1,7 @@
 /* Evidence labels in the best practice guide */
 .ev {
   display: inline-block;
-  font-size: 0.75em;
+  font-size: 0.82em;
   font-weight: 600;
   padding: 0.05em 0.5em;
   border-radius: 0.6em;
@@ -17,12 +17,12 @@
 /* Action items */
 .action { font-weight: 600; }
 
-/* Readable text column: about 70 characters per line */
+/* Text column: 710 px, as on quarto.org */
 main.content p,
 main.content li,
 main.content dd,
 .callout-body-container p {
-  max-width: 70ch;
+  max-width: 710px;
 }
 
 /* Figures: centred, same frame and caption style everywhere */
@@ -35,9 +35,9 @@ main.content .quarto-figure img {
 }
 main.content figcaption,
 main.content .figure-caption {
-  font-size: 0.875em;
+  font-size: 1rem;
   color: #5c635e;
-  max-width: 70ch;
+  max-width: 710px;
   margin: 0.5em auto 0;
   text-align: center;
 }
@@ -66,6 +66,8 @@ main.content .figure-caption {
   text-decoration: none;
 }
 .btn-start:hover { background: #1d6b48; }
+.pdf-link { margin-left: 1rem; white-space: nowrap; }
+.full-guide .pdf-link { margin-left: 0; }
 
 /* Navigation cards */
 .card-grid {
@@ -113,6 +115,29 @@ main.content .figure-caption {
 /* UBC files include their required clear space, so they are shown larger */
 .logo-strip img.logo-ubc { height: 76px; }
 .footer-logos img.logo-ubc { height: 58px; margin: 0; }
+/* The fRI file has no built-in margin, so add clear space around it (logo itself unchanged) */
+.logo-strip img:not(.logo-ubc) { box-sizing: content-box; padding: 10px; }
+.footer-logos img:not(.logo-ubc) { box-sizing: content-box; padding: 6px; }
+
+/* Left sidebar: the current page, or the section being read on the one-page
+   guide, is bold (section tracking in _tools/sidebar-spy.html) */
+#quarto-sidebar .sidebar-link.active .menu-text,
+#quarto-sidebar .sidebar-link.section-active .menu-text { font-weight: 700; }
+#quarto-sidebar .sidebar-link.section-active { color: var(--bs-primary, #00452c); }
+/* Sections and subsections of the current page, added by _tools/sidebar-spy.html */
+#quarto-sidebar ul.page-sections,
+#quarto-sidebar ul.page-subsections { padding-left: 0.75rem; margin: 0.1rem 0 0.25rem; }
+#quarto-sidebar ul.page-sections { border-left: 1px solid #dee2e6; margin-left: 0.25rem; }
+#quarto-sidebar li.page-section .sidebar-link { font-size: 0.9rem; padding-top: 0.1rem; padding-bottom: 0.1rem; }
+#quarto-sidebar li.page-section.level3 .sidebar-link { font-size: 0.875rem; color: #5a6570; }
+#quarto-sidebar li.page-section.level3 .sidebar-link.section-active { color: var(--bs-primary, #00452c); }
+
+/* One-page guide: start each chapter on a new printed page */
+@media print {
+  .full-guide h2.anchored { break-before: page; }
+  #quarto-sidebar, #TOC, .nav-footer, #quarto-header { display: none !important; }
+}
+.full-guide > section > h2, .full-guide h2 { border-top: 1px solid #dee2e6; padding-top: 1.5rem; margin-top: 2.5rem; }
 
 /* "In short" summary at the top of each guide chapter */
 .in-short {
@@ -134,3 +159,54 @@ main.content .figure-caption {
 }
 .cite-box p { margin: 0; }
 
+
+/* Typography (authors' preferences): generous letter and word spacing,
+   no italics in body text, 12 pt (16 px) or larger for reading text */
+body {
+  letter-spacing: 0.015em;
+  word-spacing: 0.08em;
+}
+main.content em,
+main.content i,
+.callout em,
+.cite-box em {
+  font-style: normal;
+  font-weight: 700;
+}
+main.content table,
+.callout-body-container,
+.callout .callout-body {
+  font-size: 1rem;
+}
+code, pre, kbd, samp { letter-spacing: normal; word-spacing: normal; }
+#quarto-sidebar .sidebar-item .sidebar-link { font-size: 0.95rem; }
+main.content caption,
+main.content .table-caption,
+main.content figcaption { font-size: 1rem; }
+
+/* Source Sans Pro (SIL Open Font License, fonts/source-sans-pro/OFL.txt),
+   hosted with the site so it looks the same on every device (as on quarto.org) */
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/source-sans-pro/source-sans-pro-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/source-sans-pro/source-sans-pro-600.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/source-sans-pro/source-sans-pro-700.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* "On this page" is replaced by sections in the left bar (_tools/sidebar-spy.html).
+   The list is still generated so Quarto keeps the right-hand column, which keeps
+   the text column centred on the page. */
+#quarto-margin-sidebar nav#TOC,
+#quarto-margin-sidebar .toc-actions,
+.quarto-alternate-formats,
+#quarto-toc-toggle,
+nav#TOC[role="doc-toc"] { display: none !important; }

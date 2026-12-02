@@ -1,6 +1,3 @@
----
-title: "Glossary"
----
 
 Availability bias
 : Animals that cannot be seen at all, for example because they are completely hidden under dense canopy. Not corrected by the detection function.
