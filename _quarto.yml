@@ -121,7 +121,7 @@ website:
   page-footer:
     left: "Moose Research Initiative — Theme 4"
     center: |
-      [[![The University of British Columbia](/figures/logos/ubc.svg)](https://www.ubc.ca/){target="_blank"} [![fRI Research](/figures/logos/fri.svg)](https://friresearch.ca/){target="_blank"}]{.footer-logos}
+      [[![The University of British Columbia](/figures/logos/ubc-narrow.png){.logo-ubc}](https://www.ubc.ca/){target="_blank"} [![fRI Research](/figures/logos/fri.png)](https://friresearch.ca/){target="_blank"}]{.footer-logos}
     right:
       - icon: github
         href: "https://github.com/hambrecht/mri"
@@ -134,6 +134,9 @@ format:
     theme: [default, theme.scss]
     css: styles.css
     lightbox: auto
+    include-in-header:
+      - text: |
+          <script data-goatcounter="https://mri.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     toc: true
     toc-location: right
     number-sections: false

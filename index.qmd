@@ -3,7 +3,7 @@ title: "Moose Research Initiative - Theme 4"
 ---
 
 ::: {.hero}
-![](figures/hero.png){.no-lightbox fig-alt="A fixed-wing solar drone seen from above, flying towards a bull moose standing in snow."}
+![](figures/hero.png){.no-lightbox fig-alt="A fixed-wing solar drone seen from above, flying towards a bull moose walking through grass."}
 :::
 
 [Drones for moose and ungulate surveys: what they can do, and how to use them.]{.hero-tagline}
@@ -60,6 +60,8 @@ The [R workflow](workflow/index.qmd) builds directly on the case studies and pac
 ## Partners
 
 ::: {.logo-strip}
-[![The University of British Columbia](figures/logos/ubc.svg){.no-lightbox}](https://irsslab.forestry.ubc.ca/){target="_blank"}
-[![fRI Research](figures/logos/fri.svg){.no-lightbox}](https://friresearch.ca/){target="_blank"}
+[![The University of British Columbia](figures/logos/ubc-full.png){.no-lightbox .logo-ubc}](https://www.ubc.ca/){target="_blank"}
+[![fRI Research](figures/logos/fri.png){.no-lightbox}](https://friresearch.ca/){target="_blank"}
 :::
+
+[Moose photo: Tom Koerner, U.S. Fish and Wildlife Service, [Moose at Seedskadee National Wildlife Refuge](https://commons.wikimedia.org/wiki/File:Alces_alces_2.jpg) (public domain, via Wikimedia Commons), background removed.]{.small .text-muted}
