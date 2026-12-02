@@ -27,16 +27,14 @@ In Riding Mountain National Park, the chance of detecting an animal fell with di
 {{< include ../_internal/alberta_canopy.qmd >}}
 :::
 
-## What to do
+## What to do {#canopy-what-to-do}
 
-- [Measure canopy at every detection.]{.action} Canopy is needed in the detection function. [Field]{.ev .ev-field}
+- [Measure canopy at every detection.]{.action} It goes into the detection function, fitted for all species together (see [How do I get a population estimate?](#analysis)). [Field]{.ev .ev-field}
 - [Use airborne lidar, ideally flown leaf-off.]{.action} Lidar canopy gave the best detection model. The RMNP lidar was flown in October, after leaf fall, so it showed the canopy as the camera sees it in winter. [Field]{.ev .ev-field}
 - [Don't substitute a 30 m satellite canopy map.]{.action} The satellite-based NTEMS canopy cover tested in RMNP added nothing beyond species. At 30 m it was dominated by pixel-level noise, and it shows summer (leaf-on) canopy. Such maps can still describe forest structure over larger areas. [Field]{.ev .ev-field}
 - [Don't rely on canopy judged from the video.]{.action} It fit worse, differed by about 5 percentage points between observers, and exists only where animals were seen, so it cannot be used for maps. [Field]{.ev .ev-field}
 - [Prefer fine-resolution canopy data.]{.action} The lidar metrics were used at 10 m resolution, close to the scale of a single detection. [Field]{.ev .ev-field}
-- [Fit one detection function for all species, with species and canopy as covariates.]{.action} This makes the most of the data and allowed even species with three to five detections to be estimated. [Field]{.ev .ev-field}
-
-- [Find out early whether lidar exists for the survey area.]{.action} Natural Resources Canada publishes airborne lidar free of charge in its [CanElevation](https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947) series, and forest companies often hold lidar for their tenures. Check when it was flown: leaf-off lidar matches what the camera sees in winter.
+- [Find out early whether lidar exists for the survey area.]{.action} Natural Resources Canada publishes airborne lidar free of charge in its [CanElevation](https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947) series, and forest companies often hold lidar for their tenures. Check when it was flown: leaf-off lidar matches what the camera sees in winter. [Practice]{.ev .ev-practice}
 
 ## What is not known
 
@@ -46,7 +44,7 @@ In Riding Mountain National Park, the chance of detecting an animal fell with di
 How to reduce these unknowns:
 
 - Use GPS-collared animals to measure the share that are missed.
-- Use two cameras (forward and backward looking) as independent observers.
+- Use two cameras (forward- and backward-looking) as independent observers.
 
 ## Evidence
 

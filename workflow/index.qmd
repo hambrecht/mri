@@ -21,6 +21,7 @@ flowchart LR
   D --> E["Abundance and uncertainty<br/>moose_density.rds"]
   D --> F["From DSM to simulation<br/>simulation_setup.rds"]
   C --> F
+  B --> F
   F --> G["Survey designs with subplots<br/>simulation_designs.rds"]
   G --> H["Spatially varying detectability"]
   G --> I["Multi-species survey"]
@@ -65,7 +66,7 @@ Most packages come from CRAN:
 
 ```r
 install.packages(c("Distance", "mgcv", "tweedie", "sf", "terra", "exactextractr",
-                   "dplyr", "units", "ggplot2", "here", "remotes"))
+                   "dplyr", "units", "ggplot2", "gridExtra", "here", "remotes"))
 ```
 
 Four packages are installed from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the [DistanceDevelopment](https://github.com/DistanceDevelopment) repositories rather than the CRAN releases. The CRAN releases of `dsims` and `dssd` date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.

@@ -9,7 +9,7 @@ bibliography: references.bib
 
 This article is the first step of the [R workflow](index.qmd) for analysing aerial surveys of moose and other ungulates with distance sampling. We take the raw survey data, a table of sightings and a set of flight lines, and turn them into the three tables that `Distance` and `dsm` expect: detection data, segment data and observation data. The general principles are covered in the `dsm` article [*Data formatting for density surface models*](https://distancesampling.org/dsm/articles/data_format/dsm-data-formatting.html); here we apply them to a real thermal-drone survey.
 
-The example data come from an aerial ungulate survey of Riding Mountain National Park (RMNP), Manitoba, in February 2025. The survey was flown by a fixed-wing drone (Superwake SW-117) carrying a gimbal-mounted thermal and RGB camera, along north–south transects spaced 600 m apart (1.6 km in places). Video was recorded continuously. For each detection the aircraft circled the group to count and identify the animals, and the group's position was obtained by projecting the camera's view onto a digital elevation model. Moose, elk, white-tailed deer, bison and wolves were recorded. The survey and its detections are described in Superwake's [RMNP survey report](https://www.superwake.ca/s/RMNP-Report.html), which includes a map of the same dataset.
+The example data come from an aerial ungulate survey of Riding Mountain National Park (RMNP), Manitoba, in February–March 2025. The survey was flown by a fixed-wing drone (Superwake SW-117) carrying a gimbal-mounted thermal and RGB camera, along north–south transects spaced 600 m apart (1.6 km in places). Video was recorded continuously. For each detection the aircraft circled the group to count and identify the animals, and the group's position was obtained by projecting the camera's view onto a digital elevation model. Moose, elk, white-tailed deer, bison and wolves were recorded. The survey and its detections are described in Superwake's [RMNP survey report](https://www.superwake.ca/s/RMNP-Report.html), which includes a map of the same dataset.
 
 ## Prerequisites
 
@@ -125,7 +125,7 @@ One check fails: two records have a group size of 0.
 sightings_raw[sightings_raw$size <= 0, ]
 ```
 
-Both are elk groups that were recorded twice, from neighbouring transects. When the video was reviewed, the positions confirmed that each was a group already recorded, and the repeat was set to a group size of 0. A record with no animals contributes nothing to abundance, but left in, its distance would still enter the detection function. We remove both and run the check again, this time letting it stop if anything fails.
+Both are elk groups that were recorded twice, from neighbouring transects. When the video was reviewed, the positions confirmed that each was a group already recorded, and the repeat was set to a group size of 0. A record with no animals contributes nothing to abundance, but left in, its distance would still enter the detection function. We remove both.
 
 Always look at what a failed check points to before deciding how to fix it. Here the zeros were deliberate; in another survey they might be data-entry errors that need the correct group size instead.
 

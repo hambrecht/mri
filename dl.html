@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning – Moose Research Initiative — Theme 4</title>
+<title>Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning – Moose Research Initiative — Theme 4</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -133,7 +133,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sim.html">Supporting Research</a></li><li class="breadcrumb-item"><a href="./dl.html">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sim.html">Supporting Research</a></li><li class="breadcrumb-item"><a href="./dl.html">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -260,7 +260,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./dl.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</span></a>
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
   </div>
 </li>
       </ul>
@@ -349,21 +349,21 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#study-area-and-data-collection" id="toc-study-area-and-data-collection" class="nav-link" data-scroll-target="#study-area-and-data-collection">Study Area and Data Collection</a></li>
+  <li><a href="#study-area-and-data-collection" id="toc-study-area-and-data-collection" class="nav-link" data-scroll-target="#study-area-and-data-collection">Study area and data collection</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a></li>
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key findings</a></li>
   <li><a href="#recommendations" id="toc-recommendations" class="nav-link" data-scroll-target="#recommendations">Recommendations</a></li>
-  <li><a href="#looking-ahead" id="toc-looking-ahead" class="nav-link" data-scroll-target="#looking-ahead">Looking Ahead</a></li>
+  <li><a href="#looking-ahead" id="toc-looking-ahead" class="nav-link" data-scroll-target="#looking-ahead">Looking ahead</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sim.html">Supporting Research</a></li><li class="breadcrumb-item"><a href="./dl.html">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sim.html">Supporting Research</a></li><li class="breadcrumb-item"><a href="./dl.html">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</h1>
+<h1 class="title">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</h1>
 </div>
 
 
@@ -386,31 +386,31 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Unmanned aerial vehicles (UAVs) equipped with thermal infrared sensors are increasingly applied to wildlife surveys. Thermal sensors detect radiated heat rather than reflected light, enabling imaging under low light conditions and improving the detectability of animals partially obscured by vegetation. For surveys of large mammals over remote landscapes, UAVs also reduce risk to personnel, limit disturbance to wildlife, and allow more flexible flight operations than crewed aircraft.</p>
-<p>The main bottleneck is the volume of imagery produced. Manual review of survey footage is time consuming, labour intensive, and susceptible to observer error, which limits the scale at which UAV surveys can be deployed operationally.</p>
-<p>Deep learning provides a means of automating this review. Most applications in wildlife monitoring to date have used convolutional neural networks (CNNs), predominantly the YOLO family of detectors, and have focused on visible light imagery. Two developments have changed what is now feasible. Transformer architectures interpret an entire image simultaneously rather than aggregating local features, which may be advantageous where targets lack fine detail. Separately, vision foundation models pretrained on very large image collections can be adapted to specialised tasks with comparatively modest quantities of labelled data, reducing the need to train detectors from scratch.</p>
-<p>This study provides the first assessment of automated moose detection in thermal UAV imagery, and the first attempt to distinguish moose from deer, two species that are difficult to separate in low resolution thermal signatures. A conventional CNN detector was compared against a transformer detector incorporating a pretrained foundation model, under an evaluation protocol designed to reflect operational deployment.</p>
+<p>Unmanned aerial vehicles (UAVs) equipped with thermal infrared sensors are increasingly applied to wildlife surveys. Thermal sensors detect radiated heat rather than reflected light, enabling imaging under low-light conditions and improving the detectability of animals partially obscured by vegetation. For surveys of large mammals over remote landscapes, UAVs also reduce risk to personnel, limit disturbance to wildlife, and allow more flexible flight operations than crewed aircraft.</p>
+<p>The main bottleneck is the volume of imagery produced. Manual review of survey footage is time-consuming, labour intensive, and susceptible to observer error, which limits the scale at which UAV surveys can be deployed operationally.</p>
+<p>Deep learning provides a means of automating this review. Most applications in wildlife monitoring to date have used convolutional neural networks (CNNs), predominantly the YOLO family of detectors, and have focused on visible-light imagery. Two developments have changed what is now feasible. Transformer architectures interpret an entire image simultaneously rather than aggregating local features, which may be advantageous where targets lack fine detail. Separately, vision foundation models pretrained on very large image collections can be adapted to specialised tasks with comparatively modest quantities of labelled data, reducing the need to train detectors from scratch.</p>
+<p>This study provides the first assessment of automated moose detection in thermal UAV imagery, and the first attempt to distinguish moose from deer, two species that are difficult to separate in low-resolution thermal signatures. A conventional CNN detector was compared against a transformer detector incorporating a pretrained foundation model, under an evaluation protocol designed to reflect operational deployment.</p>
 </section>
 <section id="study-area-and-data-collection" class="level2">
-<h2 class="anchored" data-anchor-id="study-area-and-data-collection">Study Area and Data Collection</h2>
-<p>Footage was acquired in southern Manitoba, Canada, during February and March 2024, as part of the provincial Chronic Wasting Disease monitoring program. The study area lies within the Prairie Ecozone and is dominated by agricultural land. Surveys were flown under predominantly snow covered conditions, with daily mean temperatures ranging from -18.3 to 1.2 °C.</p>
+<h2 class="anchored" data-anchor-id="study-area-and-data-collection">Study area and data collection</h2>
+<p>Footage was acquired in southern Manitoba, Canada, during February and March 2024, as part of the provincial Chronic Wasting Disease monitoring program. The study area lies within the Prairie Ecozone and is dominated by agricultural land. Surveys were flown under predominantly snow-covered conditions, with daily mean temperatures ranging from −18.3 to 1.2 °C.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_study_area.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Study area in southern Manitoba, Canada."><img src="figures/dl_study_area.png" class="img-fluid figure-img" alt="Study area in southern Manitoba, Canada."></a></p>
+<p><a href="figures/dl_study_area.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Study area in southern Manitoba, Canada."><img src="figures/dl_study_area.png" class="img-fluid figure-img" alt="Map of the study area in southern Manitoba, Canada, where the thermal drone footage was collected."></a></p>
 <figcaption>Study area in southern Manitoba, Canada.</figcaption>
 </figure>
 </div>
-<p>A fixed wing UAV was flown along pre-programmed transects at 120 m altitude. Upon detection of a thermal hotspot, the pilot transitioned to manual loitering and adjusted camera angle and zoom to obtain oblique views of the target. Thermal and visible imagery were recorded simultaneously, allowing species identity to be confirmed by wildlife specialists from the visible footage.</p>
+<p>A fixed-wing UAV was flown along pre-programmed transects at 120 m altitude. Upon detection of a thermal hotspot, the pilot transitioned to manual loitering and adjusted camera angle and zoom to obtain oblique views of the target. Thermal and visible imagery were recorded simultaneously, allowing species identity to be confirmed by wildlife specialists from the visible footage.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_uav.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Fixed wing UAV platform used for data collection."><img src="figures/dl_uav.jpg" class="img-fluid figure-img" alt="Fixed wing UAV platform used for data collection."></a></p>
-<figcaption>Fixed wing UAV platform used for data collection.</figcaption>
+<p><a href="figures/dl_uav.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Fixed-wing UAV platform used for data collection."><img src="figures/dl_uav.jpg" class="img-fluid figure-img" alt="Photograph of the fixed-wing drone used to collect the thermal and visible footage."></a></p>
+<figcaption>Fixed-wing UAV platform used for data collection.</figcaption>
 </figure>
 </div>
-<p>Six survey dates yielded 4,787 images containing 9,243 annotated animals, comprising 2,377 moose and 6,866 deer. Because camera zoom and viewing geometry varied continuously during acquisition, apparent animal size ranged from a few pixels to large close range signatures, producing substantial scale variation within the dataset.</p>
+<p>Six survey dates yielded 4,787 images containing 9,243 annotated animals, comprising 2,377 moose and 6,866 deer. Because camera zoom and viewing geometry varied continuously during acquisition, apparent animal size ranged from a few pixels to large close-range signatures, producing substantial scale variation within the dataset.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_rgb_thermal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Corresponding visible and thermal imagery of a moose beneath tree canopy."><img src="figures/dl_rgb_thermal.png" class="img-fluid figure-img" alt="Corresponding visible and thermal imagery of a moose beneath tree canopy."></a></p>
+<p><a href="figures/dl_rgb_thermal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Corresponding visible and thermal imagery of a moose beneath tree canopy."><img src="figures/dl_rgb_thermal.png" class="img-fluid figure-img" alt="Side-by-side visible and thermal images of the same moose under tree canopy; the moose is hard to see in the visible image but stands out as a bright shape in the thermal image."></a></p>
 <figcaption>Corresponding visible and thermal imagery of a moose beneath tree canopy.</figcaption>
 </figure>
 </div>
@@ -419,15 +419,15 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_methods_flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Overview of the processing and evaluation workflow."><img src="figures/dl_methods_flow.png" class="img-fluid figure-img" alt="Overview of the processing and evaluation workflow."></a></p>
+<p><a href="figures/dl_methods_flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Overview of the processing and evaluation workflow."><img src="figures/dl_methods_flow.png" class="img-fluid figure-img" alt="Flow diagram of the study: footage collection, annotation, model training on some survey dates and evaluation on unseen dates."></a></p>
 <figcaption>Overview of the processing and evaluation workflow.</figcaption>
 </figure>
 </div>
 <p>Two detector families were evaluated. YOLOv11 represents the current generation of the CNN detectors most widely applied in wildlife monitoring. LT-DETR is a transformer detector built on DINOv3, a vision foundation model pretrained on 1.7 billion images of natural scenes.</p>
-<p>Model performance was assessed using a cross survey evaluation protocol. Rather than partitioning images at random, the data were divided by survey date, such that models were trained on a subset of survey dates and evaluated on dates not seen during training. This approach reflects operational conditions, in which a model trained on existing footage is applied to new surveys. Random partitioning of frames drawn from the same flights produces optimistic performance estimates, because test images closely resemble those used for training. The figure below shows example images from each of the 5 folds used in this study.</p>
+<p>Model performance was assessed using a cross-survey evaluation protocol. Rather than partitioning images at random, the data were divided by survey date, such that models were trained on a subset of survey dates and evaluated on dates not seen during training. This approach reflects operational conditions, in which a model trained on existing footage is applied to new surveys. Random partitioning of frames drawn from the same flights produces optimistic performance estimates, because test images closely resemble those used for training. The figure below shows example images from each of the 5 folds used in this study.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_folds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Sample images for each survey fold. Moose (top) and deer (bottom) individuals are depicted. For Fold 5, both species were found coexisting in the same environment."><img src="figures/dl_folds.png" class="img-fluid figure-img" alt="Sample images for each survey fold. Moose (top) and deer (bottom) individuals are depicted. For Fold 5, both species were found coexisting in the same environment."></a></p>
+<p><a href="figures/dl_folds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Sample images for each survey fold. Moose (top) and deer (bottom) individuals are depicted. For Fold 5, both species were found coexisting in the same environment."><img src="figures/dl_folds.png" class="img-fluid figure-img" alt="Grid of example thermal images of moose and deer from each survey fold."></a></p>
 <figcaption>Sample images for each survey fold. Moose (top) and deer (bottom) individuals are depicted. For Fold 5, both species were found coexisting in the same environment.</figcaption>
 </figure>
 </div>
@@ -437,61 +437,61 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_model_comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Detection performance of both models for moose, deer, and the mean across classes."><img src="figures/dl_model_comparison.png" class="img-fluid figure-img" alt="Detection performance of both models for moose, deer, and the mean across classes."></a></p>
+<p><a href="figures/dl_model_comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Detection performance of both models for moose, deer, and the mean across classes."><img src="figures/dl_model_comparison.png" class="img-fluid figure-img" alt="Chart comparing detection performance of YOLOv11 and LT-DETR for moose, deer and the mean of both; LT-DETR scores higher."></a></p>
 <figcaption>Detection performance of both models for moose, deer, and the mean across classes.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_example_predictions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Example detections. Orange boxes indicate moose and green boxes indicate deer."><img src="figures/dl_example_predictions.png" class="img-fluid figure-img" alt="Example detections. Orange boxes indicate moose and green boxes indicate deer."></a></p>
+<p><a href="figures/dl_example_predictions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Example detections. Orange boxes indicate moose and green boxes indicate deer."><img src="figures/dl_example_predictions.png" class="img-fluid figure-img" alt="Thermal images with detection boxes drawn by the model: orange boxes around moose and green boxes around deer."></a></p>
 <figcaption>Example detections. Orange boxes indicate moose and green boxes indicate deer.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_object_size.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Detection accuracy by apparent object size, following COCO size categories."><img src="figures/dl_object_size.png" class="img-fluid figure-img" alt="Detection accuracy by apparent object size, following COCO size categories."></a></p>
+<p><a href="figures/dl_object_size.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Detection accuracy by apparent object size, following COCO size categories."><img src="figures/dl_object_size.png" class="img-fluid figure-img" alt="Bar charts of detection accuracy of LT-DETR and YOLOv11 for small, medium and large animals in the image, for moose, deer and all animals. LT-DETR scores higher in every size class; for moose accuracy rises with apparent size, for deer it does not."></a></p>
 <figcaption>Detection accuracy by apparent object size, following COCO size categories.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_counts.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Predicted counts against observed counts for each survey fold. The dotted line indicates perfect agreement."><img src="figures/dl_counts.png" class="img-fluid figure-img" alt="Predicted counts against observed counts for each survey fold. The dotted line indicates perfect agreement."></a></p>
+<p><a href="figures/dl_counts.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Predicted counts against observed counts for each survey fold. The dotted line indicates perfect agreement."><img src="figures/dl_counts.png" class="img-fluid figure-img" alt="Scatter plots of predicted against observed animal counts for each survey fold, with a dotted line of perfect agreement."></a></p>
 <figcaption>Predicted counts against observed counts for each survey fold. The dotted line indicates perfect agreement.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_pretraining.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Detection accuracy under three pretraining configurations: no pretraining (A), pretrained backbone only (B), and fully pretrained model (C)."><img src="figures/dl_pretraining.png" class="img-fluid figure-img" alt="Detection accuracy under three pretraining configurations: no pretraining (A), pretrained backbone only (B), and fully pretrained model (C)."></a></p>
+<p><a href="figures/dl_pretraining.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Detection accuracy under three pretraining configurations: no pretraining (A), pretrained backbone only (B), and fully pretrained model (C)."><img src="figures/dl_pretraining.png" class="img-fluid figure-img" alt="Chart of detection accuracy without pretraining, with a pretrained backbone only and with a fully pretrained model; pretraining improves accuracy."></a></p>
 <figcaption>Detection accuracy under three pretraining configurations: no pretraining (A), pretrained backbone only (B), and fully pretrained model (C).</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="figures/dl_model_size.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Detection accuracy across four YOLOv11 model sizes."><img src="figures/dl_model_size.png" class="img-fluid figure-img" alt="Detection accuracy across four YOLOv11 model sizes."></a></p>
+<p><a href="figures/dl_model_size.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Detection accuracy across four YOLOv11 model sizes."><img src="figures/dl_model_size.png" class="img-fluid figure-img" alt="Chart of detection accuracy for four YOLOv11 model sizes; accuracy rises from small to large and falls for the extra-large model."></a></p>
 <figcaption>Detection accuracy across four YOLOv11 model sizes.</figcaption>
 </figure>
 </div>
 </section>
 <section id="key-findings" class="level2">
-<h2 class="anchored" data-anchor-id="key-findings">Key Findings</h2>
+<h2 class="anchored" data-anchor-id="key-findings">Key findings</h2>
 <p>The transformer detector outperformed the CNN detector across all evaluated metrics. LT-DETR achieved approximately 29% higher precision and 17% higher recall than YOLOv11, with comparable margins on other measures. In operational terms, approximately three quarters of the detections produced by LT-DETR corresponded to real animals, compared with slightly over half for YOLOv11. This advantage is consistent with the characteristics of the imagery: at 120 m altitude, thermal signatures provide limited shape and texture information, conditions under which global contextual reasoning offers an advantage over the local feature extraction on which CNN detectors rely.</p>
 <p>Pretraining conferred substantial benefit despite the difference between source and target domains. A model trained from random initialisation achieved considerably lower accuracy than the equivalent model initialised from pretrained weights, even though pretraining was performed on natural scene imagery rather than thermal aerial imagery. Pretraining also accelerated convergence, reducing training time substantially. This benefit was realised only when both the feature extraction backbone and the detection head were pretrained; pretraining the backbone alone produced no reliable improvement.</p>
-<p>Model performance did not scale with model size. Accuracy improved from the small to the large YOLOv11 variant, then declined for the extra large variant, which performed comparably to the smallest model tested. Larger models require correspondingly larger training datasets to realise their additional capacity, and appear to overfit when applied to specialised datasets of limited size. Performance rankings reported on generic benchmark datasets therefore do not necessarily transfer to applications of this kind.</p>
+<p>Model performance did not scale with model size. Accuracy improved from the small to the large YOLOv11 variant, then declined for the extra-large variant, which performed comparably to the smallest model tested. Larger models require correspondingly larger training datasets to realise their additional capacity, and appear to overfit when applied to specialised datasets of limited size. Performance rankings reported on generic benchmark datasets therefore do not necessarily transfer to applications of this kind.</p>
 <p>Detection performance differed markedly between species. Recall was approximately 70% for moose and 54% for deer. Deer are smaller, frequently occur in groups with overlapping thermal signatures, and were commonly confused with background objects producing similar signatures, including logs, rocks, and fence structures. Moose are larger and typically solitary, and were more often misclassified as deer than missed entirely. Apparent size affected the two species in opposite directions: moose detection improved as animals occupied more of the frame, whereas deer detection declined, most likely because large deer approach the apparent size of moose and are consequently confused with them. Both models undercounted deer substantially, even when all detections were considered regardless of correctness, indicating that population estimates derived from uncorrected model output would be biased, and biased differently between species. Accuracy also varied considerably between survey dates, reflecting differences in canopy cover, background clutter, and imaging conditions.</p>
 </section>
 <section id="recommendations" class="level2">
 <h2 class="anchored" data-anchor-id="recommendations">Recommendations</h2>
 <ol type="1">
-<li><p>Automated detection should be deployed as an aid to human review rather than as a replacement for it. At current accuracy, these models are suited to screening footage, generating candidate detections, and reducing the volume of imagery requiring manual inspection. They are not sufficiently accurate to produce population estimates independently, and species level determinations in particular require human confirmation where counts inform harvest regulation, disease surveillance, or herd demographic assessment.</p></li>
+<li><p>Automated detection should be deployed as an aid to human review rather than as a replacement for it. At current accuracy, these models are suited to screening footage, generating candidate detections, and reducing the volume of imagery requiring manual inspection. They are not sufficiently accurate to produce population estimates independently, and species-level determinations in particular require human confirmation where counts inform harvest regulation, disease surveillance, or herd demographic assessment.</p></li>
 <li><p>Imperfect detection must be quantified and accounted for. Missed animals are not unique to automated methods, as human observers are also subject to imperfect detection. In either case, detection probability should be estimated and incorporated into the detection function before counts are used to derive population estimates.</p></li>
-<li><p>Model selection should be validated on the target dataset. Transformer architectures with foundation model pretraining outperformed the CNN detectors that currently predominate in wildlife monitoring, and pretrained initialisation should be considered standard practice. However, model size should be evaluated empirically rather than selected on the basis of published benchmark performance, as intermediate sized models may outperform larger ones on datasets of limited scale.</p></li>
+<li><p>Model selection should be validated on the target dataset. Transformer architectures with foundation model pretraining outperformed the CNN detectors that currently predominate in wildlife monitoring, and pretrained initialisation should be considered standard practice. However, model size should be evaluated empirically rather than selected on the basis of published benchmark performance, as intermediate-sized models may outperform larger ones on datasets of limited scale.</p></li>
 <li><p>Evaluation should be conducted across independent surveys. Partitioning frames at random from the same flights yields performance estimates that substantially exceed those achieved when models are applied to new survey conditions.</p></li>
 </ol>
 </section>
 <section id="looking-ahead" class="level2">
-<h2 class="anchored" data-anchor-id="looking-ahead">Looking Ahead</h2>
+<h2 class="anchored" data-anchor-id="looking-ahead">Looking ahead</h2>
 <p>The principal constraint on further improvement is the quantity and diversity of training data. The present dataset contained only 14 individual moose, and expanding coverage across additional individuals, seasons, and landscapes represents the most substantial opportunity for improvement.</p>
-<p>Two further considerations bear on operational deployment. Footage analysed here was collected following pilot detection and manual framing of targets, and frames containing severely degraded or indistinguishable animals were excluded during quality control. Reported accuracy therefore reflects performance on human selected clips rather than continuous survey footage, and evaluation on complete unfiltered flights is required before these methods can directly support population monitoring. In addition, the models operate on individual still frames. Linking detections across consecutive video frames would enable individual animals to be tracked rather than simply detected, which is necessary to convert frame level detections into the abundance estimates required for management.</p>
+<p>Two further considerations bear on operational deployment. Footage analysed here was collected following pilot detection and manual framing of targets, and frames containing severely degraded or indistinguishable animals were excluded during quality control. Reported accuracy therefore reflects performance on human-selected clips rather than continuous survey footage, and evaluation on complete unfiltered flights is required before these methods can directly support population monitoring. In addition, the models operate on individual still frames. Linking detections across consecutive video frames would enable individual animals to be tracked rather than simply detected, which is necessary to convert frame-level detections into the abundance estimates required for management.</p>
 <p>The dataset and trained models from this study are publicly available.</p>
 <hr>
 <p>Goto, H., Coops, N. C., Stenhouse, G., Yi, K. M., Hambrecht, L., &amp; Solmundson, K. (2026). Automated detection of moose and deer in thermal imagery using unmanned aerial vehicles and deep learning. <em>Ecological Informatics</em>, 99, 104068. <a href="https://doi.org/10.1016/j.ecoinf.2026.104068">https://doi.org/10.1016/j.ecoinf.2026.104068</a></p>

@@ -28,9 +28,9 @@ A study of thermal video from fixed-wing drone surveys in Manitoba compared two 
 - Moose were more often labelled as deer than missed. Deer were missed in groups and confused with logs, rocks and fences.
 - Both models undercounted deer. A count from AI alone would be biased, and biased differently for each species.
 - Accuracy varied between survey days with canopy, background and light.
-- The footage had already been framed by the pilot on each animal. Performance on continuous, unedited survey video has not been tested.
+- The footage had already been framed by the pilot on each animal.
 
-## What to do
+## What to do {#footage-what-to-do}
 
 - [Use AI to screen footage, not to count.]{.action} Let it flag candidate animals; a person confirms each one. [Field]{.ev .ev-field}
 - [Test any model on your own footage]{.action}, from survey days it was not trained on. Results from one area or season do not transfer automatically. [Field]{.ev .ev-field}

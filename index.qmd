@@ -1,5 +1,5 @@
 ---
-title: "Moose Research Initiative - Theme 4"
+title: "Moose Research Initiative — Theme 4"
 ---
 
 ::: {.hero}
@@ -37,7 +37,6 @@ Theme 4 focuses on examining how historical and current forest management practi
 3. Full-scale proof of concept and scaling to fixed-wing operational solutions
 4. Best practice guide (this site)
 
-The [supporting research](sim.qmd) behind these recommendations (two simulation studies, a fixed-wing drone survey of Riding Mountain National Park, and a deep learning detection study) is summarised for anyone who wants the methods and full results.
 
 ## Members
 

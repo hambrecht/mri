@@ -7,7 +7,7 @@ bibliography: references.bib
 
 ## Introduction
 
-With a [density surface model](dsm.qmd) for each species, we can predict abundance in every cell of the prediction grid, sum the cells to get the total for the study area, and estimate how uncertain those numbers are. This article covers those steps for the RMNP survey and produces the moose density surface that is used later to simulate new survey designs.
+With a [density surface model](dsm.qmd) for each species, we can predict abundance in every cell of the prediction grid, sum the cells to get the total for the study area, and estimate how uncertain those numbers are. This article covers those steps for the RMNP survey and saves the moose density surface.
 
 ## Prerequisites
 
@@ -178,7 +178,7 @@ Correcting for this needs extra information: animals with GPS collars, of which 
 
 ## Saving
 
-The moose density surface is the starting point for [simulating survey designs](simulation-density.qmd).
+The saved density surface can be used for maps or reports. The [simulation articles](simulation-density.qmd) start again from the fitted models and predict density on their own grid.
 
 ```{r}
 #| label: save

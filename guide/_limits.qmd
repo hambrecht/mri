@@ -1,14 +1,11 @@
 
 ::: {.in-short}
-**In short:** drone survey costs are still uncertain, so compare quotes on transect length and expected detections, not on area. Several questions remain open; they are listed below with what is known so far.
+**In short:** drone survey costs are still uncertain, so compare quotes on a precision target, not on area. This final chapter collects the open questions and where the results apply.
 :::
-
-This final chapter collects what is still uncertain: costs, open questions, and where the results apply.
 
 ## What does a survey cost?
 
-Drone costs depend strongly on transect length, distance to launch sites and weather days. Compare quotes for the same precision target, not the same area: the number of detections needed and the transect length that will deliver them in your survey area. Drone and helicopter cover different shares of a WMU for the same transect, and dense canopy changes how much transect a drone needs (see [Which drone and camera should I use?](#platform) and [How much do I need to fly?](#effort)).
-
+Drone costs depend strongly on transect length, distance to launch sites and weather days. Compare quotes for the same precision target, not the same area: the number of detections needed and the transect length that will deliver them in your survey area (see [How much do I need to fly?](#effort)).
 
 ## What is still unknown?
 
@@ -17,13 +14,13 @@ These are the main open questions. Where possible, the guide says how to reduce 
 | Question | Why it matters | What we know |
 |---|---|---|
 | How many animals are completely hidden under dense canopy? | Hidden animals are not corrected for, so estimates in dense forest may be too low | Few detections above 40% canopy density; availability not measured ([How does forest canopy affect detection?](#canopy)) |
-| Is every animal directly under the aircraft detected? | Distance sampling assumes so | Not tested under canopy |
-| Can sex, age, antlers or tick hair loss be classified from drone video in winter? | Herd composition and health are standard survey outputs | Possible only in good conditions (close range, little cover, good light); not reliable across a whole survey ([How do I fly the survey?](#flying)) |
+| Is every animal directly under the aircraft detected? | Distance sampling assumes so | Not tested under canopy ([How does forest canopy affect detection?](#canopy)) |
+| Can sex, age, antlers or tick hair loss be classified from drone video in winter? | Herd composition and health are standard survey outputs | Only in good conditions; not reliable across a whole survey ([How do I fly the survey?](#flying)) |
 | How do drone estimates relate to earlier helicopter estimates? | Trend monitoring needs continuity | No side-by-side comparison yet ([How do I get a population estimate?](#analysis)) |
 | How well does AI work on continuous survey video? | Determines review time and cost | Tested only on clips framed by the pilot ([How do I turn video into counts?](#footage)) |
-| How many hours of review does each flight hour need? | Staffing and cost | Not measured |
+| How many hours of review does each flight hour need? | Staffing and cost | Not measured ([How do I turn video into counts?](#footage)) |
 | Which temperatures, times of day and snow conditions give the best thermal contrast? | Flight windows and planning | Colder is better; finer windows not tested ([How do I fly the survey?](#flying)) |
-| How well do quadcopter strip counts work in forest? | Downward-camera counts assume every animal in the strip is seen | Tested in simulation, with perfect detection assumed |
+| How well do quadcopter strip counts work in forest? | Downward-camera counts assume every animal in the strip is seen | Tested in simulation, with perfect detection assumed ([How much do I need to fly?](#effort-quadcopters)) |
 | How does drone precision compare with a helicopter's under dense canopy? | Effort planning and method choice | Matched in simulations without canopy effects; under dense canopy being studied ([From Manitoba to Alberta](../alberta.qmd)) |
 | What does a drone survey cost today? | Budgeting and method choice | No current cost comparison available |
 
@@ -31,4 +28,3 @@ These are the main open questions. Where possible, the guide says how to reduce 
 
 - The simulation results use moose densities and survey units from Alberta's boreal mixedwood, and a drone detection function derived before field data were available. The field survey (RMNP, Manitoba) later gave a very similar effective strip width. The simulations did not model canopy, and RMNP's canopy is more open than much of Alberta's moose range, so drone results from these studies may be optimistic for dense forest.
 - The field results come from one winter survey with one aircraft and camera system, in a mix of aspen parkland and boreal forest.
-- Recommendations will be updated as new results become available.

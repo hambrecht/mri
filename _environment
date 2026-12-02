@@ -1,0 +1,4 @@
+# Environment for rendering the site (read by Quarto).
+# R does not recognise Windows timezone names and falls back to UTC with a
+# warning in the rendered output; set UTC explicitly.
+TZ=UTC

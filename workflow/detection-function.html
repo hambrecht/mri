@@ -344,7 +344,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../dl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</span></a>
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
   </div>
 </li>
       </ul>
@@ -482,7 +482,7 @@ window.Quarto = {
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Not every animal within the searched strip is seen. The detection function describes how the probability of detecting an animal decreases with distance from the flight line, and it is what lets us correct counts for the animals that were missed <span class="citation" data-cites="buckland2001">(<a href="#ref-buckland2001" role="doc-biblioref">Buckland et al. 2001</a>)</span>. In this article we fit candidate detection functions to the RMNP sightings, with and without covariates, and select one to carry forward into the <a href="../workflow/dsm.html">density surface model</a>.</p>
-<p>The approach follows the detection function part of the <code>dsm</code> example <a href="https://distancesampling.org/dsm/articles/lines_gomex/mexico-analysis.html"><em>A simple DSM analysis: Gulf of Mexico dolphins</em></a>. The main difference is that we pool several species and let species enter the detection function as a covariate, since elk, deer and bison were seen too rarely to support separate models.</p>
+<p>The approach follows the detection function part of the <code>dsm</code> example <a href="https://distancesampling.org/dsm/articles/lines_gomex/mexico-analysis.html"><em>A simple DSM analysis: Gulf of Mexico dolphins</em></a>. The main difference is that we pool several species and let species enter the detection function as a covariate, since bison and wolves were seen too rarely to support separate models, and pooling lets the less common species borrow strength from the others.</p>
 </section>
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
@@ -754,16 +754,12 @@ Figure&nbsp;5: Selected detection function.
 <h2 class="anchored" data-anchor-id="does-detectability-change-during-the-survey">Does detectability change during the survey?</h2>
 <p>The survey was flown over five weeks. Snow, light, temperature and the crew’s experience all change over such a period, and with them, possibly, detectability. A quick check is to add the day of the survey to the selected model as a covariate.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>dist<span class="sc">$</span>survey_day <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">as.Date</span>(dist<span class="sc">$</span>Date) <span class="sc">-</span> <span class="fu">min</span>(<span class="fu">as.Date</span>(dist<span class="sc">$</span>Date)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in strptime(x, ff): unknown timezone 'British Columbia Standard Time'
-Warning in strptime(x, ff): unknown timezone 'British Columbia Standard Time'</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>df_day <span class="ot">&lt;-</span> <span class="fu">ds</span>(dist, <span class="at">truncation =</span> TRUNCATION_M, <span class="at">key =</span> df_best<span class="sc">$</span>ddf<span class="sc">$</span>ds<span class="sc">$</span>aux<span class="sc">$</span>ddfobj<span class="sc">$</span>type,</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">adjustment =</span> <span class="cn">NULL</span>, <span class="at">formula =</span> <span class="sc">~</span> Species <span class="sc">+</span> pabove2 <span class="sc">+</span> survey_day)</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">"selected"</span>, <span class="st">"+ survey day"</span>),</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">AIC =</span> <span class="fu">c</span>(<span class="fu">AIC</span>(df_best)<span class="sc">$</span>AIC, <span class="fu">AIC</span>(df_day)<span class="sc">$</span>AIC),</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">avg_p =</span> <span class="fu">c</span>(<span class="fu">summary</span>(df_best)<span class="sc">$</span>ds<span class="sc">$</span>average.p, <span class="fu">summary</span>(df_day)<span class="sc">$</span>ds<span class="sc">$</span>average.p))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>dist<span class="sc">$</span>survey_day <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">as.Date</span>(dist<span class="sc">$</span>Date) <span class="sc">-</span> <span class="fu">min</span>(<span class="fu">as.Date</span>(dist<span class="sc">$</span>Date)))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>df_day <span class="ot">&lt;-</span> <span class="fu">ds</span>(dist, <span class="at">truncation =</span> TRUNCATION_M, <span class="at">key =</span> df_best<span class="sc">$</span>ddf<span class="sc">$</span>ds<span class="sc">$</span>aux<span class="sc">$</span>ddfobj<span class="sc">$</span>type,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">adjustment =</span> <span class="cn">NULL</span>, <span class="at">formula =</span> <span class="sc">~</span> Species <span class="sc">+</span> pabove2 <span class="sc">+</span> survey_day)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model =</span> <span class="fu">c</span>(<span class="st">"selected"</span>, <span class="st">"+ survey day"</span>),</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">AIC =</span> <span class="fu">c</span>(<span class="fu">AIC</span>(df_best)<span class="sc">$</span>AIC, <span class="fu">AIC</span>(df_day)<span class="sc">$</span>AIC),</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">avg_p =</span> <span class="fu">c</span>(<span class="fu">summary</span>(df_best)<span class="sc">$</span>ds<span class="sc">$</span>average.p, <span class="fu">summary</span>(df_day)<span class="sc">$</span>ds<span class="sc">$</span>average.p))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         model      AIC     avg_p
 1     selected 3727.914 0.6688169
@@ -775,7 +771,7 @@ Warning in strptime(x, ff): unknown timezone 'British Columbia Standard Time'</c
 <section id="saving" class="level2">
 <h2 class="anchored" data-anchor-id="saving">Saving</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(df_best, <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"detection_function.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(df_best, <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"detection_function.rds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Next:</strong> <a href="../workflow/dsm.html">Fitting a density surface model</a>.</p>
 </section>

@@ -2,11 +2,11 @@
 Availability bias
 : Animals that cannot be seen at all, for example because they are completely hidden under dense canopy. Not corrected by the detection function.
 
-BVLOS / EVLOS / VLOS
-: Flying beyond visual line of sight / with extended visual line of sight (using visual observers) / within the pilot's visual line of sight. Long transects need BVLOS approval.
-
 Bias
 : The difference between the average of many survey estimates and the true value. An unbiased method is right on average, even if a single survey is off.
+
+BVLOS / EVLOS / VLOS
+: Flying beyond visual line of sight / with extended visual line of sight (using visual observers) / within the pilot's visual line of sight.
 
 Census
 : Searching the whole area, rather than a sample of it.

@@ -88,7 +88,7 @@ website:
             href: rmnp.qmd
           - text: "From Manitoba to Alberta: what would a drone survey deliver?"
             href: alberta.qmd
-          - text: "Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning"
+          - text: "Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning"
             href: dl.qmd
       - section: "R Workflow"
         href: workflow/index.qmd

@@ -93,7 +93,7 @@ segs <- segs |>
 summary(segs[, names(lidar)])
 ```
 
-Segments outside the lidar coverage would have no covariate values. Here every segment is covered, so the next chunk changes nothing, but in general such segments must be dropped; if they contained sightings, those would need to be dropped from `dist` and `obs` too. Dropping is better than filling the gaps with a typical value such as the median: a filled-in value describes no real place, and the model would treat it as data.
+Segments outside the lidar coverage would have no covariate values. Here one segment falls outside the lidar coverage and is dropped by the next chunk. In general, such segments must be dropped; if they contained sightings, those would need to be dropped from `dist` and `obs` too. Dropping is better than filling the gaps with a typical value such as the median: a filled-in value describes no real place, and the model would treat it as data.
 
 ```{r}
 #| label: drop-na-segments

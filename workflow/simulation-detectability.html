@@ -344,7 +344,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../dl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</span></a>
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
   </div>
 </li>
       </ul>
@@ -483,7 +483,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>In the RMNP survey, animals were harder to detect under dense canopy: the <a href="../workflow/detection-function.html">detection function</a> with lidar canopy cover (<code>pabove2</code>) was clearly better supported than one without it. Detectability therefore varies across the landscape with the forest, and so does the proportion of animals a survey misses.</p>
+<p>In the RMNP survey, animals were harder to detect under dense canopy: the selected <a href="../workflow/detection-function.html">detection function</a> includes lidar canopy cover (<code>pabove2</code>), although AIC alone could not separate it from a model without canopy. Detectability therefore varies across the landscape with the forest, and so does the proportion of animals a survey misses.</p>
 <p>Simulations normally draw detectability from a fixed detection function, or from individual covariates such as group size that are unrelated to location. The <a href="https://github.com/hambrecht/dsims">fork of <code>dsims</code></a> adds <em>spatial</em> covariates: <code>make.detectability()</code> takes a raster through the new <code>cov.surface</code> argument, and at every repetition reads the raster at each simulated animal’s location. The scale parameter of animal <span class="math inline">\(i\)</span> is then</p>
 <p><span class="math display">\[\log(\sigma_i) = \log(\sigma_0) + \beta z_i,\]</span></p>
 <p>where <span class="math inline">\(z_i\)</span> is the raster value at the animal, <span class="math inline">\(\beta\)</span> the coefficient given in <code>cov.param</code>, and <span class="math inline">\(\sigma_0\)</span> the scale parameter. This is the same log-linear form that <code>Distance</code> uses for covariates, so the fitted coefficients can be used directly. This article is the first documentation of the feature.</p>
@@ -779,12 +779,11 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
 <p>For moose in Riding Mountain National Park, the canopy effect estimated from the 10 m lidar is too weak to matter for the overall density. That conclusion depends on the size of the effect. The RMNP analysis, which used cover above the mean canopy height instead of <code>pabove2</code>, estimated a coefficient about twice as large per percentage point; the two metrics are on different scales, so this is only indicative. In denser forest the loss of detections under canopy would be larger. Rerunning this article with a stronger <code>cov.param</code> shows how the conclusions change.</p>
 <p>Pooling robustness also has limits: it does not protect estimates for parts of the area where detectability differs from the average, such as density in dense forest alone. It also requires the design to sample canopy conditions representatively <span class="citation" data-cites="rexstad2023">(<a href="#ref-rexstad2023" role="doc-biblioref">Rexstad et al. 2023</a>)</span>. A design whose transects under-sample dense forest, or estimates reported by habitat, need the canopy covariate in the analysis. Those are the situations where simulating detectability from the canopy raster is most useful, because constant detectability would hide the problem.</p>
-<p>The <a href="../workflow/simulation-multispecies.html">next article</a> combines it with species-specific detectability to simulate a multi-species survey.</p>
 </section>
 <section id="different-platforms-same-transects" class="level2">
 <h2 class="anchored" data-anchor-id="different-platforms-same-transects">Different platforms, same transects</h2>
 <p>The same design can be flown by different platforms, each with its own detection function. A typical question is whether a drone can replace a helicopter on an existing set of transects. Each platform needs its own <code>make.detectability()</code> and its own truncation distance, and the design’s truncation must match the platform’s.</p>
-<p>As an illustration we add a helicopter with human observers. In the <a href="../sim_multiplatform.html">multi-platform simulations</a>, helicopter observers searched 600 m to each side with an effective strip of about 176 m. We choose the half-normal scale that gives this effective strip, and keep the canopy effect of the drone, which is an assumption.</p>
+<p>As an illustration we add a helicopter with human observers. In the <a href="../sim_multiplatform.html">multi-platform simulations</a>, helicopter observers searched 600 m to each side with an effective strip of about 176 m. We choose the half-normal scale that gives this effective strip, and keep the canopy effect of the drone, which is an assumption. Because of the canopy effect, the helicopter’s realised effective strip in the simulation differs slightly from 176 m.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>W_HELI <span class="ot">&lt;-</span> <span class="dv">600</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>esw_hn <span class="ot">&lt;-</span> <span class="cf">function</span>(sigma, w) sigma <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">2</span> <span class="sc">*</span> pi) <span class="sc">*</span> (<span class="fu">pnorm</span>(w <span class="sc">/</span> sigma) <span class="sc">-</span> <span class="fl">0.5</span>)</span>
@@ -813,11 +812,11 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">run.simulation</span>(<span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>platforms <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">cbind</span>(<span class="at">platform =</span> <span class="st">"drone, gimbal camera"</span>, results[<span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span>]),</span>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">cbind</span>(<span class="at">platform =</span> <span class="st">"helicopter observers"</span>, <span class="fu">sim_metrics</span>(sim_heli)))</span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(platforms, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(platforms) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(platforms, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 2%">
 <col style="width: 20%">
 <col style="width: 6%">
 <col style="width: 6%">
@@ -832,7 +831,6 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;"></th>
 <th style="text-align: left;">platform</th>
 <th style="text-align: right;">true_D</th>
 <th style="text-align: right;">mean_D</th>
@@ -848,11 +846,10 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">3</td>
 <td style="text-align: left;">drone, gimbal camera</td>
 <td style="text-align: right;">0.158</td>
 <td style="text-align: right;">0.16</td>
-<td style="text-align: right;">1.180</td>
+<td style="text-align: right;">1.18</td>
 <td style="text-align: right;">0.126</td>
 <td style="text-align: right;">0.97</td>
 <td style="text-align: right;">0.150</td>
@@ -862,24 +859,23 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">1</td>
 <td style="text-align: left;">helicopter observers</td>
 <td style="text-align: right;">0.158</td>
 <td style="text-align: right;">0.16</td>
-<td style="text-align: right;">1.349</td>
-<td style="text-align: right;">0.138</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">0.137</td>
 <td style="text-align: right;">0.98</td>
 <td style="text-align: right;">0.147</td>
-<td style="text-align: right;">0.136</td>
+<td style="text-align: right;">0.135</td>
 <td style="text-align: right;">0.302</td>
 <td style="text-align: right;">0.294</td>
-<td style="text-align: right;">100</td>
+<td style="text-align: right;">99</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>The effective strip is the average detection probability times the truncation distance: about 214 m on each side for the drone and 181 m for the helicopter. On the same transects, the platform with the wider effective strip detects more groups and gives the more precise estimate (RRMSE 0.126 for the drone, 0.138 for the helicopter). The drone’s strip here is wider than the 187 m assumed in the multi-platform simulations, because this tutorial’s detection function differs from the one fitted in the RMNP analysis. Both analyses choose between <code>~1</code> and <code>~pabove2</code> by AIC, as in a real survey. For a full comparison, also give each platform its own flight cost: the helicopter flies the transects faster, but the drone can fly longer per day at lower cost, as discussed in the <a href="../guide/index.html#limits">best practice guide</a>.</p>
+<p>The effective strip is the average detection probability times the truncation distance: about 214 m on each side for the drone and 181 m for the helicopter. On the same transects, the platform with the wider effective strip detects more groups and gives the more precise estimate (RRMSE 0.126 for the drone, 0.137 for the helicopter). The drone’s strip here is wider than the 187 m assumed in the multi-platform simulations, because this tutorial’s detection function differs from the one fitted in the RMNP analysis. Both analyses choose between <code>~1</code> and <code>~pabove2</code> by AIC, as in a real survey. For a full comparison, also give each platform its own flight cost: the helicopter flies the transects faster, but the drone can fly longer per day at lower cost, as discussed in the <a href="../guide/index.html#limits">best practice guide</a>.</p>
 </section>
 <section id="can-the-detection-function-be-transferred-to-a-new-site" class="level2">
 <h2 class="anchored" data-anchor-id="can-the-detection-function-be-transferred-to-a-new-site">Can the detection function be transferred to a new site?</h2>

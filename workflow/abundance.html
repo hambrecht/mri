@@ -344,7 +344,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../dl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</span></a>
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
   </div>
 </li>
       </ul>
@@ -480,7 +480,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>With a <a href="../workflow/dsm.html">density surface model</a> for each species, we can predict abundance in every cell of the prediction grid, sum the cells to get the total for the study area, and estimate how uncertain those numbers are. This article covers those steps for the RMNP survey and produces the moose density surface that is used later to simulate new survey designs.</p>
+<p>With a <a href="../workflow/dsm.html">density surface model</a> for each species, we can predict abundance in every cell of the prediction grid, sum the cells to get the total for the study area, and estimate how uncertain those numbers are. This article covers those steps for the RMNP survey and saves the moose density surface.</p>
 </section>
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
@@ -708,7 +708,7 @@ Figure&nbsp;3: Predicted moose density from the habitat model (left) and the spa
 </section>
 <section id="saving" class="level2">
 <h2 class="anchored" data-anchor-id="saving">Saving</h2>
-<p>The moose density surface is the starting point for <a href="../workflow/simulation-density.html">simulating survey designs</a>.</p>
+<p>The saved density surface can be used for maps or reports. The <a href="../workflow/simulation-density.html">simulation articles</a> start again from the fitted models and predict density on their own grid.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(pred[, <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"area"</span>, <span class="st">"N_moose"</span>, <span class="st">"D_moose"</span>, <span class="st">"CV_moose"</span>)],</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>        <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"moose_density.rds"</span>))</span>

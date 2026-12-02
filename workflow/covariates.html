@@ -315,7 +315,7 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../dl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</span></a>
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
   </div>
 </li>
       </ul>
@@ -559,7 +559,7 @@ Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy h
  NAs    :1       NAs    :1      </code></pre>
 </div>
 </div>
-<p>Segments outside the lidar coverage would have no covariate values. Here every segment is covered, so the next chunk changes nothing, but in general such segments must be dropped; if they contained sightings, those would need to be dropped from <code>dist</code> and <code>obs</code> too. Dropping is better than filling the gaps with a typical value such as the median: a filled-in value describes no real place, and the model would treat it as data.</p>
+<p>Segments outside the lidar coverage would have no covariate values. Here one segment falls outside the lidar coverage and is dropped by the next chunk. In general, such segments must be dropped; if they contained sightings, those would need to be dropped from <code>dist</code> and <code>obs</code> too. Dropping is better than filling the gaps with a typical value such as the median: a filled-in value describes no real place, and the model would treat it as data.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>segs <span class="ot">&lt;-</span> segs[<span class="fu">complete.cases</span>(segs[, <span class="fu">names</span>(lidar)]), ]</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(obs<span class="sc">$</span>Sample.Label <span class="sc">%in%</span> segs<span class="sc">$</span>Sample.Label))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

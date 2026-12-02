@@ -263,7 +263,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../dl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</span></a>
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
   </div>
 </li>
       </ul>
@@ -489,7 +489,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Measure how detection changes with canopy</strong>, so the estimate accounts for animals missed under trees. <span class="ev ev-field">Field</span></li>
 <li><strong>Keep a permanent record.</strong> Continuous thermal and colour video can be re-checked, audited and re-analysed later. <span class="ev ev-field">Field</span></li>
 <li><strong>Take crews out of low-level flight</strong>, the main safety risk of helicopter surveys. <span class="ev ev-lit">Literature</span></li>
-<li><strong>Survey with little or no disturbance.</strong> Moose, elk and deer showed very little to no reaction to the fixed-wing drone. <span class="ev ev-practice">Practice</span></li>
+<li><strong>Survey with little or no disturbance.</strong> Moose, elk and deer showed no signs of disturbance from the fixed-wing drone at survey height. <span class="ev ev-practice">Practice</span></li>
 </ul>
 </section>
 <section id="what-drones-cannot-do-yet" class="level3">
@@ -497,7 +497,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>See animals that are completely hidden.</strong> Detection falls as canopy gets denser, and it is not known how many animals are missed altogether under dense cover. <span class="ev ev-field">Field</span></li>
 <li><strong>Reliably tell sex and age.</strong> The colour zoom camera can show sex and age only in good conditions: close range, little cover and good light. It cannot be relied on for every group in a survey. <span class="ev ev-practice">Practice</span></li>
-<li><strong>Count without a person checking.</strong> Automated detection finds about two thirds of animals and confuses moose with deer; it is a screening tool, not a counter. <span class="ev ev-field">Field</span></li>
+<li><strong>Count without a person checking.</strong> Automated detection finds about 60% of animals (about 70% of moose) and confuses moose with deer; it is a screening tool, not a counter. <span class="ev ev-field">Field</span></li>
 <li><strong>Cover a WMU efficiently with a quadcopter.</strong> Quadcopters with a downward camera search a narrow strip, and a WMU would need hundreds of launches. <span class="ev ev-sim">Simulation</span></li>
 <li><strong>Continue a helicopter time series automatically.</strong> A drone survey is a different method. Its estimates are not directly comparable to earlier helicopter estimates without a planned overlap.</li>
 </ul>
@@ -523,17 +523,17 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p>The fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopters suit small areas only; see the quadcopter sections in <a href="#special-case-quadcopters-for-small-areas">Which drone and camera should I use?</a> and <a href="#special-case-quadcopters">How much do I need to fly?</a>.</p>
+<p>The fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopters suit small areas only; see the quadcopter sections in <a href="#special-case-quadcopters-for-small-areas">Which drone and camera should I use?</a> and <a href="#effort-quadcopters">How much do I need to fly?</a>.</p>
 </section>
 <section id="ten-things-to-do" class="level3">
 <h3 class="anchored" data-anchor-id="ten-things-to-do">Ten things to do</h3>
 <p>For a fixed-wing drone survey:</p>
 <ol type="1">
 <li><span class="action">Choose the camera before the aircraft.</span> The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways had an effective strip of about 180 m to each side, a downward camera 35 m. <span class="ev ev-sim">Simulation</span> <span class="ev ev-field">Field</span> → <a href="#platform">Which drone and camera should I use?</a></li>
-<li><span class="action">Plan for the number of detections, not the area covered.</span> Aim for at least 60–80 detections per species and 150–200 for a CV of about 0.15. <span class="ev ev-sim">Simulation</span> <span class="ev ev-lit">Literature</span> → <a href="#effort">How much do I need to fly?</a></li>
+<li><span class="action">Plan for the number of detections, not the area covered.</span> Aim for at least 60–80 detections to fit a detection function, and 150–200 for a CV of about 0.15. <span class="ev ev-sim">Simulation</span> <span class="ev ev-lit">Literature</span> → <a href="#effort">How much do I need to fly?</a></li>
 <li><span class="action">Use zigzag or continuous parallel lines for fixed-wing drones.</span> A zigzag kept 95% of the flight on transect, compared with 80% for a segmented helicopter grid. <span class="ev ev-sim">Simulation</span> → <a href="#effort">How much do I need to fly?</a></li>
 <li><span class="action">Sampling blocks are fine, if they are placed at random.</span> Concentrating effort in randomly placed blocks gave estimates as good as spreading it across a full grid. <span class="ev ev-sim">Simulation</span> → <a href="#effort">How much do I need to fly?</a></li>
-<li><span class="action">Space lines more than twice the truncation distance apart.</span> The truncation distance is how far from the line detections are kept for the analysis; the few animals seen farther out are left out. Lines spaced more than twice this distance apart cannot record the same animal twice. In RMNP, the truncation distance was 272 m and lines were 600 m apart. <span class="ev ev-field">Field</span> → <a href="#effort">How much do I need to fly?</a></li>
+<li><span class="action">Space lines more than twice the truncation distance apart</span>, so the same animal cannot be recorded from two lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. <span class="ev ev-field">Field</span> → <a href="#effort">How much do I need to fly?</a></li>
 <li><span class="action">Record video continuously, and circle each detection, then backtrack.</span> Circling allows a full count and classification; returning to the line before the detection point avoids gaps. <span class="ev ev-field">Field</span> → <a href="#flying">How do I fly the survey?</a></li>
 <li><span class="action">Record where each animal is, not only where the aircraft is.</span> Perpendicular distances are the basis of the estimate. <span class="ev ev-field">Field</span> → <a href="#flying">How do I fly the survey?</a></li>
 <li><span class="action">Describe canopy at each detection from mapped data.</span> Airborne lidar gave the best model; a 30 m satellite canopy map added nothing, and canopy judged from the video did worse. <span class="ev ev-field">Field</span> → <a href="#canopy">How does forest canopy affect detection?</a></li>
@@ -544,7 +544,6 @@ ul.task-list li input[type="checkbox"] {
 <section id="about-this-guide" class="level3">
 <h3 class="anchored" data-anchor-id="about-this-guide">About this guide</h3>
 <p>This guide was developed in Theme 4 of the <a href="https://friresearch.ca/project/moose-research-initiative">Moose Research Initiative</a>, a collaboration of the University of British Columbia, fRI Research and the Government of Alberta, funded by the Forest Resource Improvement Association of Alberta. The studies behind it are summarised under <a href="../sim.html">Supporting research</a>, and the analysis can be reproduced with the <a href="../workflow/index.html">R workflow</a>.</p>
-<p>The guide is revised as new results become available; the date at the top shows the last change.</p>
 <section id="how-to-cite-this-guide" class="level4">
 <h4 class="anchored" data-anchor-id="how-to-cite-this-guide">How to cite this guide</h4>
 <div class="cite-box">
@@ -566,7 +565,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="in-short">
 <p><strong>In short:</strong> the camera matters more than the aircraft. A camera that sweeps a wide strip collects more detections per kilometre flown, and the number of detections sets the precision. For WMU-scale surveys, use a fixed-wing drone with a gimbal-mounted thermal and colour camera. Quadcopters are a special case for small areas.</p>
 </div>
-<p>Planning a drone survey starts with the aircraft and camera, because the camera decides how many animals each kilometre of flying can find. The following chapters build on that choice.</p>
+<p>Planning a drone survey starts with the aircraft and camera; the following chapters build on that choice.</p>
 <section id="what-sets-the-precision" class="level3">
 <h3 class="anchored" data-anchor-id="what-sets-the-precision">What sets the precision?</h3>
 <p>Simulated surveys of five Alberta WMUs gave every platform the same transect distance. All designs were unbiased. They differed in how wide a strip their camera searched, and therefore in how many moose they detected. <span class="ev ev-sim">Simulation</span></p>
@@ -609,7 +608,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>In these simulations, the fixed-wing drone with a gimbal camera matched the helicopter’s precision while covering less than half the area. Covering the whole area is not what matters; detecting enough animals is.</p>
 <p>The simulations did not include the effect of canopy on detection. Canopy reduces detection for both helicopter observers and drone cameras, and not necessarily by the same amount (see <a href="#canopy">How does forest canopy affect detection?</a>). In dense forest, a drone may therefore need more transect than a helicopter to reach the same precision. How much more is being studied (see <a href="../alberta.html">From Manitoba to Alberta</a>).</p>
-<p>The field survey in Riding Mountain National Park confirmed this for a real gimbal camera. Averaged over all species, the effective strip was about 181 m to each side, close to the 187 m assumed in the simulations. <span class="ev ev-field">Field</span> (<a href="../rmnp.html">RMNP field survey</a>)</p>
+<p>The <a href="../rmnp.html">field survey in Riding Mountain National Park</a> confirmed the simulated strip for a real gimbal camera. Averaged over all species, the effective strip was about 181 m to each side, close to the 187 m assumed in the simulations. <span class="ev ev-field">Field</span></p>
 </section>
 <section id="which-fixed-wing-set-up" class="level3">
 <h3 class="anchored" data-anchor-id="which-fixed-wing-set-up">Which fixed-wing set-up?</h3>
@@ -619,7 +618,7 @@ ul.task-list li input[type="checkbox"] {
 <li><span class="action">Use a long-endurance fixed-wing drone</span> with a stabilised gimbal carrying both a thermal and a colour (RGB) zoom camera. The RMNP survey used a Superwake SW-117 (up to 6 h endurance, 65 km/h cruising speed) with a NextVision NightHawk2-UZ sensor. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Have a dedicated camera operator</span> who sweeps the camera from side to side across the flight line, much like a helicopter observer scans. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Plan for take-off and landing sites.</span> Small fixed-wing drones need a strip of open ground; frozen lakes, fields and roads have been used. Wing icing and loss of the video link in rugged terrain can stop flights. <span class="ev ev-practice">Practice</span></li>
-<li><span class="action">Use an operator certified for flying beyond visual line of sight (BVLOS).</span> Long transects cannot be flown within sight of the pilot. See <a href="#what-certificates-and-approvals-do-i-need">Flying the survey</a> for the Transport Canada requirements.</li>
+<li><span class="action">Use an operator certified for flying beyond visual line of sight (BVLOS).</span> Long transects cannot be flown within sight of the pilot. See <a href="#what-certificates-and-approvals-do-i-need">What certificates and approvals do I need?</a> for the Transport Canada requirements.</li>
 </ul>
 </section>
 <section id="alternative-two-fixed-cameras-instead-of-a-gimbal" class="level4">
@@ -628,7 +627,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="where-the-helicopter-still-fits" class="level4">
 <h4 class="anchored" data-anchor-id="where-the-helicopter-still-fits">Where the helicopter still fits</h4>
-<p>Helicopters spread effort most evenly over a WMU and gave the most even spatial coverage. In the simulations without canopy effects, their advantage was coverage, not precision. They remain the option where drone flights are not possible or not approved, and a reference where a survey must continue a helicopter time series. <span class="ev ev-sim">Simulation</span></p>
+<p>Helicopters gave the most even spatial coverage of a WMU. In the simulations without canopy effects, their advantage was coverage, not precision. They remain the option where drone flights are not possible or not approved, and a reference where a survey must continue a helicopter time series. <span class="ev ev-sim">Simulation</span></p>
 </section>
 </section>
 <section id="which-camera-and-flight-settings" class="level3">
@@ -675,7 +674,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="special-case-quadcopters-for-small-areas">Special case: quadcopters for small areas</h3>
 <p>Quadcopters are cheap and easy to launch almost anywhere, but a downward thermal camera at 120 m covers only about 70 m of ground across the line, and a battery lasts about half an hour. <span class="ev ev-sim">Simulation</span></p>
 <ul>
-<li><span class="action">Use quadcopters only for areas up to about 100 km²</span>, where animals are at moderate to high density. See <a href="#special-case-quadcopters">How much do I need to fly?</a> for how many blocks you need.</li>
+<li><span class="action">Use quadcopters only for areas up to about 100 km²</span>, where animals are at moderate to high density. See <a href="#effort-quadcopters">How much do I need to fly?</a> for how many blocks you need.</li>
 <li><span class="action">Don’t use quadcopters for a whole WMU.</span> In the simulations a quadcopter WMU survey needed 61–346 separate blocks, and driving between launch sites becomes the main limit. <span class="ev ev-sim">Simulation</span></li>
 <li>A gimbal on a quadcopter widens the strip, but in a small area the number of detections was still too low to fit a reliable detection function. <span class="ev ev-sim">Simulation</span></li>
 </ul>
@@ -699,12 +698,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="effort" class="level2">
 <h2 class="anchored" data-anchor-id="effort">How much do I need to fly?</h2>
 <div class="in-short">
-<p><strong>In short:</strong> precision depends on how many animals (or groups) you detect. Work out the detections you need, then the transect length that will deliver them at your expected density. This chapter is about fixed-wing drones flying line transects; quadcopters are covered at the end of the chapter.</p>
+<p><strong>In short:</strong> precision depends on how many animals (or groups) you detect. Work out the detections you need, then the transect length that will deliver them at your expected density.</p>
 </div>
 <p>Once the platform is chosen, the width of strip its camera searches tells you how much flying the survey needs. This chapter turns a precision target into kilometres of transect and a line layout.</p>
 <section id="how-many-detections-do-i-need" class="level3">
 <h3 class="anchored" data-anchor-id="how-many-detections-do-i-need">How many detections do I need?</h3>
-<p>The precision of a survey estimate depends mostly on the number of detections. For line transects with a gimbal camera, where detection falls with distance from the line, you need <strong>at least 60–80 detections</strong> to fit a detection function at all, and <strong>150–200</strong> for a CV of about 0.15. <span class="ev ev-sim">Simulation</span> <span class="ev ev-lit">Literature</span></p>
+<p>For line transects with a gimbal camera, where detection falls with distance from the line, you need <strong>at least 60–80 detections</strong> to fit a detection function at all, and <strong>150–200</strong> for a CV of about 0.15. <span class="ev ev-sim">Simulation</span> <span class="ev ev-lit">Literature</span></p>
 <p>These are minimums. If animals are very clumped, the counts vary more from line to line and you need more.</p>
 <p>For moose, a “detection” is a group. In the RMNP winter survey a moose group held 1.5 animals on average. <span class="ev ev-field">Field</span></p>
 </section>
@@ -756,7 +755,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>At 65 km/h, 3,100 km of transect is about 48 hours on transect for a fixed-wing drone, before circling detections, transit and weather days. <span class="ev ev-field">Field</span></p>
-<p>Use the table as a first check, not a design. Dense canopy narrows the effective strip, so plan for more flying in heavily forested units (see <a href="#canopy">How does forest canopy affect detection?</a>).</p>
+<p>Use the table as a first check, not a design. It assumes the effective strip measured in Riding Mountain National Park. Dense canopy narrows the strip, so plan for more flying in heavily forested units (see <a href="#canopy">How does forest canopy affect detection?</a>); how much more is being studied (see <a href="../alberta.html">From Manitoba to Alberta</a>).</p>
 </section>
 <section id="how-should-i-lay-out-the-lines" class="level3">
 <h3 class="anchored" data-anchor-id="how-should-i-lay-out-the-lines">How should I lay out the lines?</h3>
@@ -771,10 +770,10 @@ ul.task-list li input[type="checkbox"] {
 <p>When moose densities were cut to a quarter of those found in recent surveys, estimates stayed unbiased, but precision fell (CV of about 0.20 in the least dense WMU). Unbiased means the average over many surveys is right; with low precision, any single survey can still come out well above or below the true number. <span class="ev ev-sim">Simulation</span></p>
 <p>For low-density populations, increase effort, combine repeat surveys, or consider a different method.</p>
 </section>
-<section id="special-case-quadcopters" class="level3">
-<h3 class="anchored" data-anchor-id="special-case-quadcopters">Special case: quadcopters</h3>
+<section id="effort-quadcopters" class="level3">
+<h3 class="anchored" data-anchor-id="effort-quadcopters">Special case: quadcopters</h3>
 <p>A quadcopter with a downward (nadir) camera flies <strong>strip transects</strong>: every animal inside a narrow strip is assumed to be counted. About <strong>45 detections</strong> give a CV of about 0.15. <span class="ev ev-sim">Simulation</span></p>
-<p>In a 10 × 10 km area divided into 2 × 2 km blocks (one block is about one day’s flying within visual line of sight), strip transects met a CV of 0.15 with less than 10% bias when: <span class="ev ev-sim">Simulation</span></p>
+<p>In a 10 × 10 km area divided into 2 × 2 km blocks (about one day’s flying each; see <a href="#flying-quadcopters">How do I fly the survey?</a> for line of sight), strip transects met a CV of 0.15 with less than 10% bias when: <span class="ev ev-sim">Simulation</span></p>
 <table class="caption-top table">
 <caption>From <a href="../sim_quadcopter.html">Quadcopter simulations</a>, with densities grouped as in the manuscript. Four and nine blocks never met the target.</caption>
 <thead>
@@ -807,7 +806,6 @@ ul.task-list li input[type="checkbox"] {
 <section id="what-is-not-known-1" class="level3">
 <h3 class="anchored" data-anchor-id="what-is-not-known-1">What is not known</h3>
 <ul>
-<li><strong>Effort in denser forest.</strong> The transect lengths assume the effective strip measured in Riding Mountain National Park. In denser forest the strip is narrower and more flying is needed. How much more is being studied (see <a href="../alberta.html">From Manitoba to Alberta</a>).</li>
 <li><strong>Quadcopter strip counts under canopy.</strong> The block numbers assume every animal in the strip is seen. Under canopy, more blocks may be needed.</li>
 </ul>
 </section>
@@ -823,10 +821,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="flying" class="level2">
 <h2 class="anchored" data-anchor-id="flying">How do I fly the survey?</h2>
 <div class="in-short">
-<p><strong>In short:</strong> this chapter is about fixed-wing drones flying line transects; quadcopters are covered at the end of the chapter. Most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.</p>
+<p><strong>In short:</strong> most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.</p>
 </div>
-<p>With the platform and transect length set, this chapter covers the survey itself: timing, crew, approvals, and what to do at each detection.</p>
-<p>This chapter covers the same topics as the Alberta protocol manual for helicopter distance sampling surveys, so you can compare the two.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>With the platform and transect length set, this chapter covers the survey itself: timing, crew, approvals, and what to do at each detection. It follows the topics of the Alberta protocol manual for helicopter distance sampling surveys, so you can compare the two.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <section id="when-should-i-fly" class="level3">
 <h3 class="anchored" data-anchor-id="when-should-i-fly">When should I fly?</h3>
 <ul>
@@ -916,7 +913,6 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><span class="action">Check the survey area against these limits early.</span> Look for listed aerodromes, controlled airspace and settlements within or near the unit. Flights outside these conditions, higher than 400 ft or with drones over 150 kg, still need an SFOC or other approval from Transport Canada.</li>
 <li><span class="action">Hire an operator who already holds the certificates.</span> Ground school, exams and a flight review take time to complete.</li>
-<li>The 120 m survey height used in the research is within the 400 ft limit. <span class="ev ev-sim">Simulation</span></li>
 </ul>
 </section>
 <section id="how-do-i-fly-each-line" class="level3">
@@ -974,7 +970,7 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="ev ev-field">Field</span></p>
 <ul>
 <li><span class="action">Record the animal’s position, not just the aircraft’s.</span> The perpendicular distance from the line to the animal is the basis of distance sampling. Errors in these distances bias the estimate. <span class="ev ev-field">Field</span></li>
-<li><span class="action">Note detections after dusk or that can’t be identified.</span> They were removed in RMNP before analysis. Keep the reason with the record. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Note detections after dusk or that can’t be identified</span>, so they can be removed before analysis (see <a href="#how-should-the-footage-be-reviewed">How should the footage be reviewed?</a>). <span class="ev ev-field">Field</span></li>
 <li><span class="action">Store the flight date with each detection</span>, so each detection can be matched to the transect flown that day. <span class="ev ev-field">Field</span></li>
 </ul>
 </section>
@@ -985,7 +981,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><span class="action">Keep to the survey height, also while circling.</span> At 120 m the drone is well above the heights at which responses are commonly reported. Do not descend to get a better look; use the zoom camera instead. <span class="ev ev-lit">Literature</span></li>
 <li><span class="action">Launch and land out of sight of animals</span> where possible, and avoid repeated passes over the same group. Approach distance, noise, take-off distance and repeated flights are the factors most often linked to disturbance.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> <span class="ev ev-lit">Literature</span></li>
-<li>Sound travels farthest in cold, dry air, the conditions of a winter survey.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Watch the video for animals that move away as the drone approaches, and record it. <span class="ev ev-lit">Literature</span></li>
+<li>Sound travels farthest in cold, dry air, the conditions of a winter survey.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Watch the video for animals that move away as the drone approaches, and record any such response. <span class="ev ev-lit">Literature</span></li>
 </ul>
 <aside id="footnotes-2" class="footnotes footnotes-end-of-section" role="doc-footnote">
 <hr>
@@ -1002,11 +998,11 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="is-it-safer-than-a-helicopter-survey">Is it safer than a helicopter survey?</h3>
 <p>Drone surveys remove the survey crew from low-level flight, historically the leading cause of work-related deaths among wildlife biologists. Ground crews still face winter field conditions at launch sites and on frozen lakes. <span class="ev ev-lit">Literature</span></p>
 </section>
-<section id="special-case-quadcopters-1" class="level3">
-<h3 class="anchored" data-anchor-id="special-case-quadcopters-1">Special case: quadcopters</h3>
+<section id="flying-quadcopters" class="level3">
+<h3 class="anchored" data-anchor-id="flying-quadcopters">Special case: quadcopters</h3>
 <ul>
-<li><span class="action">Fly blocks within visual line of sight.</span> A block of about 2 × 2 km is about one day’s flying and can be flown within sight of the pilot, so the BVLOS requirements above do not apply. <span class="ev ev-sim">Simulation</span></li>
-<li><span class="action">Fly downward-camera strips at a constant height, with 0–10% overlap.</span> Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See <a href="#special-case-quadcopters">How much do I need to fly?</a>. <span class="ev ev-sim">Simulation</span></li>
+<li><span class="action">Fly blocks with visual observers (EVLOS).</span> A block of about 2 × 2 km is about one day’s flying. With visual observers keeping the drone in sight, the BVLOS requirements above do not apply. <span class="ev ev-sim">Simulation</span></li>
+<li><span class="action">Fly downward-camera strips at a constant height, with 0–10% overlap.</span> Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See <a href="#effort-quadcopters">How much do I need to fly?</a>. <span class="ev ev-sim">Simulation</span></li>
 </ul>
 </section>
 <section id="what-is-not-known-2" class="level3">
@@ -1073,16 +1069,15 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>The effect is moderate and uncertain.</strong> A model with canopy fit only slightly better than one with species alone. Still, an analysis without canopy gives a moose in dense forest the same chance of detection as one in the open. Where forest cover varies more than in RMNP, the estimate and the density map can be biased.</li>
 </ul>
 </section>
-<section id="what-to-do" class="level3">
-<h3 class="anchored" data-anchor-id="what-to-do">What to do</h3>
+<section id="canopy-what-to-do" class="level3">
+<h3 class="anchored" data-anchor-id="canopy-what-to-do">What to do</h3>
 <ul>
-<li><p><span class="action">Measure canopy at every detection.</span> Canopy is needed in the detection function. <span class="ev ev-field">Field</span></p></li>
-<li><p><span class="action">Use airborne lidar, ideally flown leaf-off.</span> Lidar canopy gave the best detection model. The RMNP lidar was flown in October, after leaf fall, so it showed the canopy as the camera sees it in winter. <span class="ev ev-field">Field</span></p></li>
-<li><p><span class="action">Don’t substitute a 30 m satellite canopy map.</span> The satellite-based NTEMS canopy cover tested in RMNP added nothing beyond species. At 30 m it was dominated by pixel-level noise, and it shows summer (leaf-on) canopy. Such maps can still describe forest structure over larger areas. <span class="ev ev-field">Field</span></p></li>
-<li><p><span class="action">Don’t rely on canopy judged from the video.</span> It fit worse, differed by about 5 percentage points between observers, and exists only where animals were seen, so it cannot be used for maps. <span class="ev ev-field">Field</span></p></li>
-<li><p><span class="action">Prefer fine-resolution canopy data.</span> The lidar metrics were used at 10 m resolution, close to the scale of a single detection. <span class="ev ev-field">Field</span></p></li>
-<li><p><span class="action">Fit one detection function for all species, with species and canopy as covariates.</span> This makes the most of the data and allowed even species with three to five detections to be estimated. <span class="ev ev-field">Field</span></p></li>
-<li><p><span class="action">Find out early whether lidar exists for the survey area.</span> Natural Resources Canada publishes airborne lidar free of charge in its <a href="https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947">CanElevation</a> series, and forest companies often hold lidar for their tenures. Check when it was flown: leaf-off lidar matches what the camera sees in winter.</p></li>
+<li><span class="action">Measure canopy at every detection.</span> It goes into the detection function, fitted for all species together (see <a href="#analysis">How do I get a population estimate?</a>). <span class="ev ev-field">Field</span></li>
+<li><span class="action">Use airborne lidar, ideally flown leaf-off.</span> Lidar canopy gave the best detection model. The RMNP lidar was flown in October, after leaf fall, so it showed the canopy as the camera sees it in winter. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Don’t substitute a 30 m satellite canopy map.</span> The satellite-based NTEMS canopy cover tested in RMNP added nothing beyond species. At 30 m it was dominated by pixel-level noise, and it shows summer (leaf-on) canopy. Such maps can still describe forest structure over larger areas. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Don’t rely on canopy judged from the video.</span> It fit worse, differed by about 5 percentage points between observers, and exists only where animals were seen, so it cannot be used for maps. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Prefer fine-resolution canopy data.</span> The lidar metrics were used at 10 m resolution, close to the scale of a single detection. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Find out early whether lidar exists for the survey area.</span> Natural Resources Canada publishes airborne lidar free of charge in its <a href="https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947">CanElevation</a> series, and forest companies often hold lidar for their tenures. Check when it was flown: leaf-off lidar matches what the camera sees in winter. <span class="ev ev-practice">Practice</span></li>
 </ul>
 </section>
 <section id="what-is-not-known-3" class="level3">
@@ -1094,7 +1089,7 @@ ul.task-list li input[type="checkbox"] {
 <p>How to reduce these unknowns:</p>
 <ul>
 <li>Use GPS-collared animals to measure the share that are missed.</li>
-<li>Use two cameras (forward and backward looking) as independent observers.</li>
+<li>Use two cameras (forward- and backward-looking) as independent observers.</li>
 </ul>
 </section>
 <section id="evidence-3" class="level3">
@@ -1157,11 +1152,11 @@ ul.task-list li input[type="checkbox"] {
 <li>Moose were more often labelled as deer than missed. Deer were missed in groups and confused with logs, rocks and fences.</li>
 <li>Both models undercounted deer. A count from AI alone would be biased, and biased differently for each species.</li>
 <li>Accuracy varied between survey days with canopy, background and light.</li>
-<li>The footage had already been framed by the pilot on each animal. Performance on continuous, unedited survey video has not been tested.</li>
+<li>The footage had already been framed by the pilot on each animal.</li>
 </ul>
 </section>
-<section id="what-to-do-1" class="level3">
-<h3 class="anchored" data-anchor-id="what-to-do-1">What to do</h3>
+<section id="footage-what-to-do" class="level3">
+<h3 class="anchored" data-anchor-id="footage-what-to-do">What to do</h3>
 <ul>
 <li><span class="action">Use AI to screen footage, not to count.</span> Let it flag candidate animals; a person confirms each one. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Test any model on your own footage</span>, from survey days it was not trained on. Results from one area or season do not transfer automatically. <span class="ev ev-field">Field</span></li>
@@ -1188,7 +1183,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="analysis" class="level2">
 <h2 class="anchored" data-anchor-id="analysis">How do I get a population estimate?</h2>
 <div class="in-short">
-<p><strong>In short:</strong> analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The <a href="../workflow/index.html">R workflow</a> shows every step with example data.</p>
+<p><strong>In short:</strong> analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The R workflow (see <a href="#which-tools-can-i-use">Which tools can I use?</a>) shows every step with example data.</p>
 </div>
 <p>The reviewed detections and the canopy measurements from the previous chapters come together here, in the population estimate.</p>
 <section id="how-do-i-analyse-line-transects" class="level3">
@@ -1196,50 +1191,21 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li><strong>Clean the detections.</strong> Match each detection to the transect flown that day, and calculate its perpendicular distance from the line. Remove off-effort detections. <span class="ev ev-field">Field</span></li>
 <li><strong>Truncate the far detections.</strong> Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 272 m. <span class="ev ev-field">Field</span></li>
-<li><strong>Fit a detection function</strong> (multiple-covariate distance sampling) with species and lidar canopy as covariates, and compare candidate models by AIC. <span class="ev ev-field">Field</span></li>
+<li><strong>Fit one detection function for all species</strong> (multiple-covariate distance sampling), with species and lidar canopy as covariates, and compare candidate models by AIC. Pooling lets rare species be estimated: bison and wolf, with three and five detections, could not have been estimated alone. <span class="ev ev-field">Field</span></li>
 <li><strong>Estimate density and abundance</strong>, either for the whole area (design-based) or with a density surface model (step 5).</li>
 <li><strong>Optional: map density with a density surface model (DSM).</strong> This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map. Whether habitat covariates also reduce uncertainty depends on the survey; check it by comparing with a simple spatial model. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.23 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 3–13%. <span class="ev ev-field">Field</span></li>
 </ol>
 <ul>
-<li><span class="action">Pool species in one detection function</span>, with species as a covariate. With only three and five detections, bison and wolf could not have been estimated alone. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Check that you have enough detections</span> before fitting a detection function: at least 60–80 in total. <span class="ev ev-lit">Literature</span></li>
 <li><span class="action">Report the CV and confidence interval with every estimate.</span></li>
 </ul>
 </section>
 <section id="where-do-i-get-canopy-and-habitat-data" class="level3">
 <h3 class="anchored" data-anchor-id="where-do-i-get-canopy-and-habitat-data">Where do I get canopy and habitat data?</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Covariate</th>
-<th>Source</th>
-<th>Note</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Canopy cover and height</td>
-<td>Airborne lidar, ideally flown leaf-off</td>
-<td>Best predictor of detection in RMNP</td>
-</tr>
-<tr class="even">
-<td>Canopy cover</td>
-<td>Satellite-based maps such as NTEMS (30 m)</td>
-<td>The version tested in RMNP added no information on detection: too noisy at 30 m, and it shows summer canopy. Not a substitute for lidar in the detection function</td>
-</tr>
-<tr class="odd">
-<td>Elevation</td>
-<td>Lidar ground model or national elevation data</td>
-<td>Strongest habitat predictor of density in RMNP</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Where to get lidar.</strong> Natural Resources Canada publishes airborne lidar free of charge in its <a href="https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947">CanElevation</a> series; coverage is growing but not complete. Forest companies often hold lidar for their tenures and may share it. Check the acquisition date and season: leaf-off lidar matches what the camera sees in winter.</p>
+<ul>
+<li><strong>Canopy:</strong> airborne lidar, ideally flown leaf-off. It was the best predictor of detection in RMNP; satellite canopy maps are no substitute in the detection function. Where to get lidar, and why leaf-off matters, is covered in <a href="#canopy-what-to-do">What to do</a> under canopy. <span class="ev ev-field">Field</span></li>
+<li><strong>Elevation:</strong> a lidar ground model or national elevation data. Elevation was the strongest habitat predictor of density in RMNP. <span class="ev ev-field">Field</span></li>
+</ul>
 </section>
 <section id="can-i-compare-with-earlier-helicopter-surveys" class="level3">
 <h3 class="anchored" data-anchor-id="can-i-compare-with-earlier-helicopter-surveys">Can I compare with earlier helicopter surveys?</h3>
@@ -1264,8 +1230,6 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="what-is-not-known-5">What is not known</h3>
 <ul>
 <li><strong>Continuity with helicopter surveys.</strong> No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made.</li>
-<li><strong>Animals on the line.</strong> Distance sampling assumes every animal directly under the aircraft is detected. This has not been tested under canopy.</li>
-<li><strong>Quadcopter strip counts in forest.</strong> Tested only in simulation, with every animal in the strip assumed seen.</li>
 </ul>
 </section>
 <section id="evidence-5" class="level3">
@@ -1280,12 +1244,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="limits" class="level2">
 <h2 class="anchored" data-anchor-id="limits">What does it cost, and what is still unknown?</h2>
 <div class="in-short">
-<p><strong>In short:</strong> drone survey costs are still uncertain, so compare quotes on transect length and expected detections, not on area. Several questions remain open; they are listed below with what is known so far.</p>
+<p><strong>In short:</strong> drone survey costs are still uncertain, so compare quotes on a precision target, not on area. This final chapter collects the open questions and where the results apply.</p>
 </div>
-<p>This final chapter collects what is still uncertain: costs, open questions, and where the results apply.</p>
 <section id="what-does-a-survey-cost" class="level3">
 <h3 class="anchored" data-anchor-id="what-does-a-survey-cost">What does a survey cost?</h3>
-<p>Drone costs depend strongly on transect length, distance to launch sites and weather days. Compare quotes for the same precision target, not the same area: the number of detections needed and the transect length that will deliver them in your survey area. Drone and helicopter cover different shares of a WMU for the same transect, and dense canopy changes how much transect a drone needs (see <a href="#platform">Which drone and camera should I use?</a> and <a href="#effort">How much do I need to fly?</a>).</p>
+<p>Drone costs depend strongly on transect length, distance to launch sites and weather days. Compare quotes for the same precision target, not the same area: the number of detections needed and the transect length that will deliver them in your survey area (see <a href="#effort">How much do I need to fly?</a>).</p>
 </section>
 <section id="what-is-still-unknown" class="level3">
 <h3 class="anchored" data-anchor-id="what-is-still-unknown">What is still unknown?</h3>
@@ -1307,12 +1270,12 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>Is every animal directly under the aircraft detected?</td>
 <td>Distance sampling assumes so</td>
-<td>Not tested under canopy</td>
+<td>Not tested under canopy (<a href="#canopy">How does forest canopy affect detection?</a>)</td>
 </tr>
 <tr class="odd">
 <td>Can sex, age, antlers or tick hair loss be classified from drone video in winter?</td>
 <td>Herd composition and health are standard survey outputs</td>
-<td>Possible only in good conditions (close range, little cover, good light); not reliable across a whole survey (<a href="#flying">How do I fly the survey?</a>)</td>
+<td>Only in good conditions; not reliable across a whole survey (<a href="#flying">How do I fly the survey?</a>)</td>
 </tr>
 <tr class="even">
 <td>How do drone estimates relate to earlier helicopter estimates?</td>
@@ -1327,7 +1290,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>How many hours of review does each flight hour need?</td>
 <td>Staffing and cost</td>
-<td>Not measured</td>
+<td>Not measured (<a href="#footage">How do I turn video into counts?</a>)</td>
 </tr>
 <tr class="odd">
 <td>Which temperatures, times of day and snow conditions give the best thermal contrast?</td>
@@ -1337,7 +1300,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>How well do quadcopter strip counts work in forest?</td>
 <td>Downward-camera counts assume every animal in the strip is seen</td>
-<td>Tested in simulation, with perfect detection assumed</td>
+<td>Tested in simulation, with perfect detection assumed (<a href="#effort-quadcopters">How much do I need to fly?</a>)</td>
 </tr>
 <tr class="odd">
 <td>How does drone precision compare with a helicopter’s under dense canopy?</td>
@@ -1357,7 +1320,6 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>The simulation results use moose densities and survey units from Alberta’s boreal mixedwood, and a drone detection function derived before field data were available. The field survey (RMNP, Manitoba) later gave a very similar effective strip width. The simulations did not model canopy, and RMNP’s canopy is more open than much of Alberta’s moose range, so drone results from these studies may be optimistic for dense forest.</li>
 <li>The field results come from one winter survey with one aircraft and camera system, in a mix of aspen parkland and boreal forest.</li>
-<li>Recommendations will be updated as new results become available.</li>
 </ul>
 </section>
 </section>
@@ -1368,13 +1330,13 @@ ul.task-list li input[type="checkbox"] {
 <dd>
 Animals that cannot be seen at all, for example because they are completely hidden under dense canopy. Not corrected by the detection function.
 </dd>
-<dt>BVLOS / EVLOS / VLOS</dt>
-<dd>
-Flying beyond visual line of sight / with extended visual line of sight (using visual observers) / within the pilot’s visual line of sight. Long transects need BVLOS approval.
-</dd>
 <dt>Bias</dt>
 <dd>
 The difference between the average of many survey estimates and the true value. An unbiased method is right on average, even if a single survey is off.
+</dd>
+<dt>BVLOS / EVLOS / VLOS</dt>
+<dd>
+Flying beyond visual line of sight / with extended visual line of sight (using visual observers) / within the pilot’s visual line of sight.
 </dd>
 <dt>Census</dt>
 <dd>

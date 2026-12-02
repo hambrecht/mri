@@ -344,7 +344,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../dl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</span></a>
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
   </div>
 </li>
       </ul>
@@ -689,10 +689,8 @@ Model rank =  5 / 5
 Basis dimension (k) checking results. Low p-value (k-index&lt;1) may
 indicate that k is too low, especially if edf is close to k'.
 
-          k'  edf k-index p-value  
-s(zmax) 4.00 2.72    0.77   0.075 .
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+          k'  edf k-index p-value
+s(zmax) 4.00 2.72     0.8    0.41</code></pre>
 </div>
 <div class="cell-output-display">
 <div id="fig-gam-check" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -830,7 +828,7 @@ Figure&nbsp;6: Extrapolation (ExDet) across the prediction grid. Values below 0 
 </section>
 <section id="other-species" class="level2">
 <h2 class="anchored" data-anchor-id="other-species">Other species</h2>
-<p>The same procedure applies to the other species. Following <span class="citation" data-cites="roberts2016">Roberts et al. (<a href="#ref-roberts2016" role="doc-biblioref">2016</a>)</span>, the model’s complexity depends on how often a species was seen. Species with at least 40 sightings get a habitat model chosen as above. Species with fewer than 20 get an intercept-only model: this estimates the average density across the study area without trying to map it.</p>
+<p>The same procedure applies to the other species. Following <span class="citation" data-cites="roberts2016">Roberts et al. (<a href="#ref-roberts2016" role="doc-biblioref">2016</a>)</span>, the model’s complexity depends on how often a species was seen. Species with at least 20 sightings get a habitat model chosen as above. Species with fewer than 20 get an intercept-only model: this estimates the average density across the study area without trying to map it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>fit_species <span class="ot">&lt;-</span> <span class="cf">function</span>(species, <span class="at">covariates =</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)) {</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  obs_sp <span class="ot">&lt;-</span> obs[obs<span class="sc">$</span>Species <span class="sc">==</span> species, ]</span>
@@ -879,7 +877,7 @@ Figure&nbsp;6: Extrapolation (ExDet) across the prediction grid. Values below 0 
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-bouchet2020" class="csl-entry" role="listitem">
-Bouchet, Phil J., David L. Miller, Jason J. Roberts, Laura Mannocci, Catriona M. Harris, and Len Thomas. 2020. <span>“Dsmextra: Extrapolation Assessment Tools for Density Surface Models.”</span> <em>Methods in Ecology and Evolution</em> 11 (11): 1464–69. <a href="https://doi.org/10.1111/2041-210X.13469">https://doi.org/10.1111/2041-210X.13469</a>.
+Bouchet, Phil J., David L. Miller, Jason J. Roberts, Laura Mannocci, Catriona M. Harris, and Len Thomas. 2020. <span>“<span class="nocase">dsmextra</span>: Extrapolation Assessment Tools for Density Surface Models.”</span> <em>Methods in Ecology and Evolution</em> 11 (11): 1464–69. <a href="https://doi.org/10.1111/2041-210X.13469">https://doi.org/10.1111/2041-210X.13469</a>.
 </div>
 <div id="ref-dunn1996" class="csl-entry" role="listitem">
 Dunn, Peter K., and Gordon K. Smyth. 1996. <span>“Randomized Quantile Residuals.”</span> <em>Journal of Computational and Graphical Statistics</em> 5 (3): 236–44. <a href="https://doi.org/10.1080/10618600.1996.10474708">https://doi.org/10.1080/10618600.1996.10474708</a>.

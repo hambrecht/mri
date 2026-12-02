@@ -1,6 +1,6 @@
 
 ::: {.in-short}
-**In short:** analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The [R workflow](../workflow/index.qmd) shows every step with example data.
+**In short:** analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The R workflow (see [Which tools can I use?](#which-tools-can-i-use)) shows every step with example data.
 :::
 
 The reviewed detections and the canopy measurements from the previous chapters come together here, in the population estimate.
@@ -9,23 +9,17 @@ The reviewed detections and the canopy measurements from the previous chapters c
 
 1. **Clean the detections.** Match each detection to the transect flown that day, and calculate its perpendicular distance from the line. Remove off-effort detections. [Field]{.ev .ev-field}
 2. **Truncate the far detections.** Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 272 m. [Field]{.ev .ev-field}
-3. **Fit a detection function** (multiple-covariate distance sampling) with species and lidar canopy as covariates, and compare candidate models by AIC. [Field]{.ev .ev-field}
+3. **Fit one detection function for all species** (multiple-covariate distance sampling), with species and lidar canopy as covariates, and compare candidate models by AIC. Pooling lets rare species be estimated: bison and wolf, with three and five detections, could not have been estimated alone. [Field]{.ev .ev-field}
 4. **Estimate density and abundance**, either for the whole area (design-based) or with a density surface model (step 5).
 5. **Optional: map density with a density surface model (DSM).** This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map. Whether habitat covariates also reduce uncertainty depends on the survey; check it by comparing with a simple spatial model. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.23 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 3–13%. [Field]{.ev .ev-field}
 
-- [Pool species in one detection function]{.action}, with species as a covariate. With only three and five detections, bison and wolf could not have been estimated alone. [Field]{.ev .ev-field}
 - [Check that you have enough detections]{.action} before fitting a detection function: at least 60–80 in total. [Literature]{.ev .ev-lit}
 - [Report the CV and confidence interval with every estimate.]{.action}
 
 ## Where do I get canopy and habitat data?
 
-| Covariate | Source | Note |
-|---|---|---|
-| Canopy cover and height | Airborne lidar, ideally flown leaf-off | Best predictor of detection in RMNP |
-| Canopy cover | Satellite-based maps such as NTEMS (30 m) | The version tested in RMNP added no information on detection: too noisy at 30 m, and it shows summer canopy. Not a substitute for lidar in the detection function |
-| Elevation | Lidar ground model or national elevation data | Strongest habitat predictor of density in RMNP |
-
-**Where to get lidar.** Natural Resources Canada publishes airborne lidar free of charge in its [CanElevation](https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947) series; coverage is growing but not complete. Forest companies often hold lidar for their tenures and may share it. Check the acquisition date and season: leaf-off lidar matches what the camera sees in winter.
+- **Canopy:** airborne lidar, ideally flown leaf-off. It was the best predictor of detection in RMNP; satellite canopy maps are no substitute in the detection function. Where to get lidar, and why leaf-off matters, is covered in [What to do](#canopy-what-to-do) under canopy. [Field]{.ev .ev-field}
+- **Elevation:** a lidar ground model or national elevation data. Elevation was the strongest habitat predictor of density in RMNP. [Field]{.ev .ev-field}
 
 ## Can I compare with earlier helicopter surveys?
 
@@ -46,8 +40,6 @@ A quadcopter with a downward camera gives strip counts. If every animal in the s
 ## What is not known
 
 - **Continuity with helicopter surveys.** No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made.
-- **Animals on the line.** Distance sampling assumes every animal directly under the aircraft is detected. This has not been tested under canopy.
-- **Quadcopter strip counts in forest.** Tested only in simulation, with every animal in the strip assumed seen.
 
 ## Evidence
 

@@ -30,7 +30,7 @@ Helicopter surveys are expensive and put crews at risk in low-level flight. Dron
 | Fixed-wing drone | Systematic parallel lines, zigzag, or the helicopter grid, in 6 h flight blocks (about 15 × 15 km) | Two fixed cameras (to 76 m each side) or gimbal (to 290 m) |
 | Quadcopter | Systematic lines in about 4 × 4 km blocks, one battery each | Nadir camera (35 m strip each side) or gimbal |
 
-: Simulated designs. Drones were assumed to fly at 120 m above ground.
+: Simulated designs. Drones were assumed to fly at 120 m above ground. The separate [quadcopter study](sim_quadcopter.qmd) used smaller blocks of 2 × 2 km, each about one day of flying.
 
 ![Detection functions used in the simulations. From Hambrecht et al. (2026), CC BY.](figures/mp_fig2_detection.png){fig-alt="Detection probability against distance from the line for the helicopter, two-camera, gimbal and nadir set-ups."}
 

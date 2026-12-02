@@ -13,7 +13,7 @@ For a realistic test, the simulated animals should be distributed like the real 
 
 ### Running simulations in parallel
 
-The simulation articles run on any operating system with the repetitions set as shown. With the `dsims` fork (version 1.1.0 or later), `run.simulation()` runs repetitions in parallel by default, using background R processes started with the [`mirai`](https://mirai.r-lib.org/) package. This works the same way on Windows, macOS and Linux. Each repetition draws from its own stream of random numbers, so a simulation started after `set.seed()` gives the same results every time, whether it runs in parallel or not and on however many cores. A repetition that fails, for example because no detection function could be fitted, is skipped instead of stopping the run; we therefore always report how many repetitions were used.
+The simulation articles run on any operating system with the repetitions set as shown. With the `dsims` fork (version 1.2.0), `run.simulation()` runs repetitions in parallel by default, using background R processes started with the [`mirai`](https://mirai.r-lib.org/) package. This works the same way on Windows, macOS and Linux. Each repetition draws from its own stream of random numbers, so a simulation started after `set.seed()` gives the same results every time, whether it runs in parallel or not and on however many cores. A repetition that fails, for example because no detection function could be fitted, is skipped instead of stopping the run; we therefore always report how many repetitions were used.
 
 Results for a given seed differ from those of `dsims` 1.0.x, which used one random stream for the whole run.
 
@@ -162,7 +162,7 @@ group_size <- tapply(seen$size, seen$Species, mean)[SIM_SPECIES]
 round(group_size, 2)
 ```
 
-When a population has a `size` covariate, `N` in `make.population.description()` is the number of groups, so we divide the DSM abundance by the mean group size. `fixed.N = TRUE` gives every simulated population exactly that many groups, placed in proportion to the density grid. `N` must then be a whole number; `dsims` 1.1.0 and later stop with an error otherwise, so we round it.
+When a population has a `size` covariate, `N` in `make.population.description()` is the number of groups, so we divide the DSM abundance by the mean group size. `fixed.N = TRUE` gives every simulated population exactly that many groups, placed in proportion to the density grid. `N` must then be a whole number; the `dsims` fork stops with an error otherwise, so we round it.
 
 ```{r}
 #| label: populations

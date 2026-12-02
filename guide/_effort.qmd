@@ -1,13 +1,13 @@
 
 ::: {.in-short}
-**In short:** precision depends on how many animals (or groups) you detect. Work out the detections you need, then the transect length that will deliver them at your expected density. This chapter is about fixed-wing drones flying line transects; quadcopters are covered at the end of the chapter.
+**In short:** precision depends on how many animals (or groups) you detect. Work out the detections you need, then the transect length that will deliver them at your expected density.
 :::
 
 Once the platform is chosen, the width of strip its camera searches tells you how much flying the survey needs. This chapter turns a precision target into kilometres of transect and a line layout.
 
 ## How many detections do I need?
 
-The precision of a survey estimate depends mostly on the number of detections. For line transects with a gimbal camera, where detection falls with distance from the line, you need **at least 60–80 detections** to fit a detection function at all, and **150–200** for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit}
+For line transects with a gimbal camera, where detection falls with distance from the line, you need **at least 60–80 detections** to fit a detection function at all, and **150–200** for a CV of about 0.15. [Simulation]{.ev .ev-sim} [Literature]{.ev .ev-lit}
 
 These are minimums. If animals are very clumped, the counts vary more from line to line and you need more.
 
@@ -30,7 +30,7 @@ The table turns this around. It shows the **kilometres of transect** a fixed-win
 
 At 65 km/h, 3,100 km of transect is about 48 hours on transect for a fixed-wing drone, before circling detections, transit and weather days. [Field]{.ev .ev-field}
 
-Use the table as a first check, not a design. Dense canopy narrows the effective strip, so plan for more flying in heavily forested units (see [How does forest canopy affect detection?](#canopy)).
+Use the table as a first check, not a design. It assumes the effective strip measured in Riding Mountain National Park. Dense canopy narrows the strip, so plan for more flying in heavily forested units (see [How does forest canopy affect detection?](#canopy)); how much more is being studied (see [From Manitoba to Alberta](../alberta.qmd)).
 
 ::: {.content-visible when-profile="internal"}
 {{< include ../_internal/alberta_effort.qmd >}}
@@ -48,11 +48,11 @@ When moose densities were cut to a quarter of those found in recent surveys, est
 
 For low-density populations, increase effort, combine repeat surveys, or consider a different method.
 
-## Special case: quadcopters
+## Special case: quadcopters {#effort-quadcopters}
 
 A quadcopter with a downward (nadir) camera flies **strip transects**: every animal inside a narrow strip is assumed to be counted. About **45 detections** give a CV of about 0.15. [Simulation]{.ev .ev-sim}
 
-In a 10 × 10 km area divided into 2 × 2 km blocks (one block is about one day's flying within visual line of sight), strip transects met a CV of 0.15 with less than 10% bias when: [Simulation]{.ev .ev-sim}
+In a 10 × 10 km area divided into 2 × 2 km blocks (about one day's flying each; see [How do I fly the survey?](#flying-quadcopters) for line of sight), strip transects met a CV of 0.15 with less than 10% bias when: [Simulation]{.ev .ev-sim}
 
 | Animals per km² | Blocks needed (0% overlap) | Transect length |
 |---|---|---|
@@ -68,7 +68,6 @@ In a 10 × 10 km area divided into 2 × 2 km blocks (one block is about one day'
 
 ## What is not known
 
-- **Effort in denser forest.** The transect lengths assume the effective strip measured in Riding Mountain National Park. In denser forest the strip is narrower and more flying is needed. How much more is being studied (see [From Manitoba to Alberta](../alberta.qmd)).
 - **Quadcopter strip counts under canopy.** The block numbers assume every animal in the strip is seen. Under canopy, more blocks may be needed.
 
 ## Evidence

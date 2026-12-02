@@ -344,7 +344,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../dl.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automated Detection of Moose and Deer in Thermal Drone Imagery Using Deep Learning</span></a>
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
   </div>
 </li>
       </ul>
@@ -492,7 +492,7 @@ window.Quarto = {
 <p>For a realistic test, the simulated animals should be distributed like the real ones and detected like the real ones. In this article we turn the results of the analysis into the objects that <code>dsims</code> expects: the density surface models from <a href="../workflow/dsm.html"><em>Fitting a density surface model</em></a>, the group sizes, and the detection function from <a href="../workflow/detection-function.html"><em>Estimating the detection function</em></a>. We do this for moose, deer and elk, the three species with enough sightings. The conversion from a DSM to a <code>dsims</code> density is not covered in the <code>dsims</code> documentation.</p>
 <section id="running-simulations-in-parallel" class="level3">
 <h3 class="anchored" data-anchor-id="running-simulations-in-parallel">Running simulations in parallel</h3>
-<p>The simulation articles run on any operating system with the repetitions set as shown. With the <code>dsims</code> fork (version 1.1.0 or later), <code>run.simulation()</code> runs repetitions in parallel by default, using background R processes started with the <a href="https://mirai.r-lib.org/"><code>mirai</code></a> package. This works the same way on Windows, macOS and Linux. Each repetition draws from its own stream of random numbers, so a simulation started after <code>set.seed()</code> gives the same results every time, whether it runs in parallel or not and on however many cores. A repetition that fails, for example because no detection function could be fitted, is skipped instead of stopping the run; we therefore always report how many repetitions were used.</p>
+<p>The simulation articles run on any operating system with the repetitions set as shown. With the <code>dsims</code> fork (version 1.2.0), <code>run.simulation()</code> runs repetitions in parallel by default, using background R processes started with the <a href="https://mirai.r-lib.org/"><code>mirai</code></a> package. This works the same way on Windows, macOS and Linux. Each repetition draws from its own stream of random numbers, so a simulation started after <code>set.seed()</code> gives the same results every time, whether it runs in parallel or not and on however many cores. A repetition that fails, for example because no detection function could be fitted, is skipped instead of stopping the run; we therefore always report how many repetitions were used.</p>
 <p>Results for a given seed differ from those of <code>dsims</code> 1.0.x, which used one random stream for the whole run.</p>
 <p>Only the <a href="../workflow/simulation-multispecies.html">multi-species article</a> runs its own parallel loop with the <code>parallel</code> package. There, Linux has an advantage: workers are forked from the running session and share its packages and data, while on Windows each worker is a fresh R session that receives its own copy. For heavy simulation work outside <code>dsims</code>, consider Linux, or the <a href="https://learn.microsoft.com/en-us/windows/wsl/">Windows Subsystem for Linux (WSL)</a>.</p>
 </section>
@@ -656,7 +656,7 @@ Figure&nbsp;1: Density surfaces used for the simulations (animals per km²). Elk
  1.52  1.59  2.56 </code></pre>
 </div>
 </div>
-<p>When a population has a <code>size</code> covariate, <code>N</code> in <code>make.population.description()</code> is the number of groups, so we divide the DSM abundance by the mean group size. <code>fixed.N = TRUE</code> gives every simulated population exactly that many groups, placed in proportion to the density grid. <code>N</code> must then be a whole number; <code>dsims</code> 1.1.0 and later stop with an error otherwise, so we round it.</p>
+<p>When a population has a <code>size</code> covariate, <code>N</code> in <code>make.population.description()</code> is the number of groups, so we divide the DSM abundance by the mean group size. <code>fixed.N = TRUE</code> gives every simulated population exactly that many groups, placed in proportion to the density grid. <code>N</code> must then be a whole number; the <code>dsims</code> fork stops with an error otherwise, so we round it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>N_groups <span class="ot">&lt;-</span> <span class="fu">round</span>(N_animals <span class="sc">/</span> group_size)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>pop_descs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(SIM_SPECIES, <span class="cf">function</span>(s) {</span>

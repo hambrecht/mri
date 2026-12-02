@@ -7,7 +7,7 @@ bibliography: references.bib
 
 ## Introduction
 
-In the RMNP survey, animals were harder to detect under dense canopy: the [detection function](detection-function.qmd) with lidar canopy cover (`pabove2`) was clearly better supported than one without it. Detectability therefore varies across the landscape with the forest, and so does the proportion of animals a survey misses.
+In the RMNP survey, animals were harder to detect under dense canopy: the selected [detection function](detection-function.qmd) includes lidar canopy cover (`pabove2`), although AIC alone could not separate it from a model without canopy. Detectability therefore varies across the landscape with the forest, and so does the proportion of animals a survey misses.
 
 Simulations normally draw detectability from a fixed detection function, or from individual covariates such as group size that are unrelated to location. The [fork of `dsims`](https://github.com/hambrecht/dsims) adds *spatial* covariates: `make.detectability()` takes a raster through the new `cov.surface` argument, and at every repetition reads the raster at each simulated animal's location. The scale parameter of animal $i$ is then
 
@@ -221,13 +221,12 @@ For moose in Riding Mountain National Park, the canopy effect estimated from the
 
 Pooling robustness also has limits: it does not protect estimates for parts of the area where detectability differs from the average, such as density in dense forest alone. It also requires the design to sample canopy conditions representatively [@rexstad2023]. A design whose transects under-sample dense forest, or estimates reported by habitat, need the canopy covariate in the analysis. Those are the situations where simulating detectability from the canopy raster is most useful, because constant detectability would hide the problem.
 
-The [next article](simulation-multispecies.qmd) combines it with species-specific detectability to simulate a multi-species survey.
 
 ## Different platforms, same transects
 
 The same design can be flown by different platforms, each with its own detection function. A typical question is whether a drone can replace a helicopter on an existing set of transects. Each platform needs its own `make.detectability()` and its own truncation distance, and the design's truncation must match the platform's.
 
-As an illustration we add a helicopter with human observers. In the [multi-platform simulations](../sim_multiplatform.qmd), helicopter observers searched 600 m to each side with an effective strip of about 176 m. We choose the half-normal scale that gives this effective strip, and keep the canopy effect of the drone, which is an assumption.
+As an illustration we add a helicopter with human observers. In the [multi-platform simulations](../sim_multiplatform.qmd), helicopter observers searched 600 m to each side with an effective strip of about 176 m. We choose the half-normal scale that gives this effective strip, and keep the canopy effect of the drone, which is an assumption. Because of the canopy effect, the helicopter's realised effective strip in the simulation differs slightly from 176 m.
 
 ```{r}
 #| label: helicopter
@@ -261,6 +260,7 @@ sim_heli <- make.simulation(reps = REPS, design = design_heli, population.descri
   run.simulation(run.parallel = TRUE)
 platforms <- rbind(cbind(platform = "drone, gimbal camera", results[3, -1]),
                    cbind(platform = "helicopter observers", sim_metrics(sim_heli)))
+rownames(platforms) <- NULL
 knitr::kable(platforms, digits = 3)
 ```
 

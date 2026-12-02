@@ -213,7 +213,7 @@ Screening first means the selected model is one that can be trusted over the who
 
 ## Other species
 
-The same procedure applies to the other species. Following @roberts2016, the model's complexity depends on how often a species was seen. Species with at least 40 sightings get a habitat model chosen as above. Species with fewer than 20 get an intercept-only model: this estimates the average density across the study area without trying to map it.
+The same procedure applies to the other species. Following @roberts2016, the model's complexity depends on how often a species was seen. Species with at least 20 sightings get a habitat model chosen as above. Species with fewer than 20 get an intercept-only model: this estimates the average density across the study area without trying to map it.
 
 ```{r}
 #| label: fit-species

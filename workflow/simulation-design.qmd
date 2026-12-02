@@ -23,7 +23,7 @@ library(dplyr)
 library(ggplot2)
 ```
 
-Generating transects and coverage grids is much faster with the [fork of `dssd`](https://github.com/hambrecht/dssd) (see [Packages](index.qmd#packages)); the results are the same with the CRAN version.
+This article needs the [fork of `dssd`](https://github.com/hambrecht/dssd) and the fork of `dsims` (see [Packages](index.qmd#packages)): it runs `run.coverage()` in parallel and uses `population.generator` and `zero.n`, which the CRAN versions do not have.
 
 We load the region, density grid and population from [*From density surface model to simulation*](simulation-density.qmd).
 
@@ -206,12 +206,14 @@ transects_zz <- generate.transects(design_zz)
 ```
 
 ```{r}
-#| label: fig-design-subplots
-#| fig-cap: "Systematic (left) and zigzag (right) transects within the subplots."
-#| fig-width: 10
-#| fig-height: 5
-par(mfrow = c(1, 2))
+#| label: fig-design-subplots-sys
+#| fig-cap: "Systematic parallel transects within the subplots."
 plot(region, transects_sys)
+```
+
+```{r}
+#| label: fig-design-subplots-zz
+#| fig-cap: "Zigzag transects within the subplots."
 plot(region, transects_zz)
 ```
 
@@ -376,7 +378,7 @@ knitr::kable(design_results, digits = 3)
 
 With 100 repetitions, the Monte Carlo standard error of the bias is about one percentage point, so only larger differences are meaningful. The bias ranges from `r round(min(design_results$bias_pct), 1)`% to `r round(max(design_results$bias_pct), 1)`% and the RRMSE from `r round(min(design_results$rrmse), 2)` to `r round(max(design_results$rrmse), 2)`. With 1.2 km spacing, the segmented grid flies the least and has the highest RRMSE (`r round(design_results$rrmse[design_results$design == "segmented grid"], 2)`). Given the same effort as the survey, its RRMSE (`r round(design_results$rrmse[design_results$design == "segmented grid, same effort"], 2)`) is close to that of systematic lines across the whole park (`r round(design_results$rrmse[design_results$design == "whole park, systematic"], 2)`): at equal effort, the layout of the lines matters much less than how much is flown. The remaining differences between designs are about the size of the Monte Carlo error of the RRMSE (roughly 0.01 with 100 repetitions). The subplot designs look slightly better than their effort suggests, but they are judged against the density inside the subplots, a smaller target; the next section compares all designs against the same truth. The mean CV that single surveys report is close to the empirical CV, or larger, so single surveys do not understate their uncertainty.
 
-Two caveats apply:
+Three caveats apply:
 
 - **The estimate is for the subplots, not the park.** To estimate abundance for the whole park from subplots, the survey data have to be modelled with a DSM, predicting from habitat covariates as in [*Fitting a density surface model*](dsm.qmd).
 - **The subplots here happen to be representative.** Their true density is close to the park's. Subplots placed in unrepresentative habitat would estimate a different density. The next section tests this directly.

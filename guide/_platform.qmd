@@ -3,7 +3,7 @@
 **In short:** the camera matters more than the aircraft. A camera that sweeps a wide strip collects more detections per kilometre flown, and the number of detections sets the precision. For WMU-scale surveys, use a fixed-wing drone with a gimbal-mounted thermal and colour camera. Quadcopters are a special case for small areas.
 :::
 
-Planning a drone survey starts with the aircraft and camera, because the camera decides how many animals each kilometre of flying can find. The following chapters build on that choice.
+Planning a drone survey starts with the aircraft and camera; the following chapters build on that choice.
 
 ## What sets the precision?
 
@@ -22,7 +22,7 @@ In these simulations, the fixed-wing drone with a gimbal camera matched the heli
 
 The simulations did not include the effect of canopy on detection. Canopy reduces detection for both helicopter observers and drone cameras, and not necessarily by the same amount (see [How does forest canopy affect detection?](#canopy)). In dense forest, a drone may therefore need more transect than a helicopter to reach the same precision. How much more is being studied (see [From Manitoba to Alberta](../alberta.qmd)).
 
-The field survey in Riding Mountain National Park confirmed this for a real gimbal camera. Averaged over all species, the effective strip was about 181 m to each side, close to the 187 m assumed in the simulations. [Field]{.ev .ev-field} ([RMNP field survey](../rmnp.qmd))
+The [field survey in Riding Mountain National Park](../rmnp.qmd) confirmed the simulated strip for a real gimbal camera. Averaged over all species, the effective strip was about 181 m to each side, close to the 187 m assumed in the simulations. [Field]{.ev .ev-field}
 
 ## Which fixed-wing set-up?
 
@@ -31,7 +31,7 @@ The field survey in Riding Mountain National Park confirmed this for a real gimb
 - [Use a long-endurance fixed-wing drone]{.action} with a stabilised gimbal carrying both a thermal and a colour (RGB) zoom camera. The RMNP survey used a Superwake SW-117 (up to 6 h endurance, 65 km/h cruising speed) with a NextVision NightHawk2-UZ sensor. [Field]{.ev .ev-field}
 - [Have a dedicated camera operator]{.action} who sweeps the camera from side to side across the flight line, much like a helicopter observer scans. [Field]{.ev .ev-field}
 - [Plan for take-off and landing sites.]{.action} Small fixed-wing drones need a strip of open ground; frozen lakes, fields and roads have been used. Wing icing and loss of the video link in rugged terrain can stop flights. [Practice]{.ev .ev-practice}
-- [Use an operator certified for flying beyond visual line of sight (BVLOS).]{.action} Long transects cannot be flown within sight of the pilot. See [Flying the survey](#what-certificates-and-approvals-do-i-need) for the Transport Canada requirements.
+- [Use an operator certified for flying beyond visual line of sight (BVLOS).]{.action} Long transects cannot be flown within sight of the pilot. See [What certificates and approvals do I need?](#what-certificates-and-approvals-do-i-need) for the Transport Canada requirements.
 
 ### Alternative: two fixed cameras instead of a gimbal
 
@@ -39,7 +39,7 @@ Two cameras angled to each side widen the strip compared with one downward camer
 
 ### Where the helicopter still fits
 
-Helicopters spread effort most evenly over a WMU and gave the most even spatial coverage. In the simulations without canopy effects, their advantage was coverage, not precision. They remain the option where drone flights are not possible or not approved, and a reference where a survey must continue a helicopter time series. [Simulation]{.ev .ev-sim}
+Helicopters gave the most even spatial coverage of a WMU. In the simulations without canopy effects, their advantage was coverage, not precision. They remain the option where drone flights are not possible or not approved, and a reference where a survey must continue a helicopter time series. [Simulation]{.ev .ev-sim}
 
 ## Which camera and flight settings?
 
@@ -56,7 +56,7 @@ Helicopters spread effort most evenly over a WMU and gave the most even spatial 
 
 Quadcopters are cheap and easy to launch almost anywhere, but a downward thermal camera at 120 m covers only about 70 m of ground across the line, and a battery lasts about half an hour. [Simulation]{.ev .ev-sim}
 
-- [Use quadcopters only for areas up to about 100 km²]{.action}, where animals are at moderate to high density. See [How much do I need to fly?](#special-case-quadcopters) for how many blocks you need.
+- [Use quadcopters only for areas up to about 100 km²]{.action}, where animals are at moderate to high density. See [How much do I need to fly?](#effort-quadcopters) for how many blocks you need.
 - [Don't use quadcopters for a whole WMU.]{.action} In the simulations a quadcopter WMU survey needed 61–346 separate blocks, and driving between launch sites becomes the main limit. [Simulation]{.ev .ev-sim}
 - A gimbal on a quadcopter widens the strip, but in a small area the number of detections was still too low to fit a reliable detection function. [Simulation]{.ev .ev-sim}
 
