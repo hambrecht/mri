@@ -75,15 +75,15 @@ This spatial model uses the same detection function as the habitat models below,
 
 ## Habitat models
 
-We have two candidate habitat covariates: canopy cover (`pabove2`) and canopy height (`zmax`). Each enters as a thin-plate shrinkage smooth (`bs = "ts"`) with `k = 5`, which caps each smooth at about four degrees of freedom. This keeps the fitted responses simple enough to interpret and to trust outside the exact conditions sampled. The shrinkage basis can shrink a smooth all the way to zero, so an unhelpful covariate effectively drops out.
+We have two candidate habitat covariates: canopy cover (`pabove5`) and canopy height (`zmax`). Each enters as a thin-plate shrinkage smooth (`bs = "ts"`) with `k = 5`, which caps each smooth at about four degrees of freedom. This keeps the fitted responses simple enough to interpret and to trust outside the exact conditions sampled. The shrinkage basis can shrink a smooth all the way to zero, so an unhelpful covariate effectively drops out.
 
 ```{r}
 #| label: dsm-habitat
-dsm_p2 <- dsm(abundance.est ~ s(pabove2, bs = "ts", k = 5), df_best, segs, obs_moose,
+dsm_p5 <- dsm(abundance.est ~ s(pabove5, bs = "ts", k = 5), df_best, segs, obs_moose,
               family = tw(), gamma = 1.4, method = "REML")
 dsm_zmax <- dsm(abundance.est ~ s(zmax, bs = "ts", k = 5), df_best, segs, obs_moose,
                 family = tw(), gamma = 1.4, method = "REML")
-dsm_both <- dsm(abundance.est ~ s(pabove2, bs = "ts", k = 5) + s(zmax, bs = "ts", k = 5),
+dsm_both <- dsm(abundance.est ~ s(pabove5, bs = "ts", k = 5) + s(zmax, bs = "ts", k = 5),
                 df_best, segs, obs_moose,
                 family = tw(), gamma = 1.4, method = "REML")
 ```
@@ -94,18 +94,18 @@ Canopy cover and canopy height both describe the structure of the forest, so the
 
 ```{r}
 #| label: concurvity
-cor(segs$pabove2, segs$zmax)
+cor(segs$pabove5, segs$zmax)
 concurvity(dsm_both, full = FALSE)$estimate
 ```
 
-Here the concurvity is moderate (about 0.5). With the full set of lidar metrics, however, cover and height metrics reached concurvity of 0.98 in the RMNP analysis, so every cover metric was paired with a height metric in a banned list, and only one of the two families may enter a model. We keep that rule here. Following @roberts2016, we choose the covariate that explains more deviance on its own, and then retain it only if its smooth is significant ($p \le 0.05$) and not shrunk away (effective degrees of freedom, EDF, of at least 0.85).
+Here the concurvity is moderate (about 0.5–0.6). With the full set of lidar metrics, however, cover and height metrics reached concurvity of 0.98 in the RMNP analysis, so every cover metric was paired with a height metric in a banned list, and only one of the two families may enter a model. We keep that rule here. Following @roberts2016, we choose the covariate that explains more deviance on its own, and then retain it only if its smooth is significant ($p \le 0.05$) and not shrunk away (effective degrees of freedom, EDF, of at least 0.85).
 
 ```{r}
 #| label: compare-habitat
 data.frame(
-  model = c("s(pabove2)", "s(zmax)"),
-  dev_expl = c(summary(dsm_p2)$dev.expl, summary(dsm_zmax)$dev.expl),
-  AIC = c(AIC(dsm_p2), AIC(dsm_zmax))
+  model = c("s(pabove5)", "s(zmax)"),
+  dev_expl = c(summary(dsm_p5)$dev.expl, summary(dsm_zmax)$dev.expl),
+  AIC = c(AIC(dsm_p5), AIC(dsm_zmax))
 )
 ```
 
@@ -113,7 +113,7 @@ Canopy height explains more than twice as much deviance as canopy cover. Neither
 
 ```{r}
 #| label: select-habitat
-dsm_hab <- if (summary(dsm_p2)$dev.expl >= summary(dsm_zmax)$dev.expl) dsm_p2 else dsm_zmax
+dsm_hab <- if (summary(dsm_p5)$dev.expl >= summary(dsm_zmax)$dev.expl) dsm_p5 else dsm_zmax
 summary(dsm_hab)
 ```
 
@@ -180,7 +180,7 @@ A DSM is only reliable where the prediction grid resembles the conditions that w
 ```{r}
 #| label: extrapolation
 #| message: false
-covs <- c("pabove2", "zmax")
+covs <- c("pabove5", "zmax")
 extrap <- compute_extrapolation(
   samples = segs[, covs],
   covariate.names = covs,
@@ -217,7 +217,7 @@ The same procedure applies to the other species. Following @roberts2016, the mod
 
 ```{r}
 #| label: fit-species
-fit_species <- function(species, covariates = c("pabove2", "zmax")) {
+fit_species <- function(species, covariates = c("pabove5", "zmax")) {
   obs_sp <- obs[obs$Species == species, ]
   fit <- function(rhs) {
     dsm(as.formula(paste("abundance.est ~", rhs)), df_best, segs, obs_sp,

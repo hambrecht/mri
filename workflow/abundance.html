@@ -467,7 +467,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">2 December 2026</p>
+      <p class="date-modified">3 December 2026</p>
     </div>
   </div>
     
@@ -527,7 +527,7 @@ window.Quarto = {
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>pred<span class="sc">$</span>N_moose <span class="ot">&lt;-</span> <span class="fu">predict</span>(dsm_moose, pred_df, <span class="at">off.set =</span> pred_df<span class="sc">$</span>area)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(pred<span class="sc">$</span>N_moose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 480.6325</code></pre>
+<pre><code>[1] 476.4003</code></pre>
 </div>
 </div>
 <p>Dividing by cell area in km² gives density, which is easier to compare between studies.</p>
@@ -568,13 +568,13 @@ Figure&nbsp;1: Predicted moose density (animals per km²).
 
 Approximate asymptotic confidence interval:
     2.5%     Mean    97.5% 
-395.6008 480.6325 583.9413 
+392.0924 476.4003 578.8362 
 (Using log-Normal approximation)
 
-Point estimate                 : 480.6325 
-CV of detection function       : 0.0513231 
-CV from GAM                    : 0.0853 
-Total standard error           : 47.86275 
+Point estimate                 : 476.4003 
+CV of detection function       : 0.05129937 
+CV from GAM                    : 0.0854 
+Total standard error           : 47.45687 
 Total coefficient of variation : 0.0996 </code></pre>
 </div>
 </div>
@@ -624,17 +624,17 @@ Figure&nbsp;2: Coefficient of variation of predicted moose abundance per cell (G
 <span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>abundance</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      Species                     Model   N Density_km2 SE    CV CV_GAM
-Moose   Moose s(zmax, bs = "ts", k = 5) 481       0.157 48 0.100  0.085
-Deer     Deer s(zmax, bs = "ts", k = 5) 607       0.199 74 0.121  0.110
-Elk       Elk                         1 234       0.077 44 0.189  0.182
+Moose   Moose s(zmax, bs = "ts", k = 5) 476       0.156 47 0.100  0.085
+Deer     Deer s(zmax, bs = "ts", k = 5) 614       0.201 75 0.122  0.110
+Elk       Elk                         1 239       0.078 45 0.190  0.183
 Bison   Bison                         1  47       0.015 39 0.825  0.823
-Wolf     Wolf                         1  37       0.012 23 0.613  0.611
+Wolf     Wolf                         1  39       0.013 24 0.622  0.620
       CV_detection Lower95 Upper95
-Moose        0.051     396     584
-Deer         0.051     480     769
-Elk          0.051     162     339
+Moose        0.051     392     579
+Deer         0.051     484     778
+Elk          0.051     165     345
 Bison        0.051      11     192
-Wolf         0.051      12     111</code></pre>
+Wolf         0.051      13     119</code></pre>
 </div>
 </div>
 <p><code>CV_GAM</code> and <code>CV_detection</code> are the two parts of each species’ CV; <code>summary()</code> of <code>dsm_var_gam()</code> combines them by the delta method, as above. The per-cell CV map earlier contains only the GAM part.</p>
@@ -655,7 +655,7 @@ Wolf         0.051      12     111</code></pre>
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">CV_if_independent =</span> <span class="fu">round</span>(se_independent <span class="sc">/</span> <span class="fu">sum</span>(N_sp), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     N  SE    CV CV_if_independent
-1 1406 123 0.087             0.077</code></pre>
+1 1415 124 0.088             0.077</code></pre>
 </div>
 </div>
 <p>Treating the species as independent understates the CV of the total. The correct value is still slightly optimistic: the GAM parts are not quite independent either, because every species’ counts were corrected with the same detection probabilities. A bootstrap over transects that refits the detection function and all DSMs in each resample would capture all of the dependence, at considerable computing cost.</p>
@@ -671,8 +671,8 @@ Wolf         0.051      12     111</code></pre>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">CV =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">summary</span>(var_moose)<span class="sc">$</span>cv, s_xy<span class="sc">$</span>cv), <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            Model   N  CV
-1         habitat 481 0.1
-2 spatial s(x, y) 404 0.1</code></pre>
+1         habitat 476 0.1
+2 spatial s(x, y) 400 0.1</code></pre>
 </div>
 </div>
 <div class="cell">

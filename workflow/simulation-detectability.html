@@ -470,7 +470,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">2 December 2026</p>
+      <p class="date-modified">3 December 2026</p>
     </div>
   </div>
     
@@ -483,7 +483,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>In the RMNP survey, animals were harder to detect under dense canopy: the selected <a href="../workflow/detection-function.html">detection function</a> includes lidar canopy cover (<code>pabove2</code>), although AIC alone could not separate it from a model without canopy. Detectability therefore varies across the landscape with the forest, and so does the proportion of animals a survey misses.</p>
+<p>In the RMNP survey, animals were harder to detect under dense canopy: the selected <a href="../workflow/detection-function.html">detection function</a> includes lidar canopy cover (<code>pabove5</code>), although AIC alone could not separate it from a model without canopy. Detectability therefore varies across the landscape with the forest, and so does the proportion of animals a survey misses.</p>
 <p>Simulations normally draw detectability from a fixed detection function, or from individual covariates such as group size that are unrelated to location. The <a href="https://github.com/hambrecht/dsims">fork of <code>dsims</code></a> adds <em>spatial</em> covariates: <code>make.detectability()</code> takes a raster through the new <code>cov.surface</code> argument, and at every repetition reads the raster at each simulated animal’s location. The scale parameter of animal <span class="math inline">\(i\)</span> is then</p>
 <p><span class="math display">\[\log(\sigma_i) = \log(\sigma_0) + \beta z_i,\]</span></p>
 <p>where <span class="math inline">\(z_i\)</span> is the raster value at the animal, <span class="math inline">\(\beta\)</span> the coefficient given in <code>cov.param</code>, and <span class="math inline">\(\sigma_0\)</span> the scale parameter. This is the same log-linear form that <code>Distance</code> uses for covariates, so the fitted coefficients can be used directly. This article is the first documentation of the feature.</p>
@@ -520,10 +520,10 @@ window.Quarto = {
 </ul>
 <p>We write the result to its own GeoTIFF. A file path is better than an in-memory raster for parallel runs, because each worker then reads the file itself instead of receiving a copy of the raster.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove2_zmax_10m.tif"</span>))</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(lidar) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove5_zmax_10m.tif"</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(lidar) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove5"</span>, <span class="st">"zmax"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>region_vect <span class="ot">&lt;-</span> <span class="fu">vect</span>(<span class="fu">st_buffer</span>(region<span class="sc">@</span>region, TRUNCATION_M))</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>canopy <span class="ot">&lt;-</span> <span class="fu">project</span>(lidar[[<span class="st">"pabove2"</span>]], <span class="fu">crs</span>(region_vect), <span class="at">method =</span> <span class="st">"bilinear"</span>, <span class="at">res =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>canopy <span class="ot">&lt;-</span> <span class="fu">project</span>(lidar[[<span class="st">"pabove5"</span>]], <span class="fu">crs</span>(region_vect), <span class="at">method =</span> <span class="st">"bilinear"</span>, <span class="at">res =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">crop</span>(region_vect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -537,9 +537,9 @@ window.Quarto = {
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.035</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>canopy <span class="ot">&lt;-</span> <span class="fu">subst</span>(canopy, <span class="cn">NA</span>, segs_median[[<span class="st">"pabove2"</span>]])</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>canopy_file <span class="ot">&lt;-</span> <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"pabove2_10m.tif"</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(canopy, canopy_file, <span class="at">overwrite =</span> <span class="cn">TRUE</span>, <span class="at">names =</span> <span class="st">"pabove2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>canopy <span class="ot">&lt;-</span> <span class="fu">subst</span>(canopy, <span class="cn">NA</span>, segs_median[[<span class="st">"pabove5"</span>]])</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>canopy_file <span class="ot">&lt;-</span> <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"pabove5_10m.tif"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(canopy, canopy_file, <span class="at">overwrite =</span> <span class="cn">TRUE</span>, <span class="at">names =</span> <span class="st">"pabove5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="detectability-that-depends-on-canopy" class="level2">
@@ -550,8 +550,8 @@ window.Quarto = {
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">key.function =</span> det_par<span class="sc">$</span>key,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale.param =</span> det_par<span class="sc">$</span>scale[[<span class="st">"Moose"</span>]],</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">shape.param =</span> det_par<span class="sc">$</span>shape,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">cov.param =</span> <span class="fu">list</span>(<span class="at">pabove2 =</span> det_par<span class="sc">$</span>beta_pabove2),</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">cov.surface =</span> <span class="fu">list</span>(<span class="at">pabove2 =</span> canopy_file),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">cov.param =</span> <span class="fu">list</span>(<span class="at">pabove5 =</span> det_par<span class="sc">$</span>beta_pabove5),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">cov.surface =</span> <span class="fu">list</span>(<span class="at">pabove5 =</span> canopy_file),</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> det_par<span class="sc">$</span>truncation</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -585,12 +585,12 @@ Figure&nbsp;1: Moose detection function at the mean canopy cover of the raster (
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>detections <span class="ot">&lt;-</span> survey<span class="sc">@</span>dist.data[<span class="sc">!</span><span class="fu">is.na</span>(survey<span class="sc">@</span>dist.data<span class="sc">$</span>object), ]</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(detections)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 87</code></pre>
+<pre><code>[1] 101</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>detections<span class="sc">$</span>canopy <span class="ot">&lt;-</span> <span class="fu">cut</span>(detections<span class="sc">$</span>pabove2, <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="cn">Inf</span>),</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"pabove2 &lt; 20%"</span>, <span class="st">"20-30%"</span>, <span class="st">"&gt; 30%"</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>detections<span class="sc">$</span>canopy <span class="ot">&lt;-</span> <span class="fu">cut</span>(detections<span class="sc">$</span>pabove5, <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="cn">Inf</span>),</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"pabove5 &lt; 20%"</span>, <span class="st">"20-30%"</span>, <span class="st">"&gt; 30%"</span>))</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(detections, <span class="fu">aes</span>(distance)) <span class="sc">+</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">25</span>, <span class="at">boundary =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>canopy) <span class="sc">+</span></span>
@@ -617,14 +617,14 @@ Figure&nbsp;2: Distances of detected moose groups in one simulated survey, by ca
 <ul>
 <li><strong>constant</strong>: the constant detection function from <a href="../workflow/simulation-density.html#defining-detectability"><em>From density surface model to simulation</em></a>, analysed without covariates (<code>~1</code>). This is the reference.</li>
 <li><strong>canopy, <code>~1</code></strong>: canopy-dependent detectability, analysed without covariates. The analysis relies on <em>pooling robustness</em>: a detection function without covariates can still estimate density without bias when detectability varies between animals <span class="citation" data-cites="buckland2015">(<a href="#ref-buckland2015" role="doc-biblioref">Buckland et al. 2015</a>)</span>.</li>
-<li><strong>canopy, AIC</strong>: canopy-dependent detectability, with AIC choosing between <code>~1</code> and <code>~pabove2</code>, as in the real analysis.</li>
+<li><strong>canopy, AIC</strong>: canopy-dependent detectability, with AIC choosing between <code>~1</code> and <code>~pabove5</code>, as in the real analysis.</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>analysis_null <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(<span class="at">dfmodel =</span> <span class="sc">~</span><span class="dv">1</span>, <span class="at">key =</span> det_par<span class="sc">$</span>key, <span class="at">truncation =</span> TRUNCATION_M)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>analysis_canopy <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(<span class="at">dfmodel =</span> <span class="fu">list</span>(<span class="sc">~</span><span class="dv">1</span>, <span class="sc">~</span>pabove2), <span class="at">key =</span> <span class="fu">rep</span>(det_par<span class="sc">$</span>key, <span class="dv">2</span>),</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>analysis_canopy <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(<span class="at">dfmodel =</span> <span class="fu">list</span>(<span class="sc">~</span><span class="dv">1</span>, <span class="sc">~</span>pabove5), <span class="at">key =</span> <span class="fu">rep</span>(det_par<span class="sc">$</span>key, <span class="dv">2</span>),</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                                    <span class="at">truncation =</span> TRUNCATION_M, <span class="at">criteria =</span> <span class="st">"AIC"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cell">
+<div class="cell" data-cache.extra="[&quot;f64f2a2e17721ad0230283d18d38c3ba&quot;,&quot;87fd5845bd527486792e4056c3d96757&quot;]">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>REPS <span class="ot">&lt;-</span> <span class="dv">100</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="cf">function</span>(detect, analysis) {</span>
@@ -693,41 +693,41 @@ Figure&nbsp;2: Distances of detected moose groups in one simulated survey, by ca
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">constant, ~1</td>
+<td style="text-align: right;">0.157</td>
 <td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.162</td>
-<td style="text-align: right;">2.204</td>
-<td style="text-align: right;">0.156</td>
-<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.597</td>
 <td style="text-align: right;">0.146</td>
-<td style="text-align: right;">0.152</td>
-<td style="text-align: right;">0.812</td>
-<td style="text-align: right;">0.793</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">0.148</td>
+<td style="text-align: right;">0.146</td>
+<td style="text-align: right;">0.818</td>
+<td style="text-align: right;">0.821</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">canopy, ~1</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.160</td>
-<td style="text-align: right;">0.932</td>
-<td style="text-align: right;">0.145</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.307</td>
+<td style="text-align: right;">0.127</td>
 <td style="text-align: right;">0.97</td>
 <td style="text-align: right;">0.149</td>
-<td style="text-align: right;">0.144</td>
-<td style="text-align: right;">0.787</td>
-<td style="text-align: right;">0.776</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.789</td>
+<td style="text-align: right;">0.784</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">canopy, AIC</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.160</td>
-<td style="text-align: right;">1.180</td>
-<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">1.478</td>
+<td style="text-align: right;">0.128</td>
 <td style="text-align: right;">0.97</td>
 <td style="text-align: right;">0.150</td>
-<td style="text-align: right;">0.125</td>
-<td style="text-align: right;">0.786</td>
-<td style="text-align: right;">0.781</td>
+<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.789</td>
+<td style="text-align: right;">0.791</td>
 <td style="text-align: right;">100</td>
 </tr>
 </tbody>
@@ -738,10 +738,10 @@ Figure&nbsp;2: Distances of detected moose groups in one simulated survey, by ca
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>det_res <span class="ot">&lt;-</span> sims[[<span class="st">"canopy, AIC"</span>]]<span class="sc">@</span>results<span class="sc">$</span>Detection[<span class="dv">1</span>, , <span class="fu">seq_len</span>(REPS)]</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>ok <span class="ot">&lt;-</span> det_res[<span class="st">"SuccessfulModels"</span>, ] <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(det_res[<span class="st">"SelectedModel"</span>, ])</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>canopy_share <span class="ot">&lt;-</span> <span class="fu">mean</span>(det_res[<span class="st">"SelectedModel"</span>, ok] <span class="sc">==</span> <span class="dv">2</span>) <span class="co"># model 2 is ~pabove2</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>canopy_share <span class="ot">&lt;-</span> <span class="fu">mean</span>(det_res[<span class="st">"SelectedModel"</span>, ok] <span class="sc">==</span> <span class="dv">2</span>) <span class="co"># model 2 is ~pabove5</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>canopy_share</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.21</code></pre>
+<pre><code>[1] 0.22</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -770,14 +770,14 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 </div>
 <p>With 100 repetitions, the Monte Carlo standard error of the bias is roughly the RRMSE divided by 10, here one to two percentage points, and that of the confidence interval coverage about 0.02.</p>
 <ul>
-<li><strong>Detectability.</strong> The fitted canopy effect is weak (a coefficient of -0.0069 per percentage point of <code>pabove2</code>). Canopy therefore lowers the average detection probability of moose groups only slightly, from 0.81 to 0.79.</li>
-<li><strong>Ignoring canopy.</strong> With canopy-dependent detectability, a detection function without covariates (<code>~1</code>) still estimates overall density with a bias of 0.9% and an RRMSE of 0.145, close to the constant-detectability reference (0.156). This is pooling robustness: the detection function averages over the variation in detectability, and because the design samples canopy conditions in proportion to their extent, the average is the right one.</li>
-<li><strong>Including canopy.</strong> AIC chose the canopy model in 21% of repetitions: with an effect this weak, a single survey rarely has the data to detect it. Offering the model gave an RRMSE of 0.126 and a bias of 1.2%. The Monte Carlo error of the RRMSE is about 0.01, so differences of this size between the scenarios are small, and both analyses are adequate for the overall density.</li>
+<li><strong>Detectability.</strong> The fitted canopy effect is weak (a coefficient of -0.0092 per percentage point of <code>pabove5</code>). Canopy therefore lowers the average detection probability of moose groups only slightly, from 0.82 to 0.79.</li>
+<li><strong>Ignoring canopy.</strong> With canopy-dependent detectability, a detection function without covariates (<code>~1</code>) still estimates overall density with a bias of 0.3% and an RRMSE of 0.127, close to the constant-detectability reference (0.146). This is pooling robustness: the detection function averages over the variation in detectability, and because the design samples canopy conditions in proportion to their extent, the average is the right one.</li>
+<li><strong>Including canopy.</strong> AIC chose the canopy model in 22% of repetitions: with an effect this weak, a single survey rarely has the data to detect it. Offering the model gave an RRMSE of 0.128 and a bias of 1.5%. The Monte Carlo error of the RRMSE is about 0.01, so differences of this size between the scenarios are small, and both analyses are adequate for the overall density.</li>
 </ul>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>For moose in Riding Mountain National Park, the canopy effect estimated from the 10 m lidar is too weak to matter for the overall density. That conclusion depends on the size of the effect. The RMNP analysis, which used cover above the mean canopy height instead of <code>pabove2</code>, estimated a coefficient about twice as large per percentage point; the two metrics are on different scales, so this is only indicative. In denser forest the loss of detections under canopy would be larger. Rerunning this article with a stronger <code>cov.param</code> shows how the conclusions change.</p>
+<p>For moose in Riding Mountain National Park, the canopy effect estimated from the 10 m lidar is too weak to matter for the overall density. That conclusion depends on the size of the effect. The RMNP analysis, which used cover above the mean canopy height instead of <code>pabove5</code>, estimated a coefficient about one and a half times as large per percentage point; the two metrics are on different scales, so this is only indicative. In denser forest the loss of detections under canopy would be larger. Rerunning this article with a stronger <code>cov.param</code> shows how the conclusions change.</p>
 <p>Pooling robustness also has limits: it does not protect estimates for parts of the area where detectability differs from the average, such as density in dense forest alone. It also requires the design to sample canopy conditions representatively <span class="citation" data-cites="rexstad2023">(<a href="#ref-rexstad2023" role="doc-biblioref">Rexstad et al. 2023</a>)</span>. A design whose transects under-sample dense forest, or estimates reported by habitat, need the canopy covariate in the analysis. Those are the situations where simulating detectability from the canopy raster is most useful, because constant detectability would hide the problem.</p>
 </section>
 <section id="different-platforms-same-transects" class="level2">
@@ -794,18 +794,18 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>detect_heli <span class="ot">&lt;-</span> <span class="fu">make.detectability</span>(</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">key.function =</span> <span class="st">"hn"</span>,</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale.param =</span> sigma_heli <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>det_par<span class="sc">$</span>beta_pabove2 <span class="sc">*</span> segs_median[[<span class="st">"pabove2"</span>]]),</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">cov.param =</span> <span class="fu">list</span>(<span class="at">pabove2 =</span> det_par<span class="sc">$</span>beta_pabove2),</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">cov.surface =</span> <span class="fu">list</span>(<span class="at">pabove2 =</span> canopy_file),</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale.param =</span> sigma_heli <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>det_par<span class="sc">$</span>beta_pabove5 <span class="sc">*</span> segs_median[[<span class="st">"pabove5"</span>]]),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">cov.param =</span> <span class="fu">list</span>(<span class="at">pabove5 =</span> det_par<span class="sc">$</span>beta_pabove5),</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">cov.surface =</span> <span class="fu">list</span>(<span class="at">pabove5 =</span> canopy_file),</span>
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> W_HELI</span>
 <span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>design_heli <span class="ot">&lt;-</span> design_seg</span>
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>design_heli<span class="sc">@</span>truncation <span class="ot">&lt;-</span> W_HELI</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>analysis_heli <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(<span class="at">dfmodel =</span> <span class="fu">list</span>(<span class="sc">~</span><span class="dv">1</span>, <span class="sc">~</span>pabove2), <span class="at">key =</span> <span class="fu">c</span>(<span class="st">"hn"</span>, <span class="st">"hn"</span>),</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>analysis_heli <span class="ot">&lt;-</span> <span class="fu">make.ds.analysis</span>(<span class="at">dfmodel =</span> <span class="fu">list</span>(<span class="sc">~</span><span class="dv">1</span>, <span class="sc">~</span>pabove5), <span class="at">key =</span> <span class="fu">c</span>(<span class="st">"hn"</span>, <span class="st">"hn"</span>),</span>
 <span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">truncation =</span> W_HELI, <span class="at">criteria =</span> <span class="st">"AIC"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The scale at zero canopy is set so that the scale at the median canopy cover gives the 176 m effective strip. Copying the design and changing <code>@truncation</code> is enough for <code>run.simulation()</code>; the coverage scores stored in the design would no longer be valid, and the <code>dssd</code> fork warns about this if you try to use them.</p>
-<div class="cell">
+<div class="cell" data-cache.extra="[&quot;f64f2a2e17721ad0230283d18d38c3ba&quot;,&quot;87fd5845bd527486792e4056c3d96757&quot;]">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>sim_heli <span class="ot">&lt;-</span> <span class="fu">make.simulation</span>(<span class="at">reps =</span> REPS, <span class="at">design =</span> design_heli, <span class="at">population.description =</span> pop_descs<span class="sc">$</span>Moose,</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">detectability =</span> detect_heli, <span class="at">ds.analysis =</span> analysis_heli) <span class="sc">|&gt;</span></span>
@@ -847,42 +847,42 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">drone, gimbal camera</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.16</td>
-<td style="text-align: right;">1.18</td>
-<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">1.478</td>
+<td style="text-align: right;">0.128</td>
 <td style="text-align: right;">0.97</td>
 <td style="text-align: right;">0.150</td>
-<td style="text-align: right;">0.125</td>
-<td style="text-align: right;">0.786</td>
-<td style="text-align: right;">0.781</td>
+<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.789</td>
+<td style="text-align: right;">0.791</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">helicopter observers</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.16</td>
-<td style="text-align: right;">1.13</td>
-<td style="text-align: right;">0.137</td>
-<td style="text-align: right;">0.98</td>
-<td style="text-align: right;">0.147</td>
-<td style="text-align: right;">0.135</td>
-<td style="text-align: right;">0.302</td>
-<td style="text-align: right;">0.294</td>
-<td style="text-align: right;">99</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.154</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.149</td>
+<td style="text-align: right;">0.154</td>
+<td style="text-align: right;">0.297</td>
+<td style="text-align: right;">0.298</td>
+<td style="text-align: right;">100</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>The effective strip is the average detection probability times the truncation distance: about 214 m on each side for the drone and 181 m for the helicopter. On the same transects, the platform with the wider effective strip detects more groups and gives the more precise estimate (RRMSE 0.126 for the drone, 0.137 for the helicopter). The drone’s strip here is wider than the 187 m assumed in the multi-platform simulations, because this tutorial’s detection function differs from the one fitted in the RMNP analysis. Both analyses choose between <code>~1</code> and <code>~pabove2</code> by AIC, as in a real survey. For a full comparison, also give each platform its own flight cost: the helicopter flies the transects faster, but the drone can fly longer per day at lower cost, as discussed in the <a href="../guide/index.html#limits">best practice guide</a>.</p>
+<p>The effective strip is the average detection probability times the truncation distance: about 215 m on each side for the drone and 178 m for the helicopter. On the same transects, the platform with the wider effective strip detects more groups and gives the more precise estimate (RRMSE 0.128 for the drone, 0.154 for the helicopter). The drone’s strip here is wider than the 187 m assumed in the multi-platform simulations, because this tutorial’s detection function differs from the one fitted in the RMNP analysis. Both analyses choose between <code>~1</code> and <code>~pabove5</code> by AIC, as in a real survey. For a full comparison, also give each platform its own flight cost: the helicopter flies the transects faster, but the drone can fly longer per day at lower cost, as discussed in the <a href="../guide/index.html#limits">best practice guide</a>.</p>
 </section>
 <section id="can-the-detection-function-be-transferred-to-a-new-site" class="level2">
 <h2 class="anchored" data-anchor-id="can-the-detection-function-be-transferred-to-a-new-site">Can the detection function be transferred to a new site?</h2>
 <p>The detection function was fitted in RMNP. Using it to plan a survey elsewhere assumes that detectability depends on canopy in the same way there, and that the new site’s canopy lies within the range the function was fitted on. The second part can be checked before any flying, by comparing the canopy at the RMNP detections with the canopy over the target area. Here we use the whole park as the target, to show the steps; for a new site, read its own lidar layer instead.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>model_data <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"model_data.rds"</span>))</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>source_cov <span class="ot">&lt;-</span> model_data<span class="sc">$</span>dist<span class="sc">$</span>pabove2</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>source_cov <span class="ot">&lt;-</span> model_data<span class="sc">$</span>dist<span class="sc">$</span>pabove5</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>target_cov <span class="ot">&lt;-</span> <span class="fu">values</span>(<span class="fu">mask</span>(canopy, <span class="fu">vect</span>(region<span class="sc">@</span>region)), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[, <span class="dv">1</span>]</span>
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>target_cov <span class="ot">&lt;-</span> <span class="fu">sample</span>(target_cov, <span class="fu">min</span>(<span class="fl">1e5</span>, <span class="fu">length</span>(target_cov)))</span>
 <span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a></span>
@@ -892,23 +892,23 @@ Figure&nbsp;3: Density estimates across repetitions. The red mark is the true de
 <span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_in_range =</span> <span class="fu">mean</span>(target_cov <span class="sc">&gt;=</span> range_src[<span class="dv">1</span>] <span class="sc">&amp;</span> target_cov <span class="sc">&lt;=</span> range_src[<span class="dv">2</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          KS_D share_in_range 
-     0.1634139      0.9739000 </code></pre>
+      0.157091       0.976520 </code></pre>
 </div>
 </div>
-<p>The Kolmogorov–Smirnov statistic <span class="math inline">\(D\)</span> is the largest gap between the two cumulative distributions (0 = identical, 1 = no overlap). The second number is the share of the target area whose canopy lies within the 1–99% range of canopy at the detections. Detections are not a random sample of the area, so some difference is expected: animals are seen more often in the open. Here <span class="math inline">\(D\)</span> is 0.16 and 97% of the park lies within the range, so the detection function is applied almost entirely to canopy conditions it was fitted on. For a site where a large share falls outside the range, the simulated detectability there would be an extrapolation.</p>
+<p>The Kolmogorov–Smirnov statistic <span class="math inline">\(D\)</span> is the largest gap between the two cumulative distributions (0 = identical, 1 = no overlap). The second number is the share of the target area whose canopy lies within the 1–99% range of canopy at the detections. Detections are not a random sample of the area, so some difference is expected: animals are seen more often in the open. Here <span class="math inline">\(D\)</span> is 0.16 and 98% of the park lies within the range, so the detection function is applied almost entirely to canopy conditions it was fitted on. For a site where a large share falls outside the range, the simulated detectability there would be an extrapolation.</p>
 <p>The detection function can also be mapped onto the target area. For a half-normal key, the average detection probability within truncation distance <span class="math inline">\(w\)</span> of an animal with scale <span class="math inline">\(\sigma\)</span> has a closed form, <span class="math inline">\(P_a = \sigma\sqrt{2\pi}\,(\Phi(w/\sigma) - 0.5) / w\)</span>, so each canopy value translates directly into a detection probability.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>pa_hn <span class="ot">&lt;-</span> <span class="cf">function</span>(cov) {</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> det_par<span class="sc">$</span>scale[[<span class="st">"Moose"</span>]] <span class="sc">*</span> <span class="fu">exp</span>(det_par<span class="sc">$</span>beta_pabove2 <span class="sc">*</span> cov)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  sigma <span class="ot">&lt;-</span> det_par<span class="sc">$</span>scale[[<span class="st">"Moose"</span>]] <span class="sc">*</span> <span class="fu">exp</span>(det_par<span class="sc">$</span>beta_pabove5 <span class="sc">*</span> cov)</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">esw_hn</span>(sigma, det_par<span class="sc">$</span>truncation) <span class="sc">/</span> det_par<span class="sc">$</span>truncation</span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>dens <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(<span class="at">where =</span> <span class="st">"RMNP detections"</span>, <span class="at">pabove2 =</span> source_cov),</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>              <span class="fu">data.frame</span>(<span class="at">where =</span> <span class="st">"target area"</span>, <span class="at">pabove2 =</span> target_cov))</span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dens, <span class="fu">aes</span>(pabove2, <span class="at">colour =</span> where)) <span class="sc">+</span> <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>dens <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">data.frame</span>(<span class="at">where =</span> <span class="st">"RMNP detections"</span>, <span class="at">pabove5 =</span> source_cov),</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>              <span class="fu">data.frame</span>(<span class="at">where =</span> <span class="st">"target area"</span>, <span class="at">pabove5 =</span> target_cov))</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dens, <span class="fu">aes</span>(pabove5, <span class="at">colour =</span> where)) <span class="sc">+</span> <span class="fu">geom_density</span>() <span class="sc">+</span></span>
 <span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">pabove2 =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">70</span>), <span class="fu">aes</span>(pabove2, <span class="fu">pa_hn</span>(pabove2))) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="fu">data.frame</span>(<span class="at">pabove5 =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">70</span>), <span class="fu">aes</span>(pabove5, <span class="fu">pa_hn</span>(pabove5))) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span></span>
 <span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> range_src[<span class="dv">1</span>], <span class="at">xmax =</span> range_src[<span class="dv">2</span>], <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>, <span class="at">alpha =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
-<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Canopy cover, pabove2 (%)"</span>, <span class="at">y =</span> <span class="fu">expression</span>(P[a])) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Canopy cover, pabove5 (%)"</span>, <span class="at">y =</span> <span class="fu">expression</span>(P[a])) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
 <span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (det_par<span class="sc">$</span>key <span class="sc">==</span> <span class="st">"hn"</span>) {</span>
 <span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>  gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(p1, p2, <span class="at">ncol =</span> <span class="dv">1</span>)</span>
 <span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>

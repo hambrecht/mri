@@ -60,6 +60,14 @@ function Div(el)
       pandoc.RawBlock("typst", "]"),
     }
   end
+  -- Tables taller than a page: allow this one to break (all others stay whole)
+  if el.classes:includes("long-table") then
+    return {
+      pandoc.RawBlock("typst", "#guide-long-table.update(true)\n#[\n#show figure: set block(breakable: true)\n#set table.cell(breakable: false)"),
+      table.unpack(el.content),
+      pandoc.RawBlock("typst", "]\n#guide-long-table.update(false)"),
+    }
+  end
 end
 
 function Span(el)

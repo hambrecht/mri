@@ -44,6 +44,8 @@ format-links: false
 
 **Published**: Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. Version {{< meta guide-version >}}, last updated {{< meta guide-updated >}}.
 
+**Funding**: [Forest Resource Improvement Association of Alberta](https://friaa.ab.ca/) (FRIAA), grant FRI-24-08.
+
 **Code**: [R workflow](../workflow/index.qmd) (the analysis steps with example data)
 
 **PDF**: [Download the guide as PDF](drone-survey-guide.pdf)

@@ -51,11 +51,11 @@ Detectability may also depend on how much vegetation surrounds the animals. Here
 
 ```{r}
 #| label: fig-cover
-#| fig-cap: "Distance against canopy cover (percentage of lidar returns above 2 m) at the sighting."
-ggplot(dist, aes(pabove2, distance)) +
+#| fig-cap: "Distance against canopy cover (percentage of lidar returns above 5 m) at the sighting."
+ggplot(dist, aes(pabove5, distance)) +
   geom_point(alpha = 0.5) +
   geom_smooth(method = "loess", formula = y ~ x) +
-  labs(x = "Canopy cover, pabove2 (%)", y = "Distance (m)") +
+  labs(x = "Canopy cover, pabove5 (%)", y = "Distance (m)") +
   theme_minimal()
 ```
 
@@ -93,14 +93,14 @@ Covariates change the scale of the detection function, so that animals are, for 
 
 - `Species`: animals differ in size and colour, and in how they react to aircraft;
 - `size`: larger groups are easier to see;
-- `pabove2`: canopy cover at the sighting;
+- `pabove5`: canopy cover at the sighting;
 - `zmax`: canopy height at the sighting.
 
 ```{r}
 #| label: covariate-models
 #| message: false
 #| warning: false
-covariates <- c("Species", "size", "pabove2", "zmax")
+covariates <- c("Species", "size", "pabove5", "zmax")
 formulas <- c(
   covariates,
   combn(covariates, 2, paste, collapse = " + ")
@@ -140,17 +140,17 @@ Models within about two AIC units of the lowest are practically as well supporte
 model_table[model_table[["Delta AIC"]] < 2, c("Key function", "Formula", "Delta AIC")]
 ```
 
-When models are tied, the choice should rest on what we know about the survey. Canopy cover is an established cause of missed animals in aerial surveys, and a detection function with canopy can describe detectability in parts of the park the survey sampled differently. Here the model with the lowest AIC, a half-normal with species and canopy cover (`pabove2`), is also the one we would choose on these grounds, so we carry it forward.
+When models are tied, the choice should rest on what we know about the survey. Canopy cover is an established cause of missed animals in aerial surveys, and a detection function with canopy can describe detectability in parts of the park the survey sampled differently. Here the model with the lowest AIC, a half-normal with species and canopy cover (`pabove5`), is also the one we would choose on these grounds, so we carry it forward.
 
-Whichever rule you use, decide it before looking at the estimates, and report it. The RMNP analysis compared a larger set of lidar metrics and took the lowest-AIC model automatically; it selected a half-normal model with species and the share of returns above the *mean* canopy height. That metric uses a height threshold that changes from cell to cell. We use `pabove2`, with its fixed 2 m threshold, because it means the same thing in every forest and so carries over to other study areas, such as the simulations later in this workflow.
+Whichever rule you use, decide it before looking at the estimates, and report it. The RMNP analysis compared a larger set of lidar metrics and took the lowest-AIC model automatically; it selected a half-normal model with species and the share of returns above the *mean* canopy height. That metric uses a height threshold that changes from cell to cell. We use `pabove5`, with its fixed 5 m threshold, because it means the same thing in every forest and so carries over to other study areas, such as the simulations later in this workflow.
 
 ```{r}
 #| label: best
-df_best <- df_cov[["hn Species + pabove2"]]
+df_best <- df_cov[["hn Species + pabove5"]]
 summary(df_best)
 ```
 
-Detection falls off faster for deer than for moose, and faster in denser canopy (the `pabove2` coefficient is negative). The coefficients for bison and wolves have very large standard errors: with three and five sightings, their detection scale cannot be estimated. This does not affect the moose, deer and elk estimates. It does mean that these two species' densities rest on very little information about detectability.
+Detection falls off faster for deer than for moose, and faster in denser canopy (the `pabove5` coefficient is negative). The coefficients for bison and wolves have very large standard errors: with three and five sightings, their detection scale cannot be estimated. This does not affect the moose, deer and elk estimates. It does mean that these two species' densities rest on very little information about detectability.
 
 ## Goodness of fit
 
@@ -169,23 +169,6 @@ With covariates in the model, each sighting has its own detection function. The 
 #| fig-cap: "Selected detection function."
 plot(df_best, showpoints = TRUE, pch = 20, cex = 0.5)
 ```
-
-## Does detectability change during the survey?
-
-The survey was flown over five weeks. Snow, light, temperature and the crew's experience all change over such a period, and with them, possibly, detectability. A quick check is to add the day of the survey to the selected model as a covariate.
-
-```{r}
-#| label: survey-day
-#| message: false
-dist$survey_day <- as.numeric(as.Date(dist$Date) - min(as.Date(dist$Date)))
-df_day <- ds(dist, truncation = TRUNCATION_M, key = df_best$ddf$ds$aux$ddfobj$type,
-             adjustment = NULL, formula = ~ Species + pabove2 + survey_day)
-data.frame(model = c("selected", "+ survey day"),
-           AIC = c(AIC(df_best)$AIC, AIC(df_day)$AIC),
-           avg_p = c(summary(df_best)$ds$average.p, summary(df_day)$ds$average.p))
-```
-
-Adding the survey day changes AIC by `r round(AIC(df_day)$AIC - AIC(df_best)$AIC, 1)`, within the two units that count as a tie, and the average detection probability hardly moves. In the RMNP analysis, with its own canopy metric, the improvement was larger (about 3 AIC units), again with almost no change in average detection probability. A trend in detectability matters most when parts of the study area were flown at different times of the survey: if the north was flown in the first week and the south in the last, a change in detectability would look like a change in density. If the check shows a clear effect, keep the covariate in the detection function.
 
 ## Saving
 

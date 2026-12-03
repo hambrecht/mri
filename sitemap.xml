@@ -2,23 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/simulation-multispecies.html</loc>
-    <lastmod>2026-12-02T17:31:54.586Z</lastmod>
+    <lastmod>2026-12-03T15:04:07.107Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/simulation-design.html</loc>
-    <lastmod>2026-12-02T22:30:04.377Z</lastmod>
+    <lastmod>2026-12-03T15:04:07.047Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/abundance.html</loc>
-    <lastmod>2026-12-02T21:30:03.116Z</lastmod>
+    <lastmod>2026-12-03T14:27:18.026Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/detection-function.html</loc>
-    <lastmod>2026-12-02T22:30:04.372Z</lastmod>
+    <lastmod>2026-12-03T15:34:19.248Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/data-formatting.html</loc>
-    <lastmod>2026-12-02T22:30:04.367Z</lastmod>
+    <lastmod>2026-12-03T14:28:08.631Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/dl.html</loc>
@@ -34,11 +34,11 @@
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/guide/index.html</loc>
-    <lastmod>2026-12-02T21:53:48.849Z</lastmod>
+    <lastmod>2026-12-03T14:11:34.534Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/index.html</loc>
-    <lastmod>2026-12-02T22:08:13.804Z</lastmod>
+    <lastmod>2026-12-03T15:30:40.723Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/sim.html</loc>
@@ -54,22 +54,22 @@
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/index.html</loc>
-    <lastmod>2026-12-02T22:30:04.362Z</lastmod>
+    <lastmod>2026-12-03T14:28:08.700Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/covariates.html</loc>
-    <lastmod>2026-12-02T21:30:02.825Z</lastmod>
+    <lastmod>2026-12-03T14:27:28.858Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/dsm.html</loc>
-    <lastmod>2026-12-02T21:30:03.231Z</lastmod>
+    <lastmod>2026-12-03T14:41:01.270Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/simulation-density.html</loc>
-    <lastmod>2026-12-02T21:30:03.464Z</lastmod>
+    <lastmod>2026-12-03T14:27:18.060Z</lastmod>
   </url>
   <url>
     <loc>https://hambrecht.github.io/mri/workflow/simulation-detectability.html</loc>
-    <lastmod>2026-12-02T22:30:04.381Z</lastmod>
+    <lastmod>2026-12-03T14:41:53.879Z</lastmod>
   </url>
 </urlset>

@@ -19,10 +19,14 @@ library(ggplot2) # plotting
 
 
 ## -----------------------------------------------------------------------------
-if (!file.exists(here("data", "RMNP", "RMNPsightings.csv"))) {
+# The lidar file name changed in the December 2026 update, so its absence
+# also catches data unzipped from an older copy of the zip
+lidar_file <- here("data", "RMNP", "lidar", "lidar_pabove5_zmax_10m.tif")
+if (!file.exists(lidar_file)) {
   dir.create(here("data"), showWarnings = FALSE)
   zip_file <- here("data", "rmnp_example_data.zip")
-  if (!file.exists(zip_file)) {
+  if (!file.exists(zip_file) ||
+      !"RMNP/lidar/lidar_pabove5_zmax_10m.tif" %in% unzip(zip_file, list = TRUE)$Name) {
     download.file("https://hambrecht.github.io/mri/data/rmnp_example_data.zip",
                   zip_file, mode = "wb")
   }
@@ -39,8 +43,8 @@ GLOBAL <- 4326 # WGS84 longitude/latitude, as recorded in the field
 sightings_raw <- read.csv(here("data", "RMNP", "RMNPsightings.csv"))
 transects_raw <- st_read(here("data", "RMNP", "SimpliedFlightTrack.shp"), quiet = TRUE)
 area_raw <- st_read(here("data", "RMNP", "RMNPArea.shp"), quiet = TRUE)
-lidar <- terra::rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
-names(lidar) <- c("pabove2", "zmax")
+lidar <- terra::rast(here("data", "RMNP", "lidar", "lidar_pabove5_zmax_10m.tif"))
+names(lidar) <- c("pabove5", "zmax")
 head(sightings_raw)
 
 
@@ -517,8 +521,8 @@ list2env(survey, envir = environment())
 
 
 ## -----------------------------------------------------------------------------
-lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
-names(lidar) <- c("pabove2", "zmax")
+lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove5_zmax_10m.tif"))
+names(lidar) <- c("pabove5", "zmax")
 LIDAR_CRS <- crs(lidar)
 lidar
 
@@ -531,7 +535,7 @@ plot(lidar, nc = 2)
 pts <- vect(dist, geom = c("X", "Y"), crs = paste0("EPSG:", LOCAL)) |>
   project(LIDAR_CRS)
 dist <- cbind(dist, extract(lidar, pts, ID = FALSE))
-summary(dist[, c("pabove2", "zmax")])
+summary(dist[, c("pabove5", "zmax")])
 
 
 ## -----------------------------------------------------------------------------
@@ -578,9 +582,9 @@ nrow(pred)
 
 ## -----------------------------------------------------------------------------
 ggplot() +
-  geom_sf(data = pred, aes(fill = pabove2), colour = NA) +
+  geom_sf(data = pred, aes(fill = pabove5), colour = NA) +
   geom_point(data = segs, aes(x, y), size = 0.1, colour = "white") +
-  scale_fill_viridis_c(name = "pabove2 (%)") +
+  scale_fill_viridis_c(name = "pabove5 (%)") +
   theme_minimal()
 
 
@@ -622,10 +626,10 @@ ggplot(dist, aes(distance)) +
 
 
 ## -----------------------------------------------------------------------------
-ggplot(dist, aes(pabove2, distance)) +
+ggplot(dist, aes(pabove5, distance)) +
   geom_point(alpha = 0.5) +
   geom_smooth(method = "loess", formula = y ~ x) +
-  labs(x = "Canopy cover, pabove2 (%)", y = "Distance (m)") +
+  labs(x = "Canopy cover, pabove5 (%)", y = "Distance (m)") +
   theme_minimal()
 
 
@@ -647,7 +651,7 @@ plot(df_hr, main = "Hazard-rate")
 
 
 ## -----------------------------------------------------------------------------
-covariates <- c("Species", "size", "pabove2", "zmax")
+covariates <- c("Species", "size", "pabove5", "zmax")
 formulas <- c(
   covariates,
   combn(covariates, 2, paste, collapse = " + ")
@@ -678,7 +682,7 @@ model_table[model_table[["Delta AIC"]] < 2, c("Key function", "Formula", "Delta 
 
 
 ## -----------------------------------------------------------------------------
-df_best <- df_cov[["hn Species + pabove2"]]
+df_best <- df_cov[["hn Species + pabove5"]]
 summary(df_best)
 
 
@@ -688,15 +692,6 @@ gof_ds(df_best)
 
 ## -----------------------------------------------------------------------------
 plot(df_best, showpoints = TRUE, pch = 20, cex = 0.5)
-
-
-## -----------------------------------------------------------------------------
-dist$survey_day <- as.numeric(as.Date(dist$Date) - min(as.Date(dist$Date)))
-df_day <- ds(dist, truncation = TRUNCATION_M, key = df_best$ddf$ds$aux$ddfobj$type,
-             adjustment = NULL, formula = ~ Species + pabove2 + survey_day)
-data.frame(model = c("selected", "+ survey day"),
-           AIC = c(AIC(df_best)$AIC, AIC(df_day)$AIC),
-           avg_p = c(summary(df_best)$ds$average.p, summary(df_day)$ds$average.p))
 
 
 ## -----------------------------------------------------------------------------
@@ -738,30 +733,30 @@ vis.gam(dsm_xy, view = c("x", "y"), plot.type = "contour", too.far = 0.05,
 
 
 ## -----------------------------------------------------------------------------
-dsm_p2 <- dsm(abundance.est ~ s(pabove2, bs = "ts", k = 5), df_best, segs, obs_moose,
+dsm_p5 <- dsm(abundance.est ~ s(pabove5, bs = "ts", k = 5), df_best, segs, obs_moose,
               family = tw(), gamma = 1.4, method = "REML")
 dsm_zmax <- dsm(abundance.est ~ s(zmax, bs = "ts", k = 5), df_best, segs, obs_moose,
                 family = tw(), gamma = 1.4, method = "REML")
-dsm_both <- dsm(abundance.est ~ s(pabove2, bs = "ts", k = 5) + s(zmax, bs = "ts", k = 5),
+dsm_both <- dsm(abundance.est ~ s(pabove5, bs = "ts", k = 5) + s(zmax, bs = "ts", k = 5),
                 df_best, segs, obs_moose,
                 family = tw(), gamma = 1.4, method = "REML")
 
 
 ## -----------------------------------------------------------------------------
-cor(segs$pabove2, segs$zmax)
+cor(segs$pabove5, segs$zmax)
 concurvity(dsm_both, full = FALSE)$estimate
 
 
 ## -----------------------------------------------------------------------------
 data.frame(
-  model = c("s(pabove2)", "s(zmax)"),
-  dev_expl = c(summary(dsm_p2)$dev.expl, summary(dsm_zmax)$dev.expl),
-  AIC = c(AIC(dsm_p2), AIC(dsm_zmax))
+  model = c("s(pabove5)", "s(zmax)"),
+  dev_expl = c(summary(dsm_p5)$dev.expl, summary(dsm_zmax)$dev.expl),
+  AIC = c(AIC(dsm_p5), AIC(dsm_zmax))
 )
 
 
 ## -----------------------------------------------------------------------------
-dsm_hab <- if (summary(dsm_p2)$dev.expl >= summary(dsm_zmax)$dev.expl) dsm_p2 else dsm_zmax
+dsm_hab <- if (summary(dsm_p5)$dev.expl >= summary(dsm_zmax)$dev.expl) dsm_p5 else dsm_zmax
 summary(dsm_hab)
 
 
@@ -787,7 +782,7 @@ c(habitat = AIC(dsm_hab), habitat_plus_xy = AIC(dsm_hab_xy))
 
 
 ## -----------------------------------------------------------------------------
-covs <- c("pabove2", "zmax")
+covs <- c("pabove5", "zmax")
 extrap <- compute_extrapolation(
   samples = segs[, covs],
   covariate.names = covs,
@@ -806,7 +801,7 @@ ggplot(pred) +
 
 
 ## -----------------------------------------------------------------------------
-fit_species <- function(species, covariates = c("pabove2", "zmax")) {
+fit_species <- function(species, covariates = c("pabove5", "zmax")) {
   obs_sp <- obs[obs$Species == species, ]
   fit <- function(rhs) {
     dsm(as.formula(paste("abundance.est ~", rhs)), df_best, segs, obs_sp,

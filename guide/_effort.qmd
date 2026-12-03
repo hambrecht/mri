@@ -1,9 +1,9 @@
 
 ::: {.in-short}
-**In short:** precision depends on how many animals (or groups) you detect. Work out the detections you need, then the transect length that will deliver them at your expected density.
+**In short:** precision depends on how many animals (or groups) you detect. Work out the detections you need, then the total transect length that will deliver them at your expected density.
 :::
 
-Once the platform is chosen, the width of strip its camera searches tells you how much flying the survey needs. This chapter turns a precision target into kilometres of transect and a line layout.
+Once the platform is chosen, the width of strip its camera searches tells you how much flying the survey needs. This chapter turns a precision target into a total transect length and a transect layout.
 
 ## Detections needed
 
@@ -13,13 +13,13 @@ These are minimums. If animals are very clumped, the counts vary more from one t
 
 For moose, a "detection" is a group. In the RMNP winter survey a moose group held 1.5 animals on average. [Field]{.ev .ev-field}
 
-## Transect length
+## Total transect length
 
-Expected detections = density × transect length × width of the effective strip (both sides) ÷ group size.
+Expected detections = expected density × total transect length × width of the effective strip (both sides) ÷ group size.
 
-Turned around, this gives the transect length to plan for: the number of groups you need, times the group size, divided by the density and by the width of the effective strip on both sides. In RMNP, a gimbal camera had an effective strip of about 181 m on each side, and a moose group held 1.5 animals on average. [Field]{.ev .ev-field}
+Turned around, this gives the total transect length to plan for: the number of groups you need, times the group size, divided by the expected density and by the width of the effective strip on both sides. In RMNP, a gimbal camera had an effective strip of about 181 m on each side, and a moose group held 1.5 animals on average. [Field]{.ev .ev-field}
 
-A fixed-wing drone at 65 km/h covers about 65 km of transect per hour on the transect line, before circling detections, transit and weather days. [Field]{.ev .ev-field}
+A fixed-wing drone at 65 km/h covers about 65 km of transect per hour on the transect line, before circling detections, transit and weather days. With the 10 km transects of the segmented grid, the total transect length sets the number of transects to fly. [Field]{.ev .ev-field}
 
 The effective strip measured in Riding Mountain National Park is a starting point, not a design value. Dense canopy narrows the strip, so plan for more flying in heavily forested units (see [Canopy and detection](#canopy)); how much more is being studied (see [From Manitoba to Alberta](../alberta.qmd)).
 
@@ -46,7 +46,7 @@ A quadcopter with a downward (nadir) camera flies **strip transects**: every ani
 
 In a 10 × 10 km area divided into 2 × 2 km blocks (about one day's flying each; see [Flying the survey](#flying-quadcopters) for line of sight), strip transects met a CV of 0.15 with less than 10% bias when: [Simulation]{.ev .ev-sim}
 
-| Animals per km² | Blocks needed (0% overlap) | Transect length |
+| Animals per km² | Blocks needed (0% overlap) | Total transect length |
 |---|---|---|
 | 0.4–0.9 | 16 of 25 | about 900 km |
 | 0.05–0.3 | all 25 (a full census) | about 1,400 km |

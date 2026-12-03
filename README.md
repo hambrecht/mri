@@ -1,5 +1,5 @@
 # [Moose Research Initiative](https://hambrecht.github.io/mri/)
-FRIAA funded project
+Funded by the [Forest Resource Improvement Association of Alberta](https://friaa.ab.ca/) (FRIAA), grant FRI-24-08.
 
 ## Licence
 

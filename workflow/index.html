@@ -405,7 +405,11 @@ div.csl-indent {
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started">Getting started</a></li>
-  <li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">Packages</a></li>
+  <li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">Packages</a>
+  <ul class="collapse">
+  <li><a href="#recommended-restore-the-locked-package-versions-with-renv" id="toc-recommended-restore-the-locked-package-versions-with-renv" class="nav-link" data-scroll-target="#recommended-restore-the-locked-package-versions-with-renv">Recommended: restore the locked package versions with renv</a></li>
+  <li><a href="#alternative-install-the-current-versions" id="toc-alternative-install-the-current-versions" class="nav-link" data-scroll-target="#alternative-install-the-current-versions">Alternative: install the current versions</a></li>
+  </ul></li>
   <li><a href="#the-workflow" id="toc-the-workflow" class="nav-link" data-scroll-target="#the-workflow">The workflow</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -435,7 +439,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">2 December 2026</p>
+      <p class="date-modified">3 December 2026</p>
     </div>
   </div>
     
@@ -452,23 +456,20 @@ div.csl-indent {
 </section>
 <section id="getting-started" class="level2">
 <h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<p>Download the example data, <a href="../data/rmnp_example_data.zip"><code>rmnp_example_data.zip</code></a> (39 MB), and unzip it into a <code>data/</code> folder in your project. The <a href="../workflow/data-formatting.html">first article</a> also downloads it automatically if it is missing. The zip contains <code>RMNP/</code>:</p>
+<p>Download the example data, <a href="../data/rmnp_example_data.zip"><code>rmnp_example_data.zip</code></a> (36 MB), and unzip it into a <code>data/</code> folder in your project. The <a href="../workflow/data-formatting.html">first article</a> also downloads it automatically if it is missing. The zip contains <code>RMNP/</code>:</p>
 <ul>
 <li><code>RMNPsightings.csv</code>: quality-checked sightings with species, group size, survey date, latitude and longitude;</li>
 <li><code>SimpliedFlightTrack.shp</code>: flight lines on effort, named by the UTC start time of their flight (the file contains duplicated lines on purpose; the first article shows how to find and remove them);</li>
 <li><code>RMNPArea.shp</code>: the study area boundary;</li>
-<li><code>lidar/lidar_pabove2_zmax_10m.tif</code>: lidar canopy cover (<code>pabove2</code>, %) and canopy height (<code>zmax</code>, m) at 10 m, on the lidar’s native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.</li>
+<li><code>lidar/lidar_pabove5_zmax_10m.tif</code>: lidar canopy cover (<code>pabove5</code>, %) and canopy height (<code>zmax</code>, m) at 10 m, on the lidar’s native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.</li>
 </ul>
-<p>The code uses <code>here()</code> for file paths, so run it from an RStudio project, or any folder that contains a <code>.here</code> file or a Git repository.</p>
+<p>We recommend <a href="https://positron.posit.co/">Positron</a>, the free data science IDE from Posit, for working through the articles. It runs R scripts and Quarto documents, and it shows plots, data frames and the variables in your session side by side. RStudio works as well. Open the project folder in either IDE: the code uses <code>here()</code> for file paths, so it must run from a folder that contains a <code>.here</code> file, an <code>.Rproj</code> file or a Git repository.</p>
 <p>To use your own data, you need the same four ingredients: sightings with coordinates, species and group size (and, ideally, the survey date); the lines flown on effort; a study area polygon; and covariate rasters covering the study area.</p>
-<p>The example data were updated in December 2026: the sightings gained the survey date, and the lidar is now on its native grid instead of reprojected. If you downloaded the zip before then, download it again.</p>
+<p>The example data were updated in December 2026: the sightings gained the survey date, the lidar is now on its native grid instead of reprojected, and canopy cover is now measured above 5 m instead of 2 m (<code>pabove5</code> instead of <code>pabove2</code>). If you downloaded the zip before 3 December 2026, download it again.</p>
 </section>
 <section id="packages" class="level2">
 <h2 class="anchored" data-anchor-id="packages">Packages</h2>
-<p>Most packages come from CRAN:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"Distance"</span>, <span class="st">"mgcv"</span>, <span class="st">"tweedie"</span>, <span class="st">"sf"</span>, <span class="st">"terra"</span>, <span class="st">"exactextractr"</span>,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"dplyr"</span>, <span class="st">"units"</span>, <span class="st">"ggplot2"</span>, <span class="st">"gridExtra"</span>, <span class="st">"here"</span>, <span class="st">"remotes"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Four packages are installed from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the <a href="https://github.com/DistanceDevelopment">DistanceDevelopment</a> repositories rather than the CRAN releases. The CRAN releases of <code>dsims</code> and <code>dssd</code> date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.</p>
+<p>Four packages come from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the <a href="https://github.com/DistanceDevelopment">DistanceDevelopment</a> repositories rather than the CRAN releases. The CRAN releases of <code>dsims</code> and <code>dssd</code> date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -505,10 +506,27 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<p>Install them in this order, so that <code>dsims</code> finds the forked <code>dssd</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="fu">c</span>(<span class="st">"hambrecht/dsm"</span>, <span class="st">"hambrecht/dsmextra"</span>,</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"hambrecht/dssd"</span>, <span class="st">"hambrecht/dsims"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Alternatively, the exact package versions used to build these articles are recorded with <code>renv</code> in the <a href="https://github.com/hambrecht/mri">website repository</a>. After cloning it, <code>renv::restore()</code> from the repository root installs all of them, including the forks.</p>
+<section id="recommended-restore-the-locked-package-versions-with-renv" class="level3">
+<h3 class="anchored" data-anchor-id="recommended-restore-the-locked-package-versions-with-renv">Recommended: restore the locked package versions with renv</h3>
+<p>The exact package versions used to build these articles, including the four forks at the exact commit used, are recorded with <a href="https://rstudio.github.io/renv/"><code>renv</code></a> in the lockfile <a href="https://github.com/hambrecht/mri/blob/main/renv.lock"><code>renv.lock</code></a>. The articles were built with R 4.6.2. Restoring the lockfile gives you the same package set, so your results match the articles. Package updates cannot change them later.</p>
+<p>If you clone the <a href="https://github.com/hambrecht/mri">website repository</a>, open it in your IDE and run <code>renv::restore()</code> from the repository root. To use the lockfile in your own project instead, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"renv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">download.file</span>(<span class="st">"https://raw.githubusercontent.com/hambrecht/mri/main/renv.lock"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>              <span class="st">"renv.lock"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">init</span>(<span class="at">bare =</span> <span class="cn">TRUE</span>)   <span class="co"># creates a project library for this folder</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">restore</span>()           <span class="co"># installs the locked versions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>renv</code> keeps these packages in a library for this project only, so other projects on your computer are not affected. Run <code>renv::snapshot()</code> after adding packages, to record them in your own lockfile.</p>
+<p>When a locked version is no longer available as a ready-built package, <code>renv</code> installs it from source. On Windows this needs <a href="https://cran.r-project.org/bin/windows/Rtools/">Rtools</a> for your R version.</p>
+</section>
+<section id="alternative-install-the-current-versions" class="level3">
+<h3 class="anchored" data-anchor-id="alternative-install-the-current-versions">Alternative: install the current versions</h3>
+<p>If you prefer not to use <code>renv</code>, install the current versions. Results can then differ slightly from the articles. Most packages come from CRAN:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"Distance"</span>, <span class="st">"mgcv"</span>, <span class="st">"tweedie"</span>, <span class="st">"sf"</span>, <span class="st">"terra"</span>, <span class="st">"exactextractr"</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"dplyr"</span>, <span class="st">"units"</span>, <span class="st">"ggplot2"</span>, <span class="st">"gridExtra"</span>, <span class="st">"here"</span>, <span class="st">"remotes"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then install the four forks from GitHub, in this order, so that <code>dsims</code> finds the forked <code>dssd</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="fu">c</span>(<span class="st">"hambrecht/dsm"</span>, <span class="st">"hambrecht/dsmextra"</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"hambrecht/dssd"</span>, <span class="st">"hambrecht/dsims"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
 </section>
 <section id="the-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="the-workflow">The workflow</h2>
@@ -518,7 +536,7 @@ div.csl-indent {
 <p></p><figure class="figure"><p></p>
 <div>
 
-<pre class="mermaid mermaid-js">flowchart LR
+<pre class="mermaid mermaid-js">flowchart TB
   S["Example data and packages&lt;br/&gt;(Getting started)"] --&gt; A["Formatting survey data&lt;br/&gt;survey_data.rds"]
   A --&gt; B["Covariates and prediction grid&lt;br/&gt;model_data.rds"]
   B --&gt; C["Detection function&lt;br/&gt;detection_function.rds"]

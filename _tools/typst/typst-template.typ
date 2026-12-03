@@ -10,6 +10,7 @@
 // #disclaimer section of guide/_glance.qmd)
 #let guide-version = state("guide-version", none)
 #let guide-disclaimer = state("guide-disclaimer", none)
+#let guide-long-table = state("guide-long-table", false) // set by .long-table divs (pdf.lua)
 
 #let article(
   title: none,
@@ -73,7 +74,7 @@
     stroke: (x, y) => if y == 0 { (bottom: 0.9pt + guide-green) } else { (bottom: 0.4pt + luma(205)) },
   )
   show table.cell.where(y: 0): set text(weight: "bold")
-  show table: it => block(breakable: false, it)
+  show table: it => context { if guide-long-table.get() { it } else { block(breakable: false, it) } }
   show figure: set block(breakable: false, above: 1.8em, below: 1.8em)
   show figure.caption: set text(size: 10.5pt, fill: guide-grey)
 
@@ -137,7 +138,9 @@
 
     *Authors:* #author-names.join(", ")
 
-    *Published by:* Moose Research Initiative, Theme 4. A collaboration of the University of British Columbia, fRI Research and the Government of Alberta, funded by the Forest Resource Improvement Association of Alberta.
+    *Published by:* Moose Research Initiative, Theme 4. A collaboration of the University of British Columbia, fRI Research and the Government of Alberta.
+
+    *Funding:* This guide was funded by the Forest Resource Improvement Association of Alberta (FRIAA), grant FRI-24-08. #link("https://friaa.ab.ca/")
 
     #context { let v = guide-version.final(); if v != none [*Version #v.* ] }#if date != none [*Last updated #date.* The guide is revised as new results become available; the online version is always the most recent.]
 

@@ -22,6 +22,8 @@ Simulated surveys of five Alberta WMUs gave every platform the same transect dis
 
 In these simulations, the fixed-wing drone with a gimbal camera matched the helicopter's precision while covering less than half the area. Covering the whole area is not what matters; detecting enough animals is.
 
+- [Choose the camera before the aircraft.]{.action} The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways searches a far wider strip than a downward camera, so it detects more animals for the same flying. [Simulation]{.ev .ev-sim}
+
 The simulations did not include the effect of canopy on detection. Canopy reduces detection for both helicopter observers and drone cameras, and not necessarily by the same amount (see [Canopy and detection](#canopy)). In dense forest, a drone may therefore need more transect than a helicopter to reach the same precision. How much more is being studied (see [From Manitoba to Alberta](../alberta.qmd)).
 
 The [field survey in Riding Mountain National Park](../rmnp.qmd) confirmed the simulated strip for a real gimbal camera. Averaged over all species, the effective strip was about 181 m to each side, close to the 187 m assumed in the simulations. [Field]{.ev .ev-field}
@@ -64,8 +66,7 @@ Quadcopters are cheap and easy to launch almost anywhere, but a downward thermal
 
 ## Knowledge gaps
 
-- **Other aircraft and cameras.** The field results come from one fixed-wing drone and one gimbal camera system. Other systems may search a wider or narrower strip.
-- **Sensor resolution for oblique views.** The thermal resolution and lens needed to detect moose when the camera looks to the side have not been tested.
+- **Other aircraft and cameras.** The field results come from one fixed-wing drone and one gimbal camera system. Other systems may search a wider or narrower strip. Fitting a detection function to the first surveys with a new system, and comparing its effective strip with the 181 m measured in RMNP, would show how it differs.
 
 ## Evidence
 

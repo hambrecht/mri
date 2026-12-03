@@ -10,29 +10,22 @@ This series of articles walks through a complete distance sampling analysis of a
 
 ## Getting started
 
-Download the example data, [`rmnp_example_data.zip`](../data/rmnp_example_data.zip) (39 MB), and unzip it into a `data/` folder in your project. The [first article](data-formatting.qmd) also downloads it automatically if it is missing. The zip contains `RMNP/`:
+Download the example data, [`rmnp_example_data.zip`](../data/rmnp_example_data.zip) (36 MB), and unzip it into a `data/` folder in your project. The [first article](data-formatting.qmd) also downloads it automatically if it is missing. The zip contains `RMNP/`:
 
 - `RMNPsightings.csv`: quality-checked sightings with species, group size, survey date, latitude and longitude;
 - `SimpliedFlightTrack.shp`: flight lines on effort, named by the UTC start time of their flight (the file contains duplicated lines on purpose; the first article shows how to find and remove them);
 - `RMNPArea.shp`: the study area boundary;
-- `lidar/lidar_pabove2_zmax_10m.tif`: lidar canopy cover (`pabove2`, %) and canopy height (`zmax`, m) at 10 m, on the lidar's native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.
+- `lidar/lidar_pabove5_zmax_10m.tif`: lidar canopy cover (`pabove5`, %) and canopy height (`zmax`, m) at 10 m, on the lidar's native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.
 
-The code uses `here()` for file paths, so run it from an RStudio project, or any folder that contains a `.here` file or a Git repository.
+We recommend [Positron](https://positron.posit.co/), the free data science IDE from Posit, for working through the articles. It runs R scripts and Quarto documents, and it shows plots, data frames and the variables in your session side by side. RStudio works as well. Open the project folder in either IDE: the code uses `here()` for file paths, so it must run from a folder that contains a `.here` file, an `.Rproj` file or a Git repository.
 
 To use your own data, you need the same four ingredients: sightings with coordinates, species and group size (and, ideally, the survey date); the lines flown on effort; a study area polygon; and covariate rasters covering the study area.
 
-The example data were updated in December 2026: the sightings gained the survey date, and the lidar is now on its native grid instead of reprojected. If you downloaded the zip before then, download it again.
+The example data were updated in December 2026: the sightings gained the survey date, the lidar is now on its native grid instead of reprojected, and canopy cover is now measured above 5 m instead of 2 m (`pabove5` instead of `pabove2`). If you downloaded the zip before 3 December 2026, download it again.
 
 ## Packages
 
-Most packages come from CRAN:
-
-```r
-install.packages(c("Distance", "mgcv", "tweedie", "sf", "terra", "exactextractr",
-                   "dplyr", "units", "ggplot2", "gridExtra", "here", "remotes"))
-```
-
-Four packages are installed from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the [DistanceDevelopment](https://github.com/DistanceDevelopment) repositories rather than the CRAN releases. The CRAN releases of `dsims` and `dssd` date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.
+Four packages come from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the [DistanceDevelopment](https://github.com/DistanceDevelopment) repositories rather than the CRAN releases. The CRAN releases of `dsims` and `dssd` date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.
 
 | Package | Fork | Changes from the development version | Needed for |
 |---|---|---|---|
@@ -41,19 +34,45 @@ Four packages are installed from GitHub, from forks maintained for this workflow
 | `dssd` | [hambrecht/dssd](https://github.com/hambrecht/dssd) | Parallel `run.coverage()` with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request [#107](https://github.com/DistanceDevelopment/dssd/pull/107) (under review). | Survey design and simulation (optional, speed only) |
 | `dsims` (version 1.2.0) | [hambrecht/dsims](https://github.com/hambrecht/dsims) | **New:** detectability that varies with a raster covariate at each animal's location (`cov.surface` in `make.detectability()`); a `population.generator` argument in `make.simulation()`, for populations generated over a larger area or shared between designs. Parallel runs with `mirai` on all operating systems, with one random number stream per repetition, so results are reproducible after `set.seed()`; failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests [#99](https://github.com/DistanceDevelopment/dsims/pull/99), [#100](https://github.com/DistanceDevelopment/dsims/pull/100) and [#101](https://github.com/DistanceDevelopment/dsims/pull/101) (under review). | Simulation articles (required) |
 
-Install them in this order, so that `dsims` finds the forked `dssd`:
+### Recommended: restore the locked package versions with renv
+
+The exact package versions used to build these articles, including the four forks at the exact commit used, are recorded with [`renv`](https://rstudio.github.io/renv/) in the lockfile [`renv.lock`](https://github.com/hambrecht/mri/blob/main/renv.lock). The articles were built with R 4.6.2. Restoring the lockfile gives you the same package set, so your results match the articles. Package updates cannot change them later.
+
+If you clone the [website repository](https://github.com/hambrecht/mri), open it in your IDE and run `renv::restore()` from the repository root. To use the lockfile in your own project instead, run:
+
+```r
+install.packages("renv")
+download.file("https://raw.githubusercontent.com/hambrecht/mri/main/renv.lock",
+              "renv.lock")
+renv::init(bare = TRUE)   # creates a project library for this folder
+renv::restore()           # installs the locked versions
+```
+
+`renv` keeps these packages in a library for this project only, so other projects on your computer are not affected. Run `renv::snapshot()` after adding packages, to record them in your own lockfile.
+
+When a locked version is no longer available as a ready-built package, `renv` installs it from source. On Windows this needs [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your R version.
+
+### Alternative: install the current versions
+
+If you prefer not to use `renv`, install the current versions. Results can then differ slightly from the articles. Most packages come from CRAN:
+
+```r
+install.packages(c("Distance", "mgcv", "tweedie", "sf", "terra", "exactextractr",
+                   "dplyr", "units", "ggplot2", "gridExtra", "here", "remotes"))
+```
+
+Then install the four forks from GitHub, in this order, so that `dsims` finds the forked `dssd`:
 
 ```r
 remotes::install_github(c("hambrecht/dsm", "hambrecht/dsmextra",
                           "hambrecht/dssd", "hambrecht/dsims"))
 ```
 
-Alternatively, the exact package versions used to build these articles are recorded with `renv` in the [website repository](https://github.com/hambrecht/mri). After cloning it, `renv::restore()` from the repository root installs all of them, including the forks.
 
 ## The workflow
 
 ```{mermaid}
-flowchart LR
+flowchart TB
   S["Example data and packages<br/>(Getting started)"] --> A["Formatting survey data<br/>survey_data.rds"]
   A --> B["Covariates and prediction grid<br/>model_data.rds"]
   B --> C["Detection function<br/>detection_function.rds"]

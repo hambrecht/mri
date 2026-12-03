@@ -58,15 +58,15 @@ Each species gets its own detectability, from the pooled detection function fitt
 
 ```{r}
 #| label: detectability
-canopy_file <- here("workflow", "outputs", "pabove2_10m.tif")
+canopy_file <- here("workflow", "outputs", "pabove5_10m.tif")
 stopifnot(file.exists(canopy_file)) # written by the detectability article
 canopy <- rast(canopy_file)
 
 detects <- lapply(SIM_SPECIES, function(s) {
   make.detectability(key.function = det_par$key, scale.param = det_par$scale[[s]],
                      shape.param = det_par$shape,
-                     cov.param = list(pabove2 = det_par$beta_pabove2),
-                     cov.surface = list(pabove2 = canopy_file), truncation = det_par$truncation)
+                     cov.param = list(pabove5 = det_par$beta_pabove5),
+                     cov.surface = list(pabove5 = canopy_file), truncation = det_par$truncation)
 })
 names(detects) <- SIM_SPECIES
 ```
@@ -80,7 +80,7 @@ g <- function(x, sigma) {
 z <- median(values(canopy), na.rm = TRUE)
 curves <- expand.grid(distance = seq(1, TRUNCATION_M, length.out = 200), species = SIM_SPECIES)
 curves$p <- g(curves$distance,
-              det_par$scale[as.character(curves$species)] * exp(det_par$beta_pabove2 * z))
+              det_par$scale[as.character(curves$species)] * exp(det_par$beta_pabove5 * z))
 ggplot(curves, aes(distance, p, colour = species)) +
   geom_line(linewidth = 1) +
   labs(x = "Distance (m)", y = "Detection probability", colour = NULL) +
@@ -132,7 +132,7 @@ The pooled analysis follows the real analysis: one detection function with speci
 analyse_pooled <- function(data) {
   data$Species <- factor(data$Species, levels = SIM_SPECIES)
   fit <- ds(data[!is.na(data$distance), ], truncation = TRUNCATION_M, key = det_par$key,
-            formula = ~Species + pabove2, adjustment = NULL, quiet = TRUE)
+            formula = ~Species + pabove5, adjustment = NULL, quiet = TRUE)
   est <- dht2(fit, flatfile = data, strat_formula = ~Species,
               stratification = "object", convert_units = 1)
   est <- as.data.frame(est)[match(SIM_SPECIES, est$Species), ]
@@ -150,7 +150,7 @@ analyse_separate <- function(data) {
   do.call(rbind, lapply(SIM_SPECIES, function(s) {
     own <- data[!is.na(data$Species) & data$Species == s, ]
     empty <- data[match(setdiff(unique(data$Sample.Label), own$Sample.Label), data$Sample.Label), ]
-    empty[, c("object", "distance", "size", "Species", "pabove2")] <- NA
+    empty[, c("object", "distance", "size", "Species", "pabove5")] <- NA
     flat <- rbind(own, empty)
     est <- tryCatch({
       fit <- ds(own, truncation = TRUNCATION_M, key = det_par$key, adjustment = NULL, quiet = TRUE)
@@ -170,6 +170,7 @@ Each repetition takes about 20 seconds, most of it fitting detection functions, 
 ```{r}
 #| label: simulate
 #| cache: true
+#| cache.extra: !expr tools::md5sum(here::here("workflow", "outputs", c("simulation_setup.rds", "simulation_designs.rds")))
 REPS <- 100
 one_rep <- function(i) {
   s <- survey_once()
@@ -232,7 +233,7 @@ separate <- results[results$analysis == "separate", ]
 ```
 
 - **Pooled analysis.** The pooled detection function estimates all three species with a bias between `r round(min(pooled$bias_pct), 1)`% and `r round(max(pooled$bias_pct), 1)`%. Its RRMSE ranges from `r round(min(pooled$rrmse), 2)` to `r round(max(pooled$rrmse), 2)`.
-- **Separate analyses.** With a detection function per species, the RRMSE ranges from `r round(min(separate$rrmse), 2)` to `r round(max(separate$rrmse), 2)`. The two analyses perform similarly for all three species, including elk, the species with the fewest detections: RRMSE `r round(pooled$rrmse[pooled$species == "Elk"], 2)` pooled against `r round(separate$rrmse[separate$species == "Elk"], 2)` separate, and bias `r round(pooled$bias_pct[pooled$species == "Elk"], 1)`% against `r round(separate$bias_pct[separate$species == "Elk"], 1)`%. The detection function here is a `r if (det_par$key == "hn") "half-normal, which has a single parameter" else "hazard-rate"`, and the `r sum(one$data$Species == "Elk", na.rm = TRUE)` elk detections of the example survey above are enough to fit it alone. Pooling matters more for species seen only a handful of times, such as bison and wolves in the real survey, and for detection functions with more parameters, such as the hazard-rate.
+- **Separate analyses.** With a detection function per species, the RRMSE ranges from `r round(min(separate$rrmse), 2)` to `r round(max(separate$rrmse), 2)`. The two analyses perform similarly for all three species, including elk, the species with the fewest detections: RRMSE `r round(pooled$rrmse[pooled$species == "Elk"], 2)` pooled against `r round(separate$rrmse[separate$species == "Elk"], 2)` separate, and bias `r round(pooled$bias_pct[pooled$species == "Elk"], 1)`% against `r round(separate$bias_pct[separate$species == "Elk"], 1)`%. With an RRMSE this large, the Monte Carlo standard error of the elk bias is about `r round(100 * separate$rrmse[separate$species == "Elk"] / sqrt(REPS))` percentage points. The detection function here is a `r if (det_par$key == "hn") "half-normal, which has a single parameter" else "hazard-rate"`, and the `r sum(one$data$Species == "Elk", na.rm = TRUE)` elk detections of the example survey above are enough to fit it alone. Pooling matters more for species seen only a handful of times, such as bison and wolves in the real survey, and for detection functions with more parameters, such as the hazard-rate.
 - **Confidence intervals.** Coverage ranges from `r round(min(results$ci_coverage), 2)` to `r round(max(results$ci_coverage), 2)`. With `r REPS` repetitions, coverage has a Monte Carlo standard error of about 0.02.
 
 ## Discussion

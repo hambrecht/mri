@@ -436,7 +436,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">2 December 2026</p>
+      <p class="date-modified">3 December 2026</p>
     </div>
   </div>
     
@@ -452,11 +452,11 @@ div.csl-indent {
 <p>Density surface models explain variation in counts along the transects using spatial and environmental covariates, and then predict density over the whole study area from the same covariates. Covariates therefore have to be available in three places: at each sighting (to model detectability), for each segment (to fit the density surface model), and for each cell of a prediction grid (to predict from it). The <code>dsm</code> examples skip this step because their data ship with covariates already attached. Here we extract them from raster layers.</p>
 <p>We use two canopy metrics derived from airborne lidar over Riding Mountain National Park, both at 10 m resolution:</p>
 <ul>
-<li><strong><code>pabove2</code></strong>: the percentage of lidar returns above 2 m, a measure of canopy cover. Dense cover may hide animals from observers and also shapes where moose feed and shelter.</li>
+<li><strong><code>pabove5</code></strong>: the percentage of lidar returns above 5 m, a measure of tree canopy cover. Dense cover may hide animals from observers and also shapes where moose feed and shelter.</li>
 <li><strong><code>zmax</code></strong>: the maximum canopy height (m), which separates open areas, shrubs, young regenerating stands and mature forest.</li>
 </ul>
-<p>The lidar is from the federal CanElevation programme and was flown on 12–27 October 2020, after leaf fall. Leaf-off lidar shows the canopy much as a thermal camera sees it in a winter survey: in broadleaf stands, cover above 2 m is far lower than in summer. Check the acquisition date of any lidar you use; leaf-on data overstate winter cover in deciduous forest. Both metrics were computed from all returns of all classes.</p>
-<p>We use cover above a fixed height (2 m) rather than above the mean canopy height of each cell. A fixed threshold means the same thing everywhere, so the covariate transfers to other study areas; a threshold that changes from cell to cell does not.</p>
+<p>The lidar is from the federal CanElevation programme and was flown on 12–27 October 2020, after leaf fall. Leaf-off lidar shows the canopy much as a thermal camera sees it in a winter survey: in broadleaf stands, canopy cover is far lower than in summer. Check the acquisition date of any lidar you use; leaf-on data overstate winter cover in deciduous forest. Both metrics were computed from all returns of all classes.</p>
+<p>We use cover above a fixed height (5 m) rather than above the mean canopy height of each cell. A fixed threshold means the same thing everywhere, so the covariate transfers to other study areas; a threshold that changes from cell to cell does not. The 5 m threshold leaves out shrubs and young regeneration. Moose often feed in these, but in winter they hide an animal much less than the tree canopy does. In RMNP, cover above 5 m fitted the detection function slightly better than cover above 2 m.</p>
 <p>Any raster layer can be used in the same way. The only requirements are that it covers the whole study area and that it describes something plausibly linked to detectability or density. In RMNP, a 30 m satellite-based canopy cover product added no information on detection: at the scale of a single sighting, its pixel values were dominated by noise, and it modelled summer canopy.</p>
 </section>
 <section id="prerequisites" class="level2">
@@ -480,10 +480,10 @@ div.csl-indent {
 </section>
 <section id="covariate-rasters" class="level2">
 <h2 class="anchored" data-anchor-id="covariate-rasters">Covariate rasters</h2>
-<p>Both metrics are stored as the two layers of a single GeoTIFF, as whole numbers (percent and metres) to keep the file small. The raster is on its native grid, NAD83(CSRS) / UTM zone 14N, not in the workflow CRS. We leave it there. Reprojecting a raster resamples every cell: in RMNP, <code>pabove2</code> reprojected to EPSG:3979 with bilinear interpolation correlated only about r = 0.9 with the original values at the sightings. Vector data can be transformed exactly, so we transform the points and polygons to the raster’s CRS for each extraction instead.</p>
+<p>Both metrics are stored as the two layers of a single GeoTIFF, as whole numbers (percent and metres) to keep the file small. The raster is on its native grid, NAD83(CSRS) / UTM zone 14N, not in the workflow CRS. We leave it there. Reprojecting a raster resamples every cell: in RMNP, <code>pabove5</code> reprojected to EPSG:3979 with bilinear interpolation correlated only about r = 0.9 with the original values at the sightings. Vector data can be transformed exactly, so we transform the points and polygons to the raster’s CRS for each extraction instead.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove2_zmax_10m.tif"</span>))</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(lidar) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove5_zmax_10m.tif"</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(lidar) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove5"</span>, <span class="st">"zmax"</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>LIDAR_CRS <span class="ot">&lt;-</span> <span class="fu">crs</span>(lidar)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>lidar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -492,8 +492,8 @@ size        : 5866, 10899, 2  (nrow, ncol, nlyr)
 resolution  : 10, 10  (x, y)
 extent      : 352880, 461870, 5595030, 5653690  (xmin, xmax, ymin, ymax)
 coord. ref. : NAD83(CSRS) / UTM zone 14N (EPSG:3158)
-source      : lidar_pabove2_zmax_10m.tif
-names       : pabove2, zmax
+source      : lidar_pabove5_zmax_10m.tif
+names       : pabove5, zmax
 min values  :       0,    0
 max values  :     100,  199</code></pre>
 </div>
@@ -504,10 +504,10 @@ max values  :     100,  199</code></pre>
 <div id="fig-rasters" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rasters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="covariates_files/figure-html/fig-rasters-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy height in metres (right)."><img src="covariates_files/figure-html/fig-rasters-1.png" class="img-fluid figure-img" width="960"></a>
+<a href="covariates_files/figure-html/fig-rasters-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Percentage of lidar returns above 5 m (left) and maximum canopy height in metres (right)."><img src="covariates_files/figure-html/fig-rasters-1.png" class="img-fluid figure-img" width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rasters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy height in metres (right).
+Figure&nbsp;1: Percentage of lidar returns above 5 m (left) and maximum canopy height in metres (right).
 </figcaption>
 </figure>
 </div>
@@ -521,18 +521,18 @@ Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy h
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pts <span class="ot">&lt;-</span> <span class="fu">vect</span>(dist, <span class="at">geom =</span> <span class="fu">c</span>(<span class="st">"X"</span>, <span class="st">"Y"</span>), <span class="at">crs =</span> <span class="fu">paste0</span>(<span class="st">"EPSG:"</span>, LOCAL)) <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">project</span>(LIDAR_CRS)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> <span class="fu">cbind</span>(dist, <span class="fu">extract</span>(lidar, pts, <span class="at">ID =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dist[, <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dist[, <span class="fu">c</span>(<span class="st">"pabove5"</span>, <span class="st">"zmax"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>    pabove2          zmax      
- Min.   : 0.0   Min.   : 0.00  
- 1st Qu.: 7.0   1st Qu.:11.00  
- Median :19.0   Median :16.00  
- Mean   :21.2   Mean   :14.78  
- 3rd Qu.:31.0   3rd Qu.:20.00  
- Max.   :92.0   Max.   :30.00  </code></pre>
+<pre><code>    pabove5           zmax      
+ Min.   : 0.00   Min.   : 0.00  
+ 1st Qu.: 3.00   1st Qu.:11.00  
+ Median :12.00   Median :16.00  
+ Mean   :16.29   Mean   :14.78  
+ 3rd Qu.:25.00   3rd Qu.:20.00  
+ Max.   :64.00   Max.   :30.00  </code></pre>
 </div>
 </div>
-<p>We use the value of the 10 m cell the animal is in. Sighting positions are accurate to roughly 10 m, and the camera looks at the animal from the side, through the canopy around it. In RMNP, the mean cover within 30 m of the sighting fitted the detection function slightly better than the single cell (by about 3–5 AIC). Taking the mean over a small buffer (<code>exact_extract()</code> on <code>st_buffer(points, 30)</code>) is worth trying with your own data.</p>
+<p>We use the value of the 10 m cell the animal is in. Sighting positions are accurate to roughly 10 m, and the camera looks at the animal from the side, through the canopy around it. In RMNP, the mean cover within 30 m of the sighting fitted the detection function slightly better than the single cell (by about 2 AIC). Taking the mean over a small buffer (<code>exact_extract()</code> on <code>st_buffer(points, 30)</code>) is worth trying with your own data.</p>
 </section>
 <section id="segment-covariates" class="level2">
 <h2 class="anchored" data-anchor-id="segment-covariates">Segment covariates</h2>
@@ -549,13 +549,13 @@ Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy h
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(segs[, <span class="fu">names</span>(lidar)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>    pabove2           zmax      
+<pre><code>    pabove5           zmax      
  Min.   : 0.00   Min.   : 0.00  
- 1st Qu.:18.53   1st Qu.:11.47  
- Median :24.79   Median :14.13  
- Mean   :24.79   Mean   :13.70  
- 3rd Qu.:30.76   3rd Qu.:16.44  
- Max.   :65.39   Max.   :24.15  
+ 1st Qu.:13.76   1st Qu.:11.47  
+ Median :19.37   Median :14.13  
+ Mean   :19.42   Mean   :13.70  
+ 3rd Qu.:24.75   3rd Qu.:16.44  
+ Max.   :46.28   Max.   :24.15  
  NAs    :1       NAs    :1      </code></pre>
 </div>
 </div>
@@ -600,18 +600,18 @@ Figure&nbsp;1: Percentage of lidar returns above 2 m (left) and maximum canopy h
 <p>Cells with missing covariate values fall outside the lidar coverage and are dropped: predicting there would mean predicting without data.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> pred, <span class="fu">aes</span>(<span class="at">fill =</span> pabove2), <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> pred, <span class="fu">aes</span>(<span class="at">fill =</span> pabove5), <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> segs, <span class="fu">aes</span>(x, y), <span class="at">size =</span> <span class="fl">0.1</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"pabove2 (%)"</span>) <span class="sc">+</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">name =</span> <span class="st">"pabove5 (%)"</span>) <span class="sc">+</span></span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-grid" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="covariates_files/figure-html/fig-grid-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean canopy cover (percentage of returns above 2 m) per prediction cell, with the surveyed segments in white."><img src="covariates_files/figure-html/fig-grid-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="covariates_files/figure-html/fig-grid-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean canopy cover (percentage of returns above 5 m) per prediction cell, with the surveyed segments in white."><img src="covariates_files/figure-html/fig-grid-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Mean canopy cover (percentage of returns above 2 m) per prediction cell, with the surveyed segments in white.
+Figure&nbsp;2: Mean canopy cover (percentage of returns above 5 m) per prediction cell, with the surveyed segments in white.
 </figcaption>
 </figure>
 </div>

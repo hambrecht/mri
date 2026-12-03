@@ -477,7 +477,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">2 December 2026</p>
+      <p class="date-modified">3 December 2026</p>
     </div>
   </div>
     
@@ -729,7 +729,7 @@ Figure&nbsp;4: Zigzag transects within the subplots.
 <h2 class="anchored" data-anchor-id="coverage-and-effort">Coverage and effort</h2>
 <p><code>run.coverage()</code> repeats the transect generation and summarises coverage, line length and total flight distance across repetitions. We use 100 repetitions per design, run in parallel (<code>run.parallel</code> is available in the <code>dssd</code> fork). As in <code>dsims</code>, each repetition has its own random number stream, so the results after <code>set.seed()</code> are the same in parallel and in sequence.</p>
 <p>The coverage scores are computed for the truncation distance stored in the design. If you change <code>design@truncation</code> afterwards, for example to reuse a design for a platform that searches a wider strip, the stored coverage no longer applies; the <code>dssd</code> fork warns about this. Run <code>run.coverage()</code> again after any such change.</p>
-<div class="cell">
+<div class="cell" data-cache.extra="f64f2a2e17721ad0230283d18d38c3ba">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>design_full <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_full, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>design_sys <span class="ot">&lt;-</span> <span class="fu">run.coverage</span>(design_sys, <span class="at">reps =</span> <span class="dv">100</span>, <span class="at">run.parallel =</span> <span class="cn">TRUE</span>)</span>
@@ -812,13 +812,13 @@ Figure&nbsp;4: Zigzag transects within the subplots.
 </tr>
 <tr class="odd">
 <td style="text-align: left;">subplots, zigzag</td>
-<td style="text-align: right;">251.9</td>
-<td style="text-align: right;">3025.2</td>
-<td style="text-align: right;">3183.6</td>
-<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">253.1</td>
+<td style="text-align: right;">3037.2</td>
+<td style="text-align: right;">3194.3</td>
+<td style="text-align: right;">95.1</td>
 <td style="text-align: right;">0.6</td>
-<td style="text-align: right;">4.4</td>
-<td style="text-align: right;">52.1</td>
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">52.3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">segmented grid</td>
@@ -890,7 +890,7 @@ all geometries</code></pre>
 <span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>N_sub</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>plot01 plot02 plot03 plot04 plot05 plot06 plot07 plot08 plot09 plot10 
-    20     21     16     21     20     20     15     17     10     13 </code></pre>
+    20     21     16     21     20     19     14     17     10     13 </code></pre>
 </div>
 </div>
 <p><code>N_sub</code> is ordered to match the strata of the region, because <code>make.population.description()</code> matches the population sizes to the strata by position.</p>
@@ -914,7 +914,7 @@ all geometries</code></pre>
 <span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Each of the 100 repetitions generates a new population, a new set of transects and new detections, and fits the detection function. The simulations run in parallel and take a few minutes each; for your own designs, start with 20 repetitions to check the setup. With the <code>dsims</code> fork, <code>set.seed()</code> makes the whole run reproducible.</p>
-<div class="cell">
+<div class="cell" data-cache.extra="f64f2a2e17721ad0230283d18d38c3ba">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>REPS <span class="ot">&lt;-</span> <span class="dv">100</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>run <span class="ot">&lt;-</span> <span class="cf">function</span>(design, pop, analysis) {</span>
@@ -981,55 +981,55 @@ all geometries</code></pre>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">segmented grid</td>
+<td style="text-align: right;">0.157</td>
 <td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.162</td>
-<td style="text-align: right;">2.204</td>
-<td style="text-align: right;">0.156</td>
-<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.597</td>
 <td style="text-align: right;">0.146</td>
-<td style="text-align: right;">0.152</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">0.148</td>
+<td style="text-align: right;">0.146</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">segmented grid, same effort</td>
+<td style="text-align: right;">0.157</td>
 <td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.159</td>
-<td style="text-align: right;">0.257</td>
-<td style="text-align: right;">0.106</td>
-<td style="text-align: right;">0.95</td>
-<td style="text-align: right;">0.120</td>
-<td style="text-align: right;">0.107</td>
+<td style="text-align: right;">0.828</td>
+<td style="text-align: right;">0.095</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.119</td>
+<td style="text-align: right;">0.094</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">whole park, systematic</td>
-<td style="text-align: right;">0.158</td>
 <td style="text-align: right;">0.157</td>
-<td style="text-align: right;">-0.772</td>
-<td style="text-align: right;">0.117</td>
-<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">0.111</td>
+<td style="text-align: right;">0.96</td>
 <td style="text-align: right;">0.119</td>
-<td style="text-align: right;">0.118</td>
+<td style="text-align: right;">0.112</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">subplots, systematic</td>
-<td style="text-align: right;">0.160</td>
-<td style="text-align: right;">0.162</td>
-<td style="text-align: right;">1.438</td>
-<td style="text-align: right;">0.103</td>
-<td style="text-align: right;">0.98</td>
-<td style="text-align: right;">0.127</td>
-<td style="text-align: right;">0.101</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">-0.800</td>
+<td style="text-align: right;">0.094</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">0.095</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">subplots, zigzag</td>
-<td style="text-align: right;">0.160</td>
-<td style="text-align: right;">0.161</td>
-<td style="text-align: right;">0.726</td>
-<td style="text-align: right;">0.109</td>
-<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.158</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">-0.620</td>
+<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">0.96</td>
 <td style="text-align: right;">0.127</td>
 <td style="text-align: right;">0.109</td>
 <td style="text-align: right;">100</td>
@@ -1038,7 +1038,7 @@ all geometries</code></pre>
 </table>
 </div>
 </div>
-<p>With 100 repetitions, the Monte Carlo standard error of the bias is about one percentage point, so only larger differences are meaningful. The bias ranges from -0.8% to 2.2% and the RRMSE from 0.1 to 0.16. With 1.2 km spacing, the segmented grid flies the least and has the highest RRMSE (0.16). Given the same effort as the survey, its RRMSE (0.11) is close to that of systematic lines across the whole park (0.12): at equal effort, the layout of the lines matters much less than how much is flown. The remaining differences between designs are about the size of the Monte Carlo error of the RRMSE (roughly 0.01 with 100 repetitions). The subplot designs look slightly better than their effort suggests, but they are judged against the density inside the subplots, a smaller target; the next section compares all designs against the same truth. The mean CV that single surveys report is close to the empirical CV, or larger, so single surveys do not understate their uncertainty.</p>
+<p>With 100 repetitions, the Monte Carlo standard error of the bias is about one percentage point, so only larger differences are meaningful. The bias ranges from -0.8% to 0.8% and the RRMSE from 0.09 to 0.15. With 1.2 km spacing, the segmented grid flies the least and has the highest RRMSE (0.15). Given the same effort as the survey, its RRMSE (0.1) is close to that of systematic lines across the whole park (0.11): at equal effort, the layout of the lines matters much less than how much is flown. The remaining differences between designs are about the size of the Monte Carlo error of the RRMSE (roughly 0.01 with 100 repetitions). The subplot designs look slightly better than their effort suggests, but they are judged against the density inside the subplots, a smaller target; the next section compares all designs against the same truth. The mean CV that single surveys report is close to the empirical CV, or larger, so single surveys do not understate their uncertainty.</p>
 <p>Three caveats apply:</p>
 <ul>
 <li><strong>The estimate is for the subplots, not the park.</strong> To estimate abundance for the whole park from subplots, the survey data have to be modelled with a DSM, predicting from habitat covariates as in <a href="../workflow/dsm.html"><em>Fitting a density surface model</em></a>.</li>
@@ -1083,7 +1083,7 @@ all geometries</code></pre>
 <span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The true density is the number of animals in the whole park’s population of that repetition, divided by the park’s area: the quantity the summary compares the estimates of individuals with. <code>make.simulation()</code> still needs a population description for the design’s region, so the subplot simulations keep <code>pop_desc_sub</code>; the generator replaces it when the population is created.</p>
-<div class="cell">
+<div class="cell" data-cache.extra="f64f2a2e17721ad0230283d18d38c3ba">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>gen_park <span class="ot">&lt;-</span> <span class="fu">make_generator</span>(pop_descs<span class="sc">$</span>Moose, detect_constant, region)</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>gen_sub <span class="ot">&lt;-</span> <span class="fu">make_generator</span>(pop_descs<span class="sc">$</span>Moose, detect_constant, region, <span class="at">plots =</span> plots)</span>
@@ -1131,53 +1131,53 @@ all geometries</code></pre>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">segmented grid, same effort</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.159</td>
-<td style="text-align: right;">0.491</td>
-<td style="text-align: right;">0.102</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0.119</td>
-<td style="text-align: right;">0.104</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.380</td>
+<td style="text-align: right;">0.105</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">0.110</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">whole park, systematic</td>
+<td style="text-align: right;">0.157</td>
 <td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.160</td>
-<td style="text-align: right;">1.263</td>
-<td style="text-align: right;">0.094</td>
-<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.599</td>
+<td style="text-align: right;">0.096</td>
+<td style="text-align: right;">0.97</td>
 <td style="text-align: right;">0.119</td>
-<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">0.102</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">subplots, systematic</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.160</td>
-<td style="text-align: right;">1.198</td>
-<td style="text-align: right;">0.106</td>
-<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.163</td>
+<td style="text-align: right;">3.700</td>
+<td style="text-align: right;">0.116</td>
+<td style="text-align: right;">0.99</td>
 <td style="text-align: right;">0.127</td>
-<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">0.111</td>
 <td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">subplots, zigzag</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">0.158</td>
-<td style="text-align: right;">-0.099</td>
-<td style="text-align: right;">0.139</td>
-<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">0.157</td>
+<td style="text-align: right;">0.159</td>
+<td style="text-align: right;">1.457</td>
+<td style="text-align: right;">0.129</td>
+<td style="text-align: right;">0.94</td>
 <td style="text-align: right;">0.127</td>
-<td style="text-align: right;">0.144</td>
+<td style="text-align: right;">0.129</td>
 <td style="text-align: right;">100</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p>Now every row has the same truth: the moose density of the whole park. The subplot designs estimate it with a bias of 1.2% and -0.1%, so these subplots represent the park well. On the same populations, the zigzag in subplots is less precise than systematic lines in the same subplots (RRMSE 0.14 against 0.11), although it flies about the same length on effort. Because the populations are paired, the estimates of two designs can also be compared repetition by repetition:</p>
+<p>Now every row has the same truth: the moose density of the whole park. The subplot designs estimate it with a bias of 3.7% (systematic) and 1.5% (zigzag). A bias of a few percent is to be expected when a handful of subplots stands in for the whole park, and it is small compared with the RRMSE. On the same populations, systematic lines and the zigzag in the same subplots, which fly about the same length on effort, reach an RRMSE of 0.12 and 0.13. Because the populations are paired, the estimates of two designs can also be compared repetition by repetition:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>est_D <span class="ot">&lt;-</span> <span class="cf">function</span>(sim) {</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  D <span class="ot">&lt;-</span> sim<span class="sc">@</span>results<span class="sc">$</span>individuals<span class="sc">$</span>D</span>
@@ -1192,15 +1192,15 @@ all geometries</code></pre>
 <span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(paired, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  mean_difference     sd_difference sd_if_independent               cor 
-           -0.002             0.024             0.029             0.319 </code></pre>
+           -0.004             0.026             0.027             0.071 </code></pre>
 </div>
 </div>
-<p>The estimates of the two subplot designs are correlated across repetitions (r = 0.32), because they survey the same animals. The standard deviation of their difference (0.024) is therefore smaller than it would be for independent populations (0.029), and a smaller difference between designs can be detected with the same number of repetitions. The correlation is only moderate here because each design still draws its own transects and detections; the populations are the only shared part.</p>
+<p>The estimates of the two subplot designs are correlated across repetitions (r = 0.07), because they survey the same animals. The correlation is weak, because each design still draws its own transects and detections; the populations are the only shared part. The standard deviation of their difference (0.026) is therefore only a little smaller than it would be for independent populations (0.027). Pairing gains more when designs share more, for example the same transects analysed in two ways.</p>
 </section>
 <section id="how-much-effort-for-a-target-precision" class="level2">
 <h2 class="anchored" data-anchor-id="how-much-effort-for-a-target-precision">How much effort for a target precision?</h2>
 <p>A common planning question is how much flying is needed to reach a given CV. As a rule of thumb, the CV falls with the square root of effort: doubling the transect length reduces the CV by a factor of <span class="math inline">\(\sqrt{2}\)</span> <span class="citation" data-cites="buckland2015">(<a href="#ref-buckland2015" role="doc-biblioref">Buckland et al. 2015</a>)</span>. Simulation can check this for a real density surface. We fly the whole-park systematic design at several multiples of the survey’s effort, with fewer repetitions per run, and fit <span class="math inline">\(\log(\text{CV})\)</span> against <span class="math inline">\(\log(\text{effort})\)</span>.</p>
-<div class="cell">
+<div class="cell" data-cache.extra="f64f2a2e17721ad0230283d18d38c3ba">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>MULTIPLIERS <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>effort_runs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(MULTIPLIERS, <span class="cf">function</span>(m) {</span>
@@ -1219,15 +1219,15 @@ all geometries</code></pre>
 <span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>effort_cv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  multiplier   bias_pct     emp_cv    mean_cv
-1       0.25  0.4495905 0.20903495 0.24538799
-2       0.50 -3.2771420 0.14474494 0.17066458
-3       1.00 -2.3154970 0.11324184 0.11959305
-4       2.00  1.1157503 0.07130788 0.08426975</code></pre>
+1       0.25  3.4951945 0.21758067 0.23784340
+2       0.50  1.6959409 0.16005307 0.16943555
+3       1.00 -0.4821574 0.12135782 0.11900052
+4       2.00  0.6183324 0.05625422 0.08493821</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit_cv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    (Intercept) log(multiplier) 
-     -2.2528500      -0.5008938 </code></pre>
+     -2.3028218      -0.6253834 </code></pre>
 </div>
 </div>
 <div class="cell">
@@ -1254,7 +1254,7 @@ Figure&nbsp;6: Empirical CV of moose density against effort, relative to the 202
 </div>
 </div>
 </div>
-<p>The fitted slope is -0.5, close to the −0.5 of the square-root rule. To reach a CV of 0.1 for moose would take about 1.1 times the 2025 effort, or 3900 km of transect. Two cautions: the simulation assumes constant detectability and a population that does not change, so the real CV will be somewhat higher; and in this park, at very high effort, lines would come so close that their strips overlap.</p>
+<p>The fitted slope is -0.63; the square-root rule predicts −0.5. With four effort levels and 100 repetitions each, the slope is only roughly estimated. To reach a CV of 0.1 for moose would take about the same effort as in 2025, or 3500 km of transect. Two cautions: the simulation assumes constant detectability and a population that does not change, so the real CV will be somewhat higher; and in this park, at very high effort, lines would come so close that their strips overlap.</p>
 </section>
 <section id="saving" class="level2">
 <h2 class="anchored" data-anchor-id="saving">Saving</h2>

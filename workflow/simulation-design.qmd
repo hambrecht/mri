@@ -226,6 +226,7 @@ The coverage scores are computed for the truncation distance stored in the desig
 ```{r}
 #| label: run-coverage
 #| cache: true
+#| cache.extra: !expr tools::md5sum(here::here("workflow", "outputs", "simulation_setup.rds"))
 #| message: false
 set.seed(2025)
 design_full <- run.coverage(design_full, reps = 100, run.parallel = TRUE)
@@ -334,6 +335,7 @@ Each of the 100 repetitions generates a new population, a new set of transects a
 ```{r}
 #| label: simulate-designs
 #| cache: true
+#| cache.extra: !expr tools::md5sum(here::here("workflow", "outputs", "simulation_setup.rds"))
 #| warning: false
 REPS <- 100
 set.seed(2025)
@@ -428,6 +430,7 @@ The true density is the number of animals in the whole park's population of that
 ```{r}
 #| label: simulate-paired
 #| cache: true
+#| cache.extra: !expr tools::md5sum(here::here("workflow", "outputs", "simulation_setup.rds"))
 #| warning: false
 set.seed(2025)
 gen_park <- make_generator(pop_descs$Moose, detect_constant, region)
@@ -449,7 +452,7 @@ rownames(paired_results) <- NULL
 knitr::kable(paired_results, digits = 3)
 ```
 
-Now every row has the same truth: the moose density of the whole park. The subplot designs estimate it with a bias of `r round(paired_results$bias_pct[3], 1)`% and `r round(paired_results$bias_pct[4], 1)`%, so these subplots represent the park well. On the same populations, the zigzag in subplots is less precise than systematic lines in the same subplots (RRMSE `r round(paired_results$rrmse[4], 2)` against `r round(paired_results$rrmse[3], 2)`), although it flies about the same length on effort. Because the populations are paired, the estimates of two designs can also be compared repetition by repetition:
+Now every row has the same truth: the moose density of the whole park. The subplot designs estimate it with a bias of `r round(paired_results$bias_pct[3], 1)`% (systematic) and `r round(paired_results$bias_pct[4], 1)`% (zigzag). A bias of a few percent is to be expected when a handful of subplots stands in for the whole park, and it is small compared with the RRMSE. On the same populations, systematic lines and the zigzag in the same subplots, which fly about the same length on effort, reach an RRMSE of `r round(paired_results$rrmse[3], 2)` and `r round(paired_results$rrmse[4], 2)`. Because the populations are paired, the estimates of two designs can also be compared repetition by repetition:
 
 ```{r}
 #| label: paired-differences
@@ -466,7 +469,7 @@ paired <- c(mean_difference = mean(est_zz - est_sys, na.rm = TRUE),
 round(paired, 3)
 ```
 
-The estimates of the two subplot designs are correlated across repetitions (r = `r round(paired[["cor"]], 2)`), because they survey the same animals. The standard deviation of their difference (`r round(paired[["sd_difference"]], 3)`) is therefore smaller than it would be for independent populations (`r round(paired[["sd_if_independent"]], 3)`), and a smaller difference between designs can be detected with the same number of repetitions. The correlation is only moderate here because each design still draws its own transects and detections; the populations are the only shared part.
+The estimates of the two subplot designs are correlated across repetitions (r = `r round(paired[["cor"]], 2)`), because they survey the same animals. The correlation is weak, because each design still draws its own transects and detections; the populations are the only shared part. The standard deviation of their difference (`r round(paired[["sd_difference"]], 3)`) is therefore only a little smaller than it would be for independent populations (`r round(paired[["sd_if_independent"]], 3)`). Pairing gains more when designs share more, for example the same transects analysed in two ways.
 
 ## How much effort for a target precision?
 
@@ -475,6 +478,7 @@ A common planning question is how much flying is needed to reach a given CV. As 
 ```{r}
 #| label: effort-curve
 #| cache: true
+#| cache.extra: !expr tools::md5sum(here::here("workflow", "outputs", "simulation_setup.rds"))
 #| warning: false
 MULTIPLIERS <- c(0.25, 0.5, 1, 2)
 set.seed(2025)
@@ -510,7 +514,7 @@ ggplot(effort_cv, aes(multiplier, emp_cv)) +
   theme_minimal()
 ```
 
-The fitted slope is `r round(coef(fit_cv)[2], 2)`, close to the −0.5 of the square-root rule. To reach a CV of `r cv_target` for moose would take about `r round(mult_needed, 1)` times the 2025 effort, or `r round(mult_needed * effort / 1000, -2)` km of transect. Two cautions: the simulation assumes constant detectability and a population that does not change, so the real CV will be somewhat higher; and in this park, at very high effort, lines would come so close that their strips overlap.
+The fitted slope is `r round(coef(fit_cv)[2], 2)`; the square-root rule predicts −0.5. With four effort levels and 100 repetitions each, the slope is only roughly estimated. To reach a CV of `r cv_target` for moose would take `r if (round(mult_needed, 1) == 1) "about the same effort as in 2025" else paste("about", round(mult_needed, 1), "times the 2025 effort")`, or `r round(mult_needed * effort / 1000, -2)` km of transect. Two cautions: the simulation assumes constant detectability and a population that does not change, so the real CV will be somewhat higher; and in this park, at very high effort, lines would come so close that their strips overlap.
 
 ## Saving
 

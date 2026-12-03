@@ -475,7 +475,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">2 December 2026</p>
+      <p class="date-modified">3 December 2026</p>
     </div>
   </div>
     
@@ -571,8 +571,8 @@ Projected CRS: NAD83(CSRS) / Canada Atlas Lambert
 <p>A habitat DSM needs its covariates to make a prediction, so we extract them for each cell of the <code>dsims</code> grid, exactly as we did for the prediction grid: the cells are transformed to the lidar’s own CRS for the extraction (see <a href="../workflow/covariates.html#covariate-rasters"><em>Adding covariates</em></a>).</p>
 <p>A few cells lie outside the lidar coverage. For the prediction grid we dropped such cells, but a <code>dsims</code> density grid must have a value in every cell of the region. We give them the median value of the surveyed segments, so they get a typical density. The same rule fills the gaps in the canopy raster used for detectability in the later articles, so the two stay consistent.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove2_zmax_10m.tif"</span>))</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(lidar) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>lidar <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"RMNP"</span>, <span class="st">"lidar"</span>, <span class="st">"lidar_pabove5_zmax_10m.tif"</span>))</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(lidar) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pabove5"</span>, <span class="st">"zmax"</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>cell_covs <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(lidar, <span class="fu">st_transform</span>(cells, <span class="fu">crs</span>(lidar)), <span class="at">fun =</span> <span class="st">"mean"</span>, <span class="at">progress =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(cell_covs) <span class="ot">&lt;-</span> <span class="fu">names</span>(lidar)</span>
@@ -600,7 +600,7 @@ Projected CRS: NAD83(CSRS) / Canada Atlas Lambert
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(N_animals)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Moose  Deer   Elk 
-  494   619   239 </code></pre>
+  490   626   244 </code></pre>
 </div>
 </div>
 <p>This is the key step. Any model that predicts animals per cell can be converted this way: a DSM with habitat covariates, a spatial smooth, or a model fitted to a previous survey. <code>make.density()</code> can also take a fitted GAM through its <code>fitted.model</code> argument, as in the <em>Getting started</em> article. That only works for models of <code>x</code> and <code>y</code> alone, though; it cannot supply habitat covariates or a cell-specific offset.</p>
@@ -613,9 +613,9 @@ Projected CRS: NAD83(CSRS) / Canada Atlas Lambert
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>grid_check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        N    CV
-Moose 494 0.100
-Deer  619 0.121
-Elk   239 0.189</code></pre>
+Moose 490 0.100
+Deer  626 0.121
+Elk   244 0.190</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -670,9 +670,9 @@ Figure&nbsp;1: Density surfaces used for the simulations (animals per km²). Elk
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">animals =</span> <span class="fu">round</span>(N_animals), <span class="at">mean_group_size =</span> <span class="fu">round</span>(group_size, <span class="dv">2</span>), <span class="at">groups =</span> N_groups)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      animals mean_group_size groups
-Moose     494            1.52    324
-Deer      619            1.59    388
-Elk       239            2.56     94</code></pre>
+Moose     490            1.52    321
+Deer      626            1.59    392
+Elk       244            2.56     95</code></pre>
 </div>
 </div>
 </section>
@@ -691,27 +691,27 @@ Elk       239            2.56     94</code></pre>
 <span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">key =</span> key,</span>
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale =</span> scale_species,</span>
 <span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">shape =</span> <span class="cf">if</span> (key <span class="sc">==</span> <span class="st">"hr"</span>) <span class="fu">exp</span>(coefs<span class="sc">$</span>key.shape[<span class="st">"(Intercept)"</span>, <span class="st">"estimate"</span>]) <span class="cf">else</span> <span class="fu">numeric</span>(<span class="dv">0</span>),</span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta_pabove2 =</span> beta[[<span class="st">"pabove2"</span>]],</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta_pabove5 =</span> beta[[<span class="st">"pabove5"</span>]],</span>
 <span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> TRUNCATION_M</span>
 <span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(det_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>List of 5
  $ key         : chr "hn"
- $ scale       : Named num [1:3] 256 137 231
+ $ scale       : Named num [1:3] 262 137 230
   ..- attr(*, "names")= chr [1:3] "Moose" "Deer" "Elk"
  $ shape       : num(0) 
- $ beta_pabove2: num -0.00695
+ $ beta_pabove5: num -0.0092
  $ truncation  : num 272</code></pre>
 </div>
 </div>
 <p>These are the parameters of the pooled detection function fitted in <a href="../workflow/detection-function.html"><em>Estimating the detection function</em></a>, with species and lidar canopy cover as covariates.</p>
 <p>For the design comparison in the next article we use a single, constant detection function for moose, evaluated at the median canopy cover of the moose sightings. The later articles use the canopy covariate in full.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pabove2_median <span class="ot">&lt;-</span> <span class="fu">median</span>(dist<span class="sc">$</span>pabove2[dist<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Moose"</span>])</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pabove5_median <span class="ot">&lt;-</span> <span class="fu">median</span>(dist<span class="sc">$</span>pabove5[dist<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">"Moose"</span>])</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>detect_constant <span class="ot">&lt;-</span> <span class="fu">make.detectability</span>(</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">key.function =</span> det_par<span class="sc">$</span>key,</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale.param =</span> det_par<span class="sc">$</span>scale[[<span class="st">"Moose"</span>]] <span class="sc">*</span> <span class="fu">exp</span>(det_par<span class="sc">$</span>beta_pabove2 <span class="sc">*</span> pabove2_median),</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale.param =</span> det_par<span class="sc">$</span>scale[[<span class="st">"Moose"</span>]] <span class="sc">*</span> <span class="fu">exp</span>(det_par<span class="sc">$</span>beta_pabove5 <span class="sc">*</span> pabove5_median),</span>
 <span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">shape.param =</span> det_par<span class="sc">$</span>shape,</span>
 <span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">truncation =</span> det_par<span class="sc">$</span>truncation</span>
 <span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -759,7 +759,7 @@ Figure&nbsp;3: One simulated population of moose groups.
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">region =</span> region, <span class="at">density =</span> density, <span class="at">densities =</span> densities, <span class="at">pop_descs =</span> pop_descs,</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">N_animals =</span> N_animals, <span class="at">group_size =</span> group_size, <span class="at">detect_constant =</span> detect_constant,</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">det_par =</span> det_par, <span class="at">segs_median =</span> <span class="fu">sapply</span>(segs[, <span class="fu">c</span>(<span class="st">"pabove2"</span>, <span class="st">"zmax"</span>)], median),</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">det_par =</span> det_par, <span class="at">segs_median =</span> <span class="fu">sapply</span>(segs[, <span class="fu">c</span>(<span class="st">"pabove5"</span>, <span class="st">"zmax"</span>)], median),</span>
 <span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">SIM_SPECIES =</span> SIM_SPECIES, <span class="at">TRUNCATION_M =</span> TRUNCATION_M,</span>
 <span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">effort =</span> <span class="fu">sum</span>(segs<span class="sc">$</span>Effort), <span class="at">LOCAL =</span> LOCAL),</span>
 <span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">here</span>(<span class="st">"workflow"</span>, <span class="st">"outputs"</span>, <span class="st">"simulation_setup.rds"</span>)</span>

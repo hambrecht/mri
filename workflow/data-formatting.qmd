@@ -25,14 +25,18 @@ library(units)   # unit-aware lengths
 library(ggplot2) # plotting
 ```
 
-The example data can be downloaded as [`rmnp_example_data.zip`](../data/rmnp_example_data.zip) (39 MB). The following chunk downloads and unzips it into `data/RMNP/` if it is not there yet, so you can follow along from an empty project folder.
+The example data can be downloaded as [`rmnp_example_data.zip`](../data/rmnp_example_data.zip) (36 MB). The following chunk downloads and unzips it into `data/RMNP/` if it is not there yet, so you can follow along from an empty project folder.
 
 ```{r}
 #| label: get-data
-if (!file.exists(here("data", "RMNP", "RMNPsightings.csv"))) {
+# The lidar file name changed in the December 2026 update, so its absence
+# also catches data unzipped from an older copy of the zip
+lidar_file <- here("data", "RMNP", "lidar", "lidar_pabove5_zmax_10m.tif")
+if (!file.exists(lidar_file)) {
   dir.create(here("data"), showWarnings = FALSE)
   zip_file <- here("data", "rmnp_example_data.zip")
-  if (!file.exists(zip_file)) {
+  if (!file.exists(zip_file) ||
+      !"RMNP/lidar/lidar_pabove5_zmax_10m.tif" %in% unzip(zip_file, list = TRUE)$Name) {
     download.file("https://hambrecht.github.io/mri/data/rmnp_example_data.zip",
                   zip_file, mode = "wb")
   }
@@ -69,8 +73,8 @@ We read the raw files as they are: the sightings as a CSV file with the survey d
 sightings_raw <- read.csv(here("data", "RMNP", "RMNPsightings.csv"))
 transects_raw <- st_read(here("data", "RMNP", "SimpliedFlightTrack.shp"), quiet = TRUE)
 area_raw <- st_read(here("data", "RMNP", "RMNPArea.shp"), quiet = TRUE)
-lidar <- terra::rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
-names(lidar) <- c("pabove2", "zmax")
+lidar <- terra::rast(here("data", "RMNP", "lidar", "lidar_pabove5_zmax_10m.tif"))
+names(lidar) <- c("pabove5", "zmax")
 head(sightings_raw)
 ```
 

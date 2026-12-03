@@ -62,6 +62,9 @@ Quadcopter
 Segmented grid
 : A design of short, separate transect segments on a regular grid, as in Alberta helicopter surveys (10 km north–south segments). The aircraft repositions between segments.
 
+Sightability study
+: A study that measures what share of animals a survey detects, usually by checking which GPS-collared animals were seen. The result is used to correct estimates for animals that were missed.
+
 Strip transect
 : A survey along lines where every animal inside a fixed strip is assumed to be counted.
 

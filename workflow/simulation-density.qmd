@@ -92,8 +92,8 @@ A few cells lie outside the lidar coverage. For the prediction grid we dropped s
 
 ```{r}
 #| label: grid-covariates
-lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
-names(lidar) <- c("pabove2", "zmax")
+lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove5_zmax_10m.tif"))
+names(lidar) <- c("pabove5", "zmax")
 
 cell_covs <- exact_extract(lidar, st_transform(cells, crs(lidar)), fun = "mean", progress = FALSE)
 names(cell_covs) <- names(lidar)
@@ -196,7 +196,7 @@ det_par <- list(
   key = key,
   scale = scale_species,
   shape = if (key == "hr") exp(coefs$key.shape["(Intercept)", "estimate"]) else numeric(0),
-  beta_pabove2 = beta[["pabove2"]],
+  beta_pabove5 = beta[["pabove5"]],
   truncation = TRUNCATION_M
 )
 str(det_par)
@@ -208,10 +208,10 @@ For the design comparison in the next article we use a single, constant detectio
 
 ```{r}
 #| label: detectability-constant
-pabove2_median <- median(dist$pabove2[dist$Species == "Moose"])
+pabove5_median <- median(dist$pabove5[dist$Species == "Moose"])
 detect_constant <- make.detectability(
   key.function = det_par$key,
-  scale.param = det_par$scale[["Moose"]] * exp(det_par$beta_pabove2 * pabove2_median),
+  scale.param = det_par$scale[["Moose"]] * exp(det_par$beta_pabove5 * pabove5_median),
   shape.param = det_par$shape,
   truncation = det_par$truncation
 )
@@ -242,7 +242,7 @@ plot(pop, region)
 saveRDS(
   list(region = region, density = density, densities = densities, pop_descs = pop_descs,
        N_animals = N_animals, group_size = group_size, detect_constant = detect_constant,
-       det_par = det_par, segs_median = sapply(segs[, c("pabove2", "zmax")], median),
+       det_par = det_par, segs_median = sapply(segs[, c("pabove5", "zmax")], median),
        SIM_SPECIES = SIM_SPECIES, TRUNCATION_M = TRUNCATION_M,
        effort = sum(segs$Effort), LOCAL = LOCAL),
   here("workflow", "outputs", "simulation_setup.rds")

@@ -130,8 +130,8 @@ if (file.exists(here("data", "RMNP", "RMNPsightings.csv"))) {
   obs_raw <- read.csv(here("data", "RMNP", "RMNPsightings.csv"))
   tr <- st_read(here("data", "RMNP", "SimpliedFlightTrack.shp"), quiet = TRUE)
   ar <- st_read(here("data", "RMNP", "RMNPArea.shp"), quiet = TRUE)
-  lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove2_zmax_10m.tif"))
-  names(lidar) <- c("pabove2", "zmax")
+  lidar <- rast(here("data", "RMNP", "lidar", "lidar_pabove5_zmax_10m.tif"))
+  names(lidar) <- c("pabove5", "zmax")
   # The raw file flags two double counts with group size 0 ...
   res <- quiet(check_survey_data(obs_raw, tr, ar, crs = LOCAL, covariates = lidar, stop_on_fail = FALSE))
   stopifnot(status_of(res, "sightings: group size > 0") == "FAIL")
@@ -142,7 +142,7 @@ if (file.exists(here("data", "RMNP", "RMNPsightings.csv"))) {
 }
 if (file.exists(here("workflow", "outputs", "model_data.rds"))) {
   md <- readRDS(here("workflow", "outputs", "model_data.rds"))
-  res <- quiet(check_dsm_data(md$dist, md$segs, md$obs, md$pred, covariates = c("pabove2", "zmax"),
+  res <- quiet(check_dsm_data(md$dist, md$segs, md$obs, md$pred, covariates = c("pabove5", "zmax"),
                               truncation = md$TRUNCATION_M, stop_on_fail = FALSE))
   stopifnot(!any(res$status == "FAIL"))
 }
