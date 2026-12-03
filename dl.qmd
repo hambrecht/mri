@@ -6,6 +6,10 @@ title: "Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned 
 
 **Published**: *Ecological Informatics* 99, 104068 (2026). [doi.org/10.1016/j.ecoinf.2026.104068](https://doi.org/10.1016/j.ecoinf.2026.104068)
 
+**Dataset**: [doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687)
+
+**Code**: [github.com/higo522/LT-DETR](https://github.com/higo522/LT-DETR)
+
 **Keywords**: *Alces alces*, *Odocoileus* spp., object detection, deep learning, thermal imagery, UAV, wildlife monitoring
 
 ---
@@ -64,7 +68,7 @@ Three further questions were examined: whether detection accuracy varies with th
 
 The transformer detector outperformed the CNN detector across all evaluated metrics. LT-DETR achieved approximately 29% higher precision and 17% higher recall than YOLOv11, with comparable margins on other measures. In operational terms, approximately three quarters of the detections produced by LT-DETR corresponded to real animals, compared with slightly over half for YOLOv11. This advantage is consistent with the characteristics of the imagery: at 120 m altitude, thermal signatures provide limited shape and texture information, conditions under which global contextual reasoning offers an advantage over the local feature extraction on which CNN detectors rely.
 
-Pretraining conferred substantial benefit despite the difference between source and target domains. A model trained from random initialisation achieved considerably lower accuracy than the equivalent model initialised from pretrained weights, even though pretraining was performed on natural scene imagery rather than thermal aerial imagery. Pretraining also accelerated convergence, reducing training time substantially. This benefit was realised only when both the feature extraction backbone and the detection head were pretrained; pretraining the backbone alone produced no reliable improvement.
+Pretraining conferred substantial benefit despite the difference between source and target domains. A model trained from random initialisation achieved considerably lower accuracy than the equivalent model initialised from pretrained weights, even though pretraining was performed on natural scene imagery rather than thermal aerial imagery. Pretraining also accelerated convergence, reducing training time about tenfold. This benefit was realised only when both the feature extraction backbone and the detection head were pretrained; pretraining the backbone alone produced no reliable improvement.
 
 Model performance did not scale with model size. Accuracy improved from the small to the large YOLOv11 variant, then declined for the extra-large variant, which performed comparably to the smallest model tested. Larger models require correspondingly larger training datasets to realise their additional capacity, and appear to overfit when applied to specialised datasets of limited size. Performance rankings reported on generic benchmark datasets therefore do not necessarily transfer to applications of this kind.
 
@@ -84,7 +88,7 @@ Detection performance differed markedly between species. Recall was approximatel
 
 The principal constraint on further improvement is the quantity and diversity of training data. The present dataset contained only 14 individual moose, and expanding coverage across additional individuals, seasons, and landscapes represents the most substantial opportunity for improvement.
 
-Two further considerations bear on operational deployment. Footage analysed here was collected following pilot detection and manual framing of targets, and frames containing severely degraded or indistinguishable animals were excluded during quality control. Reported accuracy therefore reflects performance on human-selected clips rather than continuous survey footage, and evaluation on complete unfiltered flights is required before these methods can directly support population monitoring. In addition, the models operate on individual still frames. Linking detections across consecutive video frames would enable individual animals to be tracked rather than simply detected, which is necessary to convert frame-level detections into the abundance estimates required for management.
+Two further considerations bear on operational deployment. Footage analysed here was collected following pilot detection and manual framing of targets, and frames containing severely degraded or indistinguishable animals were excluded during quality control. Reported accuracy therefore reflects performance on human-selected clips rather than continuous survey footage, and evaluation on complete unfiltered flights is required before these methods can directly support population monitoring. In addition, the models operate on individual still frames. Linking detections across consecutive video frames would enable individual animals to be tracked rather than simply detected, which is necessary to convert frame-level detections into the abundance estimates required for management. A follow-up study is testing such tracking on colour video from the [Riding Mountain survey](rmnp.qmd) (see [Supporting research](sim.qmd)).
 
 The dataset and trained models from this study are publicly available.
 
@@ -93,3 +97,5 @@ The dataset and trained models from this study are publicly available.
 Goto, H., Coops, N. C., Stenhouse, G., Yi, K. M., Hambrecht, L., & Solmundson, K. (2026). Automated detection of moose and deer in thermal imagery using unmanned aerial vehicles and deep learning. *Ecological Informatics*, 99, 104068. [https://doi.org/10.1016/j.ecoinf.2026.104068](https://doi.org/10.1016/j.ecoinf.2026.104068)
 
 Dataset: [https://doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687)
+
+Code: [https://github.com/higo522/LT-DETR](https://github.com/higo522/LT-DETR)

@@ -1093,7 +1093,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="automated-detection">Automated detection</h3>
 <p>A study of thermal video from fixed-wing drone surveys in Manitoba compared two detectors. Both were trained on some survey days and tested on days they had not seen, which is how they would be used in practice. <span class="ev ev-field">Field</span></p>
 <table class="caption-top table">
-<caption>From <a href="../dl.html">Deep learning</a>.</caption>
+<caption>Averages over survey days the models were not trained on. From <a href="../dl.html">Deep learning</a>.</caption>
 <thead>
 <tr class="header">
 <th></th>
@@ -1103,24 +1103,44 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Detections that were real animals (precision)</td>
+<td><strong>Precision:</strong> detections that were real animals</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Moose</td>
+<td>72%</td>
+<td>55%</td>
+</tr>
+<tr class="odd">
+<td>Deer</td>
+<td>77%</td>
+<td>61%</td>
+</tr>
+<tr class="even">
+<td>Both species</td>
 <td>75%</td>
 <td>58%</td>
 </tr>
+<tr class="odd">
+<td><strong>Recall:</strong> animals found</td>
+<td></td>
+<td></td>
+</tr>
 <tr class="even">
-<td>Animals found (recall)</td>
+<td>Moose</td>
+<td>70%</td>
 <td>62%</td>
-<td>53%</td>
 </tr>
 <tr class="odd">
-<td>Moose found</td>
-<td>about 70%</td>
-<td></td>
+<td>Deer</td>
+<td>54%</td>
+<td>44%</td>
 </tr>
 <tr class="even">
-<td>Deer found</td>
-<td>about 54%</td>
-<td></td>
+<td>Both species</td>
+<td>62%</td>
+<td>53%</td>
 </tr>
 </tbody>
 </table>
@@ -1130,6 +1150,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Accuracy varied between survey days with canopy, background and light.</li>
 <li>The footage had already been framed by the pilot on each animal.</li>
 </ul>
+<p>A count from video needs each animal once, not once per frame. A follow-up study, still in progress, links the detections in the colour video from Riding Mountain into one track per animal. In early results, the tracker followed 35 of 36 moose and elk and gave the right species on 41 of 44 tracks. Its main error was counting an animal twice: tracks broke when the camera zoomed out or the animal passed behind trees as the drone circled. <span class="ev ev-field">Field</span></p>
 </section>
 <section id="footage-what-to-do" class="level3">
 <h3 class="anchored" data-anchor-id="footage-what-to-do">Recommendations</h3>
@@ -1137,14 +1158,15 @@ ul.task-list li input[type="checkbox"] {
 <li><span class="action">Have people review all footage; use automated detection only as an aid.</span> It can flag likely animals and skip empty footage, but reviewers must confirm each flag and still look for the animals it misses: the best model missed about 4 in 10 and confused moose with deer. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Test any model on your own footage</span>, from survey days it was not trained on. Results from one area or season do not transfer automatically. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Don’t pick the biggest model.</span> Mid-sized models did better than the largest one on a dataset of this size. <span class="ev ev-field">Field</span></li>
-<li><span class="action">Account for animals the process misses.</span> Missed detections, by people or AI, need to be estimated (for example in the detection function) before counts become population estimates. <span class="ev ev-field">Field</span></li>
+<li><span class="action">Uncertainty estimation.</span> Missed detections, by people or AI, need to be estimated (for example in the detection function) and carried into the uncertainty of the population estimate. <span class="ev ev-field">Field</span></li>
 </ul>
-<p>The dataset and trained models are public: <a href="https://doi.org/10.5281/zenodo.20018687">doi.org/10.5281/zenodo.20018687</a>.</p>
+<p>The dataset and trained models are public: <a href="https://doi.org/10.5281/zenodo.20018687">doi.org/10.5281/zenodo.20018687</a>. The code is at <a href="https://github.com/higo522/LT-DETR">github.com/higo522/LT-DETR</a>.</p>
 </section>
 <section id="knowledge-gaps-3" class="level3">
 <h3 class="anchored" data-anchor-id="knowledge-gaps-3">Knowledge gaps</h3>
 <ul>
 <li><strong>AI on continuous video.</strong> The detectors were tested on clips framed by the pilot on each animal, not on full survey video. Running them on complete flights that people have also reviewed in full would measure how many animals they find and miss.</li>
+<li><strong>Counting each animal once.</strong> Automated tracking still splits some animals into two tracks and counts them twice. Comparing its counts with reviewers’ counts on complete flights would show whether it can count groups reliably.</li>
 <li><strong>Review time.</strong> The hours of review needed per flight hour have not been measured, nor how much AI screening reduces them. Logging reviewer hours per flight hour in the next surveys, with and without AI flagging, would measure both.</li>
 </ul>
 </section>

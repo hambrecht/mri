@@ -30,7 +30,7 @@ Step-by-step code to design, simulate and analyse a drone survey.
 :::
 :::
 
-Theme 4 focuses on examining how historical and current forest management practices, along with conservation efforts aimed at species such as woodland caribou, impact moose populations and their habitat in Alberta. It assesses the feasibility and potential of unmanned aerial systems (drones) for wildlife surveys compared with current survey methods, across four objectives:
+The Moose Research Initiative examines how historical and current forest management practices, along with conservation efforts aimed at species such as woodland caribou, affect moose populations and their habitat in Alberta. Theme 4 addresses the need for better methods to monitor moose in forested landscapes. It assesses the feasibility and potential of unmanned aerial systems (drones) for wildlife surveys compared with current survey methods, across four objectives:
 
 1. Statistical validity of different drone data acquisition flight plans
 2. Validation of detection of moose on snow using thermal / RGB cameras
@@ -52,7 +52,7 @@ Theme 4 focuses on examining how historical and current forest management practi
 
 ## Acknowledgements
 
-This work was carried out at the Integrated Remote Sensing Studio (IRSS), University of British Columbia, as part of the Moose Research Initiative with fRI Research and the Government of Alberta. It was funded by the [Forest Resource Improvement Association of Alberta](https://friaa.ab.ca/) (FRIAA, grant FRI-24-08). We thank Kanwar Johal of [Superwake](https://www.superwake.ca/), whose team flew the 2025 Riding Mountain National Park survey, for facilitating access to the data and for generous support throughout, including many calls to answer our questions about the survey.
+This work was carried out at the Integrated Remote Sensing Studio (IRSS), University of British Columbia, as part of the Moose Research Initiative with fRI Research and the Government of Alberta. It was funded by the [Forest Resource Improvement Association of Alberta](https://friaa.ab.ca/) (FRIAA, grant FRI-24-08). We thank Kanwar Johal of [Superwake](https://www.superwake.ca/), whose team flew the 2025 Riding Mountain National Park survey, for facilitating access to the data and for generous support throughout, including many calls to answer our questions about the survey. We also thank Dan Farr, Brett Sarchuk and Mike Russell of the Government of Alberta, Laura Finnegan of fRI Research, Philip DeWitt of the Ontario Ministry of Natural Resources, Jason Airst of the Nova Scotia Department of Natural Resources, and Amy Wotherspoon of IRSS.
 
 The [R workflow](workflow/index.qmd) builds directly on the case studies and package articles published by the team behind [distancesampling.org](https://distancesampling.org) at the Centre for Research into Ecological and Environmental Modelling (CREEM), University of St Andrews. We thank Laura Marshall for discussing the code contributions to `dsims` and `dssd`. We also thank Stephen Buckland, who with co-authors quite literally wrote the book on distance sampling (Buckland et al. 2015, *Distance Sampling: Methods and Applications*, Springer).
 

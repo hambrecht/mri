@@ -18,30 +18,37 @@ A study of thermal video from fixed-wing drone surveys in Manitoba compared two 
 
 | | Best model (transformer, LT-DETR) | Common model (YOLOv11) |
 |---|---|---|
-| Detections that were real animals (precision) | 75% | 58% |
-| Animals found (recall) | 62% | 53% |
-| Moose found | about 70% | |
-| Deer found | about 54% | |
+| **Precision:** detections that were real animals | | |
+| Moose | 72% | 55% |
+| Deer | 77% | 61% |
+| Both species | 75% | 58% |
+| **Recall:** animals found | | |
+| Moose | 70% | 62% |
+| Deer | 54% | 44% |
+| Both species | 62% | 53% |
 
-: From [Deep learning](../dl.qmd).
+: Averages over survey days the models were not trained on. From [Deep learning](../dl.qmd).
 
 - Moose were more often labelled as deer than missed. Deer were missed in groups and confused with logs, rocks and fences.
 - Both models undercounted deer. A count from AI alone would be biased, and biased differently for each species.
 - Accuracy varied between survey days with canopy, background and light.
 - The footage had already been framed by the pilot on each animal.
 
+A count from video needs each animal once, not once per frame. A follow-up study, still in progress, links the detections in the colour video from Riding Mountain into one track per animal. In early results, the tracker followed 35 of 36 moose and elk and gave the right species on 41 of 44 tracks. Its main error was counting an animal twice: tracks broke when the camera zoomed out or the animal passed behind trees as the drone circled. [Field]{.ev .ev-field}
+
 ## Recommendations {#footage-what-to-do}
 
 - [Have people review all footage; use automated detection only as an aid.]{.action} It can flag likely animals and skip empty footage, but reviewers must confirm each flag and still look for the animals it misses: the best model missed about 4 in 10 and confused moose with deer. [Field]{.ev .ev-field}
 - [Test any model on your own footage]{.action}, from survey days it was not trained on. Results from one area or season do not transfer automatically. [Field]{.ev .ev-field}
 - [Don't pick the biggest model.]{.action} Mid-sized models did better than the largest one on a dataset of this size. [Field]{.ev .ev-field}
-- [Account for animals the process misses.]{.action} Missed detections, by people or AI, need to be estimated (for example in the detection function) before counts become population estimates. [Field]{.ev .ev-field}
+- [Uncertainty estimation.]{.action} Missed detections, by people or AI, need to be estimated (for example in the detection function) and carried into the uncertainty of the population estimate. [Field]{.ev .ev-field}
 
-The dataset and trained models are public: [doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687).
+The dataset and trained models are public: [doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687). The code is at [github.com/higo522/LT-DETR](https://github.com/higo522/LT-DETR).
 
 ## Knowledge gaps
 
 - **AI on continuous video.** The detectors were tested on clips framed by the pilot on each animal, not on full survey video. Running them on complete flights that people have also reviewed in full would measure how many animals they find and miss.
+- **Counting each animal once.** Automated tracking still splits some animals into two tracks and counts them twice. Comparing its counts with reviewers' counts on complete flights would show whether it can count groups reliably.
 - **Review time.** The hours of review needed per flight hour have not been measured, nor how much AI screening reduces them. Logging reviewer hours per flight hour in the next surveys, with and without AI flagging, would measure both.
 
 ## Evidence

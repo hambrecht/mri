@@ -2,7 +2,7 @@
 title: "Supporting research"
 ---
 
-The [best practice guide](guide/index.qmd) draws on four completed studies and one in progress. Each page below summarises one study in plain language, with its methods, results and limits.
+The [best practice guide](guide/index.qmd) draws on four completed studies and two in progress. Each page below summarises one study in plain language, with its methods, results and limits.
 
 ## [Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose](sim_multiplatform.qmd)
 
@@ -20,16 +20,22 @@ Manuscript in revision, *Journal for Nature Conservation*. Hambrecht, Coops, Ste
 
 A full-scale thermal drone survey of a 2,969 km² park. Detection of moose, elk and deer measured against lidar, satellite and visual canopy data.
 
-Manuscript submitted, *The Journal of Wildlife Management*. Hambrecht, Coops, Stenhouse.
+Manuscript in review, *The Journal of Wildlife Management*. Hambrecht, Coops, Stenhouse.
 
 ## [From Manitoba to Alberta: what would a drone survey deliver?](alberta.qmd)
 
 What the drone detection measured in Riding Mountain would mean for a survey of a real Alberta Wildlife Management Unit, compared with the helicopter. Work in progress.
 
-Analysis under way. Hambrecht, Coops, Stenhouse.
+Manuscript in preparation. Hambrecht, Coops, Stenhouse.
 
 ## [Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning](dl.qmd)
 
 Two deep learning detectors tested on thermal footage of moose and deer from new survey days. A screening aid, not yet a counter.
 
-*Ecological Informatics* (2026). Goto, Coops, Stenhouse, Yi, Hambrecht, Solmundson.
+*Ecological Informatics* (2026). Goto, Coops, Stenhouse, Yi, Hambrecht, Solmundson. [Dataset](https://doi.org/10.5281/zenodo.20018687), [code](https://github.com/higo522/LT-DETR).
+
+## Tracking-by-detection framework for tracking moose and elk in UAV video
+
+A detector and a tracker applied to the colour video from Riding Mountain, so that each animal is counted once and its species is identified along its whole track. Work in progress.
+
+Manuscript in preparation. Goto, Coops, Stenhouse, Yi, Hambrecht.

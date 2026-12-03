@@ -13,7 +13,7 @@ subtitle: "How canopy affects drone detection of moose, elk and deer"
 
 ## In brief
 
-A fixed-wing drone with a gimbal-mounted thermal and colour camera surveyed all of Riding Mountain National Park, Manitoba (2,969 km²), in February 2025. Distance sampling produced population estimates for moose, elk, deer, bison and wolves from one survey. The drone's effective search strip was about 181 m on each side, close to what the simulations assumed. Detection fell with canopy density measured by airborne lidar. A 30 m satellite canopy map added nothing beyond species, and canopy estimated from the video did worse.
+A fixed-wing drone with a gimbal-mounted thermal and colour camera surveyed all of Riding Mountain National Park, Manitoba (2,969 km²), in February and March 2025. Distance sampling produced population estimates for moose, elk, deer, bison and wolves from one survey. The drone's effective search strip was about 181 m on each side, close to what the simulations assumed. Detection fell with canopy density measured by airborne lidar. A 30 m satellite canopy map added nothing beyond species, and canopy estimated from the video did worse.
 
 ## The survey
 
