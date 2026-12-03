@@ -14,7 +14,7 @@ After the flights, the video has to become a list of detections, each with speci
 
 ## Automated detection
 
-A study of thermal video from fixed-wing drone surveys in Manitoba compared two detectors. Both were trained on some survey days and tested on days they had not seen, which is how they would be used in practice. [Field]{.ev .ev-field}
+A study of thermal imagery from fixed-wing drone surveys in Manitoba compared two detectors. Both were trained on some survey days and tested on days they had not seen, which is how they would be used in practice. [Field]{.ev .ev-field}
 
 | | Best model (transformer, LT-DETR) | Common model (YOLOv11) |
 |---|---|---|
@@ -31,7 +31,7 @@ A study of thermal video from fixed-wing drone surveys in Manitoba compared two 
 
 - Moose were more often labelled as deer than missed. Deer were missed in groups and confused with logs, rocks and fences.
 - Both models undercounted deer. A count from AI alone would be biased, and biased differently for each species.
-- Accuracy varied between survey days with canopy, background and light.
+- Accuracy varied between survey days with canopy and background.
 - The footage had already been framed by the pilot on each animal.
 
 A count from video needs each animal once, not once per frame. A follow-up study, still in progress, links the detections in the colour video from Riding Mountain into one track per animal. In early results, the tracker followed 35 of 36 moose and elk and gave the right species on 41 of 44 tracks. Its main error was counting an animal twice: tracks broke when the camera zoomed out or the animal passed behind trees as the drone circled. [Field]{.ev .ev-field}
