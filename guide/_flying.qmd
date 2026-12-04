@@ -3,7 +3,7 @@
 **In short:** most of the helicopter survey protocol still applies. Survey in winter, record exact positions, and never leave gaps in the transect line. What changes are the crew roles, the recording (video instead of data sheets) and the flight procedure at each detection.
 :::
 
-With the platform and total transect length set, this chapter covers the survey itself: timing, crew, approvals, and what to do at each detection. It follows the topics of the Alberta protocol manual for helicopter distance sampling surveys, so you can compare the two.^[Alberta Environment and Parks (2016). Aerial Ungulate Surveys Using Distance Sampling Techniques: Protocol Manual. Environmental Monitoring and Science Division, Government of Alberta, Edmonton. Not publicly available.]
+With the platform and total transect length set, this chapter covers the survey itself: timing, crew, approvals, and what to do at each detection. It follows the topics of the Alberta protocol manual for helicopter distance sampling surveys, so you can compare the two.^[Alberta Environment and Parks (2016). Aerial ungulate surveys using distance sampling techniques – protocol manual. Environmental Monitoring and Science Division, Government of Alberta, Edmonton. <https://open.alberta.ca/dataset/71c53d7b-0802-4800-9f95-0520b64b63c2/resource/ee933caa-bfc7-4334-a4d0-6085ebf198e7/download/aep-aerial-ungulate-surveys-using-distance-sampling-2016.pdf>]
 
 ## Survey timing
 

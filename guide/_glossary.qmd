@@ -65,6 +65,9 @@ Segmented grid
 Sightability study
 : A study that measures what share of animals a survey detects, usually by checking which GPS-collared animals were seen. The result is used to correct estimates for animals that were missed.
 
+Step-stare
+: A way of scanning with a gimbal camera: instead of sweeping continuously, the camera points at a series of fixed positions across the strip and holds each one briefly.^[Lavigne, V., & Ricard, B. (2005). Step-stare image gathering for high-resolution targeting. Advanced Sensory Payloads for UAV, Meeting Proceedings RTO-MP-SET-092(17), 17-1–17-14.]
+
 Strip transect
 : A survey along lines where every animal inside a fixed strip is assumed to be counted.
 

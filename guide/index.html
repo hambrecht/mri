@@ -391,7 +391,7 @@ ul.task-list li input[type="checkbox"] {
      The "Last updated" date (guide-updated) comes from guide/_metadata.yml,
      written at each render by _tools/last_updated.R. -->
 <p><strong>Authors</strong>: Leonard Hambrecht, Hiroto Goto, Nicholas C. Coops, Gord Stenhouse</p>
-<p><strong>Published</strong>: Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. Version 1.0, last updated 3 December 2026.</p>
+<p><strong>Published</strong>: Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. Version 1.0, last updated 4 December 2026.</p>
 <p><strong>Funding</strong>: <a href="https://friaa.ab.ca/">Forest Resource Improvement Association of Alberta</a> (FRIAA), grant FRI-24-08.</p>
 <p><strong>Code</strong>: <a href="../workflow/index.html">R workflow</a> (the analysis steps with example data)</p>
 <p><strong>PDF</strong>: <a href="drone-survey-guide.pdf">Download the guide as PDF</a></p>
@@ -806,7 +806,7 @@ ul.task-list li input[type="checkbox"] {
 <aside id="footnotes-4" class="footnotes footnotes-end-of-section" role="doc-footnote">
 <hr>
 <ol start="4">
-<li id="fn4"><p>Alberta Environment and Parks (2016). Aerial Ungulate Surveys Using Distance Sampling Techniques: Protocol Manual. Environmental Monitoring and Science Division, Government of Alberta, Edmonton. Not publicly available.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Alberta Environment and Parks (2016). Aerial ungulate surveys using distance sampling techniques – protocol manual. Environmental Monitoring and Science Division, Government of Alberta, Edmonton. <a href="https://open.alberta.ca/dataset/71c53d7b-0802-4800-9f95-0520b64b63c2/resource/ee933caa-bfc7-4334-a4d0-6085ebf198e7/download/aep-aerial-ungulate-surveys-using-distance-sampling-2016.pdf" class="uri">https://open.alberta.ca/dataset/71c53d7b-0802-4800-9f95-0520b64b63c2/resource/ee933caa-bfc7-4334-a4d0-6085ebf198e7/download/aep-aerial-ungulate-surveys-using-distance-sampling-2016.pdf</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
 </section>
@@ -1305,6 +1305,18 @@ ul.task-list li input[type="checkbox"] {
 <td>Log reviewer hours per flight hour, with and without AI flagging, and test AI on complete flights that people have also reviewed in full</td>
 </tr>
 <tr class="odd">
+<td>How well does AI detect animals live, with a step-stare camera?</td>
+<td>Detection, and so the estimate, depends on the search method</td>
+<td>Not measured. The field detection function is for an operator sweeping the camera; AI was tested only on footage after the flight (<a href="#footage">Footage review and automated detection</a>)</td>
+<td>Fly the same transects with live AI and a step-stare camera and with an operator, and fit a detection function to each</td>
+</tr>
+<tr class="even">
+<td>Do drone surveys work in mountains and other rugged terrain?</td>
+<td>Much ungulate range is rugged</td>
+<td>Not tested. Field data come from Riding Mountain only; operators report lost video links in rugged terrain (<a href="#platform">Platform and camera</a>)</td>
+<td>Survey trials in a mountainous unit, testing detection and animal positions against slope and terrain</td>
+</tr>
+<tr class="odd">
 <td>Which temperatures, times of day and snow conditions give the best thermal contrast?</td>
 <td>Survey planning</td>
 <td>Colder is better; the best temperature range, time of day and snow conditions have not been tested (<a href="#flying">Flying the survey</a>)</td>
@@ -1413,6 +1425,10 @@ A design of short, separate transect segments on a regular grid, as in Alberta h
 <dd>
 A study that measures what share of animals a survey detects, usually by checking which GPS-collared animals were seen. The result is used to correct estimates for animals that were missed.
 </dd>
+<dt>Step-stare</dt>
+<dd>
+A way of scanning with a gimbal camera: instead of sweeping continuously, the camera points at a series of fixed positions across the strip and holds each one briefly.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>
+</dd>
 <dt>Strip transect</dt>
 <dd>
 A survey along lines where every animal inside a fixed strip is assumed to be counted.
@@ -1428,6 +1444,12 @@ Transect lines that zigzag across the survey area, so the aircraft does not have
 </dl>
 
 
+<aside id="footnotes-8" class="footnotes footnotes-end-of-section" role="doc-footnote">
+<hr>
+<ol start="13">
+<li id="fn13"><p>Lavigne, V., &amp; Ricard, B. (2005). Step-stare image gathering for high-resolution targeting. Advanced Sensory Payloads for UAV, Meeting Proceedings RTO-MP-SET-092(17), 17-1–17-14.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
