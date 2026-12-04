@@ -23,6 +23,7 @@ project:
     - workflow/simulation-design.qmd
     - workflow/simulation-detectability.qmd
     - workflow/simulation-multispecies.qmd
+    - workflow/lt-detr-walkthrough.ipynb
 
 website:
   title: "Moose Research Initiative — Theme 4"
@@ -90,29 +91,35 @@ website:
             href: alberta.qmd
           - text: "Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning"
             href: dl.qmd
-      - section: "R Workflow"
+      - section: "Code Workflows"
         href: workflow/index.qmd
         contents:
-          - text: "Formatting survey data"
-            href: workflow/data-formatting.qmd
-          - text: "Covariates and prediction grid"
-            href: workflow/covariates.qmd
-          - text: "Detection function"
-            href: workflow/detection-function.qmd
-          - text: "Density surface model"
-            href: workflow/dsm.qmd
-          - text: "Abundance and uncertainty"
-            href: workflow/abundance.qmd
-          - section: "Survey simulation"
+          - section: "R: distance sampling"
             contents:
-              - text: "From DSM to simulation"
-                href: workflow/simulation-density.qmd
-              - text: "Survey designs with subplots"
-                href: workflow/simulation-design.qmd
-              - text: "Spatially varying detectability"
-                href: workflow/simulation-detectability.qmd
-              - text: "Multi-species survey"
-                href: workflow/simulation-multispecies.qmd
+              - text: "Formatting survey data"
+                href: workflow/data-formatting.qmd
+              - text: "Covariates and prediction grid"
+                href: workflow/covariates.qmd
+              - text: "Detection function"
+                href: workflow/detection-function.qmd
+              - text: "Density surface model"
+                href: workflow/dsm.qmd
+              - text: "Abundance and uncertainty"
+                href: workflow/abundance.qmd
+              - section: "Survey simulation"
+                contents:
+                  - text: "From DSM to simulation"
+                    href: workflow/simulation-density.qmd
+                  - text: "Survey designs with subplots"
+                    href: workflow/simulation-design.qmd
+                  - text: "Spatially varying detectability"
+                    href: workflow/simulation-detectability.qmd
+                  - text: "Multi-species survey"
+                    href: workflow/simulation-multispecies.qmd
+          - section: "Python: automated detection"
+            contents:
+              - text: "LT-DETR walkthrough"
+                href: workflow/lt-detr-walkthrough.ipynb
 
   page-footer:
     left: "Moose Research Initiative — Theme 4"

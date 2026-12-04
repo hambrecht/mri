@@ -43,7 +43,7 @@ A count from video needs each animal once, not once per frame. A follow-up study
 - [Don't pick the biggest model.]{.action} Mid-sized models did better than the largest one on a dataset of this size. [Field]{.ev .ev-field}
 - [Uncertainty estimation.]{.action} Missed detections, by people or AI, need to be estimated (for example in the detection function) and carried into the uncertainty of the population estimate. [Field]{.ev .ev-field}
 
-The dataset and trained models are public: [doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687). The code is at [github.com/higo522/LT-DETR](https://github.com/higo522/LT-DETR).
+The dataset and trained models are public: [doi.org/10.5281/zenodo.20018687](https://doi.org/10.5281/zenodo.20018687). The code is at [github.com/higo522/LT-DETR](https://github.com/higo522/LT-DETR), and a [notebook](../workflow/lt-detr-walkthrough.ipynb) walks through it.
 
 ## Knowledge gaps
 

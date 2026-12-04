@@ -46,7 +46,7 @@ format-links: false
 
 **Funding**: [Forest Resource Improvement Association of Alberta](https://friaa.ab.ca/) (FRIAA), grant FRI-24-08.
 
-**Code**: [R workflow](../workflow/index.qmd) (the analysis steps with example data)
+**Code**: [Code workflows](../workflow/index.qmd) (survey analysis in R and automated detection in Python, with example data)
 
 **PDF**: [Download the guide as PDF](drone-survey-guide.pdf)
 

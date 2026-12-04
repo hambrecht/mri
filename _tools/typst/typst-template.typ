@@ -148,7 +148,7 @@
     Hambrecht, L., Goto, H., Coops, N. C., & Stenhouse, G. (2026). Drones for moose and ungulate surveys: a best practice guide. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. #link("https://hambrecht.github.io/mri/guide/")
 
     *Online version:* #link("https://hambrecht.github.io/mri/guide/") \
-    *Supporting research and R workflow:* #link("https://hambrecht.github.io/mri/")
+    *Supporting research and code workflows:* #link("https://hambrecht.github.io/mri/")
 
     *Cover photo:* Tom Koerner, U.S. Fish and Wildlife Service, "Moose at Seedskadee National Wildlife Refuge" (public domain, via Wikimedia Commons), background removed.
 

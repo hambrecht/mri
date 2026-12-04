@@ -9,7 +9,7 @@ local BASE = "guide/" -- folder of the page being converted, relative to the sit
 local function resolve(target)
   if target:match("^#") or target:match("^%a[%w+.-]*:") then return target end
   local path, frag = target:match("^([^#]*)(#?.*)$")
-  path = path:gsub("%.qmd$", ".html")
+  path = path:gsub("%.qmd$", ".html"):gsub("%.ipynb$", ".html")
   local parts = {}
   for p in (BASE .. path):gmatch("[^/]+") do
     if p == ".." then table.remove(parts) elseif p ~= "." then table.insert(parts, p) end

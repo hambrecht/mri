@@ -271,12 +271,18 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../workflow/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-3-label">R Workflow</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: R Workflow">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Code Workflows</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: Code Workflows">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">R: distance sampling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../workflow/data-formatting.html" class="sidebar-item-text sidebar-link">
@@ -309,10 +315,10 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Survey simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Survey simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../workflow/simulation-density.html" class="sidebar-item-text sidebar-link">
@@ -335,6 +341,22 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="../workflow/simulation-multispecies.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Multi-species survey</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Python: automated detection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/lt-detr-walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LT-DETR walkthrough</span></a>
   </div>
 </li>
       </ul>
@@ -393,7 +415,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Authors</strong>: Leonard Hambrecht, Hiroto Goto, Nicholas C. Coops, Gord Stenhouse</p>
 <p><strong>Published</strong>: Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. Version 1.0, last updated 4 December 2026.</p>
 <p><strong>Funding</strong>: <a href="https://friaa.ab.ca/">Forest Resource Improvement Association of Alberta</a> (FRIAA), grant FRI-24-08.</p>
-<p><strong>Code</strong>: <a href="../workflow/index.html">R workflow</a> (the analysis steps with example data)</p>
+<p><strong>Code</strong>: <a href="../workflow/index.html">Code workflows</a> (survey analysis in R and automated detection in Python, with example data)</p>
 <p><strong>PDF</strong>: <a href="drone-survey-guide.pdf">Download the guide as PDF</a></p>
 <p><strong>Licence</strong>: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. You may share and adapt this guide with appropriate credit. Logos are not covered.</p>
 <section id="at-a-glance" class="level2">
@@ -1160,7 +1182,7 @@ ul.task-list li input[type="checkbox"] {
 <li><span class="action">Don’t pick the biggest model.</span> Mid-sized models did better than the largest one on a dataset of this size. <span class="ev ev-field">Field</span></li>
 <li><span class="action">Uncertainty estimation.</span> Missed detections, by people or AI, need to be estimated (for example in the detection function) and carried into the uncertainty of the population estimate. <span class="ev ev-field">Field</span></li>
 </ul>
-<p>The dataset and trained models are public: <a href="https://doi.org/10.5281/zenodo.20018687">doi.org/10.5281/zenodo.20018687</a>. The code is at <a href="https://github.com/higo522/LT-DETR">github.com/higo522/LT-DETR</a>.</p>
+<p>The dataset and trained models are public: <a href="https://doi.org/10.5281/zenodo.20018687">doi.org/10.5281/zenodo.20018687</a>. The code is at <a href="https://github.com/higo522/LT-DETR">github.com/higo522/LT-DETR</a>, and a <a href="../workflow/lt-detr-walkthrough.html">notebook</a> walks through it.</p>
 </section>
 <section id="knowledge-gaps-3" class="level3">
 <h3 class="anchored" data-anchor-id="knowledge-gaps-3">Knowledge gaps</h3>

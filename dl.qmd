@@ -10,6 +10,8 @@ title: "Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned 
 
 **Code**: [github.com/higo522/LT-DETR](https://github.com/higo522/LT-DETR)
 
+**Walkthrough**: [Python workflow notebook](workflow/lt-detr-walkthrough.ipynb), explaining the code with the public dataset
+
 **Keywords**: *Alces alces*, *Odocoileus* spp., object detection, deep learning, thermal imagery, UAV, wildlife monitoring
 
 ---

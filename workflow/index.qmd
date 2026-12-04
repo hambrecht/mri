@@ -1,14 +1,23 @@
 ---
-title: "R workflow: density surface models for aerial ungulate surveys"
+title: "Code workflows"
 author: "Leonard Hambrecht, IRSS, University of British Columbia"
 bibliography: references.bib
 ---
 
 ## Introduction
 
+Two code workflows go with the guide:
+
+- **R workflow: distance sampling.** Density surface models for aerial ungulate surveys, from raw survey data to abundance estimates and survey simulations. It is described below and in the articles listed in the menu.
+- **Python workflow: automated detection.** A [notebook](lt-detr-walkthrough.ipynb) that walks through the code of the [deep learning study](../dl.qmd): the public thermal dataset, the cross-survey evaluation, model training and how precision and recall are computed. It has its own setup, described in its [code repository](https://github.com/hambrecht/LT-DETR).
+
+## R workflow: distance sampling
+
 This series of articles walks through a complete distance sampling analysis of an aerial survey in R: from raw sightings and flight lines to maps of density and estimates of abundance with their uncertainty. The results are then used to simulate and compare designs for future drone surveys. It uses real data from a 2025 thermal-drone survey of moose, elk, deer, bison and wolves in Riding Mountain National Park, Manitoba, flown by Superwake; their [survey report](https://www.superwake.ca/s/RMNP-Report.html) describes the survey and maps the same detections.
 
-## Getting started
+### Getting started
+
+If you are new to distance sampling in R, start with the [case studies and vignettes on distancesampling.org](https://distancesampling.org/resources/vignettes.html). They are written by the developers of the `Distance`, `dsm` and `dsims` packages and are the reference for how to use them. This workflow builds on them and applies them to an aerial drone survey; for further examples, go back to them.
 
 Download the example data, [`rmnp_example_data.zip`](../data/rmnp_example_data.zip) (36 MB), and unzip it into a `data/` folder in your project. The [first article](data-formatting.qmd) also downloads it automatically if it is missing. The zip contains `RMNP/`:
 
@@ -23,7 +32,7 @@ To use your own data, you need the same four ingredients: sightings with coordin
 
 The example data were updated in December 2026: the sightings gained the survey date, the lidar is now on its native grid instead of reprojected, and canopy cover is now measured above 5 m instead of 2 m (`pabove5` instead of `pabove2`). If you downloaded the zip before 3 December 2026, download it again.
 
-## Packages
+### Packages
 
 Four packages come from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the [DistanceDevelopment](https://github.com/DistanceDevelopment) repositories rather than the CRAN releases. The CRAN releases of `dsims` and `dssd` date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.
 
@@ -34,7 +43,7 @@ Four packages come from GitHub, from forks maintained for this workflow. The for
 | `dssd` | [hambrecht/dssd](https://github.com/hambrecht/dssd) | Parallel `run.coverage()` with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request [#107](https://github.com/DistanceDevelopment/dssd/pull/107) (under review). | Survey design and simulation (optional, speed only) |
 | `dsims` (version 1.2.0) | [hambrecht/dsims](https://github.com/hambrecht/dsims) | **New:** detectability that varies with a raster covariate at each animal's location (`cov.surface` in `make.detectability()`); a `population.generator` argument in `make.simulation()`, for populations generated over a larger area or shared between designs. Parallel runs with `mirai` on all operating systems, with one random number stream per repetition, so results are reproducible after `set.seed()`; failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests [#99](https://github.com/DistanceDevelopment/dsims/pull/99), [#100](https://github.com/DistanceDevelopment/dsims/pull/100) and [#101](https://github.com/DistanceDevelopment/dsims/pull/101) (under review). | Simulation articles (required) |
 
-### Recommended: restore the locked package versions with renv
+#### Recommended: restore the locked package versions with renv
 
 The exact package versions used to build these articles, including the four forks at the exact commit used, are recorded with [`renv`](https://rstudio.github.io/renv/) in the lockfile [`renv.lock`](https://github.com/hambrecht/mri/blob/main/renv.lock). The articles were built with R 4.6.2. Restoring the lockfile gives you the same package set, so your results match the articles. Package updates cannot change them later.
 
@@ -52,7 +61,7 @@ renv::restore()           # installs the locked versions
 
 When a locked version is no longer available as a ready-built package, `renv` installs it from source. On Windows this needs [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your R version.
 
-### Alternative: install the current versions
+#### Alternative: install the current versions
 
 If you prefer not to use `renv`, install the current versions. Results can then differ slightly from the articles. Most packages come from CRAN:
 
@@ -69,7 +78,7 @@ remotes::install_github(c("hambrecht/dsm", "hambrecht/dsmextra",
 ```
 
 
-## The workflow
+### The articles
 
 ```{mermaid}
 flowchart TB
@@ -105,7 +114,7 @@ Each article ends by saving its results to `workflow/outputs/`, and the next one
 
 **All the code of the five core articles is also available as a single script, [`rmnp_workflow.R`](rmnp_workflow.R).** It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script. The simulation articles are kept separate, because they are only needed when planning a new survey.
 
-## Further reading
+### Further reading
 
 - [distancesampling.org](https://distancesampling.org): software, documentation and articles on distance sampling, density surface models and survey simulation. These articles follow the style of its `dsm` and `dsims` articles and link to them where they cover the general method.
 - The `dsm` articles [*Data formatting*](https://distancesampling.org/dsm/articles/data_format/dsm-data-formatting.html) and [*A simple DSM analysis*](https://distancesampling.org/dsm/articles/lines_gomex/mexico-analysis.html).

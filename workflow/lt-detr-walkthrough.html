@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Python workflow: automated detection of moose and deer with LT-DETR – Moose Research Initiative — Theme 4</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../workflow/simulation-multispecies.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-122490c7df5790be21e5eb43bd19c7d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script data-goatcounter="https://mri.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Moose Research Initiative — Theme 4</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://irsslab.forestry.ubc.ca/" target="_blank"> 
+<span class="menu-text">IRSS</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://friresearch.ca/" target="_blank"> 
+<span class="menu-text">fRI Research</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="mailto:137965368+hambrecht@users.noreply.github.com"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hambrecht/mri"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../workflow/index.html">Code Workflows</a></li><li class="breadcrumb-item"><a href="../workflow/lt-detr-walkthrough.html">Python: automated detection</a></li><li class="breadcrumb-item"><a href="../workflow/lt-detr-walkthrough.html">LT-DETR walkthrough</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../guide/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Best Practice Guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Best Practice Guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#at-a-glance" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#platform" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Platform and camera</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#effort" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Survey effort</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#flying" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flying the survey</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#canopy" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Canopy and detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#footage" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Footage review and automated detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#analysis" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis and population estimates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#limits" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Costs, open questions and scope</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/index.html#glossary" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../sim.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Supporting Research</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Supporting Research">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sim_multiplatform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Optimizing Wildlife Survey Design: Simulating Drone and Helicopter Surveys for Moose</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sim_quadcopter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">When Is a Quadcopter the Right Tool for Wildlife Surveys?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../rmnp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fixed-wing Drone Survey of Riding Mountain National Park</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../alberta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From Manitoba to Alberta: what would a drone survey deliver?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../dl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../workflow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Code Workflows</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Code Workflows">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">R: distance sampling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/data-formatting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Formatting survey data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/covariates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Covariates and prediction grid</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/detection-function.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Detection function</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/dsm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Density surface model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/abundance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Abundance and uncertainty</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Survey simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/simulation-density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From DSM to simulation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/simulation-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Survey designs with subplots</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/simulation-detectability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatially varying detectability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/simulation-multispecies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multi-species survey</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Python: automated detection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/lt-detr-walkthrough.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">LT-DETR walkthrough</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">1. The data</a></li>
+  <li><a href="#cross-survey-evaluation-protocol" id="toc-cross-survey-evaluation-protocol" class="nav-link" data-scroll-target="#cross-survey-evaluation-protocol">2. Cross-survey evaluation protocol</a></li>
+  <li><a href="#model-and-pretraining-configurations" id="toc-model-and-pretraining-configurations" class="nav-link" data-scroll-target="#model-and-pretraining-configurations">3. Model and pretraining configurations</a>
+  <ul class="collapse">
+  <li><a href="#training" id="toc-training" class="nav-link" data-scroll-target="#training">Training</a></li>
+  </ul></li>
+  <li><a href="#how-the-metrics-are-computed" id="toc-how-the-metrics-are-computed" class="nav-link" data-scroll-target="#how-the-metrics-are-computed">4. How the metrics are computed</a></li>
+  <li><a href="#evaluating-a-trained-model" id="toc-evaluating-a-trained-model" class="nav-link" data-scroll-target="#evaluating-a-trained-model">5. Evaluating a trained model</a></li>
+  <li><a href="#the-full-experiment" id="toc-the-full-experiment" class="nav-link" data-scroll-target="#the-full-experiment">6. The full experiment</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../workflow/index.html">Code Workflows</a></li><li class="breadcrumb-item"><a href="../workflow/lt-detr-walkthrough.html">Python: automated detection</a></li><li class="breadcrumb-item"><a href="../workflow/lt-detr-walkthrough.html">LT-DETR walkthrough</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Python workflow: automated detection of moose and deer with LT-DETR</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Last updated</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">4 December 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Source: the code repository <a href="https://github.com/hambrecht/LT-DETR">hambrecht/LT-DETR</a> (<a href="https://github.com/hambrecht/LT-DETR/blob/main/notebooks/walkthrough.ipynb"><code>notebooks/walkthrough.ipynb</code></a>), a fork of the original code by Hiroto Goto (<a href="https://github.com/higo522/LT-DETR">higo522/LT-DETR</a>). The notebook is shown here with its saved outputs; to run it, clone the repository and follow its README.</p>
+<p>This notebook explains how the code in this repository works, using the public dataset.</p>
+<blockquote class="blockquote">
+<p>Goto et al.&nbsp;(2026). <em>Automated detection of moose and deer in thermal imagery using unmanned aerial vehicles and deep learning.</em> Ecological Informatics 99, 104068. <a href="https://doi.org/10.1016/j.ecoinf.2026.104068">doi:10.1016/j.ecoinf.2026.104068</a></p>
+<p>Dataset: <a href="https://doi.org/10.5281/zenodo.20018687">doi:10.5281/zenodo.20018687</a></p>
+</blockquote>
+<p><strong>What it covers</strong></p>
+<ol type="1">
+<li>The data: survey dates, folds, example images and object sizes</li>
+<li>The cross-survey evaluation protocol (5 test folds × 4 inner splits = 20 models)</li>
+<li>The three pretraining configurations of the ablation study and the exact training call</li>
+<li>How the metrics are computed, with a small worked example</li>
+<li>Evaluating a trained model, and running the full experiment from the command line</li>
+</ol>
+<p>Everything except training runs on a laptop in a few minutes (the first run downloads the 590 MB dataset). Training one model for the paper’s 12,000 steps takes 1–2 hours on a 16 GB+ Ampere GPU (A100, RTX A4000), so the training and model-evaluation cells are switched off by default: set <code>RUN_TRAINING = True</code> or point <code>CHECKPOINT</code> at a trained model to run them.</p>
+<div id="dcc3fe9c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:48.451939Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:48.451106Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:49.451713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:49.449020Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, message<span class="op">=</span><span class="st">"IProgress not found"</span>)  <span class="co"># tqdm progress bars in Jupyter</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>REPO <span class="op">=</span> Path.cwd().parent <span class="cf">if</span> Path.cwd().name <span class="op">==</span> <span class="st">"notebooks"</span> <span class="cf">else</span> Path.cwd()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(REPO))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> ltdetr <span class="im">import</span> config, data, evaluation, training</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>DATA_ROOT <span class="op">=</span> config.data_root()  <span class="co"># $LTDETR_DATA_ROOT or &lt;repo&gt;/data/5_Fold_CV</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>CLASS_COLORS <span class="op">=</span> {<span class="dv">0</span>: <span class="st">"tab:orange"</span>, <span class="dv">1</span>: <span class="st">"tab:green"</span>}  <span class="co"># moose, deer</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.precision"</span>, <span class="dv">3</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Data root:"</span>, DATA_ROOT)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Data root: /home/lhambrec/LT-DETR/data/5_Fold_CV</code></pre>
+</div>
+</div>
+<section id="the-data" class="level2">
+<h2 class="anchored" data-anchor-id="the-data">1. The data</h2>
+<p>The Zenodo archive (<code>organized.zip</code>) is organised by survey date and species (<code>mar_9/moose/survey_1/images/*.png</code> + <code>labels/*.txt</code>, YOLO format, class 0 = moose, 1 = deer). It is a <strong>random 50 % subset</strong> of the images used in the paper; the full dataset is available from the authors on request.</p>
+<p><code>scripts/prepare_data.py</code> downloads it and builds the folder layout all other scripts expect (<code>ltdetr.data.build_cv_layout</code>). The next cell does the same if the data is not there yet.</p>
+<div id="7b634dc7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:49.454482Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:49.454060Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:49.459663Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:49.458243Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> data.data_yaml(DATA_ROOT).exists():</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    zip_path <span class="op">=</span> data.download_zenodo(DATA_ROOT.parent <span class="op">/</span> <span class="st">"organized.zip"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    source <span class="op">=</span> data.extract_zip(zip_path, zip_path.parent)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    data.build_cv_layout(source, DATA_ROOT)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data.data_yaml(DATA_ROOT).read_text())</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(config.FOLDS, indent<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>names:
+  0: Moose
+  1: Deer
+
+{
+  "Fold_1_Feb29_Mar11": [
+    "feb_29",
+    "mar_11"
+  ],
+  "Fold_2_Mar01": [
+    "mar_1"
+  ],
+  "Fold_3_Mar05": [
+    "mar_5"
+  ],
+  "Fold_4_Mar09": [
+    "mar_9"
+  ],
+  "Fold_5_Mar10": [
+    "mar_10"
+  ]
+}</code></pre>
+</div>
+</div>
+<p>The survey dates are grouped into five <strong>folds</strong>. February 29 contained only moose, so it was merged with March 11. Each fold’s own images are its <em>test set</em> (<code>Fold_X/images/val</code>). The table compares the public subset with the paper’s Table 5.</p>
+<div id="a9c2032e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:49.462347Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:49.461883Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:49.598404Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:49.596821Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>PAPER_IMAGES <span class="op">=</span> {<span class="st">"Fold_1_Feb29_Mar11"</span>: <span class="dv">882</span>, <span class="st">"Fold_2_Mar01"</span>: <span class="dv">1234</span>, <span class="st">"Fold_3_Mar05"</span>: <span class="dv">724</span>, <span class="st">"Fold_4_Mar09"</span>: <span class="dv">909</span>, <span class="st">"Fold_5_Mar10"</span>: <span class="dv">1038</span>}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fold_items(fold):</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    images_dir, labels_dir <span class="op">=</span> data.test_set(DATA_ROOT, fold)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [(p.name, p, labels_dir <span class="op">/</span> (p.stem <span class="op">+</span> <span class="st">".txt"</span>)) <span class="cf">for</span> p <span class="kw">in</span> data.list_images(images_dir)]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>stats <span class="op">=</span> pd.DataFrame({fold: data.fold_stats(fold_items(fold)) <span class="cf">for</span> fold <span class="kw">in</span> config.TEST_FOLDS}).T</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>stats[<span class="st">"images (paper)"</span>] <span class="op">=</span> pd.Series(PAPER_IMAGES)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>stats.loc[<span class="st">"All"</span>] <span class="op">=</span> stats.<span class="bu">sum</span>()</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>stats</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">images</th>
+<th data-quarto-table-cell-role="th">moose_images</th>
+<th data-quarto-table-cell-role="th">deer_images</th>
+<th data-quarto-table-cell-role="th">background_images</th>
+<th data-quarto-table-cell-role="th">moose_annotations</th>
+<th data-quarto-table-cell-role="th">deer_annotations</th>
+<th data-quarto-table-cell-role="th">images (paper)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Fold_1_Feb29_Mar11</th>
+<td>445</td>
+<td>205</td>
+<td>92</td>
+<td>148</td>
+<td>218</td>
+<td>546</td>
+<td>882</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Fold_2_Mar01</th>
+<td>598</td>
+<td>159</td>
+<td>54</td>
+<td>385</td>
+<td>159</td>
+<td>244</td>
+<td>1234</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Fold_3_Mar05</th>
+<td>359</td>
+<td>61</td>
+<td>184</td>
+<td>114</td>
+<td>61</td>
+<td>850</td>
+<td>724</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Fold_4_Mar09</th>
+<td>464</td>
+<td>231</td>
+<td>135</td>
+<td>98</td>
+<td>325</td>
+<td>549</td>
+<td>909</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Fold_5_Mar10</th>
+<td>527</td>
+<td>324</td>
+<td>63</td>
+<td>140</td>
+<td>432</td>
+<td>1236</td>
+<td>1038</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">All</th>
+<td>2393</td>
+<td>980</td>
+<td>528</td>
+<td>885</td>
+<td>1195</td>
+<td>3425</td>
+<td>4787</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Example frames with their ground-truth boxes (orange = moose, green = deer). The thermal frames are 1280 × 478 px; animals are often small, and background objects such as logs and rocks can look like deer.</p>
+<div id="4b59c65f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:49.602158Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:49.601921Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:51.049750Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:51.047511Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw_boxes(ax, image_path, boxes, title<span class="op">=</span><span class="st">""</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># boxes: rows of (class, cx, cy, w, h) normalised, or (class, x1, y1, x2, y2, score or None) in pixels</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    im <span class="op">=</span> Image.<span class="bu">open</span>(image_path)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    ax.imshow(im, cmap<span class="op">=</span><span class="st">"gray"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> b <span class="kw">in</span> boxes:</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(b) <span class="op">==</span> <span class="dv">5</span>:</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            c, cx, cy, w, h <span class="op">=</span> b</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            x1, y1, bw, bh <span class="op">=</span> (cx <span class="op">-</span> w <span class="op">/</span> <span class="dv">2</span>) <span class="op">*</span> im.width, (cy <span class="op">-</span> h <span class="op">/</span> <span class="dv">2</span>) <span class="op">*</span> im.height, w <span class="op">*</span> im.width, h <span class="op">*</span> im.height</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            label <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>            c, x1, y1, x2, y2, s <span class="op">=</span> b  <span class="co"># s = score, or None for ground truth</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            bw, bh, label <span class="op">=</span> x2 <span class="op">-</span> x1, y2 <span class="op">-</span> y1, <span class="va">None</span> <span class="cf">if</span> s <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="ss">f"</span><span class="sc">{</span>s<span class="sc">:.2f}</span><span class="ss">"</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        ax.add_patch(plt.Rectangle((x1, y1), bw, bh, fill<span class="op">=</span><span class="va">False</span>, color<span class="op">=</span>CLASS_COLORS[<span class="bu">int</span>(c)], lw<span class="op">=</span><span class="fl">1.5</span>))</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> label:</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>            ax.text(x1, y1 <span class="op">-</span> <span class="dv">3</span>, label, color<span class="op">=</span>CLASS_COLORS[<span class="bu">int</span>(c)], fontsize<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="bu">len</span>(config.TEST_FOLDS), <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">11</span>))</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row, fold <span class="kw">in</span> <span class="bu">zip</span>(axes, config.TEST_FOLDS):</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    items <span class="op">=</span> fold_items(fold)</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    labelled <span class="op">=</span> [(img, data.read_yolo_labels(lbl)) <span class="cf">for</span> _, img, lbl <span class="kw">in</span> items]</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax, cls <span class="kw">in</span> <span class="bu">zip</span>(row, (<span class="dv">0</span>, <span class="dv">1</span>)):</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        <span class="co"># prefer frames with only this species; take one from the middle of the survey</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>        only <span class="op">=</span> [(img, b) <span class="cf">for</span> img, b <span class="kw">in</span> labelled <span class="cf">if</span> b <span class="kw">and</span> <span class="bu">all</span>(r[<span class="dv">0</span>] <span class="op">==</span> cls <span class="cf">for</span> r <span class="kw">in</span> b)]</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>        some <span class="op">=</span> [(img, b) <span class="cf">for</span> img, b <span class="kw">in</span> labelled <span class="cf">if</span> <span class="bu">any</span>(r[<span class="dv">0</span>] <span class="op">==</span> cls <span class="cf">for</span> r <span class="kw">in</span> b)]</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>        candidates <span class="op">=</span> only <span class="kw">or</span> some</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>        img, boxes <span class="op">=</span> candidates[<span class="bu">len</span>(candidates) <span class="op">//</span> <span class="dv">2</span>]</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>        draw_boxes(ax, img, boxes, <span class="ss">f"</span><span class="sc">{</span>fold<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>config<span class="sc">.</span>CLASS_NAMES[cls]<span class="sc">.</span>lower()<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span><span class="bu">len</span>(boxes)<span class="sc">}</span><span class="ss"> boxes)"</span>)</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="lt-detr-walkthrough_files/figure-html/cell-5-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="lt-detr-walkthrough_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Object sizes.</strong> Box areas are measured after resizing the frame to 640 px width (the thermal sensor’s native width and the model’s input size), and binned with the COCO thresholds: small &lt; 32², medium &lt; 96², large ≥ 96² px. Most deer are small; moose are mostly medium or large (paper Table 6 and Fig. 8).</p>
+<div id="ca1e768c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:51.058263Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:51.057761Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:52.334387Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:52.332649Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fold <span class="kw">in</span> config.TEST_FOLDS:</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, img, lbl <span class="kw">in</span> fold_items(fold):</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        boxes <span class="op">=</span> data.read_yolo_labels(lbl)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> boxes:</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>            w <span class="op">=</span> Image.<span class="bu">open</span>(img).size</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>            scale <span class="op">=</span> <span class="dv">640</span> <span class="op">/</span> w[<span class="dv">0</span>]</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> c, cx, cy, bw, bh <span class="kw">in</span> boxes:</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>                rows.append({<span class="st">"fold"</span>: fold, <span class="st">"class"</span>: config.CLASS_NAMES[c], <span class="st">"area"</span>: bw <span class="op">*</span> w[<span class="dv">0</span>] <span class="op">*</span> bh <span class="op">*</span> w[<span class="dv">1</span>] <span class="op">*</span> scale<span class="op">**</span><span class="dv">2</span>})</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>boxes_df <span class="op">=</span> pd.DataFrame(rows)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>boxes_df[<span class="st">"size"</span>] <span class="op">=</span> pd.cut(boxes_df[<span class="st">"area"</span>], [<span class="dv">0</span>, <span class="dv">32</span><span class="op">**</span><span class="dv">2</span>, <span class="dv">96</span><span class="op">**</span><span class="dv">2</span>, np.inf], labels<span class="op">=</span>[<span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>], right<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.5</span>))</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> np.logspace(np.log10(boxes_df[<span class="st">"area"</span>].<span class="bu">min</span>()), np.log10(boxes_df[<span class="st">"area"</span>].<span class="bu">max</span>()), <span class="dv">50</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> cls, color <span class="kw">in</span> ((<span class="st">"Moose"</span>, <span class="st">"tab:orange"</span>), (<span class="st">"Deer"</span>, <span class="st">"tab:green"</span>)):</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    ax.hist(boxes_df.loc[boxes_df[<span class="st">"class"</span>] <span class="op">==</span> cls, <span class="st">"area"</span>], bins<span class="op">=</span>bins, alpha<span class="op">=</span><span class="fl">0.6</span>, color<span class="op">=</span>color, label<span class="op">=</span>cls)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> (<span class="dv">32</span><span class="op">**</span><span class="dv">2</span>, <span class="dv">96</span><span class="op">**</span><span class="dv">2</span>):</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    ax.axvline(t, color<span class="op">=</span><span class="st">"k"</span>, ls<span class="op">=</span><span class="st">":"</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xscale<span class="op">=</span><span class="st">"log"</span>, xlabel<span class="op">=</span><span class="st">"box area at 640 px width (px²)"</span>, ylabel<span class="op">=</span><span class="st">"boxes"</span>, title<span class="op">=</span><span class="st">"Bounding-box areas"</span>)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>pd.crosstab(boxes_df[<span class="st">"size"</span>], boxes_df[<span class="st">"class"</span>], margins<span class="op">=</span><span class="va">True</span>, margins_name<span class="op">=</span><span class="st">"Total"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="lt-detr-walkthrough_files/figure-html/cell-6-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="lt-detr-walkthrough_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></a></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">class</th>
+<th data-quarto-table-cell-role="th">Deer</th>
+<th data-quarto-table-cell-role="th">Moose</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">size</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Small</th>
+<td>2890</td>
+<td>474</td>
+<td>3364</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Medium</th>
+<td>485</td>
+<td>584</td>
+<td>1069</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Large</th>
+<td>50</td>
+<td>137</td>
+<td>187</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Total</th>
+<td>3425</td>
+<td>1195</td>
+<td>4620</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="cross-survey-evaluation-protocol" class="level2">
+<h2 class="anchored" data-anchor-id="cross-survey-evaluation-protocol">2. Cross-survey evaluation protocol</h2>
+<p>Random train/test splits of video frames give over-optimistic results, because neighbouring frames are nearly identical. Here every partition is made of <strong>whole survey dates</strong>:</p>
+<ul>
+<li>each of the 5 folds is held out once as the <strong>test set</strong>;</li>
+<li>the 4 remaining folds form the inner cross-validation: each is the <strong>validation set</strong> once (used to pick the best checkpoint), the other 3 are the <strong>training set</strong>.</li>
+</ul>
+<p>This gives 20 models per configuration. <code>ltdetr.data.get_all_splits</code> lists them in a fixed order; the index is the <code>--task-id</code> of <code>scripts/train.py</code> and the SLURM array index.</p>
+<div id="1e6fe1b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:52.337177Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:52.336930Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:52.879336Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:52.877603Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fold_no <span class="op">=</span> {f: i <span class="cf">for</span> i, f <span class="kw">in</span> <span class="bu">enumerate</span>(config.TEST_FOLDS, start<span class="op">=</span><span class="dv">1</span>)}</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, s <span class="kw">in</span> <span class="bu">enumerate</span>(data.get_all_splits(DATA_ROOT)):</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    val_fold <span class="op">=</span> <span class="bu">int</span>(s.name[<span class="dv">4</span>:<span class="op">-</span><span class="dv">4</span>])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    rows.append({</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"task id"</span>: i,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"test fold"</span>: fold_no[s.test_fold],</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"validation fold"</span>: val_fold,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"training folds"</span>: <span class="st">", "</span>.join(<span class="bu">str</span>(f) <span class="cf">for</span> f <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>) <span class="cf">if</span> f <span class="kw">not</span> <span class="kw">in</span> (fold_no[s.test_fold], val_fold)),</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"train images"</span>: <span class="bu">len</span>(data.list_images(s.path <span class="op">/</span> <span class="st">"images"</span> <span class="op">/</span> <span class="st">"train"</span>)),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"val images"</span>: <span class="bu">len</span>(data.list_images(s.path <span class="op">/</span> <span class="st">"images"</span> <span class="op">/</span> <span class="st">"val"</span>)),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"test images"</span>: <span class="bu">len</span>(data.list_images(data.test_set(DATA_ROOT, s.test_fold)[<span class="dv">0</span>])),</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).set_index(<span class="st">"task id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">test fold</th>
+<th data-quarto-table-cell-role="th">validation fold</th>
+<th data-quarto-table-cell-role="th">training folds</th>
+<th data-quarto-table-cell-role="th">train images</th>
+<th data-quarto-table-cell-role="th">val images</th>
+<th data-quarto-table-cell-role="th">test images</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">task id</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>2</td>
+<td>3, 4, 5</td>
+<td>1350</td>
+<td>598</td>
+<td>445</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1</td>
+<td>3</td>
+<td>2, 4, 5</td>
+<td>1589</td>
+<td>359</td>
+<td>445</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1</td>
+<td>4</td>
+<td>2, 3, 5</td>
+<td>1484</td>
+<td>464</td>
+<td>445</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1</td>
+<td>5</td>
+<td>2, 3, 4</td>
+<td>1421</td>
+<td>527</td>
+<td>445</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2</td>
+<td>1</td>
+<td>3, 4, 5</td>
+<td>1350</td>
+<td>445</td>
+<td>598</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>2</td>
+<td>3</td>
+<td>1, 4, 5</td>
+<td>1436</td>
+<td>359</td>
+<td>598</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>2</td>
+<td>4</td>
+<td>1, 3, 5</td>
+<td>1331</td>
+<td>464</td>
+<td>598</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>2</td>
+<td>5</td>
+<td>1, 3, 4</td>
+<td>1268</td>
+<td>527</td>
+<td>598</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>3</td>
+<td>1</td>
+<td>2, 4, 5</td>
+<td>1589</td>
+<td>445</td>
+<td>359</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>3</td>
+<td>2</td>
+<td>1, 4, 5</td>
+<td>1436</td>
+<td>598</td>
+<td>359</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>3</td>
+<td>4</td>
+<td>1, 2, 5</td>
+<td>1570</td>
+<td>464</td>
+<td>359</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>3</td>
+<td>5</td>
+<td>1, 2, 4</td>
+<td>1507</td>
+<td>527</td>
+<td>359</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>4</td>
+<td>1</td>
+<td>2, 3, 5</td>
+<td>1484</td>
+<td>445</td>
+<td>464</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>4</td>
+<td>2</td>
+<td>1, 3, 5</td>
+<td>1331</td>
+<td>598</td>
+<td>464</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>4</td>
+<td>3</td>
+<td>1, 2, 5</td>
+<td>1570</td>
+<td>359</td>
+<td>464</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>4</td>
+<td>5</td>
+<td>1, 2, 3</td>
+<td>1402</td>
+<td>527</td>
+<td>464</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>5</td>
+<td>1</td>
+<td>2, 3, 4</td>
+<td>1421</td>
+<td>445</td>
+<td>527</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>5</td>
+<td>2</td>
+<td>1, 3, 4</td>
+<td>1268</td>
+<td>598</td>
+<td>527</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>5</td>
+<td>3</td>
+<td>1, 2, 4</td>
+<td>1507</td>
+<td>359</td>
+<td>527</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>5</td>
+<td>4</td>
+<td>1, 2, 3</td>
+<td>1402</td>
+<td>464</td>
+<td>527</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="model-and-pretraining-configurations" class="level2">
+<h2 class="anchored" data-anchor-id="model-and-pretraining-configurations">3. Model and pretraining configurations</h2>
+<p>LT-DETR is LightlyTrain’s RT-DETRv2 detector with a distilled DINOv3 <strong>ConvNeXt-Small</strong> backbone (82.7 M parameters). The ablation study compares how much pretraining helps (paper Tables 2 and 4):</p>
+<ul>
+<li><strong>A</strong>: everything randomly initialised;</li>
+<li><strong>B</strong>: DINOv3 self-supervised backbone, random detection head;</li>
+<li><strong>C</strong>: backbone and head pretrained on COCO (the main <em>LT-DETR</em> model of the paper).</li>
+</ul>
+<p>All settings are defined once in <code>ltdetr/config.py</code>:</p>
+<div id="8e929a3c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:52.883280Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:52.883011Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:52.895597Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:52.893743Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({k: {<span class="st">"description"</span>: v[<span class="st">"description"</span>], <span class="st">"lightly-train model"</span>: v[<span class="st">"model"</span>], <span class="st">"steps"</span>: v[<span class="st">"steps"</span>],</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"lr head"</span>: <span class="ss">f'</span><span class="sc">{</span>v[<span class="st">"model_args"</span>][<span class="st">"optimizer_lr"</span>]<span class="sc">:g}</span><span class="ss">'</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"lr backbone"</span>: <span class="ss">f'</span><span class="sc">{</span>v[<span class="st">"model_args"</span>][<span class="st">"backbone_lr"</span>]<span class="sc">:g}</span><span class="ss">'</span> <span class="cf">if</span> <span class="st">"backbone_lr"</span> <span class="kw">in</span> v[<span class="st">"model_args"</span>] <span class="cf">else</span> <span class="st">"1e-06 (default)"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"validate every"</span>: v[<span class="st">"val_every_num_steps"</span>]}</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>              <span class="cf">for</span> k, v <span class="kw">in</span> config.CONFIGS.items()}).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">description</th>
+<th data-quarto-table-cell-role="th">lightly-train model</th>
+<th data-quarto-table-cell-role="th">steps</th>
+<th data-quarto-table-cell-role="th">lr head</th>
+<th data-quarto-table-cell-role="th">lr backbone</th>
+<th data-quarto-table-cell-role="th">validate every</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">A</th>
+<td>Random backbone + random detection head</td>
+<td>dinov3/convnext-small-ltdetr</td>
+<td>120000</td>
+<td>0.0001</td>
+<td>0.0001</td>
+<td>1000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">B</th>
+<td>DINOv3 backbone + random detection head</td>
+<td>dinov3/convnext-small-ltdetr</td>
+<td>72000</td>
+<td>0.0001</td>
+<td>1e-06 (default)</td>
+<td>1000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">C</th>
+<td>DINOv3 -&gt; COCO backbone + COCO detection head ...</td>
+<td>dinov3/convnext-small-ltdetr-coco</td>
+<td>12000</td>
+<td>5e-05</td>
+<td>1e-06 (default)</td>
+<td>500</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><code>ltdetr.training.train_kwargs</code> turns a configuration and a split into the arguments of <code>lightly_train.train_object_detection</code>. These are exactly the arguments the paper’s runs used (checked against the original cluster scripts). For Config C on the first split:</p>
+<div id="3fff74ba" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:52.899210Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:52.898873Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:52.906344Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:52.903961Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>split <span class="op">=</span> data.get_all_splits(DATA_ROOT)[<span class="dv">0</span>]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>kwargs <span class="op">=</span> training.train_kwargs(<span class="st">"C"</span>, split, out_dir<span class="op">=</span><span class="st">"experiments/config_C/"</span> <span class="op">+</span> split.slug, use_wandb<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(kwargs, indent<span class="op">=</span><span class="dv">2</span>, default<span class="op">=</span><span class="bu">str</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{
+  "out": "experiments/config_C/fold_1_feb29_mar11_cv_heldout_val_fold2_val",
+  "model": "dinov3/convnext-small-ltdetr-coco",
+  "overwrite": true,
+  "batch_size": 4,
+  "steps": 12000,
+  "accelerator": "gpu",
+  "devices": 1,
+  "data": {
+    "path": "/home/lhambrec/LT-DETR/data/5_Fold_CV/Fold_1_Feb29_Mar11/CV/heldout_val/Fold2_val",
+    "train": "images/train",
+    "val": "images/val",
+    "names": {
+      "0": "Moose",
+      "1": "Deer"
+    }
+  },
+  "logger_args": {
+    "val_every_num_steps": 500
+  },
+  "save_checkpoint_args": {
+    "save_every_num_steps": 10000,
+    "save_last": false,
+    "save_best": true
+  },
+  "transform_args": {
+    "image_size": [
+      640,
+      640
+    ],
+    "random_flip": {
+      "horizontal_prob": 0.5,
+      "vertical_prob": 0.5
+    },
+    "photometric_distort": {
+      "brightness": [
+        0.875,
+        1.125
+      ],
+      "contrast": [
+        0.5,
+        1.5
+      ],
+      "saturation": [
+        1,
+        1
+      ],
+      "hue": [
+        0,
+        0
+      ],
+      "prob": 0.5
+    }
+  },
+  "model_args": {
+    "optimizer_lr": 5e-05,
+    "scheduler_warmup_steps": 1200,
+    "ema_warmup_steps": 1200
+  }
+}</code></pre>
+</div>
+</div>
+<p>Notes on the call:</p>
+<ul>
+<li><code>transform_args</code>: flips plus brightness/contrast jitter; hue and saturation are off because the images are single-channel thermal. LightlyTrain adds its default IoU crop, zoom-out and scale jitter.</li>
+<li><code>scheduler_warmup_steps</code> / <code>ema_warmup_steps</code>: 10 % of the steps. The model keeps an EMA copy of its weights; that copy is exported.</li>
+<li><code>save_best</code>: the exported model <code>exported_models/exported_best.pt</code> is the checkpoint with the highest validation mAP50:95.</li>
+</ul>
+<section id="training" class="level3">
+<h3 class="anchored" data-anchor-id="training">Training</h3>
+<p>The cell below trains one model. It is off by default. On the command line the same is <code>python scripts/train.py --config C --task-id 0</code>, or <code>--all</code> for all 20 runs, or <code>sbatch --export=ALL,CONFIG=C slurm/train.sbatch</code> on a cluster.</p>
+<div id="2d7a95d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:52.909176Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:52.908892Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:52.913981Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:52.912699Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>RUN_TRAINING <span class="op">=</span> <span class="va">False</span>  <span class="co"># set to True to train Config C on the first split (1-2 h on a 16 GB+ GPU)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> RUN_TRAINING:</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    run_dir <span class="op">=</span> training.train(<span class="st">"C"</span>, split, config.DEFAULT_EXPERIMENTS_DIR, use_wandb<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Trained model:"</span>, evaluation.checkpoint_path(run_dir))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Skipped. Command line equivalent:</span><span class="ch">\n</span><span class="st">  python scripts/train.py --config C --task-id 0 --no-wandb"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Skipped. Command line equivalent:
+  python scripts/train.py --config C --task-id 0 --no-wandb</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="how-the-metrics-are-computed" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-metrics-are-computed">4. How the metrics are computed</h2>
+<p><code>ltdetr/evaluation.py</code> uses <a href="https://github.com/roboflow/supervision">supervision</a>:</p>
+<ol type="1">
+<li>The model predicts every test image with confidence threshold 0 (all predictions are kept).</li>
+<li><strong>Precision, recall, F1</strong>: predictions with confidence ≥ 0.65 are matched to ground truth at IoU ≥ 0.5 in a confusion matrix. A prediction of the wrong species counts as a false positive for the predicted class <em>and</em> a false negative for the true class.</li>
+<li><strong>mAP50, mAP50:95</strong>: average precision over all confidence levels, at IoU 0.5 and averaged over IoU 0.5–0.95.</li>
+<li>“All” is the mean of the moose and deer values.</li>
+</ol>
+<p>A small example: three images, four animals.</p>
+<div id="ecc2022e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:52.918175Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:52.917938Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:52.959388Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:52.957177Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> supervision <span class="im">as</span> sv</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dets(boxes, classes, scores<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sv.Detections(xyxy<span class="op">=</span>np.array(boxes, dtype<span class="op">=</span><span class="bu">float</span>).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">4</span>), class_id<span class="op">=</span>np.array(classes, dtype<span class="op">=</span><span class="bu">int</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>                         confidence<span class="op">=</span><span class="va">None</span> <span class="cf">if</span> scores <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> np.array(scores, dtype<span class="op">=</span><span class="bu">float</span>))</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> [</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    dets([[<span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">50</span>]], [<span class="dv">0</span>]),                          <span class="co"># image 1: one moose</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    dets([[<span class="dv">100</span>, <span class="dv">100</span>, <span class="dv">120</span>, <span class="dv">120</span>], [<span class="dv">200</span>, <span class="dv">200</span>, <span class="dv">215</span>, <span class="dv">215</span>]], [<span class="dv">1</span>, <span class="dv">1</span>]),  <span class="co"># image 2: two deer</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    dets([[<span class="dv">300</span>, <span class="dv">50</span>, <span class="dv">340</span>, <span class="dv">90</span>]], [<span class="dv">0</span>]),                        <span class="co"># image 3: one moose</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> [</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    dets([[<span class="dv">12</span>, <span class="dv">11</span>, <span class="dv">51</span>, <span class="dv">49</span>]], [<span class="dv">0</span>], [<span class="fl">0.90</span>]),                  <span class="co"># correct moose</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    dets([[<span class="dv">101</span>, <span class="dv">99</span>, <span class="dv">121</span>, <span class="dv">119</span>], [<span class="dv">400</span>, <span class="dv">30</span>, <span class="dv">410</span>, <span class="dv">40</span>]], [<span class="dv">1</span>, <span class="dv">1</span>], [<span class="fl">0.80</span>, <span class="fl">0.70</span>]),  <span class="co"># one deer found, one log called "deer", one deer missed</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    dets([[<span class="dv">301</span>, <span class="dv">52</span>, <span class="dv">339</span>, <span class="dv">91</span>]], [<span class="dv">1</span>], [<span class="fl">0.75</span>]),                <span class="co"># moose predicted as deer</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>cm <span class="op">=</span> evaluation.confusion_matrix(predictions, targets)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [<span class="st">"Moose"</span>, <span class="st">"Deer"</span>, <span class="st">"background"</span>]</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame(cm.astype(<span class="bu">int</span>), index<span class="op">=</span>[<span class="ss">f"true </span><span class="sc">{</span>l<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> l <span class="kw">in</span> labels], columns<span class="op">=</span>[<span class="ss">f"pred </span><span class="sc">{</span>l<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> l <span class="kw">in</span> labels]))</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(evaluation.evaluate_predictions(predictions, targets)).T[[<span class="st">"GT"</span>, <span class="st">"TP"</span>, <span class="st">"Detections"</span>, <span class="st">"Precision"</span>, <span class="st">"Recall"</span>, <span class="st">"F1"</span>, <span class="st">"mAP50"</span>, <span class="st">"mAP50:95"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">pred Moose</th>
+<th data-quarto-table-cell-role="th">pred Deer</th>
+<th data-quarto-table-cell-role="th">pred background</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">true Moose</th>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">true Deer</th>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">true background</th>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">GT</th>
+<th data-quarto-table-cell-role="th">TP</th>
+<th data-quarto-table-cell-role="th">Detections</th>
+<th data-quarto-table-cell-role="th">Precision</th>
+<th data-quarto-table-cell-role="th">Recall</th>
+<th data-quarto-table-cell-role="th">F1</th>
+<th data-quarto-table-cell-role="th">mAP50</th>
+<th data-quarto-table-cell-role="th">mAP50:95</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">M</th>
+<td>2.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.000</td>
+<td>0.5</td>
+<td>0.667</td>
+<td>0.505</td>
+<td>0.404</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">D</th>
+<td>2.0</td>
+<td>1.0</td>
+<td>3.0</td>
+<td>0.333</td>
+<td>0.5</td>
+<td>0.400</td>
+<td>0.505</td>
+<td>0.353</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">A</th>
+<td>4.0</td>
+<td>2.0</td>
+<td>4.0</td>
+<td>0.667</td>
+<td>0.5</td>
+<td>0.533</td>
+<td>0.505</td>
+<td>0.379</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Reading the example: the moose in image 3 was called a deer, so moose recall is 1/2 and the deer column gets a false positive. Of the three deer predictions only one is correct (precision 1/3); one of the two real deer was found (recall 1/2).</p>
+<p>The <strong>confidence threshold</strong> of 0.65 is the value that gave the best mean F1 for LT-DETR (<code>scripts/conf_sweep.py</code> + <code>scripts/plot_conf_sweep.py</code> sweep 0.05–0.95).</p>
+<p><strong>Object-size evaluation</strong> (<code>scripts/size_eval.py</code>) assigns each test image to Small / Medium / Large by its largest ground-truth box (at 640 px width) and computes the metrics on each subset. Images without animals are left out.</p>
+</section>
+<section id="evaluating-a-trained-model" class="level2">
+<h2 class="anchored" data-anchor-id="evaluating-a-trained-model">5. Evaluating a trained model</h2>
+<p>Set <code>CHECKPOINT</code> to an exported model (<code>experiments/config_C/&lt;split&gt;/exported_models/exported_best.pt</code>) and <code>TEST_FOLD</code> to that split’s test fold to evaluate it here. If no checkpoint is given, the cell is skipped.</p>
+<div id="d84dcaaf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:52.962194Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:52.961970Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:52.969594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:52.968238Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>CHECKPOINT <span class="op">=</span> os.environ.get(<span class="st">"LTDETR_CHECKPOINT"</span>)  <span class="co"># e.g. "../experiments/config_C/fold_1_feb29_mar11_cv_heldout_val_fold2_val/exported_models/exported_best.pt"</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>TEST_FOLD <span class="op">=</span> os.environ.get(<span class="st">"LTDETR_TEST_FOLD"</span>, <span class="st">"Fold_1_Feb29_Mar11"</span>)  <span class="co"># test fold of the split the model was trained on</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> CHECKPOINT <span class="kw">and</span> Path(CHECKPOINT).exists():</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> lightly_train</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> lightly_train.load_model(CHECKPOINT)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    paths, gt, pred <span class="op">=</span> evaluation.predict(model, evaluation.load_test_dataset(DATA_ROOT, TEST_FOLD), desc<span class="op">=</span>TEST_FOLD)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    display(pd.DataFrame(evaluation.evaluate_predictions(pred, gt)).T)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Precision / recall / F1 against the confidence threshold</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    sweep <span class="op">=</span> []</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> conf <span class="kw">in</span> np.<span class="bu">round</span>(np.arange(<span class="fl">0.05</span>, <span class="fl">1.0</span>, <span class="fl">0.05</span>), <span class="dv">2</span>):</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>        a <span class="op">=</span> evaluation.prf_from_confusion(evaluation.confusion_matrix(pred, gt, conf_threshold<span class="op">=</span>conf))[<span class="st">"A"</span>]</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>        sweep.append({<span class="st">"conf"</span>: conf, <span class="op">**</span>{k: a[k] <span class="cf">for</span> k <span class="kw">in</span> (<span class="st">"Precision"</span>, <span class="st">"Recall"</span>, <span class="st">"F1"</span>)}})</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>    pd.DataFrame(sweep).plot(x<span class="op">=</span><span class="st">"conf"</span>, marker<span class="op">=</span><span class="st">"o"</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), grid<span class="op">=</span><span class="va">True</span>, title<span class="op">=</span><span class="st">"Macro average vs confidence threshold"</span>)</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Predictions (with scores) next to ground truth for a few test images</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>    with_animals <span class="op">=</span> [i <span class="cf">for</span> i, t <span class="kw">in</span> <span class="bu">enumerate</span>(gt) <span class="cf">if</span> <span class="bu">len</span>(t)][:: <span class="bu">max</span>(<span class="dv">1</span>, <span class="bu">len</span>(gt) <span class="op">//</span> <span class="dv">8</span>)][:<span class="dv">4</span>]</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="bu">len</span>(with_animals), <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">2.6</span> <span class="op">*</span> <span class="bu">len</span>(with_animals)))</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (ax_gt, ax_pr), i <span class="kw">in</span> <span class="bu">zip</span>(np.atleast_2d(axes), with_animals):</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>        t, p <span class="op">=</span> gt[i], pred[i][pred[i].confidence <span class="op">&gt;=</span> config.CONF_THRESHOLD]</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>        draw_boxes(ax_gt, paths[i], [(c, <span class="op">*</span>b, <span class="va">None</span>) <span class="cf">for</span> c, b <span class="kw">in</span> <span class="bu">zip</span>(t.class_id, t.xyxy)], <span class="st">"ground truth"</span>)</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>        draw_boxes(ax_pr, paths[i], [(c, <span class="op">*</span>b, s) <span class="cf">for</span> c, b, s <span class="kw">in</span> <span class="bu">zip</span>(p.class_id, p.xyxy, p.confidence)], <span class="st">"prediction (conf ≥ 0.65)"</span>)</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"No checkpoint given: set CHECKPOINT (or $LTDETR_CHECKPOINT) to a trained model to run this cell."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>No checkpoint given: set CHECKPOINT (or $LTDETR_CHECKPOINT) to a trained model to run this cell.</code></pre>
+</div>
+</div>
+</section>
+<section id="the-full-experiment" class="level2">
+<h2 class="anchored" data-anchor-id="the-full-experiment">6. The full experiment</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/prepare_data.py                         <span class="co"># data</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/train.py <span class="at">--config</span> C <span class="at">--all</span>               <span class="co"># 20 models (repeat for A and B for the ablation)</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/evaluate.py <span class="at">--config</span> C                  <span class="co"># results/config_C.csv</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/conf_sweep.py <span class="at">--config</span> C <span class="kw">&amp;&amp;</span> <span class="ex">python</span> scripts/plot_conf_sweep.py results/conf_sweep_config_C.csv</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/size_eval.py <span class="at">--config</span> C                 <span class="co"># results/size_config_C.csv</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/summarize.py results/config_C.csv       <span class="co"># mean ± std over the 20 runs (Table 7)</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/summarize.py results/config_A.csv results/config_B.csv results/config_C.csv <span class="at">--metric</span> mAP50   <span class="co"># Table 10</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/ttest.py results/config_B.csv results/config_C.csv                                           <span class="co"># paired t-tests</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>evaluate.py</code> caches each model’s test predictions (<code>test_predictions.pkl</code> in the run folder), so the sweep and the size evaluation do not run inference again.</p>
+<p><strong>Significance tests</strong> (<code>scripts/ttest.py</code>): the four inner-split results of each test fold are averaged, then a two-tailed paired t-test compares two configurations across the five test folds (n = 5).</p>
+<p>For reference, the paper’s LT-DETR (Config C) results on the full dataset, mean ± std over 20 runs (Table 7):</p>
+<div id="c1f92806" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-03T21:07:52.972180Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-03T21:07:52.971973Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-03T21:07:52.984735Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-03T21:07:52.983470Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"Precision"</span>: [<span class="st">"0.72 ± 0.19"</span>, <span class="st">"0.77 ± 0.17"</span>, <span class="st">"0.75 ± 0.14"</span>],</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>     <span class="st">"Recall"</span>:    [<span class="st">"0.70 ± 0.17"</span>, <span class="st">"0.54 ± 0.21"</span>, <span class="st">"0.62 ± 0.17"</span>],</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>     <span class="st">"F1"</span>:        [<span class="st">"0.68 ± 0.13"</span>, <span class="st">"0.62 ± 0.20"</span>, <span class="st">"0.65 ± 0.15"</span>],</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>     <span class="st">"AP50"</span>:      [<span class="st">"0.77 ± 0.11"</span>, <span class="st">"0.67 ± 0.19"</span>, <span class="st">"0.72 ± 0.14"</span>],</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>     <span class="st">"AP50:95"</span>:   [<span class="st">"0.56 ± 0.07"</span>, <span class="st">"0.39 ± 0.14"</span>, <span class="st">"0.47 ± 0.10"</span>]},</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>[<span class="st">"Moose"</span>, <span class="st">"Deer"</span>, <span class="st">"All"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Precision</th>
+<th data-quarto-table-cell-role="th">Recall</th>
+<th data-quarto-table-cell-role="th">F1</th>
+<th data-quarto-table-cell-role="th">AP50</th>
+<th data-quarto-table-cell-role="th">AP50:95</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Moose</th>
+<td>0.72 ± 0.19</td>
+<td>0.70 ± 0.17</td>
+<td>0.68 ± 0.13</td>
+<td>0.77 ± 0.11</td>
+<td>0.56 ± 0.07</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Deer</th>
+<td>0.77 ± 0.17</td>
+<td>0.54 ± 0.21</td>
+<td>0.62 ± 0.20</td>
+<td>0.67 ± 0.19</td>
+<td>0.39 ± 0.14</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">All</th>
+<td>0.75 ± 0.14</td>
+<td>0.62 ± 0.17</td>
+<td>0.65 ± 0.15</td>
+<td>0.72 ± 0.14</td>
+<td>0.47 ± 0.10</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Results on the public 50 % subset will differ from these numbers, because the models see roughly half the training data.</p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script>
+// Left sidebar navigation (replaces the right-hand "On this page" list).
+// 1. Adds the sections (h2) and subsections (h3) of the current page under the
+//    page's entry in the left sidebar. Where the sidebar already links to a
+//    section (the one-page guide's chapters), that entry is reused.
+// 2. While reading, the entry of the current section (and its parent) is bold,
+//    and only the current section's subsections are shown.
+// 3. Previous/next buttons skip sidebar entries that point into the same page.
+// 4. In-page jumps put the heading just below the visible header.
+(function () {
+  var norm = function (p) { return p.replace(/index\.html$/, ""); };
+  var pathOf = function (href) { return norm(new URL(href, location.href).pathname); };
+  var here = norm(location.pathname);
+  var GAP = 12;
+
+  function headerHeight(goingDown) {
+    var h = document.querySelector("#quarto-header");
+    if (!h) return 0;
+    // Headroom hides the header when scrolling down and shows it when scrolling up
+    if (h.classList.contains("headroom") && goingDown) return 0;
+    return h.getBoundingClientRect().height;
+  }
+  function visibleHeader() {
+    var h = document.querySelector("#quarto-header");
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
+  function headingText(h) {
+    var c = h.cloneNode(true);
+    c.querySelectorAll(".anchorjs-link, .header-section-number").forEach(function (x) { x.remove(); });
+    return c.textContent.trim();
+  }
+  function makeItem(id, text, level) {
+    var li = document.createElement("li");
+    li.className = "sidebar-item page-section level" + level;
+    li.innerHTML = '<div class="sidebar-item-container"><a class="sidebar-item-text sidebar-link" href="#' +
+      encodeURIComponent(id) + '"><span class="menu-text"></span></a></div>';
+    li.querySelector(".menu-text").textContent = text;
+    return li;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var sidebar = document.getElementById("quarto-sidebar");
+    var main = document.querySelector("main.content") || document.querySelector("main");
+    var items = [];
+
+    if (sidebar && main) {
+      var links = Array.prototype.slice.call(sidebar.querySelectorAll("a.sidebar-link"));
+      var samePage = links.filter(function (a) { return pathOf(a.href) === here; });
+      var pageLink = samePage.filter(function (a) { return !new URL(a.href).hash; })[0];
+      var byHash = {};
+      samePage.forEach(function (a) { var h = new URL(a.href).hash; if (h) byHash[decodeURIComponent(h.slice(1))] = a; });
+
+      if (pageLink) {
+        var pageLi = pageLink.closest("li");
+        var container = pageLi.querySelector(":scope > ul");
+        var firstExisting = container ? container.firstElementChild : null;
+        if (!container) { container = document.createElement("ul"); container.className = "list-unstyled page-sections"; pageLi.appendChild(container); }
+
+        main.querySelectorAll("section.level2").forEach(function (s2) {
+          var h2 = s2.querySelector(":scope > h2");
+          if (!s2.id || !h2) return;
+          if (h2.querySelector("a:not(.anchorjs-link)") && !byHash[s2.id]) return; // heading is a link to another page (already in the sidebar)
+          var li2, a2 = byHash[s2.id];
+          if (a2) { li2 = a2.closest("li"); }
+          else { li2 = makeItem(s2.id, headingText(h2), 2); container.insertBefore(li2, firstExisting); a2 = li2.querySelector("a"); }
+          var it2 = { link: a2, target: h2, level: 2, sub: null };
+          items.push(it2);
+
+          var subs = s2.querySelectorAll(":scope > section.level3");
+          if (subs.length) {
+            var ul = document.createElement("ul");
+            ul.className = "list-unstyled page-subsections";
+            li2.appendChild(ul);
+            it2.sub = ul;
+            subs.forEach(function (s3) {
+              var h3 = s3.querySelector(":scope > h3");
+              if (!s3.id || !h3) return;
+              var li3 = makeItem(s3.id, headingText(h3), 3);
+              ul.appendChild(li3);
+              items.push({ link: li3.querySelector("a"), target: h3, level: 3, parent: it2 });
+            });
+          }
+        });
+        // The page's own entry stays marked as the current page; section entries
+        // pointing to this page are not "active" by themselves.
+        items.forEach(function (it) { it.link.classList.remove("active"); });
+      }
+    }
+
+    // Reading position
+    var scroller = sidebar;
+    function keepVisible(a) {
+      if (!scroller) return;
+      var r = a.getBoundingClientRect(), c = scroller.getBoundingClientRect();
+      if (r.top < c.top + 40) scroller.scrollTop -= (c.top + 40 - r.top);
+      else if (r.bottom > c.bottom - 40) scroller.scrollTop += (r.bottom - c.bottom + 40);
+    }
+    var last = null;
+    function update() {
+      var limit = visibleHeader() + 60, current = null;
+      items.forEach(function (it) { if (it.target.getBoundingClientRect().top <= limit) current = it; });
+      var top = current ? (current.level === 3 ? current.parent : current) : null;
+      items.forEach(function (it) {
+        it.link.classList.toggle("section-active", it === current || it === top);
+        if (it.sub) it.sub.hidden = it !== top;
+      });
+      if (current && current !== last) keepVisible(current.link);
+      last = current;
+    }
+    if (items.length) {
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    }
+
+    // Previous/next buttons
+    var pages = [];
+    if (sidebar) sidebar.querySelectorAll("a.sidebar-link").forEach(function (a) {
+      var p = pathOf(a.href);
+      if (/\.pdf$/i.test(p)) return; // downloads are not pages
+      if (!pages.some(function (x) { return x.path === p; }))
+        pages.push({ path: p, href: a.href.split("#")[0], text: a.textContent.trim() });
+    });
+    var i = pages.findIndex(function (x) { return x.path === here; });
+    [["previous", -1], ["next", 1]].forEach(function (d) {
+      var nav = document.querySelector(".nav-page-" + d[0] + " a");
+      if (!nav || i < 0) return;
+      if (pathOf(nav.href) !== here && !/\.pdf$/i.test(nav.href)) return; // already a real neighbour
+      var target = pages[i + d[1]];
+      if (!target) { nav.parentNode.style.visibility = "hidden"; return; }
+      nav.href = target.href;
+      var label = nav.querySelector(".nav-page-text");
+      if (label) label.textContent = target.text;
+    });
+  });
+
+  // In-page jumps
+  function headingOf(el) {
+    if (/^H[1-6]$/.test(el.tagName)) return el;
+    return el.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4") || el;
+  }
+  function jump(id, push) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var top = headingOf(el).getBoundingClientRect().top + window.scrollY;
+    var goingDown = top > window.scrollY;
+    window.scrollTo({ top: Math.max(0, top - headerHeight(goingDown) - GAP), behavior: "instant" });
+    if (push) history.pushState(null, "", "#" + encodeURIComponent(id));
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href*='#']");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.getAttribute("role") === "tab" || a.hasAttribute("data-bs-toggle")) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || norm(url.pathname) !== here || !url.hash) return;
+    if (jump(decodeURIComponent(url.hash.slice(1)), true)) e.preventDefault();
+  }, true);
+  window.addEventListener("load", function () {
+    if (location.hash) setTimeout(function () { jump(decodeURIComponent(location.hash.slice(1)), false); }, 50);
+  });
+  window.addEventListener("popstate", function () {
+    if (location.hash) jump(decodeURIComponent(location.hash.slice(1)), false);
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/hambrecht\.github\.io\/mri\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../workflow/simulation-multispecies.html" class="pagination-link" aria-label="Multi-species survey">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Multi-species survey</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Moose Research Initiative — Theme 4</p>
+</div>   
+    <div class="nav-footer-center">
+<p><span class="footer-logos"><a href="https://www.ubc.ca/" target="_blank"><img src="../figures/logos/ubc-narrow.png" class="logo-ubc img-fluid" alt="The University of British Columbia"></a> <a href="https://friresearch.ca/" target="_blank"><img src="../figures/logos/fri.png" class="img-fluid" alt="fRI Research"></a></span></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hambrecht/mri">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
