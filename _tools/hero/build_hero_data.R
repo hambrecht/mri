@@ -4,8 +4,8 @@
 #          read directly from the public cloud-optimised GeoTIFF.
 # Colour:  winter: snow with hillshade, and tree crowns drawn as dense as the lidar
 #          canopy cover above 5 m (pabove5, from the R workflow example data).
-# Flight:  20 equally spaced north-south transects across the park, kept 2 km inside
-#          its boundary, with moose
+# Flight:  20 equally spaced north-south transects across the park, kept 2 km from its
+#          east and west and 0.5 km from its north and south boundaries, with moose
 #          placed where the moose density surface of the RMNP analysis is high
 #          (data/RMNP/density_moose_best.tif, local only): 6 candidate spots per
 #          line; the page picks 2 per line on each visit and sets them off the line.
@@ -112,10 +112,19 @@ unlink(file.path(OUT, "terrain_thermal.jpg.aux.xml"))
 N_TRANSECTS <- 20
 N_SPOTS <- 6             # candidate moose spots per line (the page picks 2 per visit)
 park_u <- st_union(area)
-# transects stay TRANSECT_BUFFER inside the park, so the camera, which looks up to
-# about 1.5 km ahead and to the side, never looks outside it
-TRANSECT_BUFFER <- 2000
-park_lines <- st_buffer(park_u, -TRANSECT_BUFFER)
+# transects stay inside the park: BUFFER_EW from its east and west boundaries (the
+# camera sweeps up to about 1.2 km to the side) and BUFFER_NS from its north and
+# south boundaries, where the lines end (the page shortens the camera's look-ahead
+# there). Erosion by a BUFFER_EW x BUFFER_NS rectangle, as the intersection of the
+# park shifted over a 500 m grid of offsets within it.
+BUFFER_EW <- 2000
+BUFFER_NS <- 500
+offs <- expand.grid(dx = seq(-BUFFER_EW, BUFFER_EW, by = 500), dy = seq(-BUFFER_NS, BUFFER_NS, by = 500))
+park_lines <- park_u
+for (i in seq_len(nrow(offs))) {
+  shifted <- st_set_crs(st_geometry(park_u) + c(offs$dx[i], offs$dy[i]), CRS_LOCAL)
+  park_lines <- st_intersection(park_lines, shifted)
+}
 pb <- st_bbox(park_u)
 spacing <- (pb["xmax"] - pb["xmin"]) / N_TRANSECTS
 xs <- pb["xmin"] + spacing * (seq_len(N_TRANSECTS) - 0.5)

@@ -583,7 +583,11 @@ async function init() {
       // never looks outside the park
       const turning = curTag[1] === 'TURN' || curTag[1] === 'TRANSIT';
       const ang = turning ? 0 : Math.sin(time * 1.1) * 0.95; // +-55 degrees either side of the nose
-      const c = Math.cos(ang), s = Math.sin(ang), D = turning ? 0.2 : 1.5;
+      // lines end 0.5 km from the park boundary: near the end, look less far ahead
+      const end = scn.flight[line - 1].line[1];
+      const toEnd = (wx(end[0]) - p.x) * tan.x + (wz(end[1]) - p.z) * tan.z;
+      const D = turning ? 0.2 : Math.min(1.5, Math.max(0.2, toEnd + 0.1));
+      const c = Math.cos(ang), s = Math.sin(ang);
       desired = new THREE.Vector3(p.x + D * (tan.x * c + tan.z * s), 0, p.z + D * (tan.z * c - tan.x * s));
       desired.y = heightAt(desired.x, desired.z);
     }

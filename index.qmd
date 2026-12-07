@@ -7,7 +7,7 @@ title: "Moose Research Initiative — Theme 4"
 <div class="hero-3d" id="hero3d" data-label="Animated 3D map of Riding Mountain National Park. A survey drone flies north–south transects, sweeps its camera across the strip and circles each moose it finds. The landscape is shown in winter: snow, with trees drawn as dense as the forest canopy measured by airborne lidar. In dark mode the map switches to the thermal camera view: cold snow dark, trees and moose bright.">
   <img class="hero-fallback" src="figures/hero.png" alt="A fixed-wing solar drone seen from above, flying towards a bull moose walking through grass.">
 </div>
-<script type="module" src="hero3d/hero.js?v=20261207i"></script>
+<script type="module" src="hero3d/hero.js?v=20261207j"></script>
 ```
 :::
 
