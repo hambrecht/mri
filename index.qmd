@@ -30,12 +30,16 @@ Step-by-step code: survey analysis and simulation in R, and automated detection 
 :::
 :::
 
-The Moose Research Initiative examines how historical and current forest management practices, along with conservation efforts aimed at species such as woodland caribou, affect moose populations and their habitat in Alberta. Theme 4 addresses the need for better methods to monitor moose in forested landscapes. It assesses the feasibility and potential of unmanned aerial systems (drones) for wildlife surveys compared with current survey methods, across four objectives:
+The Moose Research Initiative examines how historical and current forest management practices, along with conservation efforts aimed at species such as woodland caribou, affect moose populations and their habitat in Alberta. Theme 4 addresses the need for better methods to monitor moose in forested landscapes. It assesses the feasibility and potential of unmanned aerial systems (drones) for wildlife surveys compared with current survey methods.
 
-1. Statistical validity of different drone data acquisition flight plans
-2. Validation of detection of moose on snow using thermal / RGB cameras
-3. Full-scale proof of concept and scaling to fixed-wing operational solutions
-4. Best practice guide (this site)
+## What the project set out to do, and what it found
+
+Wildlife surveys are usually flown by helicopter, with trained observers on board. They are costly and pose safety risks for the crew. Theme 4 tested whether drones can do the same work in Alberta's forested landscapes, in four stages:
+
+1. **Statistical validity of different drone flight plans.** In computer simulations of five Alberta Wildlife Management Units, every drone flight plan gave correct moose numbers on average. The camera mattered more than the aircraft: a camera that an operator points from side to side was as precise as helicopter observers for the same distance flown. [Simulation studies](sim_multiplatform.qmd)
+2. **Detection of moose on snow using thermal cameras.** Thermal cameras detected moose on snow, and the colour camera confirmed the species. Computer programs that search the footage automatically can speed up its review, but people still need to check it. [Automated detection](dl.qmd)
+3. **Full-scale proof of concept.** A fixed-wing drone surveyed all of Riding Mountain National Park, Manitoba (about 3,000 km²), and gave population estimates for moose, elk, deer, bison and wolves from one survey. Dense forest canopy hid some animals; canopy measured by airborne lidar allowed the estimates to account for it. [Riding Mountain survey](rmnp.qmd)
+4. **Best practice guide.** The [guide](guide/index.qmd) turns these results into practical advice for planning and commissioning drone surveys, together with the open questions that remain.
 
 
 ## Members
