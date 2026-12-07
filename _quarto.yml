@@ -134,7 +134,9 @@ execute:
 
 format:
   html:
-    theme: [default, theme.scss]
+    theme:
+      light: [default, theme.scss]
+      dark: [default, theme-dark.scss]
     css: styles.css
     lightbox: auto
     include-in-header:

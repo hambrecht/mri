@@ -3,7 +3,12 @@ title: "Moose Research Initiative — Theme 4"
 ---
 
 ::: {.hero}
-![](figures/hero.png){.no-lightbox fig-alt="A fixed-wing solar drone seen from above, flying towards a bull moose walking through grass."}
+```{=html}
+<div class="hero-3d" id="hero3d" data-label="Animated 3D map of Riding Mountain National Park. A survey drone flies north–south transects, sweeps its camera across the strip and circles each moose it finds. The landscape is shown in winter: snow, with trees drawn as dense as the forest canopy measured by airborne lidar. In dark mode the map switches to the thermal camera view: cold snow dark, trees and moose bright.">
+  <img class="hero-fallback" src="figures/hero.png" alt="A fixed-wing solar drone seen from above, flying towards a bull moose walking through grass.">
+</div>
+<script type="module" src="hero3d/hero.js?v=20261207i"></script>
+```
 :::
 
 [Drones for moose and ungulate surveys: what they can do, and how to use them.]{.hero-tagline}
@@ -67,4 +72,4 @@ The [R workflow](workflow/index.qmd) builds directly on the case studies and pac
 [![fRI Research](figures/logos/fri.png){.no-lightbox}](https://friresearch.ca/){target="_blank"}
 :::
 
-[Moose photo: Tom Koerner, U.S. Fish and Wildlife Service, [Moose at Seedskadee National Wildlife Refuge](https://commons.wikimedia.org/wiki/File:Alces_alces_2.jpg) (public domain, via Wikimedia Commons), background removed.]{.small .text-muted}
+[3D map: elevation from the [CanElevation](https://natural-resources.canada.ca/science-data/science-research/geomatics/canelevation-series) Medium Resolution Digital Elevation Model (Natural Resources Canada, Open Government Licence – Canada); canopy cover from airborne lidar, and moose placed using the density surface from the Riding Mountain National Park survey analysis; animation built with [three.js](https://threejs.org) (MIT licence). Moose photo: Tom Koerner, U.S. Fish and Wildlife Service, [Moose at Seedskadee National Wildlife Refuge](https://commons.wikimedia.org/wiki/File:Alces_alces_2.jpg) (public domain, via Wikimedia Commons), background removed.]{.small .text-muted}

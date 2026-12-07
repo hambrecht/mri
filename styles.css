@@ -50,11 +50,140 @@ main.content .figure-caption {
   border-radius: 0 !important;
   width: 100%;
 }
-.hero-tagline {
-  font-size: 1.25em;
-  font-weight: 500;
+/* Animated 3D hero (hero3d/hero.js). The static image shows until the scene is
+   ready, and stays if the browser has no WebGL. The animation starts on its own;
+   a Pause button stops it. */
+.hero-3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1680 / 704;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+}
+.hero-3d .hero-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: none !important;
+}
+.hero-3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.hero-3d.ready canvas { opacity: 1; }
+/* fade between survey flights */
+.hero-3d .hero-fade {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.hero-3d .hero-fade.on { opacity: 1; }
+body.quarto-dark .hero-3d .hero-fade { background: #141816; }
+/* Enlarge and Pause buttons, bottom right */
+.hero-3d .hero-controls {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: flex;
+  gap: 0.4rem;
+}
+.hero-3d .hero-btn {
+  font-size: 1rem;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid #c9d3cc;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.85);
   color: #00452c;
-  margin: 0.5em 0 1em;
+  cursor: pointer;
+}
+.hero-3d .hero-btn:focus-visible { outline: 2px solid #00452c; outline-offset: 2px; }
+/* On-screen display, styled after the drone's video overlay */
+.hero-3d .hero-osd {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: Consolas, "Courier New", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-wrap: nowrap;
+  letter-spacing: 0.04em;
+  word-spacing: normal;
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.hero-3d.ready .hero-osd { opacity: 1; }
+.hero-osd span {
+  display: inline-block;
+  background: rgba(20, 24, 22, 0.6);
+  padding: 0.05rem 0.4rem;
+  white-space: nowrap;
+}
+.hero-osd .osd-l span { margin-right: 0.35rem; }
+.hero-osd .osd-r span { margin-left: 0.35rem; }
+.hero-osd .osd-rec { color: #ff5a4d; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-osd .osd-rec { animation: osd-blink 1.2s steps(2) infinite; }
+}
+@keyframes osd-blink { 50% { opacity: 0.4; } }
+/* Click to enlarge, as the figures do (hero3d/hero.js adds the classes) */
+.hero-3d { cursor: zoom-in; }
+.hero-3d.zoomed {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(96vw, calc(90vh * 1680 / 704));
+  height: auto;
+  z-index: 2001;
+  cursor: zoom-out;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.hero-backdrop { position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.88); cursor: zoom-out; }
+body.hero-zoomed { overflow: hidden; }
+/* close button: added to the page (not the hero) while enlarged, top right of the window */
+.hero-close {
+  position: fixed;
+  z-index: 2002;
+  top: 0.8rem;
+  right: 1rem;
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0.1rem 0.6rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+/* keep the display on one row: drop fields as the hero gets narrower */
+.hero-3d { container-type: inline-size; }
+@container (max-width: 520px) { .hero-osd [data-k="line"], .hero-osd .osd-rec { display: none; } }
+@media (max-width: 600px) {
+  .hero-3d { aspect-ratio: 16 / 10; }
+}
+/* Tagline under the animation: set apart from it so it reads as a heading, not a caption */
+.hero-tagline {
+  display: block;
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #00452c;
+  margin: 2rem 0 1rem;
 }
 .btn-start {
   display: inline-block;
@@ -210,3 +339,26 @@ main.content figcaption { font-size: 1rem; }
 .quarto-alternate-formats,
 #quarto-toc-toggle,
 nav#TOC[role="doc-toc"] { display: none !important; }
+
+/* Dark mode (toggle in the navbar; theme-dark.scss sets the base colours).
+   Colours fixed above for the light theme are adjusted here. */
+body.quarto-dark .hero-3d { background: #141816; }
+body.quarto-dark .hero-tagline { color: #9fd9b8; }
+body.quarto-dark .nav-card { background: #1b201d; border-color: #2c3430; border-top-color: #5fb88a; }
+body.quarto-dark .nav-card a { color: #9fd9b8; }
+body.quarto-dark .nav-card .card-num { color: #c3c98a; }
+body.quarto-dark .nav-card p + p,
+body.quarto-dark main.content figcaption,
+body.quarto-dark main.content .figure-caption { color: #a9b3ad; }
+body.quarto-dark main.content figure img,
+body.quarto-dark main.content .quarto-figure img { border-color: #2c3430; }
+body.quarto-dark .in-short { background: #1b241f; border-left-color: #5fb88a; }
+body.quarto-dark .cite-box { background: #1b201d; border-color: #2c3430; }
+body.quarto-dark .full-guide > section > h2,
+body.quarto-dark .full-guide h2 { border-top-color: #2c3430; }
+body.quarto-dark #quarto-sidebar ul.page-sections { border-left-color: #2c3430; }
+body.quarto-dark #quarto-sidebar li.page-section.level3 .sidebar-link { color: #a9b3ad; }
+body.quarto-dark .hero-3d .hero-btn:focus-visible { outline-color: #9fd9b8; }
+/* the logos are made for a white background: show them on a white tile */
+body.quarto-dark .logo-strip img,
+body.quarto-dark .footer-logos img { background: #fff; border-radius: 4px; }
