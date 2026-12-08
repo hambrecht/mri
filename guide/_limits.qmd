@@ -25,6 +25,8 @@ These are the main open questions, with how each could be answered.
 | Which temperatures, times of day and snow conditions give the best thermal contrast? | Survey planning | Colder is better; the best temperature range, time of day and snow conditions have not been tested ([Flying the survey](#flying)) | Record temperature, time of day and snow cover for every flight and test their effect on detection |
 :::
 
+A sightability study is needed to measure how many animals drone surveys miss, particularly under dense canopy. One way to do it is to survey a population that includes GPS-collared animals: each collared animal inside the searched strip was either detected or missed.
+
 ## Scope of the results
 
 - The simulation results use moose densities and survey units from Alberta's boreal mixedwood, and a drone detection function derived before field data were available. The field survey (RMNP, Manitoba) later gave a very similar effective strip width. The simulations did not model canopy, and RMNP's canopy is more open than much of Alberta's moose range, so drone results from these studies may be optimistic for dense forest.
