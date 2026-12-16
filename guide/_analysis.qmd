@@ -1,6 +1,6 @@
 
 ::: {.in-short}
-**In short:** analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The R workflow (see [Software](#software)) shows every step with example data.
+**In short:** analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The code workflow for estimating abundance (see [Software](#software)) shows every step with example data.
 :::
 
 The reviewed detections and the canopy measurements from the previous chapters come together here, in the population estimate.
@@ -27,7 +27,7 @@ A fixed-wing drone survey is a different method, with different observers, detec
 
 ## Software
 
-- The [R workflow](../workflow/index.qmd) covers formatting survey data, covariates, the detection function, the density surface model, abundance, and survey simulation.
+- The [code workflows](../workflow/index.qmd#estimating-abundance) cover formatting survey data, covariates, the detection function, the density surface model and abundance, and then planning surveys by simulation.
 - It uses the R packages `Distance`, `dsm`, `dssd` and `dsims` from [distancesampling.org](https://distancesampling.org).
 
 ## Quadcopter strip counts

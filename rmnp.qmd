@@ -95,4 +95,4 @@ Density surface models related counts along transect segments of about 540 m to 
 
 ## Reproduce the analysis
 
-The [R workflow](workflow/index.qmd) walks through the analysis steps with example data from this survey.
+The [code workflow for estimating abundance](workflow/index.qmd#estimating-abundance) walks through the analysis steps with example data from this survey.

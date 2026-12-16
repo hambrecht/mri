@@ -91,7 +91,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../workflow/data-formatting.html" rel="next">
+<link href="../workflow/lt-detr-walkthrough.html" rel="next">
 <link href="../dl.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -507,9 +507,23 @@ div.csl-indent {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">R: distance sampling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reviewing footage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/lt-detr-walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Automated detection (LT-DETR)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Estimating abundance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../workflow/data-formatting.html" class="sidebar-item-text sidebar-link">
@@ -540,12 +554,14 @@ div.csl-indent {
  <span class="menu-text">Abundance and uncertainty</span></a>
   </div>
 </li>
+      </ul>
+  </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Survey simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Planning surveys by simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../workflow/simulation-density.html" class="sidebar-item-text sidebar-link">
@@ -574,22 +590,6 @@ div.csl-indent {
   </li>
       </ul>
   </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Python: automated detection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../workflow/lt-detr-walkthrough.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">LT-DETR walkthrough</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
     </ul>
     </div>
 </nav>
@@ -601,13 +601,15 @@ div.csl-indent {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#r-workflow-distance-sampling" id="toc-r-workflow-distance-sampling" class="nav-link" data-scroll-target="#r-workflow-distance-sampling">R workflow: distance sampling</a>
+  <li><a href="#reviewing-footage" id="toc-reviewing-footage" class="nav-link" data-scroll-target="#reviewing-footage">Reviewing footage</a></li>
+  <li><a href="#estimating-abundance" id="toc-estimating-abundance" class="nav-link" data-scroll-target="#estimating-abundance">Estimating abundance</a>
   <ul class="collapse">
   <li><a href="#getting-started" id="toc-getting-started" class="nav-link" data-scroll-target="#getting-started">Getting started</a></li>
   <li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">Packages</a></li>
   <li><a href="#the-articles" id="toc-the-articles" class="nav-link" data-scroll-target="#the-articles">The articles</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   </ul></li>
+  <li><a href="#planning-surveys-by-simulation" id="toc-planning-surveys-by-simulation" class="nav-link" data-scroll-target="#planning-surveys-by-simulation">Planning surveys by simulation</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -636,7 +638,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">4 December 2026</p>
+      <p class="date-modified">16 December 2026</p>
     </div>
   </div>
     
@@ -649,15 +651,20 @@ div.csl-indent {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Two code workflows go with the guide:</p>
-<ul>
-<li><strong>R workflow: distance sampling.</strong> Density surface models for aerial ungulate surveys, from raw survey data to abundance estimates and survey simulations. It is described below and in the articles listed in the menu.</li>
-<li><strong>Python workflow: automated detection.</strong> A <a href="../workflow/lt-detr-walkthrough.html">notebook</a> that walks through the code of the <a href="../dl.html">deep learning study</a>: the public thermal dataset, the cross-survey evaluation, model training and how precision and recall are computed. It has its own setup, described in its <a href="https://github.com/hambrecht/LT-DETR">code repository</a>.</li>
-</ul>
+<p>The code workflows follow the steps of a drone survey after the flights, in the same order as the <a href="../guide/index.html">guide</a>:</p>
+<ol type="1">
+<li><strong><a href="#reviewing-footage">Reviewing footage</a>:</strong> finding animals in thermal video with automated detection.</li>
+<li><strong><a href="#estimating-abundance">Estimating abundance</a>:</strong> from sightings and flight lines to density maps and abundance estimates with their uncertainty.</li>
+<li><strong><a href="#planning-surveys-by-simulation">Planning surveys by simulation</a>:</strong> using those estimates to compare designs for future surveys and the effort they need.</li>
+</ol>
 </section>
-<section id="r-workflow-distance-sampling" class="level2">
-<h2 class="anchored" data-anchor-id="r-workflow-distance-sampling">R workflow: distance sampling</h2>
-<p>This series of articles walks through a complete distance sampling analysis of an aerial survey in R: from raw sightings and flight lines to maps of density and estimates of abundance with their uncertainty. The results are then used to simulate and compare designs for future drone surveys. It uses real data from a 2025 thermal-drone survey of moose, elk, deer, bison and wolves in Riding Mountain National Park, Manitoba, flown by Superwake; their <a href="https://www.superwake.ca/s/RMNP-Report.html">survey report</a> describes the survey and maps the same detections.</p>
+<section id="reviewing-footage" class="level2">
+<h2 class="anchored" data-anchor-id="reviewing-footage">Reviewing footage</h2>
+<p>A <a href="../workflow/lt-detr-walkthrough.html">notebook</a> walks through the code of the <a href="../dl.html">automated detection study</a>: the public thermal dataset, the cross-survey evaluation, model training and how precision and recall are computed. It is written in Python and has its own setup, described in its <a href="https://github.com/hambrecht/LT-DETR">code repository</a>.</p>
+</section>
+<section id="estimating-abundance" class="level2">
+<h2 class="anchored" data-anchor-id="estimating-abundance">Estimating abundance</h2>
+<p>This series of articles walks through a complete distance sampling analysis of an aerial survey: from raw sightings and flight lines to maps of density and estimates of abundance with their uncertainty. The articles are written in R, and the same setup is used for <a href="#planning-surveys-by-simulation">planning surveys by simulation</a>. It uses real data from a 2025 thermal-drone survey of moose, elk, deer, bison and wolves in Riding Mountain National Park, Manitoba, flown by Superwake; their <a href="https://www.superwake.ca/s/RMNP-Report.html">survey report</a> describes the survey and maps the same detections.</p>
 <section id="getting-started" class="level3">
 <h3 class="anchored" data-anchor-id="getting-started">Getting started</h3>
 <p>If you are new to distance sampling in R, start with the <a href="https://distancesampling.org/resources/vignettes.html">case studies and vignettes on distancesampling.org</a>. They are written by the developers of the <code>Distance</code>, <code>dsm</code> and <code>dsims</code> packages and are the reference for how to use them. This workflow builds on them and applies them to an aerial drone survey; for further examples, go back to them.</p>
@@ -735,6 +742,7 @@ div.csl-indent {
 </section>
 <section id="the-articles" class="level3">
 <h3 class="anchored" data-anchor-id="the-articles">The articles</h3>
+<p>The diagram shows how the articles build on each other, including the <a href="#planning-surveys-by-simulation">simulation articles</a> that use the results.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -794,41 +802,55 @@ div.csl-indent {
 <td>Predicts density, estimates variance, maps uncertainty and tabulates abundance for all species</td>
 <td><code>dsm</code></td>
 </tr>
-<tr class="even">
+</tbody>
+</table>
+<p>Each article ends by saving its results to <code>workflow/outputs/</code>, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.</p>
+<p><strong>All the code of the five articles is also available as a single script, <a href="rmnp_workflow.R"><code>rmnp_workflow.R</code></a>.</strong> It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script.</p>
+</section>
+</section>
+<section id="planning-surveys-by-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="planning-surveys-by-simulation">Planning surveys by simulation</h2>
+<p>These four articles use the density surface models and the detection function from <a href="#estimating-abundance">estimating abundance</a> to simulate future surveys, compare designs and estimate the effort needed for a target precision. They use the same data and packages; skip them if you only need estimates from your own survey.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Article</th>
+<th>What it does</th>
+<th>Main packages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
 <td><a href="../workflow/simulation-density.html">From density surface model to simulation</a></td>
 <td>Converts the DSMs, group sizes and detection function for moose, deer and elk into the region, density, population and detectability objects of <code>dsims</code></td>
 <td><code>dsims</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="../workflow/simulation-design.html">Survey designs with subplots</a></td>
 <td>Sets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, simulates the designs on the same populations, and estimates the effort needed for a target CV</td>
 <td><code>dsims</code>, <code>dssd</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="../workflow/simulation-detectability.html">Simulating spatially varying detectability</a></td>
 <td>Makes moose detectability depend on the canopy cover at each animal, tests whether the analysis needs the canopy covariate, compares a drone with a helicopter on the same transects, and checks whether the detection function transfers to another area</td>
 <td><code>dsims</code> (fork)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="../workflow/simulation-multispecies.html">Simulating a multi-species survey</a></td>
 <td>Simulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species</td>
 <td><code>dsims</code> (fork), <code>Distance</code></td>
 </tr>
 </tbody>
 </table>
-<p>The first five articles are the core analysis. The last four use its results to test survey designs by simulation and can be skipped if you only need estimates from your own survey.</p>
-<p>Each article ends by saving its results to <code>workflow/outputs/</code>, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.</p>
-<p><strong>All the code of the five core articles is also available as a single script, <a href="rmnp_workflow.R"><code>rmnp_workflow.R</code></a>.</strong> It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script. The simulation articles are kept separate, because they are only needed when planning a new survey.</p>
 </section>
-<section id="further-reading" class="level3">
-<h3 class="anchored" data-anchor-id="further-reading">Further reading</h3>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
 <ul>
 <li><a href="https://distancesampling.org">distancesampling.org</a>: software, documentation and articles on distance sampling, density surface models and survey simulation. These articles follow the style of its <code>dsm</code> and <code>dsims</code> articles and link to them where they cover the general method.</li>
 <li>The <code>dsm</code> articles <a href="https://distancesampling.org/dsm/articles/data_format/dsm-data-formatting.html"><em>Data formatting</em></a> and <a href="https://distancesampling.org/dsm/articles/lines_gomex/mexico-analysis.html"><em>A simple DSM analysis</em></a>.</li>
 <li>The <code>dsims</code> articles <a href="https://distancesampling.org/dsims/articles/GettingStarted.html"><em>Getting started</em></a> and <a href="https://distancesampling.org/dsims/articles/dsims-examples.html"><em>Examples</em></a>, for simulating survey designs.</li>
 <li><span class="citation" data-cites="miller2013">Miller et al. (<a href="#ref-miller2013" role="doc-biblioref">2013</a>)</span> for an overview of density surface models, and <span class="citation" data-cites="buckland2015">Buckland et al. (<a href="#ref-buckland2015" role="doc-biblioref">2015</a>)</span> for distance sampling in general.</li>
 </ul>
-</section>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -1566,8 +1588,8 @@ Miller, David L., M. Louise Burt, Eric A. Rexstad, and Len Thomas. 2013. <span>â
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../workflow/data-formatting.html" class="pagination-link" aria-label="Formatting survey data">
-        <span class="nav-page-text">Formatting survey data</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../workflow/lt-detr-walkthrough.html" class="pagination-link" aria-label="Automated detection (LT-DETR)">
+        <span class="nav-page-text">Automated detection (LT-DETR)</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

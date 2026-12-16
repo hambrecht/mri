@@ -449,9 +449,23 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">R: distance sampling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reviewing footage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow/lt-detr-walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Automated detection (LT-DETR)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Estimating abundance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./workflow/data-formatting.html" class="sidebar-item-text sidebar-link">
@@ -482,12 +496,14 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Abundance and uncertainty</span></a>
   </div>
 </li>
+      </ul>
+  </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Survey simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Planning surveys by simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./workflow/simulation-density.html" class="sidebar-item-text sidebar-link">
@@ -510,22 +526,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./workflow/simulation-multispecies.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Multi-species survey</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Python: automated detection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./workflow/lt-detr-walkthrough.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">LT-DETR walkthrough</span></a>
   </div>
 </li>
       </ul>
@@ -607,7 +607,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Many repeats.</strong> Each survey is simulated hundreds of times, so the results show not just one outcome but how much estimates vary.</li>
 <li><strong>Extra flying.</strong> The drone is also given more transect than the helicopter flew, to find the length at which it matches the helicopter.</li>
 </ol>
-<p>The method builds on the <a href="./sim_multiplatform.html">multi-platform simulations</a>, using measured drone detection instead of assumptions. The code follows the same steps as the <a href="./workflow/index.html">R workflow</a>.</p>
+<p>The method builds on the <a href="./sim_multiplatform.html">multi-platform simulations</a>, using measured drone detection instead of assumptions. The code follows the same steps as the <a href="./workflow/index.html#estimating-abundance">code workflows for estimating abundance and planning surveys</a>.</p>
 </section>
 <section id="what-to-expect" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-expect">What to expect</h2>

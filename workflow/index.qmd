@@ -6,14 +6,19 @@ bibliography: references.bib
 
 ## Introduction
 
-Two code workflows go with the guide:
+The code workflows follow the steps of a drone survey after the flights, in the same order as the [guide](../guide/index.qmd):
 
-- **R workflow: distance sampling.** Density surface models for aerial ungulate surveys, from raw survey data to abundance estimates and survey simulations. It is described below and in the articles listed in the menu.
-- **Python workflow: automated detection.** A [notebook](lt-detr-walkthrough.ipynb) that walks through the code of the [deep learning study](../dl.qmd): the public thermal dataset, the cross-survey evaluation, model training and how precision and recall are computed. It has its own setup, described in its [code repository](https://github.com/hambrecht/LT-DETR).
+1. **[Reviewing footage](#reviewing-footage):** finding animals in thermal video with automated detection.
+2. **[Estimating abundance](#estimating-abundance):** from sightings and flight lines to density maps and abundance estimates with their uncertainty.
+3. **[Planning surveys by simulation](#planning-surveys-by-simulation):** using those estimates to compare designs for future surveys and the effort they need.
 
-## R workflow: distance sampling
+## Reviewing footage {#reviewing-footage}
 
-This series of articles walks through a complete distance sampling analysis of an aerial survey in R: from raw sightings and flight lines to maps of density and estimates of abundance with their uncertainty. The results are then used to simulate and compare designs for future drone surveys. It uses real data from a 2025 thermal-drone survey of moose, elk, deer, bison and wolves in Riding Mountain National Park, Manitoba, flown by Superwake; their [survey report](https://www.superwake.ca/s/RMNP-Report.html) describes the survey and maps the same detections.
+A [notebook](lt-detr-walkthrough.ipynb) walks through the code of the [automated detection study](../dl.qmd): the public thermal dataset, the cross-survey evaluation, model training and how precision and recall are computed. It is written in Python and has its own setup, described in its [code repository](https://github.com/hambrecht/LT-DETR).
+
+## Estimating abundance {#estimating-abundance}
+
+This series of articles walks through a complete distance sampling analysis of an aerial survey: from raw sightings and flight lines to maps of density and estimates of abundance with their uncertainty. The articles are written in R, and the same setup is used for [planning surveys by simulation](#planning-surveys-by-simulation). It uses real data from a 2025 thermal-drone survey of moose, elk, deer, bison and wolves in Riding Mountain National Park, Manitoba, flown by Superwake; their [survey report](https://www.superwake.ca/s/RMNP-Report.html) describes the survey and maps the same detections.
 
 ### Getting started
 
@@ -80,6 +85,8 @@ remotes::install_github(c("hambrecht/dsm", "hambrecht/dsmextra",
 
 ### The articles
 
+The diagram shows how the articles build on each other, including the [simulation articles](#planning-surveys-by-simulation) that use the results.
+
 ```{mermaid}
 flowchart TB
   S["Example data and packages<br/>(Getting started)"] --> A["Formatting survey data<br/>survey_data.rds"]
@@ -103,18 +110,23 @@ flowchart TB
 | [Estimating the detection function](detection-function.qmd) | Fits half-normal and hazard-rate detection functions with species and canopy covariates, compares them by AIC and selects one | `Distance` |
 | [Fitting a density surface model](dsm.qmd) | Fits habitat and spatial DSMs per species, checks them and assesses extrapolation | `dsm`, `dsmextra` |
 | [Estimating abundance and its uncertainty](abundance.qmd) | Predicts density, estimates variance, maps uncertainty and tabulates abundance for all species | `dsm` |
+
+Each article ends by saving its results to `workflow/outputs/`, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.
+
+**All the code of the five articles is also available as a single script, [`rmnp_workflow.R`](rmnp_workflow.R).** It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script.
+
+## Planning surveys by simulation {#planning-surveys-by-simulation}
+
+These four articles use the density surface models and the detection function from [estimating abundance](#estimating-abundance) to simulate future surveys, compare designs and estimate the effort needed for a target precision. They use the same data and packages; skip them if you only need estimates from your own survey.
+
+| Article | What it does | Main packages |
+|---|---|---|
 | [From density surface model to simulation](simulation-density.qmd) | Converts the DSMs, group sizes and detection function for moose, deer and elk into the region, density, population and detectability objects of `dsims` | `dsims` |
 | [Survey designs with subplots](simulation-design.qmd) | Sets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, simulates the designs on the same populations, and estimates the effort needed for a target CV | `dsims`, `dssd` |
 | [Simulating spatially varying detectability](simulation-detectability.qmd) | Makes moose detectability depend on the canopy cover at each animal, tests whether the analysis needs the canopy covariate, compares a drone with a helicopter on the same transects, and checks whether the detection function transfers to another area | `dsims` (fork) |
 | [Simulating a multi-species survey](simulation-multispecies.qmd) | Simulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species | `dsims` (fork), `Distance` |
 
-The first five articles are the core analysis. The last four use its results to test survey designs by simulation and can be skipped if you only need estimates from your own survey.
-
-Each article ends by saving its results to `workflow/outputs/`, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.
-
-**All the code of the five core articles is also available as a single script, [`rmnp_workflow.R`](rmnp_workflow.R).** It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script. The simulation articles are kept separate, because they are only needed when planning a new survey.
-
-### Further reading
+## Further reading
 
 - [distancesampling.org](https://distancesampling.org): software, documentation and articles on distance sampling, density surface models and survey simulation. These articles follow the style of its `dsm` and `dsims` articles and link to them where they cover the general method.
 - The `dsm` articles [*Data formatting*](https://distancesampling.org/dsm/articles/data_format/dsm-data-formatting.html) and [*A simple DSM analysis*](https://distancesampling.org/dsm/articles/lines_gomex/mexico-analysis.html).

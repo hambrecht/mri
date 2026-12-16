@@ -100,7 +100,7 @@ For a fixed-wing drone survey, in the order the work is done:
 
 ## About this guide
 
-This guide was developed in Theme 4 of the [Moose Research Initiative](https://friresearch.ca/project/moose-research-initiative), a collaboration of the University of British Columbia, fRI Research and the Government of Alberta. It was funded by the [Forest Resource Improvement Association of Alberta](https://friaa.ab.ca/) (FRIAA), grant FRI-24-08. The studies behind it are summarised under [Supporting research](../sim.qmd), and the analysis can be reproduced with the [R workflow](../workflow/index.qmd).
+This guide was developed in Theme 4 of the [Moose Research Initiative](https://friresearch.ca/project/moose-research-initiative), a collaboration of the University of British Columbia, fRI Research and the Government of Alberta. It was funded by the [Forest Resource Improvement Association of Alberta](https://friaa.ab.ca/) (FRIAA), grant FRI-24-08. The studies behind it are summarised under [Supporting research](../sim.qmd), and the analysis can be reproduced with the [code workflows](../workflow/index.qmd).
 
 
 

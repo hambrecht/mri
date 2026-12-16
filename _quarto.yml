@@ -94,7 +94,11 @@ website:
       - section: "Code Workflows"
         href: workflow/index.qmd
         contents:
-          - section: "R: distance sampling"
+          - section: "Reviewing footage"
+            contents:
+              - text: "Automated detection (LT-DETR)"
+                href: workflow/lt-detr-walkthrough.ipynb
+          - section: "Estimating abundance"
             contents:
               - text: "Formatting survey data"
                 href: workflow/data-formatting.qmd
@@ -106,20 +110,16 @@ website:
                 href: workflow/dsm.qmd
               - text: "Abundance and uncertainty"
                 href: workflow/abundance.qmd
-              - section: "Survey simulation"
-                contents:
-                  - text: "From DSM to simulation"
-                    href: workflow/simulation-density.qmd
-                  - text: "Survey designs with subplots"
-                    href: workflow/simulation-design.qmd
-                  - text: "Spatially varying detectability"
-                    href: workflow/simulation-detectability.qmd
-                  - text: "Multi-species survey"
-                    href: workflow/simulation-multispecies.qmd
-          - section: "Python: automated detection"
+          - section: "Planning surveys by simulation"
             contents:
-              - text: "LT-DETR walkthrough"
-                href: workflow/lt-detr-walkthrough.ipynb
+              - text: "From DSM to simulation"
+                href: workflow/simulation-density.qmd
+              - text: "Survey designs with subplots"
+                href: workflow/simulation-design.qmd
+              - text: "Spatially varying detectability"
+                href: workflow/simulation-detectability.qmd
+              - text: "Multi-species survey"
+                href: workflow/simulation-multispecies.qmd
 
   page-footer:
     left: "Moose Research Initiative — Theme 4"

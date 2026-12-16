@@ -2,92 +2,92 @@
   {
     "objectID": "workflow/lt-detr-walkthrough.html",
     "href": "workflow/lt-detr-walkthrough.html",
-    "title": "Python workflow: automated detection of moose and deer with LT-DETR",
+    "title": "Reviewing footage: automated detection of moose and deer with LT-DETR",
     "section": "",
     "text": "Source: the code repository hambrecht/LT-DETR (notebooks/walkthrough.ipynb), a fork of the original code by Hiroto Goto (higo522/LT-DETR). The notebook is shown here with its saved outputs; to run it, clone the repository and follow its README.\nThis notebook explains how the code in this repository works, using the public dataset.\nWhat it covers\nEverything except training runs on a laptop in a few minutes (the first run downloads the 590 MB dataset). Training one model for the paper’s 12,000 steps takes 1–2 hours on a 16 GB+ Ampere GPU (A100, RTX A4000), so the training and model-evaluation cells are switched off by default: set RUN_TRAINING = True or point CHECKPOINT at a trained model to run them.\nimport json\nimport sys\nimport warnings\n\nwarnings.filterwarnings(\"ignore\", message=\"IProgress not found\")  # tqdm progress bars in Jupyter\nfrom pathlib import Path\n\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nfrom PIL import Image\n\nREPO = Path.cwd().parent if Path.cwd().name == \"notebooks\" else Path.cwd()\nsys.path.insert(0, str(REPO))\n\nfrom ltdetr import config, data, evaluation, training\n\nDATA_ROOT = config.data_root()  # $LTDETR_DATA_ROOT or &lt;repo&gt;/data/5_Fold_CV\nCLASS_COLORS = {0: \"tab:orange\", 1: \"tab:green\"}  # moose, deer\npd.set_option(\"display.precision\", 3)\nprint(\"Data root:\", DATA_ROOT)\n\nData root: data/5_Fold_CV",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "Python: automated detection",
-      "LT-DETR walkthrough"
+      "Reviewing footage",
+      "Automated detection (LT-DETR)"
     ]
   },
   {
     "objectID": "workflow/lt-detr-walkthrough.html#the-data",
     "href": "workflow/lt-detr-walkthrough.html#the-data",
-    "title": "Python workflow: automated detection of moose and deer with LT-DETR",
+    "title": "Reviewing footage: automated detection of moose and deer with LT-DETR",
     "section": "1. The data",
     "text": "1. The data\nThe Zenodo archive (organized.zip) is organised by survey date and species (mar_9/moose/survey_1/images/*.png + labels/*.txt, YOLO format, class 0 = moose, 1 = deer). It is a random 50 % subset of the images used in the paper; the full dataset is available from the authors on request.\nscripts/prepare_data.py downloads it and builds the folder layout all other scripts expect (ltdetr.data.build_cv_layout). The next cell does the same if the data is not there yet.\n\nif not data.data_yaml(DATA_ROOT).exists():\n    zip_path = data.download_zenodo(DATA_ROOT.parent / \"organized.zip\")\n    source = data.extract_zip(zip_path, zip_path.parent)\n    data.build_cv_layout(source, DATA_ROOT)\n\nprint(data.data_yaml(DATA_ROOT).read_text())\nprint(json.dumps(config.FOLDS, indent=2))\n\nnames:\n  0: Moose\n  1: Deer\n\n{\n  \"Fold_1_Feb29_Mar11\": [\n    \"feb_29\",\n    \"mar_11\"\n  ],\n  \"Fold_2_Mar01\": [\n    \"mar_1\"\n  ],\n  \"Fold_3_Mar05\": [\n    \"mar_5\"\n  ],\n  \"Fold_4_Mar09\": [\n    \"mar_9\"\n  ],\n  \"Fold_5_Mar10\": [\n    \"mar_10\"\n  ]\n}\n\n\nThe survey dates are grouped into five folds. February 29 contained only moose, so it was merged with March 11. Each fold’s own images are its test set (Fold_X/images/val). The table compares the public subset with the paper’s Table 5.\n\nPAPER_IMAGES = {\"Fold_1_Feb29_Mar11\": 882, \"Fold_2_Mar01\": 1234, \"Fold_3_Mar05\": 724, \"Fold_4_Mar09\": 909, \"Fold_5_Mar10\": 1038}\n\ndef fold_items(fold):\n    images_dir, labels_dir = data.test_set(DATA_ROOT, fold)\n    return [(p.name, p, labels_dir / (p.stem + \".txt\")) for p in data.list_images(images_dir)]\n\nstats = pd.DataFrame({fold: data.fold_stats(fold_items(fold)) for fold in config.TEST_FOLDS}).T\nstats[\"images (paper)\"] = pd.Series(PAPER_IMAGES)\nstats.loc[\"All\"] = stats.sum()\nstats\n\n\n\n\n\n\n\n\nimages\nmoose_images\ndeer_images\nbackground_images\nmoose_annotations\ndeer_annotations\nimages (paper)\n\n\n\n\nFold_1_Feb29_Mar11\n445\n205\n92\n148\n218\n546\n882\n\n\nFold_2_Mar01\n598\n159\n54\n385\n159\n244\n1234\n\n\nFold_3_Mar05\n359\n61\n184\n114\n61\n850\n724\n\n\nFold_4_Mar09\n464\n231\n135\n98\n325\n549\n909\n\n\nFold_5_Mar10\n527\n324\n63\n140\n432\n1236\n1038\n\n\nAll\n2393\n980\n528\n885\n1195\n3425\n4787\n\n\n\n\n\n\n\nExample frames with their ground-truth boxes (orange = moose, green = deer). The thermal frames are 1280 × 478 px; animals are often small, and background objects such as logs and rocks can look like deer.\n\ndef draw_boxes(ax, image_path, boxes, title=\"\"):\n    # boxes: rows of (class, cx, cy, w, h) normalised, or (class, x1, y1, x2, y2, score or None) in pixels\n    im = Image.open(image_path)\n    ax.imshow(im, cmap=\"gray\")\n    for b in boxes:\n        if len(b) == 5:\n            c, cx, cy, w, h = b\n            x1, y1, bw, bh = (cx - w / 2) * im.width, (cy - h / 2) * im.height, w * im.width, h * im.height\n            label = None\n        else:\n            c, x1, y1, x2, y2, s = b  # s = score, or None for ground truth\n            bw, bh, label = x2 - x1, y2 - y1, None if s is None else f\"{s:.2f}\"\n        ax.add_patch(plt.Rectangle((x1, y1), bw, bh, fill=False, color=CLASS_COLORS[int(c)], lw=1.5))\n        if label:\n            ax.text(x1, y1 - 3, label, color=CLASS_COLORS[int(c)], fontsize=7)\n    ax.set_title(title, fontsize=9)\n    ax.axis(\"off\")\n\nfig, axes = plt.subplots(len(config.TEST_FOLDS), 2, figsize=(12, 11))\nfor row, fold in zip(axes, config.TEST_FOLDS):\n    items = fold_items(fold)\n    labelled = [(img, data.read_yolo_labels(lbl)) for _, img, lbl in items]\n    for ax, cls in zip(row, (0, 1)):\n        # prefer frames with only this species; take one from the middle of the survey\n        only = [(img, b) for img, b in labelled if b and all(r[0] == cls for r in b)]\n        some = [(img, b) for img, b in labelled if any(r[0] == cls for r in b)]\n        candidates = only or some\n        img, boxes = candidates[len(candidates) // 2]\n        draw_boxes(ax, img, boxes, f\"{fold}: {config.CLASS_NAMES[cls].lower()} ({len(boxes)} boxes)\")\nplt.tight_layout()\n\n\n\n\n\n\n\n\nObject sizes. Box areas are measured after resizing the frame to 640 px width (the thermal sensor’s native width and the model’s input size), and binned with the COCO thresholds: small &lt; 32², medium &lt; 96², large ≥ 96² px. Most deer are small; moose are mostly medium or large (paper Table 6 and Fig. 8).\n\nrows = []\nfor fold in config.TEST_FOLDS:\n    for name, img, lbl in fold_items(fold):\n        boxes = data.read_yolo_labels(lbl)\n        if boxes:\n            w = Image.open(img).size\n            scale = 640 / w[0]\n            for c, cx, cy, bw, bh in boxes:\n                rows.append({\"fold\": fold, \"class\": config.CLASS_NAMES[c], \"area\": bw * w[0] * bh * w[1] * scale**2})\nboxes_df = pd.DataFrame(rows)\nboxes_df[\"size\"] = pd.cut(boxes_df[\"area\"], [0, 32**2, 96**2, np.inf], labels=[\"Small\", \"Medium\", \"Large\"], right=False)\n\nfig, ax = plt.subplots(figsize=(8, 3.5))\nbins = np.logspace(np.log10(boxes_df[\"area\"].min()), np.log10(boxes_df[\"area\"].max()), 50)\nfor cls, color in ((\"Moose\", \"tab:orange\"), (\"Deer\", \"tab:green\")):\n    ax.hist(boxes_df.loc[boxes_df[\"class\"] == cls, \"area\"], bins=bins, alpha=0.6, color=color, label=cls)\nfor t in (32**2, 96**2):\n    ax.axvline(t, color=\"k\", ls=\":\")\nax.set(xscale=\"log\", xlabel=\"box area at 640 px width (px²)\", ylabel=\"boxes\", title=\"Bounding-box areas\")\nax.legend()\nplt.show()\n\npd.crosstab(boxes_df[\"size\"], boxes_df[\"class\"], margins=True, margins_name=\"Total\")\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nclass\nDeer\nMoose\nTotal\n\n\nsize\n\n\n\n\n\n\n\nSmall\n2890\n474\n3364\n\n\nMedium\n485\n584\n1069\n\n\nLarge\n50\n137\n187\n\n\nTotal\n3425\n1195\n4620",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "Python: automated detection",
-      "LT-DETR walkthrough"
+      "Reviewing footage",
+      "Automated detection (LT-DETR)"
     ]
   },
   {
     "objectID": "workflow/lt-detr-walkthrough.html#cross-survey-evaluation-protocol",
     "href": "workflow/lt-detr-walkthrough.html#cross-survey-evaluation-protocol",
-    "title": "Python workflow: automated detection of moose and deer with LT-DETR",
+    "title": "Reviewing footage: automated detection of moose and deer with LT-DETR",
     "section": "2. Cross-survey evaluation protocol",
     "text": "2. Cross-survey evaluation protocol\nRandom train/test splits of video frames give over-optimistic results, because neighbouring frames are nearly identical. Here every partition is made of whole survey dates:\n\neach of the 5 folds is held out once as the test set;\nthe 4 remaining folds form the inner cross-validation: each is the validation set once (used to pick the best checkpoint), the other 3 are the training set.\n\nThis gives 20 models per configuration. ltdetr.data.get_all_splits lists them in a fixed order; the index is the --task-id of scripts/train.py and the SLURM array index.\n\nfold_no = {f: i for i, f in enumerate(config.TEST_FOLDS, start=1)}\nrows = []\nfor i, s in enumerate(data.get_all_splits(DATA_ROOT)):\n    val_fold = int(s.name[4:-4])\n    rows.append({\n        \"task id\": i,\n        \"test fold\": fold_no[s.test_fold],\n        \"validation fold\": val_fold,\n        \"training folds\": \", \".join(str(f) for f in range(1, 6) if f not in (fold_no[s.test_fold], val_fold)),\n        \"train images\": len(data.list_images(s.path / \"images\" / \"train\")),\n        \"val images\": len(data.list_images(s.path / \"images\" / \"val\")),\n        \"test images\": len(data.list_images(data.test_set(DATA_ROOT, s.test_fold)[0])),\n    })\npd.DataFrame(rows).set_index(\"task id\")\n\n\n\n\n\n\n\n\ntest fold\nvalidation fold\ntraining folds\ntrain images\nval images\ntest images\n\n\ntask id\n\n\n\n\n\n\n\n\n\n\n0\n1\n2\n3, 4, 5\n1350\n598\n445\n\n\n1\n1\n3\n2, 4, 5\n1589\n359\n445\n\n\n2\n1\n4\n2, 3, 5\n1484\n464\n445\n\n\n3\n1\n5\n2, 3, 4\n1421\n527\n445\n\n\n4\n2\n1\n3, 4, 5\n1350\n445\n598\n\n\n5\n2\n3\n1, 4, 5\n1436\n359\n598\n\n\n6\n2\n4\n1, 3, 5\n1331\n464\n598\n\n\n7\n2\n5\n1, 3, 4\n1268\n527\n598\n\n\n8\n3\n1\n2, 4, 5\n1589\n445\n359\n\n\n9\n3\n2\n1, 4, 5\n1436\n598\n359\n\n\n10\n3\n4\n1, 2, 5\n1570\n464\n359\n\n\n11\n3\n5\n1, 2, 4\n1507\n527\n359\n\n\n12\n4\n1\n2, 3, 5\n1484\n445\n464\n\n\n13\n4\n2\n1, 3, 5\n1331\n598\n464\n\n\n14\n4\n3\n1, 2, 5\n1570\n359\n464\n\n\n15\n4\n5\n1, 2, 3\n1402\n527\n464\n\n\n16\n5\n1\n2, 3, 4\n1421\n445\n527\n\n\n17\n5\n2\n1, 3, 4\n1268\n598\n527\n\n\n18\n5\n3\n1, 2, 4\n1507\n359\n527\n\n\n19\n5\n4\n1, 2, 3\n1402\n464\n527",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "Python: automated detection",
-      "LT-DETR walkthrough"
+      "Reviewing footage",
+      "Automated detection (LT-DETR)"
     ]
   },
   {
     "objectID": "workflow/lt-detr-walkthrough.html#model-and-pretraining-configurations",
     "href": "workflow/lt-detr-walkthrough.html#model-and-pretraining-configurations",
-    "title": "Python workflow: automated detection of moose and deer with LT-DETR",
+    "title": "Reviewing footage: automated detection of moose and deer with LT-DETR",
     "section": "3. Model and pretraining configurations",
     "text": "3. Model and pretraining configurations\nLT-DETR is LightlyTrain’s RT-DETRv2 detector with a distilled DINOv3 ConvNeXt-Small backbone (82.7 M parameters). The ablation study compares how much pretraining helps (paper Tables 2 and 4):\n\nA: everything randomly initialised;\nB: DINOv3 self-supervised backbone, random detection head;\nC: backbone and head pretrained on COCO (the main LT-DETR model of the paper).\n\nAll settings are defined once in ltdetr/config.py:\n\npd.DataFrame({k: {\"description\": v[\"description\"], \"lightly-train model\": v[\"model\"], \"steps\": v[\"steps\"],\n                  \"lr head\": f'{v[\"model_args\"][\"optimizer_lr\"]:g}',\n                  \"lr backbone\": f'{v[\"model_args\"][\"backbone_lr\"]:g}' if \"backbone_lr\" in v[\"model_args\"] else \"1e-06 (default)\",\n                  \"validate every\": v[\"val_every_num_steps\"]}\n              for k, v in config.CONFIGS.items()}).T\n\n\n\n\n\n\n\n\ndescription\nlightly-train model\nsteps\nlr head\nlr backbone\nvalidate every\n\n\n\n\nA\nRandom backbone + random detection head\ndinov3/convnext-small-ltdetr\n120000\n0.0001\n0.0001\n1000\n\n\nB\nDINOv3 backbone + random detection head\ndinov3/convnext-small-ltdetr\n72000\n0.0001\n1e-06 (default)\n1000\n\n\nC\nDINOv3 -&gt; COCO backbone + COCO detection head ...\ndinov3/convnext-small-ltdetr-coco\n12000\n5e-05\n1e-06 (default)\n500\n\n\n\n\n\n\n\nltdetr.training.train_kwargs turns a configuration and a split into the arguments of lightly_train.train_object_detection. These are exactly the arguments the paper’s runs used (checked against the original cluster scripts). For Config C on the first split:\n\nsplit = data.get_all_splits(DATA_ROOT)[0]\nkwargs = training.train_kwargs(\"C\", split, out_dir=\"experiments/config_C/\" + split.slug, use_wandb=False)\nprint(json.dumps(kwargs, indent=2, default=str))\n\n{\n  \"out\": \"experiments/config_C/fold_1_feb29_mar11_cv_heldout_val_fold2_val\",\n  \"model\": \"dinov3/convnext-small-ltdetr-coco\",\n  \"overwrite\": true,\n  \"batch_size\": 4,\n  \"steps\": 12000,\n  \"accelerator\": \"gpu\",\n  \"devices\": 1,\n  \"data\": {\n    \"path\": \"data/5_Fold_CV/Fold_1_Feb29_Mar11/CV/heldout_val/Fold2_val\",\n    \"train\": \"images/train\",\n    \"val\": \"images/val\",\n    \"names\": {\n      \"0\": \"Moose\",\n      \"1\": \"Deer\"\n    }\n  },\n  \"logger_args\": {\n    \"val_every_num_steps\": 500\n  },\n  \"save_checkpoint_args\": {\n    \"save_every_num_steps\": 10000,\n    \"save_last\": false,\n    \"save_best\": true\n  },\n  \"transform_args\": {\n    \"image_size\": [\n      640,\n      640\n    ],\n    \"random_flip\": {\n      \"horizontal_prob\": 0.5,\n      \"vertical_prob\": 0.5\n    },\n    \"photometric_distort\": {\n      \"brightness\": [\n        0.875,\n        1.125\n      ],\n      \"contrast\": [\n        0.5,\n        1.5\n      ],\n      \"saturation\": [\n        1,\n        1\n      ],\n      \"hue\": [\n        0,\n        0\n      ],\n      \"prob\": 0.5\n    }\n  },\n  \"model_args\": {\n    \"optimizer_lr\": 5e-05,\n    \"scheduler_warmup_steps\": 1200,\n    \"ema_warmup_steps\": 1200\n  }\n}\n\n\nNotes on the call:\n\ntransform_args: flips plus brightness/contrast jitter; hue and saturation are off because the images are single-channel thermal. LightlyTrain adds its default IoU crop, zoom-out and scale jitter.\nscheduler_warmup_steps / ema_warmup_steps: 10 % of the steps. The model keeps an EMA copy of its weights; that copy is exported.\nsave_best: the exported model exported_models/exported_best.pt is the checkpoint with the highest validation mAP50:95.\n\n\nTraining\nThe cell below trains one model. It is off by default. On the command line the same is python scripts/train.py --config C --task-id 0, or --all for all 20 runs, or sbatch --export=ALL,CONFIG=C slurm/train.sbatch on a cluster.\n\nRUN_TRAINING = False  # set to True to train Config C on the first split (1-2 h on a 16 GB+ GPU)\n\nif RUN_TRAINING:\n    run_dir = training.train(\"C\", split, config.DEFAULT_EXPERIMENTS_DIR, use_wandb=False)\n    print(\"Trained model:\", evaluation.checkpoint_path(run_dir))\nelse:\n    print(\"Skipped. Command line equivalent:\\n  python scripts/train.py --config C --task-id 0 --no-wandb\")\n\nSkipped. Command line equivalent:\n  python scripts/train.py --config C --task-id 0 --no-wandb",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "Python: automated detection",
-      "LT-DETR walkthrough"
+      "Reviewing footage",
+      "Automated detection (LT-DETR)"
     ]
   },
   {
     "objectID": "workflow/lt-detr-walkthrough.html#how-the-metrics-are-computed",
     "href": "workflow/lt-detr-walkthrough.html#how-the-metrics-are-computed",
-    "title": "Python workflow: automated detection of moose and deer with LT-DETR",
+    "title": "Reviewing footage: automated detection of moose and deer with LT-DETR",
     "section": "4. How the metrics are computed",
     "text": "4. How the metrics are computed\nltdetr/evaluation.py uses supervision:\n\nThe model predicts every test image with confidence threshold 0 (all predictions are kept).\nPrecision, recall, F1: predictions with confidence ≥ 0.65 are matched to ground truth at IoU ≥ 0.5 in a confusion matrix. A prediction of the wrong species counts as a false positive for the predicted class and a false negative for the true class.\nmAP50, mAP50:95: average precision over all confidence levels, at IoU 0.5 and averaged over IoU 0.5–0.95.\n“All” is the mean of the moose and deer values.\n\nA small example: three images, four animals.\n\nimport supervision as sv\n\ndef dets(boxes, classes, scores=None):\n    return sv.Detections(xyxy=np.array(boxes, dtype=float).reshape(-1, 4), class_id=np.array(classes, dtype=int),\n                         confidence=None if scores is None else np.array(scores, dtype=float))\n\ntargets = [\n    dets([[10, 10, 50, 50]], [0]),                          # image 1: one moose\n    dets([[100, 100, 120, 120], [200, 200, 215, 215]], [1, 1]),  # image 2: two deer\n    dets([[300, 50, 340, 90]], [0]),                        # image 3: one moose\n]\npredictions = [\n    dets([[12, 11, 51, 49]], [0], [0.90]),                  # correct moose\n    dets([[101, 99, 121, 119], [400, 30, 410, 40]], [1, 1], [0.80, 0.70]),  # one deer found, one log called \"deer\", one deer missed\n    dets([[301, 52, 339, 91]], [1], [0.75]),                # moose predicted as deer\n]\n\ncm = evaluation.confusion_matrix(predictions, targets)\nlabels = [\"Moose\", \"Deer\", \"background\"]\ndisplay(pd.DataFrame(cm.astype(int), index=[f\"true {l}\" for l in labels], columns=[f\"pred {l}\" for l in labels]))\npd.DataFrame(evaluation.evaluate_predictions(predictions, targets)).T[[\"GT\", \"TP\", \"Detections\", \"Precision\", \"Recall\", \"F1\", \"mAP50\", \"mAP50:95\"]]\n\n\n\n\n\n\n\n\npred Moose\npred Deer\npred background\n\n\n\n\ntrue Moose\n1\n1\n0\n\n\ntrue Deer\n0\n1\n1\n\n\ntrue background\n0\n1\n0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGT\nTP\nDetections\nPrecision\nRecall\nF1\nmAP50\nmAP50:95\n\n\n\n\nM\n2.0\n1.0\n1.0\n1.000\n0.5\n0.667\n0.505\n0.404\n\n\nD\n2.0\n1.0\n3.0\n0.333\n0.5\n0.400\n0.505\n0.353\n\n\nA\n4.0\n2.0\n4.0\n0.667\n0.5\n0.533\n0.505\n0.379\n\n\n\n\n\n\n\nReading the example: the moose in image 3 was called a deer, so moose recall is 1/2 and the deer column gets a false positive. Of the three deer predictions only one is correct (precision 1/3); one of the two real deer was found (recall 1/2).\nThe confidence threshold of 0.65 is the value that gave the best mean F1 for LT-DETR (scripts/conf_sweep.py + scripts/plot_conf_sweep.py sweep 0.05–0.95).\nObject-size evaluation (scripts/size_eval.py) assigns each test image to Small / Medium / Large by its largest ground-truth box (at 640 px width) and computes the metrics on each subset. Images without animals are left out.",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "Python: automated detection",
-      "LT-DETR walkthrough"
+      "Reviewing footage",
+      "Automated detection (LT-DETR)"
     ]
   },
   {
     "objectID": "workflow/lt-detr-walkthrough.html#evaluating-a-trained-model",
     "href": "workflow/lt-detr-walkthrough.html#evaluating-a-trained-model",
-    "title": "Python workflow: automated detection of moose and deer with LT-DETR",
+    "title": "Reviewing footage: automated detection of moose and deer with LT-DETR",
     "section": "5. Evaluating a trained model",
     "text": "5. Evaluating a trained model\nSet CHECKPOINT to an exported model (experiments/config_C/&lt;split&gt;/exported_models/exported_best.pt) and TEST_FOLD to that split’s test fold to evaluate it here. If no checkpoint is given, the cell is skipped.\n\nimport os\n\nCHECKPOINT = os.environ.get(\"LTDETR_CHECKPOINT\")  # e.g. \"../experiments/config_C/fold_1_feb29_mar11_cv_heldout_val_fold2_val/exported_models/exported_best.pt\"\nTEST_FOLD = os.environ.get(\"LTDETR_TEST_FOLD\", \"Fold_1_Feb29_Mar11\")  # test fold of the split the model was trained on\n\nif CHECKPOINT and Path(CHECKPOINT).exists():\n    import lightly_train\n\n    model = lightly_train.load_model(CHECKPOINT)\n    paths, gt, pred = evaluation.predict(model, evaluation.load_test_dataset(DATA_ROOT, TEST_FOLD), desc=TEST_FOLD)\n    display(pd.DataFrame(evaluation.evaluate_predictions(pred, gt)).T)\n\n    # Precision / recall / F1 against the confidence threshold\n    sweep = []\n    for conf in np.round(np.arange(0.05, 1.0, 0.05), 2):\n        a = evaluation.prf_from_confusion(evaluation.confusion_matrix(pred, gt, conf_threshold=conf))[\"A\"]\n        sweep.append({\"conf\": conf, **{k: a[k] for k in (\"Precision\", \"Recall\", \"F1\")}})\n    pd.DataFrame(sweep).plot(x=\"conf\", marker=\"o\", figsize=(7, 3.5), grid=True, title=\"Macro average vs confidence threshold\")\n    plt.show()\n\n    # Predictions (with scores) next to ground truth for a few test images\n    with_animals = [i for i, t in enumerate(gt) if len(t)][:: max(1, len(gt) // 8)][:4]\n    fig, axes = plt.subplots(len(with_animals), 2, figsize=(12, 2.6 * len(with_animals)))\n    for (ax_gt, ax_pr), i in zip(np.atleast_2d(axes), with_animals):\n        t, p = gt[i], pred[i][pred[i].confidence &gt;= config.CONF_THRESHOLD]\n        draw_boxes(ax_gt, paths[i], [(c, *b, None) for c, b in zip(t.class_id, t.xyxy)], \"ground truth\")\n        draw_boxes(ax_pr, paths[i], [(c, *b, s) for c, b, s in zip(p.class_id, p.xyxy, p.confidence)], \"prediction (conf ≥ 0.65)\")\n    plt.tight_layout()\nelse:\n    print(\"No checkpoint given: set CHECKPOINT (or $LTDETR_CHECKPOINT) to a trained model to run this cell.\")\n\nNo checkpoint given: set CHECKPOINT (or $LTDETR_CHECKPOINT) to a trained model to run this cell.",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "Python: automated detection",
-      "LT-DETR walkthrough"
+      "Reviewing footage",
+      "Automated detection (LT-DETR)"
     ]
   },
   {
     "objectID": "workflow/lt-detr-walkthrough.html#the-full-experiment",
     "href": "workflow/lt-detr-walkthrough.html#the-full-experiment",
-    "title": "Python workflow: automated detection of moose and deer with LT-DETR",
+    "title": "Reviewing footage: automated detection of moose and deer with LT-DETR",
     "section": "6. The full experiment",
     "text": "6. The full experiment\npython scripts/prepare_data.py                         # data\npython scripts/train.py --config C --all               # 20 models (repeat for A and B for the ablation)\npython scripts/evaluate.py --config C                  # results/config_C.csv\npython scripts/conf_sweep.py --config C && python scripts/plot_conf_sweep.py results/conf_sweep_config_C.csv\npython scripts/size_eval.py --config C                 # results/size_config_C.csv\npython scripts/summarize.py results/config_C.csv       # mean ± std over the 20 runs (Table 7)\npython scripts/summarize.py results/config_A.csv results/config_B.csv results/config_C.csv --metric mAP50   # Table 10\npython scripts/ttest.py results/config_B.csv results/config_C.csv                                           # paired t-tests\nevaluate.py caches each model’s test predictions (test_predictions.pkl in the run folder), so the sweep and the size evaluation do not run inference again.\nSignificance tests (scripts/ttest.py): the four inner-split results of each test fold are averaged, then a two-tailed paired t-test compares two configurations across the five test folds (n = 5).\nFor reference, the paper’s LT-DETR (Config C) results on the full dataset, mean ± std over 20 runs (Table 7):\n\npd.DataFrame(\n    {\"Precision\": [\"0.72 ± 0.19\", \"0.77 ± 0.17\", \"0.75 ± 0.14\"],\n     \"Recall\":    [\"0.70 ± 0.17\", \"0.54 ± 0.21\", \"0.62 ± 0.17\"],\n     \"F1\":        [\"0.68 ± 0.13\", \"0.62 ± 0.20\", \"0.65 ± 0.15\"],\n     \"AP50\":      [\"0.77 ± 0.11\", \"0.67 ± 0.19\", \"0.72 ± 0.14\"],\n     \"AP50:95\":   [\"0.56 ± 0.07\", \"0.39 ± 0.14\", \"0.47 ± 0.10\"]},\n    index=[\"Moose\", \"Deer\", \"All\"])\n\n\n\n\n\n\n\n\nPrecision\nRecall\nF1\nAP50\nAP50:95\n\n\n\n\nMoose\n0.72 ± 0.19\n0.70 ± 0.17\n0.68 ± 0.13\n0.77 ± 0.11\n0.56 ± 0.07\n\n\nDeer\n0.77 ± 0.17\n0.54 ± 0.21\n0.62 ± 0.20\n0.67 ± 0.19\n0.39 ± 0.14\n\n\nAll\n0.75 ± 0.14\n0.62 ± 0.17\n0.65 ± 0.15\n0.72 ± 0.14\n0.47 ± 0.10\n\n\n\n\n\n\n\nResults on the public 50 % subset will differ from these numbers, because the models see roughly half the training data.",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "Python: automated detection",
-      "LT-DETR walkthrough"
+      "Reviewing footage",
+      "Automated detection (LT-DETR)"
     ]
   },
   {
@@ -99,8 +99,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -113,8 +112,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -127,8 +125,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -141,8 +138,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -155,8 +151,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -169,8 +164,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -183,8 +177,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -197,8 +190,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -211,8 +203,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -225,8 +216,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -239,8 +229,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -253,8 +242,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -267,8 +255,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Spatially varying detectability"
     ]
   },
@@ -281,8 +268,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -295,8 +281,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -309,8 +294,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -323,8 +307,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -337,8 +320,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -351,8 +333,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -365,8 +346,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -379,8 +359,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -393,8 +372,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -407,8 +385,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "From DSM to simulation"
     ]
   },
@@ -421,7 +398,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -434,7 +411,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -447,7 +424,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -460,7 +437,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -473,7 +450,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -486,7 +463,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -499,7 +476,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -512,7 +489,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -525,7 +502,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -538,7 +515,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -551,7 +528,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Density surface model"
     ]
   },
@@ -564,7 +541,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Covariates and prediction grid"
     ]
   },
@@ -577,7 +554,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Covariates and prediction grid"
     ]
   },
@@ -590,7 +567,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Covariates and prediction grid"
     ]
   },
@@ -603,7 +580,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Covariates and prediction grid"
     ]
   },
@@ -616,7 +593,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Covariates and prediction grid"
     ]
   },
@@ -629,7 +606,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Covariates and prediction grid"
     ]
   },
@@ -642,7 +619,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Covariates and prediction grid"
     ]
   },
@@ -655,7 +632,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Covariates and prediction grid"
     ]
   },
@@ -664,7 +641,7 @@
     "href": "workflow/index.html",
     "title": "Code workflows",
     "section": "",
-    "text": "Two code workflows go with the guide:\n\nR workflow: distance sampling. Density surface models for aerial ungulate surveys, from raw survey data to abundance estimates and survey simulations. It is described below and in the articles listed in the menu.\nPython workflow: automated detection. A notebook that walks through the code of the deep learning study: the public thermal dataset, the cross-survey evaluation, model training and how precision and recall are computed. It has its own setup, described in its code repository.",
+    "text": "The code workflows follow the steps of a drone survey after the flights, in the same order as the guide:\n\nReviewing footage: finding animals in thermal video with automated detection.\nEstimating abundance: from sightings and flight lines to density maps and abundance estimates with their uncertainty.\nPlanning surveys by simulation: using those estimates to compare designs for future surveys and the effort they need.",
     "crumbs": [
       "IRSS",
       "Code Workflows"
@@ -675,18 +652,51 @@
     "href": "workflow/index.html#introduction",
     "title": "Code workflows",
     "section": "",
-    "text": "Two code workflows go with the guide:\n\nR workflow: distance sampling. Density surface models for aerial ungulate surveys, from raw survey data to abundance estimates and survey simulations. It is described below and in the articles listed in the menu.\nPython workflow: automated detection. A notebook that walks through the code of the deep learning study: the public thermal dataset, the cross-survey evaluation, model training and how precision and recall are computed. It has its own setup, described in its code repository.",
+    "text": "The code workflows follow the steps of a drone survey after the flights, in the same order as the guide:\n\nReviewing footage: finding animals in thermal video with automated detection.\nEstimating abundance: from sightings and flight lines to density maps and abundance estimates with their uncertainty.\nPlanning surveys by simulation: using those estimates to compare designs for future surveys and the effort they need.",
     "crumbs": [
       "IRSS",
       "Code Workflows"
     ]
   },
   {
-    "objectID": "workflow/index.html#r-workflow-distance-sampling",
-    "href": "workflow/index.html#r-workflow-distance-sampling",
+    "objectID": "workflow/index.html#reviewing-footage",
+    "href": "workflow/index.html#reviewing-footage",
     "title": "Code workflows",
-    "section": "R workflow: distance sampling",
-    "text": "R workflow: distance sampling\nThis series of articles walks through a complete distance sampling analysis of an aerial survey in R: from raw sightings and flight lines to maps of density and estimates of abundance with their uncertainty. The results are then used to simulate and compare designs for future drone surveys. It uses real data from a 2025 thermal-drone survey of moose, elk, deer, bison and wolves in Riding Mountain National Park, Manitoba, flown by Superwake; their survey report describes the survey and maps the same detections.\n\nGetting started\nIf you are new to distance sampling in R, start with the case studies and vignettes on distancesampling.org. They are written by the developers of the Distance, dsm and dsims packages and are the reference for how to use them. This workflow builds on them and applies them to an aerial drone survey; for further examples, go back to them.\nDownload the example data, rmnp_example_data.zip (36 MB), and unzip it into a data/ folder in your project. The first article also downloads it automatically if it is missing. The zip contains RMNP/:\n\nRMNPsightings.csv: quality-checked sightings with species, group size, survey date, latitude and longitude;\nSimpliedFlightTrack.shp: flight lines on effort, named by the UTC start time of their flight (the file contains duplicated lines on purpose; the first article shows how to find and remove them);\nRMNPArea.shp: the study area boundary;\nlidar/lidar_pabove5_zmax_10m.tif: lidar canopy cover (pabove5, %) and canopy height (zmax, m) at 10 m, on the lidar’s native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.\n\nWe recommend Positron, the free data science IDE from Posit, for working through the articles. It runs R scripts and Quarto documents, and it shows plots, data frames and the variables in your session side by side. RStudio works as well. Open the project folder in either IDE: the code uses here() for file paths, so it must run from a folder that contains a .here file, an .Rproj file or a Git repository.\nTo use your own data, you need the same four ingredients: sightings with coordinates, species and group size (and, ideally, the survey date); the lines flown on effort; a study area polygon; and covariate rasters covering the study area.\nThe example data were updated in December 2026: the sightings gained the survey date, the lidar is now on its native grid instead of reprojected, and canopy cover is now measured above 5 m instead of 2 m (pabove5 instead of pabove2). If you downloaded the zip before 3 December 2026, download it again.\n\n\nPackages\nFour packages come from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the DistanceDevelopment repositories rather than the CRAN releases. The CRAN releases of dsims and dssd date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.\n\n\n\nPackage\nFork\nChanges from the development version\nNeeded for\n\n\n\n\ndsm\nhambrecht/dsm\nSpeed improvements to dsm_var_gam() and to summary() of variance objects. Results are identical to the original.\nDensity surface model, Abundance (optional)\n\n\ndsmextra\nhambrecht/dsmextra\nRemoves the dependency on the retired rgdal package and a deprecated dplyr function. dsmextra is not on CRAN; these changes are also merged into the original repository.\nDensity surface model (required)\n\n\ndssd\nhambrecht/dssd\nParallel run.coverage() with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request #107 (under review).\nSurvey design and simulation (optional, speed only)\n\n\ndsims (version 1.2.0)\nhambrecht/dsims\nNew: detectability that varies with a raster covariate at each animal’s location (cov.surface in make.detectability()); a population.generator argument in make.simulation(), for populations generated over a larger area or shared between designs. Parallel runs with mirai on all operating systems, with one random number stream per repetition, so results are reproducible after set.seed(); failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests #99, #100 and #101 (under review).\nSimulation articles (required)\n\n\n\n\nRecommended: restore the locked package versions with renv\nThe exact package versions used to build these articles, including the four forks at the exact commit used, are recorded with renv in the lockfile renv.lock. The articles were built with R 4.6.2. Restoring the lockfile gives you the same package set, so your results match the articles. Package updates cannot change them later.\nIf you clone the website repository, open it in your IDE and run renv::restore() from the repository root. To use the lockfile in your own project instead, run:\ninstall.packages(\"renv\")\ndownload.file(\"https://raw.githubusercontent.com/hambrecht/mri/main/renv.lock\",\n              \"renv.lock\")\nrenv::init(bare = TRUE)   # creates a project library for this folder\nrenv::restore()           # installs the locked versions\nrenv keeps these packages in a library for this project only, so other projects on your computer are not affected. Run renv::snapshot() after adding packages, to record them in your own lockfile.\nWhen a locked version is no longer available as a ready-built package, renv installs it from source. On Windows this needs Rtools for your R version.\n\n\nAlternative: install the current versions\nIf you prefer not to use renv, install the current versions. Results can then differ slightly from the articles. Most packages come from CRAN:\ninstall.packages(c(\"Distance\", \"mgcv\", \"tweedie\", \"sf\", \"terra\", \"exactextractr\",\n                   \"dplyr\", \"units\", \"ggplot2\", \"gridExtra\", \"here\", \"remotes\"))\nThen install the four forks from GitHub, in this order, so that dsims finds the forked dssd:\nremotes::install_github(c(\"hambrecht/dsm\", \"hambrecht/dsmextra\",\n                          \"hambrecht/dssd\", \"hambrecht/dsims\"))\n\n\n\nThe articles\n\n\n\n\n\n\nflowchart TB\n  S[\"Example data and packages&lt;br/&gt;(Getting started)\"] --&gt; A[\"Formatting survey data&lt;br/&gt;survey_data.rds\"]\n  A --&gt; B[\"Covariates and prediction grid&lt;br/&gt;model_data.rds\"]\n  B --&gt; C[\"Detection function&lt;br/&gt;detection_function.rds\"]\n  C --&gt; D[\"Density surface model&lt;br/&gt;dsm_models.rds\"]\n  B --&gt; D\n  D --&gt; E[\"Abundance and uncertainty&lt;br/&gt;moose_density.rds\"]\n  D --&gt; F[\"From DSM to simulation&lt;br/&gt;simulation_setup.rds\"]\n  C --&gt; F\n  B --&gt; F\n  F --&gt; G[\"Survey designs with subplots&lt;br/&gt;simulation_designs.rds\"]\n  G --&gt; H[\"Spatially varying detectability\"]\n  G --&gt; I[\"Multi-species survey\"]\n\n\n\n\n\n\n\n\n\nArticle\nWhat it does\nMain packages\n\n\n\n\nFormatting aerial survey data\nReads sightings and flight lines, computes perpendicular distances, chooses the truncation distance, cuts transects into segments and builds the detection, segment and observation tables\nsf\n\n\nAdding covariates and building a prediction grid\nExtracts lidar canopy cover and height at sightings, over segment strips and over a 500 m prediction grid\nterra, exactextractr\n\n\nEstimating the detection function\nFits half-normal and hazard-rate detection functions with species and canopy covariates, compares them by AIC and selects one\nDistance\n\n\nFitting a density surface model\nFits habitat and spatial DSMs per species, checks them and assesses extrapolation\ndsm, dsmextra\n\n\nEstimating abundance and its uncertainty\nPredicts density, estimates variance, maps uncertainty and tabulates abundance for all species\ndsm\n\n\nFrom density surface model to simulation\nConverts the DSMs, group sizes and detection function for moose, deer and elk into the region, density, population and detectability objects of dsims\ndsims\n\n\nSurvey designs with subplots\nSets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, simulates the designs on the same populations, and estimates the effort needed for a target CV\ndsims, dssd\n\n\nSimulating spatially varying detectability\nMakes moose detectability depend on the canopy cover at each animal, tests whether the analysis needs the canopy covariate, compares a drone with a helicopter on the same transects, and checks whether the detection function transfers to another area\ndsims (fork)\n\n\nSimulating a multi-species survey\nSimulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species\ndsims (fork), Distance\n\n\n\nThe first five articles are the core analysis. The last four use its results to test survey designs by simulation and can be skipped if you only need estimates from your own survey.\nEach article ends by saving its results to workflow/outputs/, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.\nAll the code of the five core articles is also available as a single script, rmnp_workflow.R. It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script. The simulation articles are kept separate, because they are only needed when planning a new survey.\n\n\nFurther reading\n\ndistancesampling.org: software, documentation and articles on distance sampling, density surface models and survey simulation. These articles follow the style of its dsm and dsims articles and link to them where they cover the general method.\nThe dsm articles Data formatting and A simple DSM analysis.\nThe dsims articles Getting started and Examples, for simulating survey designs.\nMiller et al. (2013) for an overview of density surface models, and Buckland et al. (2015) for distance sampling in general.",
+    "section": "Reviewing footage",
+    "text": "Reviewing footage\nA notebook walks through the code of the automated detection study: the public thermal dataset, the cross-survey evaluation, model training and how precision and recall are computed. It is written in Python and has its own setup, described in its code repository.",
+    "crumbs": [
+      "IRSS",
+      "Code Workflows"
+    ]
+  },
+  {
+    "objectID": "workflow/index.html#estimating-abundance",
+    "href": "workflow/index.html#estimating-abundance",
+    "title": "Code workflows",
+    "section": "Estimating abundance",
+    "text": "Estimating abundance\nThis series of articles walks through a complete distance sampling analysis of an aerial survey: from raw sightings and flight lines to maps of density and estimates of abundance with their uncertainty. The articles are written in R, and the same setup is used for planning surveys by simulation. It uses real data from a 2025 thermal-drone survey of moose, elk, deer, bison and wolves in Riding Mountain National Park, Manitoba, flown by Superwake; their survey report describes the survey and maps the same detections.\n\nGetting started\nIf you are new to distance sampling in R, start with the case studies and vignettes on distancesampling.org. They are written by the developers of the Distance, dsm and dsims packages and are the reference for how to use them. This workflow builds on them and applies them to an aerial drone survey; for further examples, go back to them.\nDownload the example data, rmnp_example_data.zip (36 MB), and unzip it into a data/ folder in your project. The first article also downloads it automatically if it is missing. The zip contains RMNP/:\n\nRMNPsightings.csv: quality-checked sightings with species, group size, survey date, latitude and longitude;\nSimpliedFlightTrack.shp: flight lines on effort, named by the UTC start time of their flight (the file contains duplicated lines on purpose; the first article shows how to find and remove them);\nRMNPArea.shp: the study area boundary;\nlidar/lidar_pabove5_zmax_10m.tif: lidar canopy cover (pabove5, %) and canopy height (zmax, m) at 10 m, on the lidar’s native grid (NAD83(CSRS) / UTM zone 14N). The lidar is from the federal CanElevation programme, flown leaf-off on 12–27 October 2020.\n\nWe recommend Positron, the free data science IDE from Posit, for working through the articles. It runs R scripts and Quarto documents, and it shows plots, data frames and the variables in your session side by side. RStudio works as well. Open the project folder in either IDE: the code uses here() for file paths, so it must run from a folder that contains a .here file, an .Rproj file or a Git repository.\nTo use your own data, you need the same four ingredients: sightings with coordinates, species and group size (and, ideally, the survey date); the lines flown on effort; a study area polygon; and covariate rasters covering the study area.\nThe example data were updated in December 2026: the sightings gained the survey date, the lidar is now on its native grid instead of reprojected, and canopy cover is now measured above 5 m instead of 2 m (pabove5 instead of pabove2). If you downloaded the zip before 3 December 2026, download it again.\n\n\nPackages\nFour packages come from GitHub, from forks maintained for this workflow. The forks are based on the development versions in the DistanceDevelopment repositories rather than the CRAN releases. The CRAN releases of dsims and dssd date from April 2025, and the development versions include changes made since then. The table lists what each fork adds on top of the development version.\n\n\n\nPackage\nFork\nChanges from the development version\nNeeded for\n\n\n\n\ndsm\nhambrecht/dsm\nSpeed improvements to dsm_var_gam() and to summary() of variance objects. Results are identical to the original.\nDensity surface model, Abundance (optional)\n\n\ndsmextra\nhambrecht/dsmextra\nRemoves the dependency on the retired rgdal package and a deprecated dplyr function. dsmextra is not on CRAN; these changes are also merged into the original repository.\nDensity surface model (required)\n\n\ndssd\nhambrecht/dssd\nParallel run.coverage() with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request #107 (under review).\nSurvey design and simulation (optional, speed only)\n\n\ndsims (version 1.2.0)\nhambrecht/dsims\nNew: detectability that varies with a raster covariate at each animal’s location (cov.surface in make.detectability()); a population.generator argument in make.simulation(), for populations generated over a larger area or shared between designs. Parallel runs with mirai on all operating systems, with one random number stream per repetition, so results are reproducible after set.seed(); failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests #99, #100 and #101 (under review).\nSimulation articles (required)\n\n\n\n\nRecommended: restore the locked package versions with renv\nThe exact package versions used to build these articles, including the four forks at the exact commit used, are recorded with renv in the lockfile renv.lock. The articles were built with R 4.6.2. Restoring the lockfile gives you the same package set, so your results match the articles. Package updates cannot change them later.\nIf you clone the website repository, open it in your IDE and run renv::restore() from the repository root. To use the lockfile in your own project instead, run:\ninstall.packages(\"renv\")\ndownload.file(\"https://raw.githubusercontent.com/hambrecht/mri/main/renv.lock\",\n              \"renv.lock\")\nrenv::init(bare = TRUE)   # creates a project library for this folder\nrenv::restore()           # installs the locked versions\nrenv keeps these packages in a library for this project only, so other projects on your computer are not affected. Run renv::snapshot() after adding packages, to record them in your own lockfile.\nWhen a locked version is no longer available as a ready-built package, renv installs it from source. On Windows this needs Rtools for your R version.\n\n\nAlternative: install the current versions\nIf you prefer not to use renv, install the current versions. Results can then differ slightly from the articles. Most packages come from CRAN:\ninstall.packages(c(\"Distance\", \"mgcv\", \"tweedie\", \"sf\", \"terra\", \"exactextractr\",\n                   \"dplyr\", \"units\", \"ggplot2\", \"gridExtra\", \"here\", \"remotes\"))\nThen install the four forks from GitHub, in this order, so that dsims finds the forked dssd:\nremotes::install_github(c(\"hambrecht/dsm\", \"hambrecht/dsmextra\",\n                          \"hambrecht/dssd\", \"hambrecht/dsims\"))\n\n\n\nThe articles\nThe diagram shows how the articles build on each other, including the simulation articles that use the results.\n\n\n\n\n\n\nflowchart TB\n  S[\"Example data and packages&lt;br/&gt;(Getting started)\"] --&gt; A[\"Formatting survey data&lt;br/&gt;survey_data.rds\"]\n  A --&gt; B[\"Covariates and prediction grid&lt;br/&gt;model_data.rds\"]\n  B --&gt; C[\"Detection function&lt;br/&gt;detection_function.rds\"]\n  C --&gt; D[\"Density surface model&lt;br/&gt;dsm_models.rds\"]\n  B --&gt; D\n  D --&gt; E[\"Abundance and uncertainty&lt;br/&gt;moose_density.rds\"]\n  D --&gt; F[\"From DSM to simulation&lt;br/&gt;simulation_setup.rds\"]\n  C --&gt; F\n  B --&gt; F\n  F --&gt; G[\"Survey designs with subplots&lt;br/&gt;simulation_designs.rds\"]\n  G --&gt; H[\"Spatially varying detectability\"]\n  G --&gt; I[\"Multi-species survey\"]\n\n\n\n\n\n\n\n\n\nArticle\nWhat it does\nMain packages\n\n\n\n\nFormatting aerial survey data\nReads sightings and flight lines, computes perpendicular distances, chooses the truncation distance, cuts transects into segments and builds the detection, segment and observation tables\nsf\n\n\nAdding covariates and building a prediction grid\nExtracts lidar canopy cover and height at sightings, over segment strips and over a 500 m prediction grid\nterra, exactextractr\n\n\nEstimating the detection function\nFits half-normal and hazard-rate detection functions with species and canopy covariates, compares them by AIC and selects one\nDistance\n\n\nFitting a density surface model\nFits habitat and spatial DSMs per species, checks them and assesses extrapolation\ndsm, dsmextra\n\n\nEstimating abundance and its uncertainty\nPredicts density, estimates variance, maps uncertainty and tabulates abundance for all species\ndsm\n\n\n\nEach article ends by saving its results to workflow/outputs/, and the next one starts by loading them. You can therefore start at any article, as long as the files from the previous step exist.\nAll the code of the five articles is also available as a single script, rmnp_workflow.R. It includes the data check functions, and it is the easiest starting point for analysing your own survey: replace the file names and column names in the first section, run the checks, and work through the script.",
+    "crumbs": [
+      "IRSS",
+      "Code Workflows"
+    ]
+  },
+  {
+    "objectID": "workflow/index.html#planning-surveys-by-simulation",
+    "href": "workflow/index.html#planning-surveys-by-simulation",
+    "title": "Code workflows",
+    "section": "Planning surveys by simulation",
+    "text": "Planning surveys by simulation\nThese four articles use the density surface models and the detection function from estimating abundance to simulate future surveys, compare designs and estimate the effort needed for a target precision. They use the same data and packages; skip them if you only need estimates from your own survey.\n\n\n\nArticle\nWhat it does\nMain packages\n\n\n\n\nFrom density surface model to simulation\nConverts the DSMs, group sizes and detection function for moose, deer and elk into the region, density, population and detectability objects of dsims\ndsims\n\n\nSurvey designs with subplots\nSets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, simulates the designs on the same populations, and estimates the effort needed for a target CV\ndsims, dssd\n\n\nSimulating spatially varying detectability\nMakes moose detectability depend on the canopy cover at each animal, tests whether the analysis needs the canopy covariate, compares a drone with a helicopter on the same transects, and checks whether the detection function transfers to another area\ndsims (fork)\n\n\nSimulating a multi-species survey\nSimulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species\ndsims (fork), Distance",
+    "crumbs": [
+      "IRSS",
+      "Code Workflows"
+    ]
+  },
+  {
+    "objectID": "workflow/index.html#further-reading",
+    "href": "workflow/index.html#further-reading",
+    "title": "Code workflows",
+    "section": "Further reading",
+    "text": "Further reading\n\ndistancesampling.org: software, documentation and articles on distance sampling, density surface models and survey simulation. These articles follow the style of its dsm and dsims articles and link to them where they cover the general method.\nThe dsm articles Data formatting and A simple DSM analysis.\nThe dsims articles Getting started and Examples, for simulating survey designs.\nMiller et al. (2013) for an overview of density surface models, and Buckland et al. (2015) for distance sampling in general.",
     "crumbs": [
       "IRSS",
       "Code Workflows"
@@ -732,7 +742,7 @@
     "href": "alberta.html#how-it-is-done",
     "title": "From Manitoba to Alberta: what would a drone survey deliver?",
     "section": "How it is done",
-    "text": "How it is done\nThe study replays real Alberta surveys with a drone in place of the helicopter.\n\nReal surveys as the starting point. Past aerial ungulate surveys of an Alberta Wildlife Management Unit, flown by helicopter over several years, give the moose distribution and the transects actually flown.\nA simulated moose population. A density surface model fitted to each survey places moose across the unit where the survey found them.\nCanopy everywhere. Public airborne lidar describes the forest canopy at every location in the unit.\nTwo virtual aircraft. The helicopter sees moose as it did in the real surveys. The drone sees moose as measured in Riding Mountain, adjusted for the canopy at each moose’s location.\nMany repeats. Each survey is simulated hundreds of times, so the results show not just one outcome but how much estimates vary.\nExtra flying. The drone is also given more transect than the helicopter flew, to find the length at which it matches the helicopter.\n\nThe method builds on the multi-platform simulations, using measured drone detection instead of assumptions. The code follows the same steps as the R workflow.",
+    "text": "How it is done\nThe study replays real Alberta surveys with a drone in place of the helicopter.\n\nReal surveys as the starting point. Past aerial ungulate surveys of an Alberta Wildlife Management Unit, flown by helicopter over several years, give the moose distribution and the transects actually flown.\nA simulated moose population. A density surface model fitted to each survey places moose across the unit where the survey found them.\nCanopy everywhere. Public airborne lidar describes the forest canopy at every location in the unit.\nTwo virtual aircraft. The helicopter sees moose as it did in the real surveys. The drone sees moose as measured in Riding Mountain, adjusted for the canopy at each moose’s location.\nMany repeats. Each survey is simulated hundreds of times, so the results show not just one outcome but how much estimates vary.\nExtra flying. The drone is also given more transect than the helicopter flew, to find the length at which it matches the helicopter.\n\nThe method builds on the multi-platform simulations, using measured drone detection instead of assumptions. The code follows the same steps as the code workflows for estimating abundance and planning surveys.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
@@ -985,7 +995,7 @@
     "href": "index.html#acknowledgements",
     "title": "Moose Research Initiative — Theme 4",
     "section": "Acknowledgements",
-    "text": "Acknowledgements\nThis work was carried out at the Integrated Remote Sensing Studio (IRSS), University of British Columbia, as part of the Moose Research Initiative with fRI Research and the Government of Alberta. It was funded by the Forest Resource Improvement Association of Alberta (FRIAA, grant FRI-24-08). We thank Kanwar Johal of Superwake, whose team flew the 2025 Riding Mountain National Park survey, for facilitating access to the data and for generous support throughout, including many calls to answer our questions about the survey. We also thank Dan Farr, Brett Sarchuk and Mike Russell of the Government of Alberta, Laura Finnegan of fRI Research, Philip DeWitt of the Ontario Ministry of Natural Resources, Jason Airst of the Nova Scotia Department of Natural Resources, and Amy Wotherspoon of IRSS.\nThe R workflow builds directly on the case studies and package articles published by the team behind distancesampling.org at the Centre for Research into Ecological and Environmental Modelling (CREEM), University of St Andrews. We thank Laura Marshall for discussing the code contributions to dsims and dssd. We also thank Stephen Buckland, who with co-authors quite literally wrote the book on distance sampling (Buckland et al. 2015, Distance Sampling: Methods and Applications, Springer).",
+    "text": "Acknowledgements\nThis work was carried out at the Integrated Remote Sensing Studio (IRSS), University of British Columbia, as part of the Moose Research Initiative with fRI Research and the Government of Alberta. It was funded by the Forest Resource Improvement Association of Alberta (FRIAA, grant FRI-24-08). We thank Kanwar Johal of Superwake, whose team flew the 2025 Riding Mountain National Park survey, for facilitating access to the data and for generous support throughout, including many calls to answer our questions about the survey. We also thank Dan Farr, Brett Sarchuk and Mike Russell of the Government of Alberta, Laura Finnegan of fRI Research, Philip DeWitt of the Ontario Ministry of Natural Resources, Jason Airst of the Nova Scotia Department of Natural Resources, and Amy Wotherspoon of IRSS.\nThe code workflows for estimating abundance and planning surveys build directly on the case studies and package articles published by the team behind distancesampling.org at the Centre for Research into Ecological and Environmental Modelling (CREEM), University of St Andrews. We thank Laura Marshall for discussing the code contributions to dsims and dssd. We also thank Stephen Buckland, who with co-authors quite literally wrote the book on distance sampling (Buckland et al. 2015, Distance Sampling: Methods and Applications, Springer).",
     "crumbs": [
       "IRSS",
       "Home"
@@ -1007,7 +1017,7 @@
     "href": "guide/index.html",
     "title": "Drones for moose and ungulate surveys",
     "section": "",
-    "text": "Authors: Leonard Hambrecht, Hiroto Goto, Nicholas C. Coops, Gord Stenhouse\nPublished: Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. Version 1.0, last updated 16 December 2026.\nFunding: Forest Resource Improvement Association of Alberta (FRIAA), grant FRI-24-08.\nCode: Code workflows (survey analysis in R and automated detection in Python, with example data)\nPDF: Download the guide as PDF\nLicence: CC BY 4.0. You may share and adapt this guide with appropriate credit. Logos are not covered.",
+    "text": "Authors: Leonard Hambrecht, Hiroto Goto, Nicholas C. Coops, Gord Stenhouse\nPublished: Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. Version 1.0, last updated 16 December 2026.\nFunding: Forest Resource Improvement Association of Alberta (FRIAA), grant FRI-24-08.\nCode: Code workflows (reviewing footage, estimating abundance and planning surveys, with example data)\nPDF: Download the guide as PDF\nLicence: CC BY 4.0. You may share and adapt this guide with appropriate credit. Logos are not covered.",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
@@ -1018,7 +1028,7 @@
     "href": "guide/index.html#at-a-glance",
     "title": "Drones for moose and ungulate surveys",
     "section": "Overview",
-    "text": "Overview\nThis guide is for wildlife and land managers involved in planning and commissioning aerial surveys of moose and other ungulates. It explains what drones can and cannot do for population surveys, and how to use them so the results can be trusted. It is based on simulation studies of Alberta Wildlife Management Units (WMUs), a full-scale fixed-wing drone survey of Riding Mountain National Park in Manitoba, and a study of automated detection in thermal footage.\n\n\n\n\n\n\nNoteFocus on fixed-wing drones\n\n\n\nIn this guide, a drone is any uncrewed aircraft. Two types are discussed:\n\nFixed-wing drones fly like a small airplane, stay in the air for hours and can survey a whole WMU along line transects. Most of this guide is about them.\nQuadcopters (multirotor drones) hover, fly for about half an hour per battery and survey small areas. They are a special case, covered in a separate section at the end of each chapter where they differ.\n\n\n\nThe guide follows the decisions you make when planning a survey:\n\n\n1Platform and camera\n\n\n2Survey effort\n\n\n3Flying the survey\n\n\n4Canopy and detection\n\n\n5Footage review and automated detection\n\n\n6Analysis and population estimates\n\n\n7Costs, open questions and scope\n\n\n8Glossary\nTerms used in this guide.\n\n\nEach recommendation carries a label showing where the evidence comes from:\n\n\n\n\n\n\n\nLabel\nMeaning\n\n\n\n\nField\nMeasured in a real drone survey\n\n\nSimulation\nShown in computer simulations of surveys; not yet confirmed in the field\n\n\nPractice\nExperience of survey operators and agencies\n\n\nLiterature\nPublished studies outside this project\n\n\n\n\nCapabilities\n\nGive unbiased population estimates. In simulations of five Alberta WMUs, every drone design estimated moose density without bias, both at the moose densities found in recent Alberta surveys and when those densities were cut to a quarter, to mimic a much sparser population. Simulation\nCome close to helicopter precision for the same transect distance, if a fixed-wing drone carries a thermal camera on a gimbal that an operator sweeps from side to side. In simulations without canopy effects the two matched; under dense canopy, plan for some extra transect. Simulation\nSurvey large areas. A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,528 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. Field\nMeasure how detection changes with canopy, so the estimate accounts for animals missed under trees. Field\nKeep a permanent record. Continuous thermal and colour video can be re-checked, audited and re-analysed later. Field\nTake crews out of low-level flight, the main safety risk of helicopter surveys.1 Literature\nSurvey with little or no disturbance. Moose, elk and deer showed no signs of disturbance from the fixed-wing drone at survey height. Practice\n\n\n\n\nSasse, D. B. (2003). Job-related mortality of wildlife workers in the United States, 1937–2000. Wildlife Society Bulletin 31: 1015–1020.↩︎\n\n\n\n\nCurrent limitations\n\nSee animals that are completely hidden. Detection falls as canopy gets denser, and it is not known how many animals are missed altogether under dense cover. Field\nReliably tell sex and age. The colour zoom camera can show sex and age only in good conditions: close range, little cover and good light. It cannot be relied on for every group in a survey. Practice\nCount without a person checking. Automated detection finds about 60% of animals (about 70% of moose) and confuses moose with deer; it can assist reviewers but not replace them. Field\nCover a WMU efficiently with a quadcopter. Quadcopters with a downward camera search a narrow strip, and a WMU would need hundreds of launches. Simulation\nContinue a helicopter time series automatically. A drone survey is a different method. Its estimates are not directly comparable to earlier helicopter estimates without a planned overlap.\n\n\n\nChoosing a platform\n\n\n\n\n\n\nflowchart TD\n  A[How large is the survey area?] --&gt;|\"WMU scale&lt;br/&gt;(hundreds to thousands of km²)\"| B[Fixed-wing drone&lt;br/&gt;with gimbal thermal + colour camera]\n  B --&gt; B1[Line transects on the segmented&lt;br/&gt;helicopter grid&lt;br/&gt;Distance sampling with canopy covariate]\n  A -.-&gt;|\"Special case: small area&lt;br/&gt;(up to about 100 km²)\"| C[Quadcopter with&lt;br/&gt;downward thermal camera]\n  C -.-&gt; C1[Strip transects in blocks, 0–10% overlap&lt;br/&gt;Below about 0.4 animals per km²:&lt;br/&gt;survey the whole area]\n  style B fill:#e3efe6,stroke:#00452c,stroke-width:2px\n  style B1 fill:#e3efe6,stroke:#00452c\n\n\n\n\n\n\nThe fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopters suit small areas only; see the quadcopter sections in Platform and camera and Survey effort.\n\n\nKey recommendations\nFor a fixed-wing drone survey, in the order the work is done:\n\nChoose the camera before the aircraft. The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways had an effective strip of about 180 m to each side, a downward camera 35 m. Simulation Field → Platform and camera\nSet the total transect length by the number of detections you need. Aim for at least 60–80 detections to fit a detection function,2 and 150–200 for a CV of about 0.15, as for helicopter surveys. With 10 km transects, this sets the number of transects. Simulation Literature → Survey effort\nFly the segmented grid used for helicopter surveys. It gave unbiased estimates and keeps drone and helicopter surveys comparable; allow time for repositioning between segments. Where comparability is not needed, a zigzag design keeps more of the flight on transect (see Transect layout). Simulation → Survey effort\nSpace transect lines more than twice the truncation distance apart (how far from the line detections are kept for the analysis; see Glossary), so the same animal cannot be recorded from two transect lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. Field → Survey effort\nRecord thermal and colour video continuously, for the whole flight. The video replaces the data sheets of a helicopter survey as the permanent record of every detection and of the search effort. Reviewers confirm species, group size and distance on it afterwards. Field → Flying the survey\nHave people review all footage; use automated detection only as an aid. The best model tested missed about 4 in 10 animals and confused moose with deer. Field → Footage review and automated detection\nMeasure canopy at each detection with airborne lidar. Lidar canopy gave the best detection model; satellite canopy products have not been found suitable, and canopy judged by observers from the video did worse. Field → Canopy and detection\nFit a detection function with species and canopy as covariates. One model for all species lets rare species be estimated too. Field → Analysis and population estimates\n\n\n\n\nBuckland, S. T., Rexstad, E. A., Marques, T. A., & Oedekoven, C. S. (2015). Distance Sampling: Methods and Applications. Springer, Cham. https://doi.org/10.1007/978-3-319-19219-2↩︎\n\n\n\n\nAbout this guide\nThis guide was developed in Theme 4 of the Moose Research Initiative, a collaboration of the University of British Columbia, fRI Research and the Government of Alberta. It was funded by the Forest Resource Improvement Association of Alberta (FRIAA), grant FRI-24-08. The studies behind it are summarised under Supporting research, and the analysis can be reproduced with the R workflow.\n\nCitation\n\nHambrecht, L., Goto, H., Coops, N. C., & Stenhouse, G. (2026). Drones for moose and ungulate surveys: a best practice guide. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. https://hambrecht.github.io/mri/guide/\n\nPDF version: https://hambrecht.github.io/mri/guide/drone-survey-guide.pdf\n\n\n\nDisclaimer\nThis guide summarises current research on drone surveys of moose and other ungulates. Its recommendations are based on simulation studies, one field survey in Riding Mountain National Park and published literature. They will be revised as new results become available.\nThe guide does not replace survey protocols, permits or regulations, including Transport Canada rules for remotely piloted aircraft and the requirements of wildlife agencies. Readers are responsible for checking that the advice suits their own survey area, species and objectives, and for seeking expert advice where needed.\nThe views expressed are those of the authors. They do not necessarily reflect the views of the University of British Columbia, fRI Research, the Government of Alberta or the Forest Resource Improvement Association of Alberta. The authors and these organisations accept no liability for decisions made on the basis of this guide.",
+    "text": "Overview\nThis guide is for wildlife and land managers involved in planning and commissioning aerial surveys of moose and other ungulates. It explains what drones can and cannot do for population surveys, and how to use them so the results can be trusted. It is based on simulation studies of Alberta Wildlife Management Units (WMUs), a full-scale fixed-wing drone survey of Riding Mountain National Park in Manitoba, and a study of automated detection in thermal footage.\n\n\n\n\n\n\nNoteFocus on fixed-wing drones\n\n\n\nIn this guide, a drone is any uncrewed aircraft. Two types are discussed:\n\nFixed-wing drones fly like a small airplane, stay in the air for hours and can survey a whole WMU along line transects. Most of this guide is about them.\nQuadcopters (multirotor drones) hover, fly for about half an hour per battery and survey small areas. They are a special case, covered in a separate section at the end of each chapter where they differ.\n\n\n\nThe guide follows the decisions you make when planning a survey:\n\n\n1Platform and camera\n\n\n2Survey effort\n\n\n3Flying the survey\n\n\n4Canopy and detection\n\n\n5Footage review and automated detection\n\n\n6Analysis and population estimates\n\n\n7Costs, open questions and scope\n\n\n8Glossary\nTerms used in this guide.\n\n\nEach recommendation carries a label showing where the evidence comes from:\n\n\n\n\n\n\n\nLabel\nMeaning\n\n\n\n\nField\nMeasured in a real drone survey\n\n\nSimulation\nShown in computer simulations of surveys; not yet confirmed in the field\n\n\nPractice\nExperience of survey operators and agencies\n\n\nLiterature\nPublished studies outside this project\n\n\n\n\nCapabilities\n\nGive unbiased population estimates. In simulations of five Alberta WMUs, every drone design estimated moose density without bias, both at the moose densities found in recent Alberta surveys and when those densities were cut to a quarter, to mimic a much sparser population. Simulation\nCome close to helicopter precision for the same transect distance, if a fixed-wing drone carries a thermal camera on a gimbal that an operator sweeps from side to side. In simulations without canopy effects the two matched; under dense canopy, plan for some extra transect. Simulation\nSurvey large areas. A fixed-wing drone surveyed all of Riding Mountain National Park (2,969 km²) along 3,528 km of transects in one winter survey, recording moose, elk, deer, bison and wolves together. Field\nMeasure how detection changes with canopy, so the estimate accounts for animals missed under trees. Field\nKeep a permanent record. Continuous thermal and colour video can be re-checked, audited and re-analysed later. Field\nTake crews out of low-level flight, the main safety risk of helicopter surveys.1 Literature\nSurvey with little or no disturbance. Moose, elk and deer showed no signs of disturbance from the fixed-wing drone at survey height. Practice\n\n\n\n\nSasse, D. B. (2003). Job-related mortality of wildlife workers in the United States, 1937–2000. Wildlife Society Bulletin 31: 1015–1020.↩︎\n\n\n\n\nCurrent limitations\n\nSee animals that are completely hidden. Detection falls as canopy gets denser, and it is not known how many animals are missed altogether under dense cover. Field\nReliably tell sex and age. The colour zoom camera can show sex and age only in good conditions: close range, little cover and good light. It cannot be relied on for every group in a survey. Practice\nCount without a person checking. Automated detection finds about 60% of animals (about 70% of moose) and confuses moose with deer; it can assist reviewers but not replace them. Field\nCover a WMU efficiently with a quadcopter. Quadcopters with a downward camera search a narrow strip, and a WMU would need hundreds of launches. Simulation\nContinue a helicopter time series automatically. A drone survey is a different method. Its estimates are not directly comparable to earlier helicopter estimates without a planned overlap.\n\n\n\nChoosing a platform\n\n\n\n\n\n\nflowchart TD\n  A[How large is the survey area?] --&gt;|\"WMU scale&lt;br/&gt;(hundreds to thousands of km²)\"| B[Fixed-wing drone&lt;br/&gt;with gimbal thermal + colour camera]\n  B --&gt; B1[Line transects on the segmented&lt;br/&gt;helicopter grid&lt;br/&gt;Distance sampling with canopy covariate]\n  A -.-&gt;|\"Special case: small area&lt;br/&gt;(up to about 100 km²)\"| C[Quadcopter with&lt;br/&gt;downward thermal camera]\n  C -.-&gt; C1[Strip transects in blocks, 0–10% overlap&lt;br/&gt;Below about 0.4 animals per km²:&lt;br/&gt;survey the whole area]\n  style B fill:#e3efe6,stroke:#00452c,stroke-width:2px\n  style B1 fill:#e3efe6,stroke:#00452c\n\n\n\n\n\n\nThe fixed-wing drone is the recommended platform for WMU-scale surveys. Quadcopters suit small areas only; see the quadcopter sections in Platform and camera and Survey effort.\n\n\nKey recommendations\nFor a fixed-wing drone survey, in the order the work is done:\n\nChoose the camera before the aircraft. The width of strip the camera searches sets the precision. A gimbal camera that sweeps sideways had an effective strip of about 180 m to each side, a downward camera 35 m. Simulation Field → Platform and camera\nSet the total transect length by the number of detections you need. Aim for at least 60–80 detections to fit a detection function,2 and 150–200 for a CV of about 0.15, as for helicopter surveys. With 10 km transects, this sets the number of transects. Simulation Literature → Survey effort\nFly the segmented grid used for helicopter surveys. It gave unbiased estimates and keeps drone and helicopter surveys comparable; allow time for repositioning between segments. Where comparability is not needed, a zigzag design keeps more of the flight on transect (see Transect layout). Simulation → Survey effort\nSpace transect lines more than twice the truncation distance apart (how far from the line detections are kept for the analysis; see Glossary), so the same animal cannot be recorded from two transect lines. In RMNP, the truncation distance was 272 m and lines were 600 m apart. Field → Survey effort\nRecord thermal and colour video continuously, for the whole flight. The video replaces the data sheets of a helicopter survey as the permanent record of every detection and of the search effort. Reviewers confirm species, group size and distance on it afterwards. Field → Flying the survey\nHave people review all footage; use automated detection only as an aid. The best model tested missed about 4 in 10 animals and confused moose with deer. Field → Footage review and automated detection\nMeasure canopy at each detection with airborne lidar. Lidar canopy gave the best detection model; satellite canopy products have not been found suitable, and canopy judged by observers from the video did worse. Field → Canopy and detection\nFit a detection function with species and canopy as covariates. One model for all species lets rare species be estimated too. Field → Analysis and population estimates\n\n\n\n\nBuckland, S. T., Rexstad, E. A., Marques, T. A., & Oedekoven, C. S. (2015). Distance Sampling: Methods and Applications. Springer, Cham. https://doi.org/10.1007/978-3-319-19219-2↩︎\n\n\n\n\nAbout this guide\nThis guide was developed in Theme 4 of the Moose Research Initiative, a collaboration of the University of British Columbia, fRI Research and the Government of Alberta. It was funded by the Forest Resource Improvement Association of Alberta (FRIAA), grant FRI-24-08. The studies behind it are summarised under Supporting research, and the analysis can be reproduced with the code workflows.\n\nCitation\n\nHambrecht, L., Goto, H., Coops, N. C., & Stenhouse, G. (2026). Drones for moose and ungulate surveys: a best practice guide. Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. https://hambrecht.github.io/mri/guide/\n\nPDF version: https://hambrecht.github.io/mri/guide/drone-survey-guide.pdf\n\n\n\nDisclaimer\nThis guide summarises current research on drone surveys of moose and other ungulates. Its recommendations are based on simulation studies, one field survey in Riding Mountain National Park and published literature. They will be revised as new results become available.\nThe guide does not replace survey protocols, permits or regulations, including Transport Canada rules for remotely piloted aircraft and the requirements of wildlife agencies. Readers are responsible for checking that the advice suits their own survey area, species and objectives, and for seeking expert advice where needed.\nThe views expressed are those of the authors. They do not necessarily reflect the views of the University of British Columbia, fRI Research, the Government of Alberta or the Forest Resource Improvement Association of Alberta. The authors and these organisations accept no liability for decisions made on the basis of this guide.",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
@@ -1084,7 +1094,7 @@
     "href": "guide/index.html#analysis",
     "title": "Drones for moose and ungulate surveys",
     "section": "Analysis and population estimates",
-    "text": "Analysis and population estimates\n\nIn short: analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The R workflow (see Software) shows every step with example data.\n\nThe reviewed detections and the canopy measurements from the previous chapters come together here, in the population estimate.\n\nAnalysing line transects\n\nClean the detections. Match each detection to the transect flown that day, and calculate its perpendicular distance from the transect line. Remove off-effort detections. Field\nTruncate the far detections. Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 272 m. Field\nFit a detection function with species and canopy as covariates, one for all species (multiple-covariate distance sampling), with canopy from lidar. Compare candidate models by AIC. Pooling lets rare species be estimated: bison and wolf, with three and five detections, could not have been estimated alone. Field\nEstimate density and abundance, either for the whole area (design-based) or with a density surface model (step 5).\nOptional: map density with a density surface model (DSM). This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map. Whether habitat covariates also reduce uncertainty depends on the survey; check it by comparing with a simple spatial model. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.23 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 3–13%. Field\n\n\nCheck that you have enough detections before fitting a detection function: at least 60–80 in total.12 Literature\nReport the CV and confidence interval with every estimate.\n\n\n\n\nBuckland et al. (2015), Distance Sampling: Methods and Applications.↩︎\n\n\n\n\nCanopy and habitat data\n\nCanopy: airborne lidar, ideally flown leaf-off. It was the best predictor of detection in RMNP; satellite canopy maps are no substitute in the detection function. Where to get lidar, and why leaf-off matters, is covered in Recommendations under Canopy and detection. Field\nElevation: a lidar ground model or national elevation data. Elevation was the strongest habitat predictor of density in RMNP. Field\n\n\n\nComparing with helicopter surveys\nA fixed-wing drone survey is a different method, with different observers, detection functions and coverage. Don’t read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.\n\n\nSoftware\n\nThe R workflow covers formatting survey data, covariates, the detection function, the density surface model, abundance, and survey simulation.\nIt uses the R packages Distance, dsm, dssd and dsims from distancesampling.org.\n\n\n\nQuadcopter strip counts\nA quadcopter with a downward camera gives strip counts. If every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. Simulation\n\nThis only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.\nAnimals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.\n\n\n\nKnowledge gaps\n\nContinuity with helicopter surveys. No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made. Flying a drone and a helicopter on the same transects in the same unit and winter would allow a direct comparison.\n\n\n\nEvidence\n\nRMNP field survey\nMulti-platform simulations\nQuadcopter simulations",
+    "text": "Analysis and population estimates\n\nIn short: analyse fixed-wing drone line transects with distance sampling, as for helicopter surveys. Fit a detection function that includes canopy and species. If you need a density map, add a density surface model. The code workflow for estimating abundance (see Software) shows every step with example data.\n\nThe reviewed detections and the canopy measurements from the previous chapters come together here, in the population estimate.\n\nAnalysing line transects\n\nClean the detections. Match each detection to the transect flown that day, and calculate its perpendicular distance from the transect line. Remove off-effort detections. Field\nTruncate the far detections. Drop the farthest 5% of distances; the few animals seen far out add noise, not information. In RMNP this was at 272 m. Field\nFit a detection function with species and canopy as covariates, one for all species (multiple-covariate distance sampling), with canopy from lidar. Compare candidate models by AIC. Pooling lets rare species be estimated: bison and wolf, with three and five detections, could not have been estimated alone. Field\nEstimate density and abundance, either for the whole area (design-based) or with a density surface model (step 5).\nOptional: map density with a density surface model (DSM). This relates detections per segment of transect to habitat (for example elevation and lidar canopy height) and location. It produces a density map. Whether habitat covariates also reduce uncertainty depends on the survey; check it by comparing with a simple spatial model. In RMNP, the full model (canopy in the detection function, habitat in the DSM) lowered the CV for moose from 0.11 to 0.10, elk from 0.23 to 0.19 and deer from 0.14 to 0.12, compared with a simple spatial model. Estimates changed by 3–13%. Field\n\n\nCheck that you have enough detections before fitting a detection function: at least 60–80 in total.12 Literature\nReport the CV and confidence interval with every estimate.\n\n\n\n\nBuckland et al. (2015), Distance Sampling: Methods and Applications.↩︎\n\n\n\n\nCanopy and habitat data\n\nCanopy: airborne lidar, ideally flown leaf-off. It was the best predictor of detection in RMNP; satellite canopy maps are no substitute in the detection function. Where to get lidar, and why leaf-off matters, is covered in Recommendations under Canopy and detection. Field\nElevation: a lidar ground model or national elevation data. Elevation was the strongest habitat predictor of density in RMNP. Field\n\n\n\nComparing with helicopter surveys\nA fixed-wing drone survey is a different method, with different observers, detection functions and coverage. Don’t read a difference from an earlier helicopter estimate as a population change without accounting for the change in method. If continuity matters, plan for overlap, for example flying both methods in the same unit and year.\n\n\nSoftware\n\nThe code workflows cover formatting survey data, covariates, the detection function, the density surface model and abundance, and then planning surveys by simulation.\nIt uses the R packages Distance, dsm, dssd and dsims from distancesampling.org.\n\n\n\nQuadcopter strip counts\nA quadcopter with a downward camera gives strip counts. If every animal in the strip is assumed detected, density is simply the number counted divided by the area of the strips. Simulation\n\nThis only holds in open habitat with good thermal contrast. Under canopy, animals inside the strip are missed and the estimate is too low, in proportion to the animals missed.\nAnimals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.\n\n\n\nKnowledge gaps\n\nContinuity with helicopter surveys. No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made. Flying a drone and a helicopter on the same transects in the same unit and winter would allow a direct comparison.\n\n\n\nEvidence\n\nRMNP field survey\nMulti-platform simulations\nQuadcopter simulations",
     "crumbs": [
       "IRSS",
       "Best Practice Guide"
@@ -1309,7 +1319,7 @@
     "href": "rmnp.html#reproduce-the-analysis",
     "title": "Fixed-wing Drone Survey of Riding Mountain National Park",
     "section": "Reproduce the analysis",
-    "text": "Reproduce the analysis\nThe R workflow walks through the analysis steps with example data from this survey.",
+    "text": "Reproduce the analysis\nThe code workflow for estimating abundance walks through the analysis steps with example data from this survey.",
     "crumbs": [
       "IRSS",
       "Supporting Research",
@@ -1321,7 +1331,7 @@
     "href": "dl.html",
     "title": "Automated Detection of Moose and Deer in Thermal Imagery Using Unmanned Aerial Vehicles and Deep Learning",
     "section": "",
-    "text": "Authors: Hiroto Goto, Nicholas C. Coops, Gordon Stenhouse, Kwang Moo Yi, Leonard Hambrecht, Kirsten Solmundson\nPublished: Ecological Informatics 99, 104068 (2026). doi.org/10.1016/j.ecoinf.2026.104068\nDataset: doi.org/10.5281/zenodo.20018687\nCode: github.com/higo522/LT-DETR\nWalkthrough: Python workflow notebook, explaining the code with the public dataset\nKeywords: Alces alces, Odocoileus spp., object detection, deep learning, thermal imagery, UAV, wildlife monitoring",
+    "text": "Authors: Hiroto Goto, Nicholas C. Coops, Gordon Stenhouse, Kwang Moo Yi, Leonard Hambrecht, Kirsten Solmundson\nPublished: Ecological Informatics 99, 104068 (2026). doi.org/10.1016/j.ecoinf.2026.104068\nDataset: doi.org/10.5281/zenodo.20018687\nCode: github.com/higo522/LT-DETR\nWalkthrough: code workflow notebook, explaining the code with the public dataset\nKeywords: Alces alces, Odocoileus spp., object detection, deep learning, thermal imagery, UAV, wildlife monitoring",
     "crumbs": [
       "IRSS",
       "Supporting Research",
@@ -1417,11 +1427,11 @@
     "href": "workflow/data-formatting.html",
     "title": "Formatting aerial survey data for density surface models",
     "section": "",
-    "text": "This article is the first step of the R workflow for analysing aerial surveys of moose and other ungulates with distance sampling. We take the raw survey data, a table of sightings and a set of flight lines, and turn them into the three tables that Distance and dsm expect: detection data, segment data and observation data. The general principles are covered in the dsm article Data formatting for density surface models; here we apply them to a real thermal-drone survey.\nThe example data come from an aerial ungulate survey of Riding Mountain National Park (RMNP), Manitoba, in February–March 2025. The survey was flown by a fixed-wing drone (Superwake SW-117) carrying a gimbal-mounted thermal and RGB camera, along north–south transects spaced 600 m apart (1.6 km in places). Video was recorded continuously. For each detection the aircraft circled the group to count and identify the animals, and the group’s position was obtained by projecting the camera’s view onto a digital elevation model. Moose, elk, white-tailed deer, bison and wolves were recorded. The survey and its detections are described in Superwake’s RMNP survey report, which includes a map of the same dataset.",
+    "text": "This article is the first step of the code workflow for estimating abundance from aerial surveys of moose and other ungulates with distance sampling. We take the raw survey data, a table of sightings and a set of flight lines, and turn them into the three tables that Distance and dsm expect: detection data, segment data and observation data. The general principles are covered in the dsm article Data formatting for density surface models; here we apply them to a real thermal-drone survey.\nThe example data come from an aerial ungulate survey of Riding Mountain National Park (RMNP), Manitoba, in February–March 2025. The survey was flown by a fixed-wing drone (Superwake SW-117) carrying a gimbal-mounted thermal and RGB camera, along north–south transects spaced 600 m apart (1.6 km in places). Video was recorded continuously. For each detection the aircraft circled the group to count and identify the animals, and the group’s position was obtained by projecting the camera’s view onto a digital elevation model. Moose, elk, white-tailed deer, bison and wolves were recorded. The survey and its detections are described in Superwake’s RMNP survey report, which includes a map of the same dataset.",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1430,11 +1440,11 @@
     "href": "workflow/data-formatting.html#introduction",
     "title": "Formatting aerial survey data for density surface models",
     "section": "",
-    "text": "This article is the first step of the R workflow for analysing aerial surveys of moose and other ungulates with distance sampling. We take the raw survey data, a table of sightings and a set of flight lines, and turn them into the three tables that Distance and dsm expect: detection data, segment data and observation data. The general principles are covered in the dsm article Data formatting for density surface models; here we apply them to a real thermal-drone survey.\nThe example data come from an aerial ungulate survey of Riding Mountain National Park (RMNP), Manitoba, in February–March 2025. The survey was flown by a fixed-wing drone (Superwake SW-117) carrying a gimbal-mounted thermal and RGB camera, along north–south transects spaced 600 m apart (1.6 km in places). Video was recorded continuously. For each detection the aircraft circled the group to count and identify the animals, and the group’s position was obtained by projecting the camera’s view onto a digital elevation model. Moose, elk, white-tailed deer, bison and wolves were recorded. The survey and its detections are described in Superwake’s RMNP survey report, which includes a map of the same dataset.",
+    "text": "This article is the first step of the code workflow for estimating abundance from aerial surveys of moose and other ungulates with distance sampling. We take the raw survey data, a table of sightings and a set of flight lines, and turn them into the three tables that Distance and dsm expect: detection data, segment data and observation data. The general principles are covered in the dsm article Data formatting for density surface models; here we apply them to a real thermal-drone survey.\nThe example data come from an aerial ungulate survey of Riding Mountain National Park (RMNP), Manitoba, in February–March 2025. The survey was flown by a fixed-wing drone (Superwake SW-117) carrying a gimbal-mounted thermal and RGB camera, along north–south transects spaced 600 m apart (1.6 km in places). Video was recorded continuously. For each detection the aircraft circled the group to count and identify the animals, and the group’s position was obtained by projecting the camera’s view onto a digital elevation model. Moose, elk, white-tailed deer, bison and wolves were recorded. The survey and its detections are described in Superwake’s RMNP survey report, which includes a map of the same dataset.",
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1447,7 +1457,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1460,7 +1470,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1473,7 +1483,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1486,7 +1496,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1499,7 +1509,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1512,7 +1522,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1525,7 +1535,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1538,7 +1548,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1551,7 +1561,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1564,7 +1574,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1577,7 +1587,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1590,7 +1600,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Formatting survey data"
     ]
   },
@@ -1603,7 +1613,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1616,7 +1626,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1629,7 +1639,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1642,7 +1652,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1655,7 +1665,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1668,7 +1678,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1681,7 +1691,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1694,7 +1704,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1707,7 +1717,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1720,7 +1730,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Detection function"
     ]
   },
@@ -1733,7 +1743,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1746,7 +1756,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1759,7 +1769,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1772,7 +1782,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1785,7 +1795,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1798,7 +1808,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1811,7 +1821,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1824,7 +1834,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1837,7 +1847,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1850,7 +1860,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
+      "Estimating abundance",
       "Abundance and uncertainty"
     ]
   },
@@ -1863,8 +1873,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1877,8 +1886,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1891,8 +1899,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1905,8 +1912,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1919,8 +1925,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1933,8 +1938,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1947,8 +1951,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1961,8 +1964,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1975,8 +1977,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -1989,8 +1990,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -2003,8 +2003,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -2017,8 +2016,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -2031,8 +2029,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -2045,8 +2042,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -2059,8 +2055,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Survey designs with subplots"
     ]
   },
@@ -2073,8 +2068,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2087,8 +2081,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2101,8 +2094,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2115,8 +2107,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2129,8 +2120,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2143,8 +2133,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2157,8 +2146,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2171,8 +2159,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2185,8 +2172,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   },
@@ -2199,8 +2185,7 @@
     "crumbs": [
       "IRSS",
       "Code Workflows",
-      "R: distance sampling",
-      "Survey simulation",
+      "Planning surveys by simulation",
       "Multi-species survey"
     ]
   }

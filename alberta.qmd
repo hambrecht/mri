@@ -29,7 +29,7 @@ The study replays real Alberta surveys with a drone in place of the helicopter.
 5. **Many repeats.** Each survey is simulated hundreds of times, so the results show not just one outcome but how much estimates vary.
 6. **Extra flying.** The drone is also given more transect than the helicopter flew, to find the length at which it matches the helicopter.
 
-The method builds on the [multi-platform simulations](sim_multiplatform.qmd), using measured drone detection instead of assumptions. The code follows the same steps as the [R workflow](workflow/index.qmd).
+The method builds on the [multi-platform simulations](sim_multiplatform.qmd), using measured drone detection instead of assumptions. The code follows the same steps as the [code workflows for estimating abundance and planning surveys](workflow/index.qmd#estimating-abundance).
 
 ## What to expect
 

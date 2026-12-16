@@ -92,7 +92,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../workflow/covariates.html" rel="next">
-<link href="../workflow/index.html" rel="prev">
+<link href="../workflow/lt-detr-walkthrough.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -363,7 +363,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../workflow/index.html">Code Workflows</a></li><li class="breadcrumb-item"><a href="../workflow/data-formatting.html">R: distance sampling</a></li><li class="breadcrumb-item"><a href="../workflow/data-formatting.html">Formatting survey data</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../workflow/index.html">Code Workflows</a></li><li class="breadcrumb-item"><a href="../workflow/data-formatting.html">Estimating abundance</a></li><li class="breadcrumb-item"><a href="../workflow/data-formatting.html">Formatting survey data</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -506,10 +506,24 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">R: distance sampling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Reviewing footage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/lt-detr-walkthrough.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Automated detection (LT-DETR)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Estimating abundance</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../workflow/data-formatting.html" class="sidebar-item-text sidebar-link active">
@@ -540,12 +554,14 @@ div.csl-indent {
  <span class="menu-text">Abundance and uncertainty</span></a>
   </div>
 </li>
+      </ul>
+  </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Survey simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Planning surveys by simulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../workflow/simulation-density.html" class="sidebar-item-text sidebar-link">
@@ -568,22 +584,6 @@ div.csl-indent {
   <div class="sidebar-item-container"> 
   <a href="../workflow/simulation-multispecies.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Multi-species survey</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Python: automated detection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../workflow/lt-detr-walkthrough.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">LT-DETR walkthrough</span></a>
   </div>
 </li>
       </ul>
@@ -627,7 +627,7 @@ div.csl-indent {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../workflow/index.html">Code Workflows</a></li><li class="breadcrumb-item"><a href="../workflow/data-formatting.html">R: distance sampling</a></li><li class="breadcrumb-item"><a href="../workflow/data-formatting.html">Formatting survey data</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../workflow/index.html">Code Workflows</a></li><li class="breadcrumb-item"><a href="../workflow/data-formatting.html">Estimating abundance</a></li><li class="breadcrumb-item"><a href="../workflow/data-formatting.html">Formatting survey data</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Formatting aerial survey data for density surface models</h1>
 </div>
@@ -647,7 +647,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">3 December 2026</p>
+      <p class="date-modified">16 December 2026</p>
     </div>
   </div>
     
@@ -660,7 +660,7 @@ div.csl-indent {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>This article is the first step of the <a href="../workflow/index.html">R workflow</a> for analysing aerial surveys of moose and other ungulates with distance sampling. We take the raw survey data, a table of sightings and a set of flight lines, and turn them into the three tables that <code>Distance</code> and <code>dsm</code> expect: detection data, segment data and observation data. The general principles are covered in the <code>dsm</code> article <a href="https://distancesampling.org/dsm/articles/data_format/dsm-data-formatting.html"><em>Data formatting for density surface models</em></a>; here we apply them to a real thermal-drone survey.</p>
+<p>This article is the first step of the <a href="../workflow/index.html#estimating-abundance">code workflow for estimating abundance</a> from aerial surveys of moose and other ungulates with distance sampling. We take the raw survey data, a table of sightings and a set of flight lines, and turn them into the three tables that <code>Distance</code> and <code>dsm</code> expect: detection data, segment data and observation data. The general principles are covered in the <code>dsm</code> article <a href="https://distancesampling.org/dsm/articles/data_format/dsm-data-formatting.html"><em>Data formatting for density surface models</em></a>; here we apply them to a real thermal-drone survey.</p>
 <p>The example data come from an aerial ungulate survey of Riding Mountain National Park (RMNP), Manitoba, in February–March 2025. The survey was flown by a fixed-wing drone (Superwake SW-117) carrying a gimbal-mounted thermal and RGB camera, along north–south transects spaced 600 m apart (1.6 km in places). Video was recorded continuously. For each detection the aircraft circled the group to count and identify the animals, and the group’s position was obtained by projecting the camera’s view onto a digital elevation model. Moose, elk, white-tailed deer, bison and wolves were recorded. The survey and its detections are described in Superwake’s <a href="https://www.superwake.ca/s/RMNP-Report.html">RMNP survey report</a>, which includes a map of the same dataset.</p>
 </section>
 <section id="prerequisites" class="level2">
@@ -2128,8 +2128,8 @@ Miller, David L., M. Louise Burt, Eric A. Rexstad, and Len Thomas. 2013. <span>�
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../workflow/index.html" class="pagination-link" aria-label="Code Workflows">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Code Workflows</span>
+      <a href="../workflow/lt-detr-walkthrough.html" class="pagination-link" aria-label="Automated detection (LT-DETR)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Automated detection (LT-DETR)</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
