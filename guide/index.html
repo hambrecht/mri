@@ -589,7 +589,7 @@ ul.task-list li input[type="checkbox"] {
      The "Last updated" date (guide-updated) comes from guide/_metadata.yml,
      written at each render by _tools/last_updated.R. -->
 <p><strong>Authors</strong>: Leonard Hambrecht, Hiroto Goto, Nicholas C. Coops, Gord Stenhouse</p>
-<p><strong>Published</strong>: Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. Version 1.0, last updated 8 December 2026.</p>
+<p><strong>Published</strong>: Moose Research Initiative, Theme 4. University of British Columbia and fRI Research. Version 1.0, last updated 16 December 2026.</p>
 <p><strong>Funding</strong>: <a href="https://friaa.ab.ca/">Forest Resource Improvement Association of Alberta</a> (FRIAA), grant FRI-24-08.</p>
 <p><strong>Code</strong>: <a href="../workflow/index.html">Code workflows</a> (survey analysis in R and automated detection in Python, with example data)</p>
 <p><strong>PDF</strong>: <a href="drone-survey-guide.pdf">Download the guide as PDF</a></p>
@@ -881,6 +881,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p><span class="ev ev-sim">Simulation</span> <span class="ev ev-field">Field</span></p>
+<p>These values reflect the cameras available for this research. As thermal and colour cameras improve, some limits, such as identifying species on the thermal image, may no longer apply (see <a href="#scope-of-the-results">Scope of the results</a>).</p>
 </section>
 <section id="platform-quadcopters" class="level3">
 <h3 class="anchored" data-anchor-id="platform-quadcopters">Quadcopters</h3>
@@ -997,7 +998,8 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="survey-timing">Survey timing</h3>
 <ul>
 <li><span class="action">Survey in winter, as for helicopter surveys.</span> Moose are surveyed after the hunting season and before spring dispersal (December–February in Alberta). Cold gives the best thermal contrast, and deciduous trees are leaf-off, so canopy hides fewer animals from the camera. <span class="ev ev-practice">Practice</span></li>
-<li><span class="action">Snow is not needed for thermal detection, but it helps with species identification.</span> The thermal camera finds animals by their body heat, with or without snow. Snow gives the colour (RGB) camera a bright background, which makes it easier to confirm the species, count group members and judge sex and age. <span class="ev ev-practice">Practice</span></li>
+<li><span class="action">Snow is not needed for thermal detection, but species are confirmed on the colour video.</span> The thermal camera finds animals by their body heat, with or without snow, which helps as winters warm and snow seasons shorten. With current thermal cameras, similar species are hard to tell apart on the thermal image alone: in a Manitoba study, moose and deer were often confused, and white-tailed and mule deer could not be separated, so species were confirmed on the colour (RGB) video, flown in daylight for that reason (see <a href="#automated-detection">Automated detection</a>). <span class="ev ev-field">Field</span></li>
+<li><span class="action">Expect snow to help the colour camera too, but this is untested.</span> We expect snow gives the colour camera a bright background that makes it easier to confirm the species, count group members and judge sex and age. All our footage was recorded on snow, so how well species can be identified without snow is not known (see <a href="#flying-knowledge-gaps">Knowledge gaps</a>). <span class="ev ev-practice">Practice</span></li>
 <li><span class="action">Plan around cold, dry weather.</span> Thermal surveys by fixed-wing drone have been flown at roughly −30 to +10 °C, typically from November to March or April. Moisture, freezing fog and wing icing ground small fixed-wing drones; overcast skies can help thermal contrast. <span class="ev ev-practice">Practice</span></li>
 <li><span class="action">Build weather days into the schedule.</span> A fixed-wing drone can be grounded by conditions a helicopter would fly in. <span class="ev ev-practice">Practice</span></li>
 </ul>
@@ -1183,11 +1185,11 @@ ul.task-list li input[type="checkbox"] {
 <li><span class="action">Fly downward-camera strips at a constant height, with 0–10% overlap.</span> Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See <a href="#effort-quadcopters">Survey effort</a>. <span class="ev ev-sim">Simulation</span></li>
 </ul>
 </section>
-<section id="knowledge-gaps-1" class="level3">
-<h3 class="anchored" data-anchor-id="knowledge-gaps-1">Knowledge gaps</h3>
+<section id="flying-knowledge-gaps" class="level3">
+<h3 class="anchored" data-anchor-id="flying-knowledge-gaps">Knowledge gaps</h3>
 <ul>
 <li><strong>Best survey conditions.</strong> Thermal contrast is best when it is cold. Which temperature range, time of day or snow conditions work best has not been tested. Recording temperature, time of day and snow cover for every flight would let future surveys test their effect on detection.</li>
-<li><strong>Species identification without snow.</strong> Snow gives the colour (RGB) camera a bright background. How well species can be identified from the colour video in snow-free conditions has not been tested. Comparing species identification on flights with and without snow cover would answer this.</li>
+<li><strong>Species identification without snow.</strong> That snow helps the colour (RGB) camera is our expectation, not a tested result: all footage in these studies was recorded on snow. Because current thermal cameras cannot reliably identify species, this gap decides whether surveys can be flown without snow. Comparing species identification on the colour video from flights with and without snow cover would answer it.</li>
 <li><strong>Herd composition.</strong> Sex and age can be classified from the colour video only in good conditions: close range, little cover and good light. Whether antlers or tick hair loss can be assessed has not been tested. Checking classifications from the video against animals of known sex and age, such as collared animals, would show what can be assessed.</li>
 </ul>
 </section>
@@ -1259,8 +1261,8 @@ ul.task-list li input[type="checkbox"] {
 <li><span class="action">Find out early whether lidar exists for the survey area.</span> Natural Resources Canada publishes airborne lidar free of charge in its <a href="https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947">CanElevation</a> series, and forest companies often hold lidar for their tenures. Check when it was flown: leaf-off lidar matches what the camera sees in winter. <span class="ev ev-practice">Practice</span></li>
 </ul>
 </section>
-<section id="knowledge-gaps-2" class="level3">
-<h3 class="anchored" data-anchor-id="knowledge-gaps-2">Knowledge gaps</h3>
+<section id="knowledge-gaps-1" class="level3">
+<h3 class="anchored" data-anchor-id="knowledge-gaps-1">Knowledge gaps</h3>
 <ul>
 <li><strong>Animals that can’t be seen at all.</strong> Only about 10% of detections were under canopy denser than 40%. It is therefore unknown at what canopy density animals become completely hidden. The canopy covariate corrects for animals that are harder to see, not for those that cannot be seen. A sightability study, recording which GPS-collared animals under the transect lines the drone camera detects, would show how many are missed in dense canopy and give a correction for them. <span class="ev ev-field">Field</span></li>
 <li><strong>Animals on the transect line.</strong> The analysis assumes every animal directly under the aircraft is detected. Survey data cannot test this, because an animal that was missed leaves no record. A second, backward-looking camera as an independent observer, or GPS-collared animals, would show how many are missed. <span class="ev ev-field">Field</span></li>
@@ -1360,8 +1362,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>The dataset and trained models are public: <a href="https://doi.org/10.5281/zenodo.20018687">doi.org/10.5281/zenodo.20018687</a>. The code is at <a href="https://github.com/higo522/LT-DETR">github.com/higo522/LT-DETR</a>, and a <a href="../workflow/lt-detr-walkthrough.html">notebook</a> walks through it.</p>
 </section>
-<section id="knowledge-gaps-3" class="level3">
-<h3 class="anchored" data-anchor-id="knowledge-gaps-3">Knowledge gaps</h3>
+<section id="knowledge-gaps-2" class="level3">
+<h3 class="anchored" data-anchor-id="knowledge-gaps-2">Knowledge gaps</h3>
 <ul>
 <li><strong>AI on continuous video.</strong> The detectors were tested on clips framed by the pilot on each animal, not on full survey video. Running them on complete flights that people have also reviewed in full would measure how many animals they find and miss.</li>
 <li><strong>Counting each animal once.</strong> Automated tracking still splits some animals into two tracks and counts them twice. Comparing its counts with reviewers’ counts on complete flights would show whether it can count groups reliably.</li>
@@ -1428,8 +1430,8 @@ ul.task-list li input[type="checkbox"] {
 <li>Animals moving between overlapping passes can be counted twice and push the estimate up. Review overlapping imagery for double counts.</li>
 </ul>
 </section>
-<section id="knowledge-gaps-4" class="level3">
-<h3 class="anchored" data-anchor-id="knowledge-gaps-4">Knowledge gaps</h3>
+<section id="knowledge-gaps-3" class="level3">
+<h3 class="anchored" data-anchor-id="knowledge-gaps-3">Knowledge gaps</h3>
 <ul>
 <li><strong>Continuity with helicopter surveys.</strong> No side-by-side comparison of drone and helicopter estimates in the same unit and year has been made. Flying a drone and a helicopter on the same transects in the same unit and winter would allow a direct comparison.</li>
 </ul>
@@ -1520,6 +1522,12 @@ ul.task-list li input[type="checkbox"] {
 <td>Colder is better; the best temperature range, time of day and snow conditions have not been tested (<a href="#flying">Flying the survey</a>)</td>
 <td>Record temperature, time of day and snow cover for every flight and test their effect on detection</td>
 </tr>
+<tr class="even">
+<td>Can species be reliably identified from the colour video without snow cover?</td>
+<td>Thermal detection does not need snow, which helps as snow seasons shorten, but current thermal cameras cannot reliably identify species</td>
+<td>Not tested. All footage was recorded on snow; we expect snow helps the colour camera (<a href="#flying">Flying the survey</a>)</td>
+<td>Fly the same area with and without snow cover and compare the share of detections identified to species</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1530,6 +1538,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>The simulation results use moose densities and survey units from Alberta’s boreal mixedwood, and a drone detection function derived before field data were available. The field survey (RMNP, Manitoba) later gave a very similar effective strip width. The simulations did not model canopy, and RMNP’s canopy is more open than much of Alberta’s moose range, so drone results from these studies may be optimistic for dense forest.</li>
 <li>The field results come from one winter survey with one aircraft and camera system, in a mix of aspen parkland and boreal forest.</li>
+<li>The camera limits described in this guide, such as thermal images being too coarse to tell species apart, reflect current thermal and colour cameras. Sensors with higher resolution and better image processing are expected to remove some of them, so check new systems against these limits rather than assuming they still apply.</li>
 </ul>
 </section>
 </section>

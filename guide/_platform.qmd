@@ -56,6 +56,8 @@ Helicopters gave the most even spatial coverage of a WMU. In the simulations wit
 
 [Simulation]{.ev .ev-sim} [Field]{.ev .ev-field}
 
+These values reflect the cameras available for this research. As thermal and colour cameras improve, some limits, such as identifying species on the thermal image, may no longer apply (see [Scope of the results](#scope-of-the-results)).
+
 ## Quadcopters {#platform-quadcopters}
 
 Quadcopters are cheap and easy to launch almost anywhere, but a downward thermal camera at 120 m covers only about 70 m of ground across the transect line, and a battery lasts about half an hour. [Simulation]{.ev .ev-sim}

@@ -8,7 +8,8 @@ With the platform and total transect length set, this chapter covers the survey 
 ## Survey timing
 
 - [Survey in winter, as for helicopter surveys.]{.action} Moose are surveyed after the hunting season and before spring dispersal (December–February in Alberta). Cold gives the best thermal contrast, and deciduous trees are leaf-off, so canopy hides fewer animals from the camera. [Practice]{.ev .ev-practice}
-- [Snow is not needed for thermal detection, but it helps with species identification.]{.action} The thermal camera finds animals by their body heat, with or without snow. Snow gives the colour (RGB) camera a bright background, which makes it easier to confirm the species, count group members and judge sex and age. [Practice]{.ev .ev-practice}
+- [Snow is not needed for thermal detection, but species are confirmed on the colour video.]{.action} The thermal camera finds animals by their body heat, with or without snow, which helps as winters warm and snow seasons shorten. With current thermal cameras, similar species are hard to tell apart on the thermal image alone: in a Manitoba study, moose and deer were often confused, and white-tailed and mule deer could not be separated, so species were confirmed on the colour (RGB) video, flown in daylight for that reason (see [Automated detection](#automated-detection)). [Field]{.ev .ev-field}
+- [Expect snow to help the colour camera too, but this is untested.]{.action} We expect snow gives the colour camera a bright background that makes it easier to confirm the species, count group members and judge sex and age. All our footage was recorded on snow, so how well species can be identified without snow is not known (see [Knowledge gaps](#flying-knowledge-gaps)). [Practice]{.ev .ev-practice}
 - [Plan around cold, dry weather.]{.action} Thermal surveys by fixed-wing drone have been flown at roughly −30 to +10 °C, typically from November to March or April. Moisture, freezing fog and wing icing ground small fixed-wing drones; overcast skies can help thermal contrast. [Practice]{.ev .ev-practice}
 - [Build weather days into the schedule.]{.action} A fixed-wing drone can be grounded by conditions a helicopter would fly in. [Practice]{.ev .ev-practice}
 
@@ -87,10 +88,10 @@ This agrees with published studies. Most responses to drones are reported at clo
 - [Fly blocks with visual observers (EVLOS).]{.action} A block of about 2 × 2 km is about one day's flying. With visual observers keeping the drone in sight, the BVLOS requirements above do not apply. [Simulation]{.ev .ev-sim}
 - [Fly downward-camera strips at a constant height, with 0–10% overlap.]{.action} Every animal in the strip is counted; the circling and backtracking procedure above is for fixed-wing line transects. See [Survey effort](#effort-quadcopters). [Simulation]{.ev .ev-sim}
 
-## Knowledge gaps
+## Knowledge gaps {#flying-knowledge-gaps}
 
 - **Best survey conditions.** Thermal contrast is best when it is cold. Which temperature range, time of day or snow conditions work best has not been tested. Recording temperature, time of day and snow cover for every flight would let future surveys test their effect on detection.
-- **Species identification without snow.** Snow gives the colour (RGB) camera a bright background. How well species can be identified from the colour video in snow-free conditions has not been tested. Comparing species identification on flights with and without snow cover would answer this.
+- **Species identification without snow.** That snow helps the colour (RGB) camera is our expectation, not a tested result: all footage in these studies was recorded on snow. Because current thermal cameras cannot reliably identify species, this gap decides whether surveys can be flown without snow. Comparing species identification on the colour video from flights with and without snow cover would answer it.
 - **Herd composition.** Sex and age can be classified from the colour video only in good conditions: close range, little cover and good light. Whether antlers or tick hair loss can be assessed has not been tested. Checking classifications from the video against animals of known sex and age, such as collared animals, would show what can be assessed.
 
 ## Evidence
