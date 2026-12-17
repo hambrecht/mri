@@ -1,0 +1,115 @@
+---
+title: "Rosette designs (experimental)"
+author: "Leonard Hambrecht, IRSS, University of British Columbia"
+date-modified: last-modified
+bibliography: references.bib
+---
+
+## Introduction
+
+A rosette design places all transects of a sampling unit around a single launch point: petals radiate from the hub, and each flight covers one or two petals and returns to it [@linchant2015; @linchant2023]. In a rosette-zigzag design, each petal is a wedge filled with a zigzag [@fust2023]. Rosettes suit drones that are flown from one launch site per sampling unit, have a limited range, or need their batteries swapped at the hub between flights.
+
+**Rosette designs are experimental.** They are available only on the `feature/rosette` branch of the [`dssd` fork](https://github.com/hambrecht/dssd) and have not yet been proposed to the original repository. This page only shows how to create them; the case study's analysis does not use them.
+
+## Prerequisites
+
+The rosette designs need the `feature/rosette` branch of the `dssd` fork (see [Packages](index.qmd#packages)):
+
+```r
+remotes::install_github("hambrecht/dssd@feature/rosette")
+```
+
+```{r}
+#| label: packages
+#| message: false
+library(here)
+library(dsims) # loads dssd
+stopifnot(exists("rosette.petal.length", mode = "function"))
+```
+
+We load the region and the drone's truncation distance from [*From density surface model to simulation*](simulation-density.qmd).
+
+```{r}
+#| label: load
+list2env(readRDS(here("workflow", "outputs", "simulation_setup.rds")), envir = environment())
+TRUNCATION_M
+```
+
+## Petal length from flight distance
+
+The range of the drone enters a rosette design only through the length of its petals. A triangular petal is flown out along one side, across its outer edge and back along the other side. `rosette.petal.length()` gives the petal length at which a flight of a given distance covers a given number of petals. In this example the drone flies 30 km per flight, two petals per flight, with 30° petals: six petals per rosette, flown in three flights from the same hub.
+
+```{r}
+#| label: petal-length
+FLIGHT_M <- 30000
+petal_length <- rosette.petal.length(FLIGHT_M, petals.per.flight = 2, petal.angle = 30)
+petal_length
+```
+
+## Rosettes on the case study region
+
+`make.design()` takes the number of rosettes from the total line length, here 1000 km. `seg.threshold = 0` places rosette centres anywhere inside the park; petals are clipped at the boundary, and petals that lie wholly outside are not flown. With `line.length`, the number of rosettes is calibrated to the on-effort length that remains after clipping.
+
+```{r}
+#| label: design-rosette
+set.seed(2025)
+design_ros <- make.design(
+  region = region, transect.type = "line", design = "rosette",
+  line.length = 1000000, petals = 6, petal.length = petal_length, petal.angle = 30,
+  petals.per.flight = 2, seg.threshold = 0, edge.protocol = "minus",
+  truncation = TRUNCATION_M
+)
+transects_ros <- generate.transects(design_ros)
+```
+
+```{r}
+#| label: fig-rosette
+#| fig-cap: "One set of rosettes with triangular petals."
+plot(region, transects_ros)
+```
+
+For the rosette-zigzag design, the flight distance also depends on the distance between zigzag turns (`zigzag.spacing`), so `rosette.petal.length()` does not apply. We chose a petal length of 5 km with turns 1 km apart, which keeps flights below 30 km, and check the flights below.
+
+```{r}
+#| label: design-rosettezigzag
+design_rzz <- make.design(
+  region = region, transect.type = "line", design = "rosettezigzag",
+  line.length = 1000000, petals = 6, petal.length = 5000, zigzag.spacing = 1000,
+  petals.per.flight = 2, seg.threshold = 0, edge.protocol = "minus",
+  truncation = TRUNCATION_M
+)
+transects_rzz <- generate.transects(design_rzz)
+```
+
+```{r}
+#| label: fig-rosettezigzag
+#| fig-cap: "One set of rosettes with zigzag petals."
+plot(region, transects_rzz)
+```
+
+The generated transects also hold the flights. For both designs, the longest flight stays within the drone's range:
+
+```{r}
+#| label: flights
+data.frame(
+  design = c("rosette", "rosette zigzag"),
+  rosettes = c(transects_ros@samp.count, transects_rzz@samp.count),
+  on_effort_km = c(sum(transects_ros@line.length), sum(transects_rzz@line.length)) / 1000,
+  flights = c(nrow(transects_ros@flights), nrow(transects_rzz@flights)),
+  longest_flight_km = c(max(transects_ros@flights$length), max(transects_rzz@flights$length)) / 1000
+)
+```
+
+The requested 1000 km is the on-effort length on average. A single survey can differ from it by much more than with parallel lines, here `r round(sum(transects_ros@line.length) / 1000)` km for the triangular rosettes, because each rosette added, dropped or cut by the boundary is a large share of the total.
+
+## Using rosettes in a survey
+
+- **The rosette is the sampling unit.** Its petals share a hub and lie close together, so they are not independent samples of the area. Encounter rate variance must be estimated between rosettes, not between petals or lines; `dssd` treats each rosette as one sampler.
+- **Use at least about 10 rosettes.** With fewer, the variance is poorly estimated, and the on-effort length of a single survey varies widely, because each rosette is a large share of the total. `make.design()` warns when fewer than about 10 rosettes are expected.
+- **Check coverage before use.** Rosettes centred near the boundary lose the petals outside the park, so coverage is lower near the boundary than in the interior. Run `run.coverage()` and look at the coverage map and the achieved effort before simulating or flying the design.
+- **Keep `zigzag.turns = "offset"`, the default.** With `"shared"` turns, the legs of a zigzag meet at a point and their strips overlap there. Distances to the nearest leg are then cut short near each turn, which biases the detection function whenever detection declines with distance.
+
+## References
+
+::: {#refs}
+:::

@@ -45,8 +45,8 @@ Four packages come from GitHub, from forks maintained for this workflow. The for
 |---|---|---|---|
 | `dsm` | [hambrecht/dsm](https://github.com/hambrecht/dsm) | Speed improvements to `dsm_var_gam()` and to `summary()` of variance objects. Results are identical to the original. | [Density surface model](dsm.qmd), [Abundance](abundance.qmd) (optional) |
 | `dsmextra` | [hambrecht/dsmextra](https://github.com/hambrecht/dsmextra) | Removes the dependency on the retired `rgdal` package and a deprecated `dplyr` function. `dsmextra` is not on CRAN; these changes are also merged into the [original repository](https://github.com/densitymodelling/dsmextra). | [Density surface model](dsm.qmd) (required) |
-| `dssd` | [hambrecht/dssd](https://github.com/hambrecht/dssd) | Parallel `run.coverage()` with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request [#107](https://github.com/DistanceDevelopment/dssd/pull/107) (under review). | Survey design and simulation (optional, speed only) |
-| `dsims` (version 1.2.0) | [hambrecht/dsims](https://github.com/hambrecht/dsims) | **New:** detectability that varies with a raster covariate at each animal's location (`cov.surface` in `make.detectability()`); a `population.generator` argument in `make.simulation()`, for populations generated over a larger area or shared between designs. Parallel runs with `mirai` on all operating systems, with one random number stream per repetition, so results are reproducible after `set.seed()`; failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests [#99](https://github.com/DistanceDevelopment/dsims/pull/99), [#100](https://github.com/DistanceDevelopment/dsims/pull/100) and [#101](https://github.com/DistanceDevelopment/dsims/pull/101) (under review). | Simulation articles (required) |
+| `dssd` | [hambrecht/dssd](https://github.com/hambrecht/dssd) | Parallel `run.coverage()` with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed; `run.coverage()` parallel workers use the session's library paths, so they load the same `dssd`. Submitted to the original repository as pull request [#107](https://github.com/DistanceDevelopment/dssd/pull/107) (under review). **Experimental, on the `feature/rosette` branch only and not yet proposed to the original repository:** `rosette` and `rosettezigzag` designs in `make.design()`, with edge handling for rosettes cut by the boundary (`seg.threshold = 0`), `line.length` calibrated to the on-effort length after clipping, and `rosette.petal.length()`. | Survey design and simulation (optional, speed only); [Rosette designs](simulation-rosette.qmd) (required) |
+| `dsims` (version 1.2.0) | [hambrecht/dsims](https://github.com/hambrecht/dsims) | **New:** detectability that varies with a raster covariate at each animal's location (`cov.surface` in `make.detectability()`); a `population.generator` argument in `make.simulation()`, for populations generated over a larger area or shared between designs; `keep.data = TRUE` in `run.simulation()`, which returns the survey data of every repetition for analyses outside `dsims`. Parallel runs with `mirai` on all operating systems, with one random number stream per repetition, so results are reproducible after `set.seed()`; failed repetitions are skipped instead of stopping the run. `summary()` names the rosette designs. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests [#99](https://github.com/DistanceDevelopment/dsims/pull/99), [#100](https://github.com/DistanceDevelopment/dsims/pull/100) and [#101](https://github.com/DistanceDevelopment/dsims/pull/101) (under review); a fix for density grids over strata that cover very few grid cells is pull request [#102](https://github.com/DistanceDevelopment/dsims/pull/102). | Simulation articles (required) |
 
 #### Recommended: restore the locked package versions with renv
 
@@ -75,11 +75,12 @@ install.packages(c("Distance", "mgcv", "tweedie", "sf", "terra", "exactextractr"
                    "dplyr", "units", "ggplot2", "gridExtra", "here", "remotes"))
 ```
 
-Then install the four forks from GitHub, in this order, so that `dsims` finds the forked `dssd`:
+Then install the four forks from GitHub, in this order, so that `dsims` finds the forked `dssd`. `dssd` and `dsims` come from their `feature/rosette` branches, which hold the latest changes, including the rosette designs and `keep.data`:
 
 ```r
-remotes::install_github(c("hambrecht/dsm", "hambrecht/dsmextra",
-                          "hambrecht/dssd", "hambrecht/dsims"))
+remotes::install_github(c("hambrecht/dsm", "hambrecht/dsmextra"))
+remotes::install_github("hambrecht/dssd@feature/rosette")
+remotes::install_github("hambrecht/dsims@feature/rosette")
 ```
 
 
@@ -101,6 +102,7 @@ flowchart TB
   F --> G["Survey designs with subplots<br/>simulation_designs.rds"]
   G --> H["Spatially varying detectability"]
   G --> I["Multi-species survey"]
+  F --> R["Rosette designs<br/>(experimental)"]
 ```
 
 | Article | What it does | Main packages |
@@ -117,14 +119,15 @@ Each article ends by saving its results to `workflow/outputs/`, and the next one
 
 ## Planning surveys by simulation {#planning-surveys-by-simulation}
 
-These four articles use the density surface models and the detection function from [estimating abundance](#estimating-abundance) to simulate future surveys, compare designs and estimate the effort needed for a target precision. They use the same data and packages; skip them if you only need estimates from your own survey.
+These articles use the density surface models and the detection function from [estimating abundance](#estimating-abundance) to simulate future surveys, compare designs and estimate the effort needed for a target precision. They use the same data and packages; skip them if you only need estimates from your own survey.
 
 | Article | What it does | Main packages |
 |---|---|---|
 | [From density surface model to simulation](simulation-density.qmd) | Converts the DSMs, group sizes and detection function for moose, deer and elk into the region, density, population and detectability objects of `dsims` | `dsims` |
-| [Survey designs with subplots](simulation-design.qmd) | Sets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, simulates the designs on the same populations, and estimates the effort needed for a target CV | `dsims`, `dssd` |
+| [Survey designs with subplots](simulation-design.qmd) | Sets up the standard Alberta segmented grid of 10 km transects and designs with subplots sized for one drone flight, with a new random layout of subplots in every replicate and systematic or zigzag transects inside them; compares effort and coverage near the boundary with designs across the whole park, simulates all designs on the same whole-park populations with the subplot as the sampling unit, and estimates the effort needed for a target CV | `dsims`, `dssd`, `Distance` |
 | [Simulating spatially varying detectability](simulation-detectability.qmd) | Makes moose detectability depend on the canopy cover at each animal, tests whether the analysis needs the canopy covariate, compares a drone with a helicopter on the same transects, and checks whether the detection function transfers to another area | `dsims` (fork) |
 | [Simulating a multi-species survey](simulation-multispecies.qmd) | Simulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species | `dsims` (fork), `Distance` |
+| [Rosette designs (experimental)](simulation-rosette.qmd) | Shows how to create rosette and rosette-zigzag designs flown from a single launch point, with the petal length set by the flight distance; not used in the case study's analysis | `dssd` (fork branch) |
 
 ## Further reading
 

@@ -586,6 +586,12 @@ div.csl-indent {
  <span class="menu-text">Multi-species survey</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../workflow/simulation-rosette.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rosette designs (experimental)</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -638,7 +644,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">16 December 2026</p>
+      <p class="date-modified">17 December 2026</p>
     </div>
   </div>
     
@@ -707,13 +713,13 @@ div.csl-indent {
 <tr class="odd">
 <td><code>dssd</code></td>
 <td><a href="https://github.com/hambrecht/dssd">hambrecht/dssd</a></td>
-<td>Parallel <code>run.coverage()</code> with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed. Submitted to the original repository as pull request <a href="https://github.com/DistanceDevelopment/dssd/pull/107">#107</a> (under review).</td>
-<td>Survey design and simulation (optional, speed only)</td>
+<td>Parallel <code>run.coverage()</code> with one random number stream per repetition, so results are reproducible in parallel; much faster transect generation and coverage grids; a warning when the truncation distance is changed after coverage was computed; <code>run.coverage()</code> parallel workers use the session’s library paths, so they load the same <code>dssd</code>. Submitted to the original repository as pull request <a href="https://github.com/DistanceDevelopment/dssd/pull/107">#107</a> (under review). <strong>Experimental, on the <code>feature/rosette</code> branch only and not yet proposed to the original repository:</strong> <code>rosette</code> and <code>rosettezigzag</code> designs in <code>make.design()</code>, with edge handling for rosettes cut by the boundary (<code>seg.threshold = 0</code>), <code>line.length</code> calibrated to the on-effort length after clipping, and <code>rosette.petal.length()</code>.</td>
+<td>Survey design and simulation (optional, speed only); <a href="../workflow/simulation-rosette.html">Rosette designs</a> (required)</td>
 </tr>
 <tr class="even">
 <td><code>dsims</code> (version 1.2.0)</td>
 <td><a href="https://github.com/hambrecht/dsims">hambrecht/dsims</a></td>
-<td><strong>New:</strong> detectability that varies with a raster covariate at each animal’s location (<code>cov.surface</code> in <code>make.detectability()</code>); a <code>population.generator</code> argument in <code>make.simulation()</code>, for populations generated over a larger area or shared between designs. Parallel runs with <code>mirai</code> on all operating systems, with one random number stream per repetition, so results are reproducible after <code>set.seed()</code>; failed repetitions are skipped instead of stopping the run. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests <a href="https://github.com/DistanceDevelopment/dsims/pull/99">#99</a>, <a href="https://github.com/DistanceDevelopment/dsims/pull/100">#100</a> and <a href="https://github.com/DistanceDevelopment/dsims/pull/101">#101</a> (under review).</td>
+<td><strong>New:</strong> detectability that varies with a raster covariate at each animal’s location (<code>cov.surface</code> in <code>make.detectability()</code>); a <code>population.generator</code> argument in <code>make.simulation()</code>, for populations generated over a larger area or shared between designs; <code>keep.data = TRUE</code> in <code>run.simulation()</code>, which returns the survey data of every repetition for analyses outside <code>dsims</code>. Parallel runs with <code>mirai</code> on all operating systems, with one random number stream per repetition, so results are reproducible after <code>set.seed()</code>; failed repetitions are skipped instead of stopping the run. <code>summary()</code> names the rosette designs. Results for a given seed differ from version 1.0. Submitted to the original repository as pull requests <a href="https://github.com/DistanceDevelopment/dsims/pull/99">#99</a>, <a href="https://github.com/DistanceDevelopment/dsims/pull/100">#100</a> and <a href="https://github.com/DistanceDevelopment/dsims/pull/101">#101</a> (under review); a fix for density grids over strata that cover very few grid cells is pull request <a href="https://github.com/DistanceDevelopment/dsims/pull/102">#102</a>.</td>
 <td>Simulation articles (required)</td>
 </tr>
 </tbody>
@@ -735,9 +741,10 @@ div.csl-indent {
 <p>If you prefer not to use <code>renv</code>, install the current versions. Results can then differ slightly from the articles. Most packages come from CRAN:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"Distance"</span>, <span class="st">"mgcv"</span>, <span class="st">"tweedie"</span>, <span class="st">"sf"</span>, <span class="st">"terra"</span>, <span class="st">"exactextractr"</span>,</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"dplyr"</span>, <span class="st">"units"</span>, <span class="st">"ggplot2"</span>, <span class="st">"gridExtra"</span>, <span class="st">"here"</span>, <span class="st">"remotes"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Then install the four forks from GitHub, in this order, so that <code>dsims</code> finds the forked <code>dssd</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="fu">c</span>(<span class="st">"hambrecht/dsm"</span>, <span class="st">"hambrecht/dsmextra"</span>,</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"hambrecht/dssd"</span>, <span class="st">"hambrecht/dsims"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then install the four forks from GitHub, in this order, so that <code>dsims</code> finds the forked <code>dssd</code>. <code>dssd</code> and <code>dsims</code> come from their <code>feature/rosette</code> branches, which hold the latest changes, including the rosette designs and <code>keep.data</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="fu">c</span>(<span class="st">"hambrecht/dsm"</span>, <span class="st">"hambrecht/dsmextra"</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"hambrecht/dssd@feature/rosette"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"hambrecht/dsims@feature/rosette"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="the-articles" class="level3">
@@ -762,6 +769,7 @@ div.csl-indent {
   F --&gt; G["Survey designs with subplots&lt;br/&gt;simulation_designs.rds"]
   G --&gt; H["Spatially varying detectability"]
   G --&gt; I["Multi-species survey"]
+  F --&gt; R["Rosette designs&lt;br/&gt;(experimental)"]
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -810,7 +818,7 @@ div.csl-indent {
 </section>
 <section id="planning-surveys-by-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="planning-surveys-by-simulation">Planning surveys by simulation</h2>
-<p>These four articles use the density surface models and the detection function from <a href="#estimating-abundance">estimating abundance</a> to simulate future surveys, compare designs and estimate the effort needed for a target precision. They use the same data and packages; skip them if you only need estimates from your own survey.</p>
+<p>These articles use the density surface models and the detection function from <a href="#estimating-abundance">estimating abundance</a> to simulate future surveys, compare designs and estimate the effort needed for a target precision. They use the same data and packages; skip them if you only need estimates from your own survey.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -827,8 +835,8 @@ div.csl-indent {
 </tr>
 <tr class="even">
 <td><a href="../workflow/simulation-design.html">Survey designs with subplots</a></td>
-<td>Sets up the standard Alberta segmented grid of 10 km transects, generates subplots sized for one drone flight with systematic and zigzag transects inside them, compares coverage and effort with a design across the whole park, simulates the designs on the same populations, and estimates the effort needed for a target CV</td>
-<td><code>dsims</code>, <code>dssd</code></td>
+<td>Sets up the standard Alberta segmented grid of 10 km transects and designs with subplots sized for one drone flight, with a new random layout of subplots in every replicate and systematic or zigzag transects inside them; compares effort and coverage near the boundary with designs across the whole park, simulates all designs on the same whole-park populations with the subplot as the sampling unit, and estimates the effort needed for a target CV</td>
+<td><code>dsims</code>, <code>dssd</code>, <code>Distance</code></td>
 </tr>
 <tr class="odd">
 <td><a href="../workflow/simulation-detectability.html">Simulating spatially varying detectability</a></td>
@@ -839,6 +847,11 @@ div.csl-indent {
 <td><a href="../workflow/simulation-multispecies.html">Simulating a multi-species survey</a></td>
 <td>Simulates moose, deer and elk on the same transects and compares a pooled detection function with separate ones per species</td>
 <td><code>dsims</code> (fork), <code>Distance</code></td>
+</tr>
+<tr class="odd">
+<td><a href="../workflow/simulation-rosette.html">Rosette designs (experimental)</a></td>
+<td>Shows how to create rosette and rosette-zigzag designs flown from a single launch point, with the petal length set by the flight distance; not used in the case study’s analysis</td>
+<td><code>dssd</code> (fork branch)</td>
 </tr>
 </tbody>
 </table>

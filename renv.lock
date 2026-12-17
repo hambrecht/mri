@@ -1553,8 +1553,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "hambrecht",
       "RemoteRepo": "dsims",
-      "RemoteRef": "master",
-      "RemoteSha": "212eb0abcebbb251d7c5c68866e7c36825944f46"
+      "RemoteRef": "feature/rosette",
+      "RemoteSha": "285de59d8b3b7c7fbf972fd143c90fbc8a664713"
     },
     "dsm": {
       "Package": "dsm",
@@ -1686,7 +1686,7 @@
       "BugReports": "https://github.com/DistanceDevelopment/dssd/issues",
       "License": "GPL (>=2)",
       "Encoding": "UTF-8",
-      "Collate": "'Class.Constructors.R' 'Coverage.Grid.R' 'Transect.R' 'Region.R' 'generic.functions.R' 'Survey.Design.R' 'Line.Transect.Design.R' 'Line.Transect.R' 'Point.Transect.Design.R' 'Point.Transect.R' 'Segment.Transect.Design.R' 'Segment.Transect.R' 'calc.region.width.R' 'calculate.effort.R' 'calculate.trackline.pl.R' 'calculate.trackline.segl.R' 'calculate.trackline.zz.R' 'calculate.trackline.zzcom.R' 'check.design.R' 'check.line.design.R' 'check.point.design.R' 'check.shape.R' 'dssd-package.R' 'generate.eqspace.zigzags.R' 'generate.parallel.lines.R' 'generate.random.points.R' 'generate.segmented.grid.R' 'generate.systematic.points.R' 'get.intersection.points.R' 'line.coords.as.dataframe.R' 'mat.mult.R' 'point.coords.as.dataframe.R' 'run.coverage.R' 'write.transects.R'",
+      "Collate": "'Class.Constructors.R' 'Coverage.Grid.R' 'Transect.R' 'Region.R' 'generic.functions.R' 'Survey.Design.R' 'Line.Transect.Design.R' 'Line.Transect.R' 'Point.Transect.Design.R' 'Point.Transect.R' 'Rosette.Transect.Design.R' 'Rosette.Transect.R' 'Segment.Transect.Design.R' 'Segment.Transect.R' 'calc.region.width.R' 'calculate.effort.R' 'calculate.trackline.pl.R' 'calculate.trackline.segl.R' 'calculate.trackline.zz.R' 'calculate.trackline.zzcom.R' 'check.design.R' 'check.line.design.R' 'check.point.design.R' 'check.rosette.design.R' 'check.shape.R' 'dssd-package.R' 'generate.eqspace.zigzags.R' 'generate.parallel.lines.R' 'generate.random.points.R' 'generate.rosettes.R' 'generate.segmented.grid.R' 'generate.systematic.points.R' 'get.intersection.points.R' 'line.coords.as.dataframe.R' 'mat.mult.R' 'point.coords.as.dataframe.R' 'rosette.petal.length.R' 'run.coverage.R' 'write.transects.R'",
       "Config/roxygen2/version": "8.0.0",
       "Author": "Laura Marshall [aut, cre], Rexstad Eric [ctb]",
       "Maintainer": "Laura Marshall <lhm@st-andrews.ac.uk>",
@@ -1694,8 +1694,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "hambrecht",
       "RemoteRepo": "dssd",
-      "RemoteRef": "master",
-      "RemoteSha": "1b89919594ebd6e3bd2f7d54bd7638d2ac0aed9f"
+      "RemoteRef": "feature/rosette",
+      "RemoteSha": "e49e0c8a01adce9ebb6dff060f588c5d1aa3f74f"
     },
     "dtplyr": {
       "Package": "dtplyr",

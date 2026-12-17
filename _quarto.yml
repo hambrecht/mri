@@ -23,6 +23,7 @@ project:
     - workflow/simulation-design.qmd
     - workflow/simulation-detectability.qmd
     - workflow/simulation-multispecies.qmd
+    - workflow/simulation-rosette.qmd
     - workflow/lt-detr-walkthrough.ipynb
 
 website:
@@ -120,6 +121,8 @@ website:
                 href: workflow/simulation-detectability.qmd
               - text: "Multi-species survey"
                 href: workflow/simulation-multispecies.qmd
+              - text: "Rosette designs (experimental)"
+                href: workflow/simulation-rosette.qmd
 
   page-footer:
     left: "Moose Research Initiative — Theme 4"

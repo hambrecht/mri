@@ -121,7 +121,7 @@ table(one$data$Species)
 
 The survey data contain one row per detected group, with its distance, group size, species and canopy cover, and one row for each transect without detections. This is the "flat file" format that `Distance` uses.
 
-`new("Survey.LT", ...)` and `run.survey(survey, region)` are internal to `dsims` and may change between versions; this article was checked with the `dsims` fork 1.2.0. A route that stays within the public interface is a `population.generator` (see [*Comparing designs on the same populations*](simulation-design.qmd#comparing-designs-on-the-same-populations)) that returns the stacked population of all species. `dsims` would then run the survey, but its analysis estimates one total rather than one abundance per species, so the per-species analysis below would still be needed.
+`new("Survey.LT", ...)` and `run.survey(survey, region)` are internal to `dsims` and may change between versions; this article was checked with the `dsims` fork 1.2.0. A route that stays within the public interface is a `population.generator` (see [*One population for the whole park*](simulation-design.qmd#one-population-for-the-whole-park)) that returns the stacked population of all species. `dsims` would then run the survey, but its analysis estimates one total rather than one abundance per species, so the per-species analysis below would still be needed.
 
 ## Analysing the survey
 
@@ -202,8 +202,10 @@ results <- do.call(rbind, lapply(split(reps, list(reps$species, reps$analysis)),
   data.frame(species = r$species[1], analysis = r$analysis[1],
              true_N = mean(r$truth), mean_N = mean(r$N, na.rm = TRUE),
              bias_pct = 100 * mean(r$error / r$truth, na.rm = TRUE),
+             bias_mcse = 100 * sd(r$error / r$truth, na.rm = TRUE) / sqrt(sum(!is.na(r$N))),
              rrmse = sqrt(mean(r$error^2, na.rm = TRUE)) / mean(r$truth),
              ci_coverage = mean(r$lcl <= r$truth & r$truth <= r$ucl, na.rm = TRUE),
+             ci_mcse = sd(r$lcl <= r$truth & r$truth <= r$ucl, na.rm = TRUE) / sqrt(sum(!is.na(r$N))),
              mean_cv = mean(r$cv, na.rm = TRUE),
              emp_cv = sd(r$N, na.rm = TRUE) / mean(r$N, na.rm = TRUE),
              failed = sum(is.na(r$N)))
@@ -233,8 +235,8 @@ separate <- results[results$analysis == "separate", ]
 ```
 
 - **Pooled analysis.** The pooled detection function estimates all three species with a bias between `r round(min(pooled$bias_pct), 1)`% and `r round(max(pooled$bias_pct), 1)`%. Its RRMSE ranges from `r round(min(pooled$rrmse), 2)` to `r round(max(pooled$rrmse), 2)`.
-- **Separate analyses.** With a detection function per species, the RRMSE ranges from `r round(min(separate$rrmse), 2)` to `r round(max(separate$rrmse), 2)`. The two analyses perform similarly for all three species, including elk, the species with the fewest detections: RRMSE `r round(pooled$rrmse[pooled$species == "Elk"], 2)` pooled against `r round(separate$rrmse[separate$species == "Elk"], 2)` separate, and bias `r round(pooled$bias_pct[pooled$species == "Elk"], 1)`% against `r round(separate$bias_pct[separate$species == "Elk"], 1)`%. With an RRMSE this large, the Monte Carlo standard error of the elk bias is about `r round(100 * separate$rrmse[separate$species == "Elk"] / sqrt(REPS))` percentage points. The detection function here is a `r if (det_par$key == "hn") "half-normal, which has a single parameter" else "hazard-rate"`, and the `r sum(one$data$Species == "Elk", na.rm = TRUE)` elk detections of the example survey above are enough to fit it alone. Pooling matters more for species seen only a handful of times, such as bison and wolves in the real survey, and for detection functions with more parameters, such as the hazard-rate.
-- **Confidence intervals.** Coverage ranges from `r round(min(results$ci_coverage), 2)` to `r round(max(results$ci_coverage), 2)`. With `r REPS` repetitions, coverage has a Monte Carlo standard error of about 0.02.
+- **Separate analyses.** With a detection function per species, the RRMSE ranges from `r round(min(separate$rrmse), 2)` to `r round(max(separate$rrmse), 2)`. The two analyses perform similarly for all three species, including elk, the species with the fewest detections: RRMSE `r round(pooled$rrmse[pooled$species == "Elk"], 2)` pooled against `r round(separate$rrmse[separate$species == "Elk"], 2)` separate, and bias `r round(pooled$bias_pct[pooled$species == "Elk"], 1)`% against `r round(separate$bias_pct[separate$species == "Elk"], 1)`%. With an RRMSE this large, the Monte Carlo standard error of the elk bias is `r round(pooled$bias_mcse[pooled$species == "Elk"], 1)` percentage points (pooled) and `r round(separate$bias_mcse[separate$species == "Elk"], 1)` (separate), so a difference in bias between the two analyses smaller than about twice that is not meaningful. The detection function here is a `r if (det_par$key == "hn") "half-normal, which has a single parameter" else "hazard-rate"`, and the `r sum(one$data$Species == "Elk", na.rm = TRUE)` elk detections of the example survey above are enough to fit it alone. Pooling matters more for species seen only a handful of times, such as bison and wolves in the real survey, and for detection functions with more parameters, such as the hazard-rate.
+- **Confidence intervals.** Coverage ranges from `r round(min(results$ci_coverage), 2)` to `r round(max(results$ci_coverage), 2)`. With `r REPS` repetitions, its Monte Carlo standard error is `r round(min(results$ci_mcse), 3)`–`r round(max(results$ci_mcse), 3)` (`ci_mcse` in the table).
 
 ## Discussion
 
