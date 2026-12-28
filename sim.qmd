@@ -14,7 +14,7 @@ Helicopters, fixed-wing drones and quadcopters compared in simulated surveys of 
 
 Quadcopter flight designs and numbers of sample blocks compared across ten animal densities in a 100 km² area. Overlap adds flying, not precision.
 
-Manuscript in revision, *Journal for Nature Conservation*. Hambrecht, Coops, Stenhouse, DeWitt, Airst.
+*Journal for Nature Conservation* (2026). Hambrecht, Coops, Stenhouse, DeWitt, Airst.
 
 ## [Fixed-wing Drone Survey of Riding Mountain National Park](rmnp.qmd)
 
